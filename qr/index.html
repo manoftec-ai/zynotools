@@ -46,6 +46,33 @@ details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:1
 #printArea{display:none}
 @media print{body{background:#fff}body>*{display:none!important}#printArea{display:block!important;text-align:center;padding:40px 20px;font-family:system-ui,sans-serif;color:#0f172a}#printArea h2{font-size:30px;margin:0 0 6px}#printArea p{font-size:17px;color:#334155}#printArea img{width:min(72vw,420px);height:auto;margin:18px auto;display:block}#printArea .fine{font-size:12px;color:#94a3b8}}
 
+
+/* QR customise (compact) */
+details.customise{margin-top:22px;padding:0;overflow:hidden;background:#f8fafc}
+details.customise>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;font-size:16px}
+details.customise>summary::-webkit-details-marker{display:none}
+details.customise>summary .cust-sub{font-weight:500;font-size:13px;color:#64748b}
+details.customise>summary::after{content:"▾";color:#64748b;transition:transform .15s}
+details.customise[open]>summary::after{transform:rotate(180deg)}
+.cust-body{padding:2px 16px 16px}
+.cust-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cust-grid label{margin:10px 0 5px;font-size:14px}
+.cust-grid select{padding:10px;font-size:15px}
+.cust-colour{display:flex;align-items:center;gap:8px}
+.cust-colour input[type=color]{width:52px;flex:0 0 52px;height:40px;padding:3px}
+.cust-hex{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#64748b;text-transform:uppercase}
+.cust-presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.cust-presets button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;border:1.5px solid #e2e8f0;color:#334155;font-size:13px;padding:8px 10px;border-radius:99px}
+.cust-presets i{width:14px;height:14px;border-radius:50%;flex:0 0 14px}
+details.customise .msg:empty{display:none}
+details.customise .msg{min-height:0}
+.cust-logo{margin-top:12px}
+.cust-logo label{margin:0 0 5px;font-size:14px}
+.cust-logo input[type=file]{padding:8px;font-size:13px}
+details.customise .hint{margin-top:6px}
+#removeLogo{margin-top:10px}
+@media(max-width:360px){.cust-grid{gap:8px}.cust-hex{display:none}}
+
 /* Zyno hamburger menu */
 .top .top-actions{display:flex;align-items:center;gap:10px}
 .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
@@ -161,19 +188,30 @@ details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:1
 <div class="row"><button type="button" class="secondary small" id="copyPayload">Copy encoded text</button><button type="button" class="secondary small" id="testScan">✓ Test scan</button></div>
 <p class="msg" id="scanMsg" aria-live="polite"></p>
 
-<h2 style="font-size:17px;margin-top:22px">Customise</h2>
-<div class="row">
-<div><label for="fg">Code colour</label><input type="color" id="fg" value="#0f172a"></div>
-<div><label for="bg">Background</label><input type="color" id="bg" value="#ffffff"></div>
-<div><label for="margin">Quiet-zone margin</label><select id="margin"><option value="0">None (risky)</option><option value="2">2 modules</option><option value="4" selected>4 modules (standard)</option><option value="8">8 modules</option></select></div>
+<details class="customise">
+<summary><span>Customise <span class="cust-sub">— colours, logo, margin</span></span></summary>
+<div class="cust-body">
+<div class="cust-presets" aria-label="Code colour presets">
+<button type="button" data-fg="#0f172a"><i style="background:#0f172a"></i>Black</button>
+<button type="button" data-fg="#1d4ed8"><i style="background:#1d4ed8"></i>Blue</button>
+<button type="button" data-fg="#15803d"><i style="background:#15803d"></i>Green</button>
+<button type="button" data-fg="#7c3aed"><i style="background:#7c3aed"></i>Purple</button>
+<button type="button" data-fg="#b91c1c"><i style="background:#b91c1c"></i>Red</button>
+</div>
+<div class="cust-grid">
+<div><label for="fg">Code colour</label><div class="cust-colour"><input type="color" id="fg" value="#0f172a"><span class="cust-hex" id="fgHex">#0F172A</span></div></div>
+<div><label for="bg">Background</label><div class="cust-colour"><input type="color" id="bg" value="#ffffff"><span class="cust-hex" id="bgHex">#FFFFFF</span></div></div>
 </div>
 <p class="msg warn" id="contrastMsg"></p>
-<div class="row">
-<div><label for="ecc">Error correction</label><select id="ecc"><option value="L">L — ~7% damage</option><option value="M" selected>M — ~15% (default)</option><option value="Q">Q — ~25%</option><option value="H">H — ~30% (best with logo)</option></select></div>
-<div><label for="logo">Logo in centre (optional)</label><input type="file" id="logo" accept="image/*"></div>
+<div class="cust-grid">
+<div><label for="margin">Margin</label><select id="margin"><option value="0">None (risky)</option><option value="2">2</option><option value="4" selected>4 (standard)</option><option value="8">8</option></select></div>
+<div><label for="ecc">Error correction</label><select id="ecc"><option value="L">L · ~7%</option><option value="M" selected>M · ~15%</option><option value="Q">Q · ~25%</option><option value="H">H · ~30% (logo)</option></select></div>
 </div>
-<p class="hint" id="logoHint">A logo covers part of the pattern, so it always carries some scan risk. Adding one switches error correction to H automatically — and test-scan before printing.</p>
-<button type="button" class="secondary small" id="removeLogo" hidden style="margin-top:10px">Remove logo</button>
+<div class="cust-logo"><label for="logo">Logo in centre (optional)</label><input type="file" id="logo" accept="image/*">
+<p class="hint" id="logoHint">Logo switches error correction to H — test-scan before printing.</p>
+<button type="button" class="secondary small" id="removeLogo" hidden>Remove logo</button></div>
+</div>
+</details>
 
 <h2 style="font-size:17px;margin-top:22px">Download</h2>
 <label for="size">PNG size</label><select id="size"><option value="512">512 × 512 px</option><option value="1024" selected>1024 × 1024 px</option><option value="2048">2048 × 2048 px (print)</option></select>
@@ -182,7 +220,7 @@ details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:1
 <p class="msg" id="dlMsg" aria-live="polite"></p>
 </div>
 
-<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Accounts are live: save favourite tools and keep your 2FA accounts ready on any device. Saved QR presets and history are coming with account. The generator above stays free with no sign-up — and your static codes never expire either way.</p><a href="/signup/">Sign up</a></section>
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save this tool as a favourite, and when saved QR presets and history arrive with account, re-download your exact code — same link, colours and logo — whenever you reprint a menu, package or sign, instead of rebuilding it from memory. The generator above stays free with no sign-up, and your static codes never expire either way.</p><a href="/signup/">Sign up</a></section>
 
 <h2>Why these QR codes never expire</h2>
 <p>Many “free” QR generators make <b>dynamic</b> codes: the pattern holds a short link on their server that redirects to yours. When the free trial ends — often days after you've printed menus, packaging or flyers — the redirect is switched off and every printed code stops working until you pay. It is the single most common QR complaint online.</p>
@@ -207,7 +245,7 @@ details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:1
 </div>
 
 <p style="text-align:center;margin:18px 0"><a href="/qr/qr-code-stopped-working/">📖 Guide: QR code stopped working? Why printed codes expire →</a></p></main>
-<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">Zyno — fast by design · private by default</div></footer>
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">Zyno — Free Tools, Zero Waiting</div></footer>
 <div id="printArea"></div>
 <script>
 /* QR encoder: Nayuki QR Code Generator library (MIT License), Copyright (c) Project Nayuki.
@@ -412,5 +450,5 @@ document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
 })();
 </script>
-<script>(function(){var t=document.querySelector('.submenu-btn'),s=document.getElementById('tools-submenu');if(!t||!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});})();</script></body>
+<script>(function(){var t=document.querySelector('.submenu-btn'),s=document.getElementById('tools-submenu');if(!t||!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});})();</script><script>(function(){var fg=document.getElementById('fg'),bg=document.getElementById('bg');function hex(){document.getElementById('fgHex').textContent=fg.value;document.getElementById('bgHex').textContent=bg.value;}fg.addEventListener('input',hex);bg.addEventListener('input',hex);document.querySelectorAll('.cust-presets [data-fg]').forEach(function(b){b.addEventListener('click',function(){fg.value=b.getAttribute('data-fg');fg.dispatchEvent(new Event('input',{bubbles:true}));hex();});});hex();var cm=document.getElementById('contrastMsg'),dt=document.querySelector('details.customise');new MutationObserver(function(){if(cm.textContent.trim())dt.open=true;}).observe(cm,{childList:true,characterData:true,subtree:true});})();</script></body>
 </html>
