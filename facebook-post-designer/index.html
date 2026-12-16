@@ -67,6 +67,9 @@ details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:1
 .samples{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.samples button{flex:1 1 auto;background:#e8eef7;color:#0f172a;font-size:13px;padding:9px 8px}
 .swatches{display:flex;gap:8px;margin-top:8px}.swatches button{flex:1;height:38px;padding:0;border:2px solid rgba(255,255,255,.8);box-shadow:0 0 0 1px #cbd5e1}
 .val{font-weight:600;color:#64748b;font-size:13px}
+.modeTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}.modeTabs button{padding:13px 8px;border-radius:12px;border:2px solid #dbe4f0;background:#f8fafc;font-weight:800;font-size:15px;cursor:pointer;color:#334155}.modeTabs button.on{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-color:transparent}
+.noteBox{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin:12px 0}
+.styledItem{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:10px}.styledItem .st{flex:1;min-width:0}.styledItem .nm{font-size:12px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}.styledItem .tx{white-space:pre-wrap;word-break:break-word;font-size:17px;line-height:1.55;color:#0f172a}.styledItem button{flex:none;background:#2563eb;color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:800;cursor:pointer}.styledItem button.copied{background:#16a34a}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb">
 </head>
@@ -74,9 +77,14 @@ details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:1
 <header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">Zyno</span><span class="tagline"><b>Free Tools</b> - No Sign Up</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn" type="button" aria-expanded="true" aria-controls="tools-submenu">Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="tools-submenu"><a href="/2fa/">2FA Authenticator</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a></div><a href="/image-compressor/">Image Compressor</a><a href="/password-generator/">Password Generator</a><a href="/json-formatter/">JSON Formatter</a><a href="/form-photo/">Form Photo</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/exif-remover/">EXIF Remover</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/signup/">Sign Up</a></nav></div></header>
 <main>
 <h1>Facebook Post <span>Designer</span></h1>
-<p>Turn any writing into a beautiful post image — <b>English, French, Hindi, Bengali, Arabic and more</b>. Free, no sign-up, no watermark, and your words are <b>never uploaded</b>: the picture is drawn in your browser.</p>
+<p>Turn any writing into a beautiful post image — or styled copy-paste text — <b>English, French, Hindi, Bengali, Arabic and more</b>. Free, no sign-up, no watermark, and your words are <b>never uploaded</b>: the picture is drawn in your browser.</p>
 
 <div class="card" id="toolCard">
+<div class="modeTabs" role="tablist" aria-label="Designer mode">
+<button type="button" id="modeImageBtn" class="on" role="tab" aria-selected="true">🖼 Image Design</button>
+<button type="button" id="modeTextBtn" role="tab" aria-selected="false">✍️ Text Font (Copy-Paste)</button>
+</div>
+<div id="imageMode">
 <label for="postText">Your writing</label>
 <textarea id="postText" placeholder="Type or paste your quote, poem, news or message — in any language…">Small steps every day
 build a life you are proud of.</textarea>
@@ -170,6 +178,15 @@ build a life you are proud of.</textarea>
 <input id="hashtags" placeholder="motivation, quotes, বাংলা" autocomplete="off">
 <div class="row"><button type="button" id="copyCaption" class="secondary">📋 Copy caption with hashtags</button></div>
 <p class="hint">Caption = your writing + author line + hashtags, ready to paste into Facebook.</p>
+</div>
+<div id="textMode" hidden>
+<label for="fontText">Your writing — styled text to copy &amp; paste</label>
+<textarea id="fontText" placeholder="Type or paste your post — English, বাংলা, हिन्दी, français…"></textarea>
+<p class="hint" id="fontMeta"></p>
+<div class="noteBox" id="scriptNote"></div>
+<div id="styledList" aria-live="polite"></div>
+<p class="hint">Tap <b>Copy</b> on any style, then paste it straight into your Facebook post, comment or bio. It is plain text — no image needed.</p>
+</div>
 </div>
 
 <section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save Facebook Post Designer as a favourite so your next quote or poem is one tap away on any device, and when saved designs and style presets arrive with account, reuse your colours, fonts and page name without setting them up again. The designer above stays free with no sign-up, and your writing is never uploaded either way.</p><a href="/signup/">Sign up</a></section>
@@ -480,6 +497,128 @@ b.addEventListener('click',function(e){e.stopPropagation();toggle();});
 m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
 document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
+})();
+</script>
+<script>
+/*TEXTMODE-START*/
+function tmClusters(str){
+  if(typeof Intl!=='undefined'&&Intl.Segmenter){try{return Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(str),function(x){return x.segment})}catch(e){}}
+  var out=[],cur='',joinNext=false;
+  for(var ch of str){
+    if(!cur){cur=ch;continue}
+    var cp=ch.codePointAt(0);
+    var isMark=/\p{M}/u.test(ch)||cp===0x200c||cp===0x200d;
+    if(isMark||joinNext){cur+=ch;joinNext=(cp===0x200d||cp===0x09cd||cp===0x094d);continue}
+    out.push(cur);cur=ch;joinNext=false;
+  }
+  if(cur)out.push(cur);
+  return out;
+}
+function tmMapLatin(text,upper,lower,digit,exceptions){
+  exceptions=exceptions||{};
+  return Array.from(text.normalize('NFD')).map(function(ch){
+    if(exceptions[ch])return exceptions[ch];
+    var c=ch.codePointAt(0);
+    if(c>=65&&c<=90&&upper)return String.fromCodePoint(upper+c-65);
+    if(c>=97&&c<=122&&lower)return String.fromCodePoint(lower+c-97);
+    if(c>=48&&c<=57&&digit!==null&&digit!==undefined)return digit===0?(c===48?'\u24EA':String.fromCodePoint(0x2460+c-49)):String.fromCodePoint(digit+c-48);
+    return ch;
+  }).join('').normalize('NFC');
+}
+var TM_SMALLCAPS={a:'\u1D00',b:'\u0299',c:'\u1D04',d:'\u1D05',e:'\u1D07',f:'\uA730',g:'\u0262',h:'\u029C',i:'\u026A',j:'\u1D0A',k:'\u1D0B',l:'\u029F',m:'\u1D0D',n:'\u0274',o:'\u1D0F',p:'\u1D18',q:'q',r:'\u0280',s:'\uA731',t:'\u1D1B',u:'\u1D1C',v:'\u1D20',w:'\u1D21',x:'x',y:'\u028F',z:'\u1D22'};
+function tmSmallCaps(t){return Array.from(t.normalize('NFD')).map(function(ch){var l=ch.toLowerCase();return TM_SMALLCAPS[l]||ch}).join('').normalize('NFC')}
+function tmCombine(t,mark){return t.split('\n').map(function(line){return tmClusters(line).map(function(g){return g===' '?g:g+mark}).join('')}).join('\n')}
+function tmSpaced(t){return t.split('\n').map(function(line){return line.split(' ').map(function(w){return tmClusters(w).join(' ')}).join('   ')}).join('\n')}
+function tmFrame(t,top,side,bottom){return top+'\n'+t.split('\n').map(function(l){return side+' '+l+' '+side}).join('\n')+'\n'+bottom}
+function tmEachLine(t,pre,post){return t.split('\n').map(function(l){return l.trim()?pre+l+post:l}).join('\n')}
+function tmDetect(t){
+  if(/[\u0980-\u09FF]/.test(t))return'bn';
+  if(/[\u0900-\u097F]/.test(t))return'hi';
+  if(/[\u0600-\u06FF]/.test(t))return'ar';
+  return'latin';
+}
+function tmStyles(text){
+  var t=text.trim()||'Your writing here';
+  var fancy=[
+    ['Bold',tmMapLatin(t,0x1D400,0x1D41A,0x1D7CE)],
+    ['Italic',tmMapLatin(t,0x1D434,0x1D44E,null,{h:'\u210E'})],
+    ['Bold Italic',tmMapLatin(t,0x1D468,0x1D482,null)],
+    ['Script',tmMapLatin(t,0x1D49C,0x1D4B6,null,{B:'\u212C',E:'\u2130',F:'\u2131',H:'\u210B',I:'\u2110',L:'\u2112',M:'\u2133',R:'\u211B',e:'\u212F',g:'\u210A',o:'\u2134'})],
+    ['Monospace',tmMapLatin(t,0x1D670,0x1D68A,0x1D7F6)],
+    ['Double-struck',tmMapLatin(t,0x1D538,0x1D552,0x1D7D8,{C:'\u2102',H:'\u210D',N:'\u2115',P:'\u2119',Q:'\u211A',R:'\u211D',Z:'\u2124'})],
+    ['Sans-serif',tmMapLatin(t,0x1D5A0,0x1D5BA,0x1D7E2)],
+    ['Sans Bold',tmMapLatin(t,0x1D5D4,0x1D5EE,0x1D7EC)],
+    ['Fullwidth',tmMapLatin(t,0xFF21,0xFF41,0xFF10)],
+    ['Circled',tmMapLatin(t,0x24B6,0x24D0,0)],
+    ['Small Caps',tmSmallCaps(t)]
+  ];
+  var deco=[
+    ['Star Frame',tmFrame(t,'\u2605\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2605','\u2605','\u2605\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2605')],
+    ['Double Line Frame',tmFrame(t,'\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550','\u2551','\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550')],
+    ['Flower Frame',tmFrame(t,'\u273F \u273F \u273F \u273F \u273F','\u273F','\u273F \u273F \u273F \u273F \u273F')],
+    ['Emoji Frame',tmFrame(t,'\uD83C\uDF38\uD83C\uDF38\uD83C\uDF38\uD83C\uDF38\uD83C\uDF38','\uD83C\uDF38','\uD83C\uDF38\uD83C\uDF38\uD83C\uDF38\uD83C\uDF38\uD83C\uDF38')],
+    ['Bracket Style','\u3010 '+t+' \u3011'],
+    ['Quote Style','\u275D '+t+' \u275E'],
+    ['Line Ornament',tmEachLine(t,'\u2766 ',' \u2766')],
+    ['Spaced Letters',tmSpaced(t)],
+    ['Underlined',tmCombine(t,'\u0332')],
+    ['Strikethrough',tmCombine(t,'\u0336')],
+    ['Dotted',tmCombine(t,'\u0323')]
+  ];
+  var script=tmDetect(t);
+  return script==='latin'?fancy.concat(deco):deco.concat(fancy);
+}
+/*TEXTMODE-END*/
+(function(){
+  var imgBtn=document.getElementById('modeImageBtn'),txtBtn=document.getElementById('modeTextBtn');
+  var imgMode=document.getElementById('imageMode'),txtMode=document.getElementById('textMode');
+  var postText=document.getElementById('postText'),fontText=document.getElementById('fontText');
+  var list=document.getElementById('styledList'),meta=document.getElementById('fontMeta'),note=document.getElementById('scriptNote');
+  if(!imgBtn||!txtBtn)return;
+  function setMode(text){
+    imgMode.hidden=text;txtMode.hidden=!text;
+    imgBtn.classList.toggle('on',!text);txtBtn.classList.toggle('on',text);
+    imgBtn.setAttribute('aria-selected',String(!text));txtBtn.setAttribute('aria-selected',String(text));
+    if(text){if(!fontText.value.trim()||fontText.dataset.synced==='1')fontText.value=postText.value;render()}
+    else if(fontText.value.trim()){postText.value=fontText.value;postText.dispatchEvent(new Event('input',{bubbles:true}))}
+  }
+  imgBtn.addEventListener('click',function(){setMode(false)});
+  txtBtn.addEventListener('click',function(){setMode(true)});
+  function copyText(str,btn){
+    function done(){var o=btn.textContent;btn.textContent='✓ Copied';btn.classList.add('copied');setTimeout(function(){btn.textContent=o;btn.classList.remove('copied')},1600)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(str).then(done).catch(function(){fallback()})}else fallback();
+    function fallback(){var ta=document.createElement('textarea');ta.value=str;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){btn.textContent='Copy failed'}ta.remove()}
+  }
+  function render(){
+    var t=fontText.value;
+    var script=tmDetect(t||'');
+    var names={bn:'Bengali · বাংলা',hi:'Hindi · हिन्दी (Devanagari)',ar:'Arabic / Urdu script',latin:'English / Latin script'};
+    meta.textContent=(t.trim()?names[script]+' · '+t.trim().split(/\s+/).length+' words · '+Array.from(t).length+' characters':'Type above — styled versions appear here instantly.');
+    if(script==='bn'||script==='hi'){
+      note.innerHTML='<b>Honest note:</b> '+(script==='bn'?'Bengali':'Hindi')+' Unicode has no bold / italic letter variants like English (𝗯𝗼𝗹𝗱), so no website can truly change the '+(script==='bn'?'Bengali':'Hindi')+' font in copy-paste text. These styles use decoration — frames, spacing, underlines — that copies and pastes anywhere on Facebook, and your conjunct letters stay unbroken.';
+      note.hidden=false;
+    }else if(script==='ar'){
+      note.innerHTML='<b>Note:</b> Arabic/Urdu Unicode has no bold / italic letter variants like English, so these styles use frames and decoration that copy-paste anywhere.';
+      note.hidden=false;
+    }else{
+      note.innerHTML='<b>How it works:</b> these are real Unicode characters, not a font — copy any style and paste it into Facebook posts, comments or your bio. French accents (é, è, ç) are kept.';
+      note.hidden=false;
+    }
+    fontText.dir=(script==='ar')?'rtl':'ltr';
+    list.innerHTML='';
+    tmStyles(t).forEach(function(pair){
+      var item=document.createElement('div');item.className='styledItem';
+      var st=document.createElement('div');st.className='st';
+      var nm=document.createElement('div');nm.className='nm';nm.textContent=pair[0];
+      var tx=document.createElement('div');tx.className='tx';tx.textContent=pair[1];if(script==='ar')tx.dir='rtl';
+      st.appendChild(nm);st.appendChild(tx);
+      var btn=document.createElement('button');btn.type='button';btn.textContent='Copy';
+      btn.addEventListener('click',function(){copyText(pair[1],btn)});
+      item.appendChild(st);item.appendChild(btn);list.appendChild(item);
+    });
+  }
+  fontText.addEventListener('input',function(){fontText.dataset.synced='0';render()});
+  render();
 })();
 </script>
 <script>(function(){var t=document.querySelector('.submenu-btn'),s=document.getElementById('tools-submenu');if(!t||!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});})();</script></body>
