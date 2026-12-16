@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word Counter — Free, Private, No Sign-Up | Zyno</title>
+<meta name="description" content="Free word counter with characters, sentences, paragraphs, reading time and most frequent words. Paste your text — counted instantly in your browser, never uploaded.">
+<link rel="canonical" href="https://zynotools.com/word-counter/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="Word Counter — Free, Private, No Sign-Up | Zyno">
+<meta property="og:description" content="Count words, characters, sentences and reading time instantly. Private — your text never leaves your device.">
+<meta property="og:url" content="https://zynotools.com/word-counter/">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:640px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}h3{font-size:16px;margin:18px 0 6px}p,li{color:#475569;line-height:1.6}ol,ul{padding-left:22px}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;font-size:16px;padding:13px;border:1.5px solid #cbd5e1;border-radius:11px;outline:none;background:#fff;font-family:inherit}input:focus,select:focus,textarea:focus{border-color:#2563eb}
+.hint{font-size:13px;color:#64748b;margin:6px 0 0;line-height:1.5}
+.send{width:100%;margin-top:16px}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active,.btn:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.green{background:#16a34a}
+.msg{display:none;margin:6px 0 0;font-size:13px;line-height:1.45}.msg.show{display:block}.err{color:#b91c1c}.ok{color:#15803d}.warn{color:#b45309}
+.warnbox{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px 16px;margin-top:18px}.warnbox p{margin:0;color:#92400e}
+table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.92);border-radius:12px;overflow:hidden;font-size:14px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#475569;line-height:1.5;vertical-align:top}th{color:#0f172a;background:#f1f5f9}
+details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}summary{font-weight:750;cursor:pointer}details p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:22px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{margin-top:18px;line-height:1.9}.rel a{color:#2563eb;font-weight:650}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+@media(max-width:480px){h1{font-size:29px}}
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+.tagline{margin:0 auto;font-size:14.5px;font-weight:750;color:#1e3a8a;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(90deg,#dbeafe,#dcfce7);border:1px solid #bfdbfe;padding:7px 14px;border-radius:99px}.tagline b{color:#15803d}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}.tagline{font-size:12px;padding:5px 9px}}
+@media(max-width:360px){.tagline{font-size:11px;padding:4px 7px}.logo{font-size:17px}}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;line-height:1.1;color:#1d4ed8}
+.stat span{font-size:12px;color:#64748b;font-weight:650}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1}
+.secondary{background:#e2e8f0;color:#0f172a}
+.freq{margin:10px 0 0;padding:0;list-style:none}
+.freq li{display:flex;justify-content:space-between;padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#334155}
+.freq li b{color:#1d4ed8}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Word Counter", "url": "https://zynotools.com/word-counter/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free online word counter: words, characters with and without spaces, sentences, paragraphs, reading and speaking time, and most frequent words. Private, in your browser."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zyno", "item": "https://zynotools.com/"}, {"@type": "ListItem", "position": 2, "name": "Word Counter", "item": "https://zynotools.com/word-counter/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this word counter free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paste or type your text and the counts update instantly. No sign-up, no word limit, and no watermark or export trap."}}, {"@type": "Question", "name": "Is my text uploaded or stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. Counting happens entirely in your browser — your essay, letter or document is never sent to Zyno or stored anywhere. You can test it in airplane mode after the page loads."}}, {"@type": "Question", "name": "How are words counted?", "acceptedAnswer": {"@type": "Answer", "text": "Words are sequences of letters and numbers separated by spaces or punctuation. Hyphenated words and contractions like don't count as one word, the way most word processors count them."}}, {"@type": "Question", "name": "How is reading time calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Reading time uses an average silent reading speed of about 200 words per minute, and speaking time about 130 words per minute — the pace of a typical presentation or speech."}}, {"@type": "Question", "name": "Does it count characters with and without spaces?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, both are shown separately, along with sentences, paragraphs and lines. Character limits for social posts and forms usually include spaces, so check the 'Characters' number for those."}}, {"@type": "Question", "name": "What are the most frequent words?", "acceptedAnswer": {"@type": "Answer", "text": "The ten words you use most often (three letters or longer), with counts. It is a quick way to spot repeated words before submitting an essay, article or application."}}]}]}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb">
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">Zyno</span><span class="tagline"><b>Free Tools</b> - No Sign Up</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn" type="button" aria-expanded="true" aria-controls="tools-submenu">Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="tools-submenu"><a href="/2fa/">2FA Authenticator</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a><a href="/word-counter/">Word Counter</a></div><a href="/signup/">Sign Up</a></nav></div></header>
+<main>
+<h1>Word <span>Counter</span></h1>
+<p>Count words, characters and reading time instantly — your text stays on your device.</p>
+<div class="card" id="mainBox">
+<label for="text">Your text</label>
+<textarea id="text" rows="9" placeholder="Paste or type your text here…" autocomplete="off" spellcheck="true"></textarea>
+<div class="stats" aria-live="polite">
+<div class="stat"><b id="sWords">0</b><span>Words</span></div>
+<div class="stat"><b id="sChars">0</b><span>Characters</span></div>
+<div class="stat"><b id="sCharsNo">0</b><span>Without spaces</span></div>
+<div class="stat"><b id="sSent">0</b><span>Sentences</span></div>
+<div class="stat"><b id="sPara">0</b><span>Paragraphs</span></div>
+<div class="stat"><b id="sLines">0</b><span>Lines</span></div>
+<div class="stat"><b id="sRead">0 sec</b><span>Reading time</span></div>
+<div class="stat"><b id="sSpeak">0 sec</b><span>Speaking time</span></div>
+<div class="stat"><b id="sAvg">0</b><span>Avg. word length</span></div>
+</div>
+<h3>Most frequent words</h3>
+<ul class="freq" id="freq"><li><span>Start typing to see your most-used words.</span></li></ul>
+<div class="row"><button type="button" id="copyBtn" class="secondary">Copy text</button><button type="button" id="clearBtn">Clear</button></div>
+<p class="msg ok" id="msg" role="status"></p>
+</div>
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save this tool as a favourite and keep it one tap away on any device — handy when an essay, application or post has a strict word limit. Saved drafts and count history are coming with account, so you can pick up where you left off. Counting above stays free with no sign-up, and your text is never uploaded either way.</p><a href="/signup/">Sign up</a></section>
+<p class="rel">Related: <a href="/qr/">QR Generator</a> · <a href="/whatsapp/">WhatsApp Without Saving</a> · <a href="/2fa/">2FA Code Generator</a></p>
+
+<h2>How to count words</h2>
+<ol>
+<li><b>Paste or type your text</b> in the box above.</li>
+<li><b>Read the counts</b> — they update as you type: words, characters with and without spaces, sentences, paragraphs and lines.</li>
+<li><b>Check the time</b> — reading time at about 200 words per minute, speaking time at about 130, useful for speeches and presentations.</li>
+<li><b>Scan your most frequent words</b> to catch repetition before you submit.</li>
+</ol>
+<p>Everything is counted in your browser. There is no upload, no account and no length limit — a short post and a full thesis chapter both work.</p>
+
+<h2>What counts as a word?</h2>
+<p>Words are sequences of letters and numbers separated by spaces or punctuation. Contractions like <b>don't</b> and hyphenated words like <b>well-known</b> count as one word, matching most word processors. Numbers count as words too. Character counts include every character you typed; “without spaces” removes spaces, tabs and line breaks for limits that exclude them.</p>
+
+<h2>Reading and speaking time</h2>
+<table>
+<tr><th>Words</th><th>Reading (≈200 wpm)</th><th>Speaking (≈130 wpm)</th></tr>
+<tr><td>100</td><td>30 seconds</td><td>about 45 seconds</td></tr>
+<tr><td>500</td><td>2½ minutes</td><td>about 4 minutes</td></tr>
+<tr><td>1,000</td><td>5 minutes</td><td>about 8 minutes</td></tr>
+<tr><td>5,000</td><td>25 minutes</td><td>about 38 minutes</td></tr>
+</table>
+<p>These are averages — technical text reads slower, light text faster. For a timed speech, rehearse once with a timer and adjust.</p>
+
+<h2>Questions</h2>
+<details><summary>Is this word counter free?</summary><p>Yes. Paste or type your text and the counts update instantly. No sign-up, no word limit, and no watermark or export trap.</p></details>
+<details><summary>Is my text uploaded or stored?</summary><p>No. Counting happens entirely in your browser — your essay, letter or document is never sent to Zyno or stored anywhere. You can test it in airplane mode after the page loads.</p></details>
+<details><summary>How are words counted?</summary><p>Words are sequences of letters and numbers separated by spaces or punctuation. Hyphenated words and contractions like don't count as one word, the way most word processors count them.</p></details>
+<details><summary>How is reading time calculated?</summary><p>Reading time uses an average silent reading speed of about 200 words per minute, and speaking time about 130 words per minute — the pace of a typical presentation or speech.</p></details>
+<details><summary>Does it count characters with and without spaces?</summary><p>Yes, both are shown separately, along with sentences, paragraphs and lines. Character limits for social posts and forms usually include spaces, so check the 'Characters' number for those.</p></details>
+<details><summary>What are the most frequent words?</summary><p>The ten words you use most often (three letters or longer), with counts. It is a quick way to spot repeated words before submitting an essay, article or application.</p></details>
+</main>
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">Zyno — Free Tools, Zero Waiting</div></footer>
+<script>
+function countText(t){
+ const words=t.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu)||[];
+ const chars=t.length;
+ const charsNo=t.replace(/\s/g,'').length;
+ const term=(t.match(/[^.!?…]+[.!?…]+/g)||[]).filter(s=>/[\p{L}\p{N}]/u.test(s)).length;
+ const tail=t.split(/[.!?…]+/).pop();
+ const sentences=term+((/[\p{L}\p{N}]/u.test(tail)&&term>=0&&words.length&&tail.trim())?1:0);
+ const paragraphs=t.trim()?t.trim().split(/\n\s*\n/).filter(p=>p.trim()).length:0;
+ const lines=t?t.split(/\n/).filter(l=>l.trim()).length:0;
+ const freq={};
+ words.forEach(w=>{const k=w.toLowerCase();if(k.length>=3)freq[k]=(freq[k]||0)+1;});
+ const top=Object.entries(freq).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,10);
+ const avg=words.length?(words.reduce((s,w)=>s+w.length,0)/words.length):0;
+ return{words:words.length,chars:chars,charsNo:charsNo,sentences:sentences,paragraphs:paragraphs,lines:lines,top:top,avg:avg,
+  readSec:words.length/200*60,speakSec:words.length/130*60};
+}
+function fmtTime(sec){
+ if(sec<60)return Math.round(sec)+' sec';
+ const m=Math.floor(sec/60),s=Math.round(sec%60);
+ return s?m+' min '+s+' sec':m+' min';
+}
+if(typeof document!=='undefined'){
+ const $=id=>document.getElementById(id);
+ function update(){
+  const r=countText($('text').value);
+  $('sWords').textContent=r.words.toLocaleString();
+  $('sChars').textContent=r.chars.toLocaleString();
+  $('sCharsNo').textContent=r.charsNo.toLocaleString();
+  $('sSent').textContent=r.sentences.toLocaleString();
+  $('sPara').textContent=r.paragraphs.toLocaleString();
+  $('sLines').textContent=r.lines.toLocaleString();
+  $('sRead').textContent=fmtTime(r.readSec);
+  $('sSpeak').textContent=fmtTime(r.speakSec);
+  $('sAvg').textContent=r.avg?r.avg.toFixed(1):'0';
+  $('freq').innerHTML=r.top.length?r.top.map(([w,c])=>'<li><span>'+w.replace(/</g,'&lt;')+'</span><b>'+c+'</b></li>').join(''):'<li><span>Start typing to see your most-used words.</span></li>';
+ }
+ $('text').addEventListener('input',update);
+ $('clearBtn').addEventListener('click',()=>{$('text').value='';update();$('text').focus();});
+ $('copyBtn').addEventListener('click',async()=>{
+  const m=$('msg');
+  try{await navigator.clipboard.writeText($('text').value);m.textContent='✓ Copied.';}
+  catch(e){$('text').select();document.execCommand('copy');m.textContent='✓ Copied.';}
+  m.className='msg ok show';setTimeout(()=>m.className='msg ok',2000);
+ });
+ update();
+}
+</script>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
+function toggle(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){var f=m.querySelector('a');if(f)f.focus();}}
+b.addEventListener('click',function(e){e.stopPropagation();toggle();});
+m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
+})();
+</script>
+<script>(function(){var t=document.querySelector('.submenu-btn'),s=document.getElementById('tools-submenu');if(!t||!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});})();</script></body>
+</html>

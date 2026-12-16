@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free PDF Tools — Merge, Split, PDF to Images, No Upload | Zyno</title>
+<meta name="description" content="Merge PDFs, split pages, convert PDF pages to PNG or JPG images, and optimize PDF file size — free, no sign-up, no watermark. Files are processed in your browser and never uploaded.">
+<link rel="canonical" href="https://zynotools.com/pdf/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="Free PDF Tools — Merge, Split, PDF to Images, No Upload | Zyno">
+<meta property="og:description" content="Merge, split, convert to images and optimize PDFs in your browser. No sign-up, no watermark, nothing uploaded.">
+<meta property="og:url" content="https://zynotools.com/pdf/">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; font-src 'self' data: blob:; worker-src 'self' blob:; base-uri 'self'; form-action 'none'; object-src 'none'">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Zyno PDF Tools","url":"https://zynotools.com/pdf/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser-based PDF tools: merge PDFs, split page ranges, convert pages to PNG/JPG images, and optimize file size. No sign-up, no watermark, files never uploaded."}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my PDFs uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Merging, splitting, image conversion and optimizing all run in your browser on your device. Your files are never sent to Zyno or anyone else, which makes these tools safe for contracts, IDs, bank statements and other private documents. You can verify it: load this page, switch on airplane mode, and the tools still work."}},{"@type":"Question","name":"How do I merge PDFs for free without a watermark?","acceptedAnswer":{"@type":"Answer","text":"Open the Merge tab, add two or more PDF files, arrange them with the up and down buttons, then tap Merge and download. There is no sign-up, no watermark, no page limit imposed by us and no daily cap — the only limit is your device's memory."}},{"@type":"Question","name":"How do I split a PDF or extract pages?","acceptedAnswer":{"@type":"Answer","text":"Open the Split tab, choose your PDF, and type the pages you want, for example 1-3, 5, 8-10. Pages come out in the order you type them, in one new PDF. Page numbers start at 1."}},{"@type":"Question","name":"Can I convert PDF pages to PNG or JPG images?","acceptedAnswer":{"@type":"Answer","text":"Yes. The PDF to Images tab renders each page as a PNG or JPG at the quality you choose, ready to download one by one or all together. Rendering happens on your device; nothing is uploaded."}},{"@type":"Question","name":"Will Optimize make my PDF much smaller?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. Optimize re-saves the PDF with compressed internal structure and drops unused data and, if you choose, document metadata. It does not recompress the images inside, so scanned or photo-heavy PDFs may shrink only a little, and an already-optimized PDF may not shrink at all. The tool shows the before and after size honestly, so you can decide."}},{"@type":"Question","name":"Why won't my PDF open here?","acceptedAnswer":{"@type":"Answer","text":"Password-protected or encrypted PDFs cannot be processed — remove the password first in the app that created it. Very large files can also run out of memory, especially on phones; try fewer files at a time or a computer for documents over about 100 MB."}}]}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Zyno","item":"https://zynotools.com/"},{"@type":"ListItem","position":2,"name":"PDF Tools","item":"https://zynotools.com/pdf/"}]}
+</script>
+<style>
+
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;font-size:16px;padding:13px;border:1.5px solid #cbd5e1;border-radius:11px;outline:none;background:#fff;font-family:inherit}input:focus,select:focus,textarea:focus{border-color:#2563eb}
+input[type=color]{padding:4px;height:48px;cursor:pointer}input[type=file]{padding:10px;font-size:14px}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1}.row label{margin-top:0}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}.small{font-size:14px;padding:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{flex:1 1 auto;background:#e8eef7;color:#334155;font-size:14px;padding:11px 8px}.tabs button.on{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+
+.msg{min-height:22px;margin:10px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warn{color:#b45309}
+.hint{font-size:13px;color:#64748b;margin:6px 0 0}
+
+.check{display:flex;align-items:center;gap:9px;font-weight:650;margin-top:14px}.check input{width:auto}
+details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}summary{font-weight:750;cursor:pointer}details p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:22px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{display:grid;gap:10px;margin-top:14px}.rel a{display:block;background:rgba(255,255,255,.92);border:1px solid #dbe4f0;border-radius:13px;padding:14px 16px;color:#0f172a;text-decoration:none;font-weight:700}.rel a span{display:block;font-weight:500;color:#64748b;font-size:14px;margin-top:2px}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+.tagline{margin:0 auto;font-size:14.5px;font-weight:750;color:#1e3a8a;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(90deg,#dbeafe,#dcfce7);border:1px solid #bfdbfe;padding:7px 14px;border-radius:99px}.tagline b{color:#15803d}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}.tagline{font-size:12px;padding:5px 9px}}
+@media(max-width:360px){.tagline{font-size:11px;padding:4px 7px}.logo{font-size:17px}}
+
+.filelist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.filelist li{display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:10px 12px}
+.filelist .fname{flex:1;min-width:0;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filelist .fmeta{display:block;font-weight:500;font-size:12px;color:#64748b}
+.filelist button{flex:0 0 auto;width:38px;height:38px;padding:0;font-size:15px;background:#e8eef7;color:#0f172a;border-radius:9px}
+.filelist button:disabled{opacity:.35}
+.drop{border:2px dashed #cbd5e1;border-radius:13px;padding:18px;text-align:center;color:#64748b;margin-top:14px;background:#fbfdff}
+.drop.over{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.drop input{margin-top:10px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:16px}
+.thumb{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
+.thumb img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:6px;background:#fff}
+.thumb p{margin:8px 0;font-size:13px}
+.thumb button{width:100%}
+progress{width:100%;height:10px;margin-top:12px}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb">
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">Zyno</span><span class="tagline"><b>Free Tools</b> - No Sign Up</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn" type="button" aria-expanded="true" aria-controls="tools-submenu">Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="tools-submenu"><a href="/2fa/">2FA Authenticator</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/pdf/">PDF Tools</a></div><a href="/signup/">Sign Up</a></nav></div></header>
+<main>
+<h1>PDF <span>Tools</span></h1>
+<p>Merge, split, convert to images and optimize PDFs — <b>free, no sign-up, no watermark</b>. Your files are processed in your browser and <b>never uploaded</b>, so contracts, IDs and statements stay on your device.</p>
+
+<div class="card" id="toolCard">
+<div class="tabs" role="tablist" aria-label="PDF tool">
+<button type="button" class="on" data-tab="merge">🧩 Merge</button>
+<button type="button" data-tab="split">✂️ Split</button>
+<button type="button" data-tab="images">🖼️ PDF to Images</button>
+<button type="button" data-tab="optimize">🗜️ Optimize</button>
+</div>
+
+<div id="pane-merge">
+<div class="drop" data-drop="merge">Drop PDF files here, or choose them below
+<input type="file" id="mergeFiles" accept="application/pdf,.pdf" multiple aria-label="Choose PDF files to merge"></div>
+<ul class="filelist" id="mergeList"></ul>
+<p class="hint" id="mergeHint">Add two or more PDFs. Use ↑ ↓ to set the order — pages follow the file order above.</p>
+<div class="row"><button type="button" id="mergeBtn" class="green" disabled>Merge &amp; download PDF</button></div>
+<p class="msg" id="mergeMsg" aria-live="polite"></p>
+</div>
+
+<div id="pane-split" hidden>
+<div class="drop" data-drop="split">Drop a PDF here, or choose it below
+<input type="file" id="splitFile" accept="application/pdf,.pdf" aria-label="Choose a PDF to split"></div>
+<p class="hint" id="splitInfo"></p>
+<label for="splitRanges">Pages to extract</label>
+<input id="splitRanges" placeholder="e.g. 1-3, 5, 8-10" autocomplete="off">
+<p class="hint">Page numbers start at 1. Pages come out in the order you type them. Leave empty for all pages.</p>
+<div class="row"><button type="button" class="secondary small" data-range="odd">Odd pages</button><button type="button" class="secondary small" data-range="even">Even pages</button><button type="button" class="secondary small" data-range="all">All pages</button></div>
+<div class="row"><button type="button" id="splitBtn" class="green" disabled>Extract &amp; download PDF</button></div>
+<p class="msg" id="splitMsg" aria-live="polite"></p>
+</div>
+
+<div id="pane-images" hidden>
+<div class="drop" data-drop="images">Drop a PDF here, or choose it below
+<input type="file" id="imgFile" accept="application/pdf,.pdf" aria-label="Choose a PDF to convert to images"></div>
+<p class="hint" id="imgInfo"></p>
+<div class="row">
+<div><label for="imgScale">Quality</label><select id="imgScale"><option value="1">Screen · 72 dpi</option><option value="1.5">Good · 108 dpi</option><option value="2" selected>Sharp · 144 dpi</option><option value="3">Print · 216 dpi</option></select></div>
+<div><label for="imgFormat">Format</label><select id="imgFormat"><option value="png" selected>PNG</option><option value="jpg">JPG (smaller)</option></select></div>
+</div>
+<label for="imgRanges">Pages (optional)</label>
+<input id="imgRanges" placeholder="All pages — or e.g. 1-3, 5" autocomplete="off">
+<div class="row"><button type="button" id="imgBtn" class="green" disabled>Convert to images</button></div>
+<progress id="imgProg" value="0" max="100" hidden></progress>
+<p class="msg" id="imgMsg" aria-live="polite"></p>
+<div class="row" id="imgAllRow" hidden><button type="button" id="imgAllBtn" class="purple">⬇ Download all images</button></div>
+<p class="hint" id="imgAllHint" hidden>Your browser may ask permission for multiple downloads — allow it, or download pages one by one below.</p>
+<div class="thumbs" id="imgThumbs"></div>
+</div>
+
+<div id="pane-optimize" hidden>
+<div class="drop" data-drop="optimize">Drop a PDF here, or choose it below
+<input type="file" id="optFile" accept="application/pdf,.pdf" aria-label="Choose a PDF to optimize"></div>
+<p class="hint" id="optInfo"></p>
+<label class="check"><input type="checkbox" id="optStrip" checked> Remove document metadata (title, author, dates)</label>
+<p class="hint"><b>Honest note:</b> Optimize re-saves the PDF with compressed internal structure and drops unused data. It does <b>not</b> recompress images inside, so scanned or photo-heavy PDFs may shrink only a little. You'll see the exact before/after size.</p>
+<div class="row"><button type="button" id="optBtn" class="green" disabled>Optimize &amp; download PDF</button></div>
+<p class="msg" id="optMsg" aria-live="polite"></p>
+</div>
+</div>
+
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save PDF Tools as a favourite so merging and splitting are one tap away on any device, and when saved presets and recent-file history arrive with account, repeat your usual page ranges and image quality without setting them up again. The tools above stay free with no sign-up, and your files are never uploaded either way.</p><a href="/signup/">Sign up</a></section>
+
+<h2>Private by design — no uploads, ever</h2>
+<p>Most online PDF tools upload your document to their server, process it there, and ask you to trust their deletion policy — often after a sign-up wall, a watermark, or a “2 free files per day” limit. That is a bad trade for contracts, passports, bank statements and medical reports.</p>
+<p>Zyno's PDF tools run entirely in your browser using open-source libraries loaded from this site. Your files never leave your device, there is no account requirement, no watermark and no daily cap. Don't take our word for it: load this page, turn on airplane mode, and merge a PDF — it still works, because nothing needs a server.</p>
+
+<h2>Which tool do I need?</h2>
+<p><b>Merge</b> joins several PDFs into one — combine a cover letter, CV and certificates into a single application file, in exactly the order you set. <b>Split</b> extracts the pages you name into a new PDF — send pages 1–3 of a statement without sharing the rest. <b>PDF to Images</b> turns pages into PNG or JPG pictures for forms, chats and slides that won't accept a PDF. <b>Optimize</b> re-saves a PDF more compactly for email and upload limits, and tells you honestly how much smaller it got.</p>
+<p>Password-protected PDFs can't be processed here — remove the password in the app that created the file first. Very large documents (over roughly 100 MB) may exceed a phone's memory; a computer handles them better.</p>
+
+<h2>Questions</h2>
+<details><summary>Are my PDFs uploaded to a server?</summary><p>No. Merging, splitting, image conversion and optimizing all run in your browser on your device. Your files are never sent to Zyno or anyone else, which makes these tools safe for contracts, IDs, bank statements and other private documents. You can verify it: load this page, switch on airplane mode, and the tools still work.</p></details>
+<details><summary>How do I merge PDFs for free without a watermark?</summary><p>Open the Merge tab, add two or more PDF files, arrange them with the up and down buttons, then tap Merge and download. There is no sign-up, no watermark, no page limit imposed by us and no daily cap — the only limit is your device's memory.</p></details>
+<details><summary>How do I split a PDF or extract pages?</summary><p>Open the Split tab, choose your PDF, and type the pages you want, for example 1-3, 5, 8-10. Pages come out in the order you type them, in one new PDF. Page numbers start at 1.</p></details>
+<details><summary>Can I convert PDF pages to PNG or JPG images?</summary><p>Yes. The PDF to Images tab renders each page as a PNG or JPG at the quality you choose, ready to download one by one or all together. Rendering happens on your device; nothing is uploaded.</p></details>
+<details><summary>Will Optimize make my PDF much smaller?</summary><p>Sometimes. Optimize re-saves the PDF with compressed internal structure and drops unused data and, if you choose, document metadata. It does not recompress the images inside, so scanned or photo-heavy PDFs may shrink only a little, and an already-optimized PDF may not shrink at all. The tool shows the before and after size honestly, so you can decide.</p></details>
+<details><summary>Why won't my PDF open here?</summary><p>Password-protected or encrypted PDFs cannot be processed — remove the password first in the app that created it. Very large files can also run out of memory, especially on phones; try fewer files at a time or a computer for documents over about 100 MB.</p></details>
+
+<h2>Related tools</h2>
+<div class="rel">
+<a href="/qr/">QR Code Generator<span>Static QR codes for links and Wi-Fi that never expire, no watermark.</span></a>
+<a href="/qr-scanner/">QR Scanner<span>Decode any QR code from an image, screenshot or camera — nothing uploaded.</span></a>
+<a href="/whatsapp/">WhatsApp without saving number<span>Open a chat or make a wa.me link without adding a contact.</span></a>
+<a href="/2fa/">2FA Code Generator<span>Free authenticator codes from a secret key, private and in your browser.</span></a>
+</div>
+<p class="hint" style="text-align:center;margin-top:18px">Built with open-source pdf-lib (MIT) and PDF.js by Mozilla (Apache 2.0), loaded from this site only when you use a tool.</p>
+</main>
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">Zyno — Free Tools, Zero Waiting</div></footer>
+<script>
+"use strict";
+/* Zyno PDF Tools — everything runs locally. pdf-lib (MIT) and PDF.js
+   (Apache 2.0, Mozilla) are vendored under /pdf/vendor/ and lazy-loaded
+   only when a tool is first used. No file ever leaves the device. */
+function fmtBytes(n){
+  if(n<1024)return n+" B";
+  if(n<1024*1024)return (n/1024).toFixed(1).replace(/\.0$/,"")+" KB";
+  return (n/1048576).toFixed(2).replace(/\.?0+$/,"")+" MB";
+}
+/* "1-3, 5, 8-10" -> [0,1,2,4,7,8,9] (0-based, typed order kept).
+   Empty string -> all pages. Throws Error with a user-readable message. */
+function parseRanges(str,total){
+  const s=String(str||"").trim();
+  if(!s)return Array.from({length:total},(_,i)=>i);
+  const out=[];
+  for(const part of s.split(",")){
+    const p=part.trim(); if(!p)continue;
+    const m=p.match(/^(\d+)\s*(?:-\s*(\d+))?$/);
+    if(!m)throw new Error("“"+p+"” is not a page or range. Use numbers like 1-3, 5, 8-10.");
+    let a=parseInt(m[1],10), b=m[2]!==undefined?parseInt(m[2],10):a;
+    if(a<1||b<1||a>total||b>total)throw new Error("Page "+(a<1||a>total?a:b)+" is outside this PDF (1–"+total+").");
+    const step=a<=b?1:-1;
+    for(let i=a;;i+=step){out.push(i-1); if(i===b)break;}
+  }
+  if(!out.length)throw new Error("Enter at least one page, e.g. 1-3, 5.");
+  return out;
+}
+async function mergePdfs(PDFLib,buffers){
+  const out=await PDFLib.PDFDocument.create();
+  for(const buf of buffers){
+    const src=await PDFLib.PDFDocument.load(buf);
+    const pages=await out.copyPages(src,src.getPageIndices());
+    pages.forEach(pg=>out.addPage(pg));
+  }
+  return out.save({useObjectStreams:true});
+}
+async function splitPdf(PDFLib,buffer,indices){
+  const src=await PDFLib.PDFDocument.load(buffer);
+  const out=await PDFLib.PDFDocument.create();
+  const pages=await out.copyPages(src,indices);
+  pages.forEach(pg=>out.addPage(pg));
+  return out.save({useObjectStreams:true});
+}
+/* Re-save compactly: copy pages into a fresh document (drops unused
+   objects and, optionally, metadata) with object streams. Does NOT
+   recompress embedded images — size gain varies and is reported. */
+async function optimizePdf(PDFLib,buffer,stripMeta){
+  const src=await PDFLib.PDFDocument.load(buffer);
+  const out=await PDFLib.PDFDocument.create();
+  const pages=await out.copyPages(src,src.getPageIndices());
+  pages.forEach(pg=>out.addPage(pg));
+  if(!stripMeta){
+    try{
+      const t=src.getTitle(),a=src.getAuthor(),s=src.getSubject(),k=src.getKeywords();
+      if(t)out.setTitle(t); if(a)out.setAuthor(a); if(s)out.setSubject(s);
+      if(k)out.setKeywords(String(k).split(/[,;]\s*/));
+    }catch(e){}
+  }
+  out.setProducer("Zyno PDF Tools (zynotools.com/pdf/)");
+  return out.save({useObjectStreams:true});
+}
+globalThis.__pdfTest={parseRanges:parseRanges,fmtBytes:fmtBytes,mergePdfs:mergePdfs,splitPdf:splitPdf,optimizePdf:optimizePdf};
+
+if(typeof document!=="undefined"){(function(){
+const $=id=>document.getElementById(id);
+const VENDOR="/pdf/vendor/";
+const loaded={};
+function loadScript(src){
+  if(loaded[src])return loaded[src];
+  loaded[src]=new Promise((res,rej)=>{
+    const s=document.createElement("script"); s.src=src;
+    s.onload=()=>res(); s.onerror=()=>{delete loaded[src];rej(new Error("Could not load "+src));};
+    document.head.appendChild(s);
+  });
+  return loaded[src];
+}
+async function pdfLib(){await loadScript(VENDOR+"pdf-lib.min.js");return window.PDFLib;}
+async function pdfJs(){
+  await loadScript(VENDOR+"pdf.min.js");
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc=VENDOR+"pdf.worker.min.js";
+  return window.pdfjsLib;
+}
+function download(blob,name){
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function baseName(name){return String(name||"document").replace(/\.pdf$/i,"").replace(/[^\w\- ]+/g,"").trim()||"document";}
+function isPdf(f){return /\.pdf$/i.test(f.name)||f.type==="application/pdf";}
+function friendlyErr(e){
+  const m=String(e&&e.message||e);
+  if(/encrypt|password/i.test(m))return "This PDF is password-protected. Remove the password in the app that created it, then try again.";
+  if(/Invalid PDF|No PDF header|Failed to parse|corrupt/i.test(m))return "That file doesn't look like a valid PDF, or it is damaged.";
+  return m;
+}
+async function pageCount(file){
+  const lib=await pdfLib();
+  const doc=await lib.PDFDocument.load(await file.arrayBuffer());
+  return doc.getPageCount();
+}
+
+/* tabs */
+let activeTab="merge";
+document.querySelectorAll("[data-tab]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    activeTab=btn.dataset.tab;
+    document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b===btn));
+    ["merge","split","images","optimize"].forEach(t=>$("pane-"+t).hidden=t!==activeTab);
+  });
+});
+/* drag & drop onto the active pane's zone */
+document.querySelectorAll("[data-drop]").forEach(zone=>{
+  ["dragenter","dragover"].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.add("over");}));
+  ["dragleave","drop"].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.remove("over");}));
+  zone.addEventListener("drop",e=>{
+    const files=[...(e.dataTransfer.files||[])].filter(isPdf);
+    if(!files.length)return;
+    const kind=zone.dataset.drop;
+    if(kind==="merge")addMergeFiles(files);
+    else if(kind==="split")setSplitFile(files[0]);
+    else if(kind==="images")setImgFile(files[0]);
+    else if(kind==="optimize")setOptFile(files[0]);
+  });
+});
+
+/* ---------- merge ---------- */
+let mergeItems=[]; /* {file,pages|null} */
+function renderMerge(){
+  const ul=$("mergeList"); ul.innerHTML="";
+  mergeItems.forEach((it,i)=>{
+    const li=document.createElement("li");
+    const name=document.createElement("span"); name.className="fname";
+    name.textContent=it.file.name;
+    const meta=document.createElement("span"); meta.className="fmeta";
+    meta.textContent=fmtBytes(it.file.size)+(it.pages?" · "+it.pages+" page"+(it.pages===1?"":"s"):" · reading…");
+    name.appendChild(meta); li.appendChild(name);
+    const mk=(label,title,fn,dis)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.title=title;b.setAttribute("aria-label",title+" "+it.file.name);b.disabled=!!dis;b.addEventListener("click",fn);return b;};
+    li.appendChild(mk("↑","Move up",()=>{const t=mergeItems[i-1];mergeItems[i-1]=mergeItems[i];mergeItems[i]=t;renderMerge();},i===0));
+    li.appendChild(mk("↓","Move down",()=>{const t=mergeItems[i+1];mergeItems[i+1]=mergeItems[i];mergeItems[i]=t;renderMerge();},i===mergeItems.length-1));
+    li.appendChild(mk("✕","Remove",()=>{mergeItems.splice(i,1);renderMerge();}));
+    ul.appendChild(li);
+  });
+  const total=mergeItems.reduce((s,it)=>s+(it.pages||0),0);
+  $("mergeHint").textContent=mergeItems.length
+    ? mergeItems.length+" file"+(mergeItems.length===1?"":"s")+(total?" · "+total+" pages total":"")+". Use ↑ ↓ to set the order."
+    : "Add two or more PDFs. Use ↑ ↓ to set the order — pages follow the file order above.";
+  $("mergeBtn").disabled=mergeItems.length<2;
+}
+async function addMergeFiles(files){
+  const msg=$("mergeMsg"); msg.textContent=""; msg.className="msg";
+  for(const f of files){
+    if(!isPdf(f)){msg.textContent="“"+f.name+"” is not a PDF and was skipped.";msg.className="msg err";continue;}
+    const it={file:f,pages:null}; mergeItems.push(it); renderMerge();
+    try{it.pages=await pageCount(f);}
+    catch(e){mergeItems=mergeItems.filter(x=>x!==it);msg.textContent=f.name+": "+friendlyErr(e);msg.className="msg err";}
+    renderMerge();
+  }
+}
+$("mergeFiles").addEventListener("change",e=>{addMergeFiles([...e.target.files]);e.target.value="";});
+$("mergeBtn").addEventListener("click",async()=>{
+  const btn=$("mergeBtn"),msg=$("mergeMsg");
+  btn.disabled=true; msg.className="msg"; msg.textContent="Merging in your browser…";
+  try{
+    const lib=await pdfLib();
+    const buffers=[];
+    for(const it of mergeItems)buffers.push(await it.file.arrayBuffer());
+    const bytes=await mergePdfs(lib,buffers);
+    download(new Blob([bytes],{type:"application/pdf"}),"merged-zyno.pdf");
+    msg.textContent="✓ Merged "+mergeItems.length+" files ("+fmtBytes(bytes.length)+") — check your downloads.";
+    msg.className="msg ok";
+  }catch(e){msg.textContent=friendlyErr(e);msg.className="msg err";}
+  btn.disabled=mergeItems.length<2;
+});
+
+/* ---------- split ---------- */
+let splitItem=null;
+async function setSplitFile(f){
+  const msg=$("splitMsg"); msg.textContent=""; msg.className="msg";
+  splitItem=null; $("splitBtn").disabled=true; $("splitInfo").textContent="Reading…";
+  try{
+    const pages=await pageCount(f);
+    splitItem={file:f,pages:pages};
+    $("splitInfo").textContent=f.name+" · "+fmtBytes(f.size)+" · "+pages+" page"+(pages===1?"":"s");
+    $("splitBtn").disabled=false;
+  }catch(e){$("splitInfo").textContent="";msg.textContent=friendlyErr(e);msg.className="msg err";}
+}
+$("splitFile").addEventListener("change",e=>{if(e.target.files[0])setSplitFile(e.target.files[0]);e.target.value="";});
+document.querySelectorAll("[data-range]").forEach(b=>b.addEventListener("click",()=>{
+  if(!splitItem)return;
+  const kind=b.dataset.range,pages=[];
+  for(let i=1;i<=splitItem.pages;i++)if(kind==="all"||(kind==="odd"&&i%2===1)||(kind==="even"&&i%2===0))pages.push(i);
+  $("splitRanges").value=pages.join(", ");
+}));
+$("splitBtn").addEventListener("click",async()=>{
+  if(!splitItem)return;
+  const btn=$("splitBtn"),msg=$("splitMsg");
+  btn.disabled=true; msg.className="msg"; msg.textContent="Extracting in your browser…";
+  try{
+    const indices=parseRanges($("splitRanges").value,splitItem.pages);
+    const lib=await pdfLib();
+    const bytes=await splitPdf(lib,await splitItem.file.arrayBuffer(),indices);
+    download(new Blob([bytes],{type:"application/pdf"}),baseName(splitItem.file.name)+"-pages-zyno.pdf");
+    msg.textContent="✓ Extracted "+indices.length+" page"+(indices.length===1?"":"s")+" ("+fmtBytes(bytes.length)+") — check your downloads.";
+    msg.className="msg ok";
+  }catch(e){msg.textContent=friendlyErr(e);msg.className="msg err";}
+  btn.disabled=false;
+});
+
+/* ---------- pdf to images ---------- */
+let imgItem=null,imgResults=[]; /* {name,blob,url} */
+async function setImgFile(f){
+  const msg=$("imgMsg"); msg.textContent=""; msg.className="msg";
+  imgItem=null; $("imgBtn").disabled=true; $("imgInfo").textContent="Reading…";
+  try{
+    const pages=await pageCount(f);
+    imgItem={file:f,pages:pages};
+    $("imgInfo").textContent=f.name+" · "+fmtBytes(f.size)+" · "+pages+" page"+(pages===1?"":"s");
+    $("imgBtn").disabled=false;
+  }catch(e){$("imgInfo").textContent="";msg.textContent=friendlyErr(e);msg.className="msg err";}
+}
+$("imgFile").addEventListener("change",e=>{if(e.target.files[0])setImgFile(e.target.files[0]);e.target.value="";});
+$("imgBtn").addEventListener("click",async()=>{
+  if(!imgItem)return;
+  const btn=$("imgBtn"),msg=$("imgMsg"),prog=$("imgProg"),thumbs=$("imgThumbs");
+  btn.disabled=true; msg.className="msg"; msg.textContent="Rendering in your browser…";
+  imgResults.forEach(r=>URL.revokeObjectURL(r.url)); imgResults=[]; thumbs.innerHTML="";
+  $("imgAllRow").hidden=true; $("imgAllHint").hidden=true;
+  try{
+    const indices=parseRanges($("imgRanges").value,imgItem.pages);
+    if(indices.length>200)throw new Error("That's "+indices.length+" pages — please convert at most 200 at a time to protect your device's memory.");
+    const pdfjs=await pdfJs();
+    const data=new Uint8Array(await imgItem.file.arrayBuffer());
+    const doc=await pdfjs.getDocument({data:data,standardFontDataUrl:VENDOR+"standard_fonts/"}).promise;
+    const scale=parseFloat($("imgScale").value),fmt=$("imgFormat").value;
+    prog.hidden=false; prog.max=indices.length; prog.value=0;
+    for(let k=0;k<indices.length;k++){
+      const pageNo=indices[k]+1;
+      const page=await doc.getPage(pageNo);
+      const viewport=page.getViewport({scale:scale});
+      const canvas=document.createElement("canvas");
+      canvas.width=Math.floor(viewport.width); canvas.height=Math.floor(viewport.height);
+      const ctx=canvas.getContext("2d");
+      ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+      await page.render({canvasContext:ctx,viewport:viewport}).promise;
+      const blob=await new Promise(res=>canvas.toBlob(res,fmt==="jpg"?"image/jpeg":"image/png",0.92));
+      if(!blob)throw new Error("Page "+pageNo+" could not be rendered as an image.");
+      const name=baseName(imgItem.file.name)+"-page-"+pageNo+"."+fmt;
+      const url=URL.createObjectURL(blob);
+      imgResults.push({name:name,blob:blob,url:url});
+      const div=document.createElement("div"); div.className="thumb";
+      const img=document.createElement("img"); img.src=url; img.alt="Page "+pageNo+" preview"; img.loading="lazy";
+      const p=document.createElement("p"); p.textContent="Page "+pageNo+" · "+canvas.width+"×"+canvas.height+" · "+fmtBytes(blob.size);
+      const b=document.createElement("button"); b.type="button"; b.className="secondary small"; b.textContent="⬇ "+fmt.toUpperCase();
+      b.addEventListener("click",()=>download(blob,name));
+      div.appendChild(img); div.appendChild(p); div.appendChild(b); thumbs.appendChild(div);
+      prog.value=k+1;
+      msg.textContent="Rendered "+(k+1)+" of "+indices.length+" pages…";
+    }
+    await doc.destroy();
+    msg.textContent="✓ Done — "+imgResults.length+" image"+(imgResults.length===1?"":"s")+" ready below.";
+    msg.className="msg ok";
+    $("imgAllRow").hidden=imgResults.length<2; $("imgAllHint").hidden=imgResults.length<2;
+  }catch(e){
+    msg.textContent=/password/i.test(String(e&&e.message||e))?friendlyErr(new Error("password")):friendlyErr(e);
+    msg.className="msg err";
+  }
+  prog.hidden=true; btn.disabled=false;
+});
+$("imgAllBtn").addEventListener("click",async()=>{
+  for(const r of imgResults){download(r.blob,r.name);await new Promise(res=>setTimeout(res,350));}
+});
+
+/* ---------- optimize ---------- */
+let optItem=null;
+async function setOptFile(f){
+  const msg=$("optMsg"); msg.textContent=""; msg.className="msg";
+  optItem=null; $("optBtn").disabled=true; $("optInfo").textContent="Reading…";
+  try{
+    const pages=await pageCount(f);
+    optItem={file:f,pages:pages};
+    $("optInfo").textContent=f.name+" · "+fmtBytes(f.size)+" · "+pages+" page"+(pages===1?"":"s");
+    $("optBtn").disabled=false;
+  }catch(e){$("optInfo").textContent="";msg.textContent=friendlyErr(e);msg.className="msg err";}
+}
+$("optFile").addEventListener("change",e=>{if(e.target.files[0])setOptFile(e.target.files[0]);e.target.value="";});
+$("optBtn").addEventListener("click",async()=>{
+  if(!optItem)return;
+  const btn=$("optBtn"),msg=$("optMsg");
+  btn.disabled=true; msg.className="msg"; msg.textContent="Optimizing in your browser…";
+  try{
+    const lib=await pdfLib();
+    const bytes=await optimizePdf(lib,await optItem.file.arrayBuffer(),$("optStrip").checked);
+    const before=optItem.file.size,after=bytes.length;
+    download(new Blob([bytes],{type:"application/pdf"}),baseName(optItem.file.name)+"-optimized-zyno.pdf");
+    if(after<before){
+      const pct=Math.round((1-after/before)*100);
+      msg.textContent="✓ "+fmtBytes(before)+" → "+fmtBytes(after)+" ("+pct+"% smaller) — check your downloads.";
+      msg.className="msg ok";
+    }else{
+      msg.textContent="This PDF was already compact: "+fmtBytes(before)+" → "+fmtBytes(after)+". The downloaded copy is no smaller — its images are already compressed, and Optimize doesn't recompress images.";
+      msg.className="msg warn";
+    }
+  }catch(e){msg.textContent=friendlyErr(e);msg.className="msg err";}
+  btn.disabled=false;
+});
+})();}
+</script>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
+function toggle(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){var f=m.querySelector('a');if(f)f.focus();}}
+b.addEventListener('click',function(e){e.stopPropagation();toggle();});
+m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
+})();
+</script>
+<script>(function(){var t=document.querySelector('.submenu-btn'),s=document.getElementById('tools-submenu');if(!t||!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});})();</script></body>
+</html>
