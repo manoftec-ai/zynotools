@@ -91,8 +91,7 @@ details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:1
 <p>Message any WhatsApp number without saving it in your contacts.</p>
 <div class="card" id="mainBox">
 <label for="ccBox">Country code</label>
-<input id="ccBox" type="text" list="countryList" value="+880 Bangladesh" placeholder="Search country or code, e.g. +880" autocomplete="off" aria-label="Country code">
-<datalist id="countryList"></datalist>
+<select id="ccBox" aria-label="Country code"></select>
 <label for="num">Phone number</label>
 <input id="num" type="tel" inputmode="tel" placeholder="e.g. 01712 345678" autocomplete="off">
 <p class="msg err" id="msg" role="status"></p>
@@ -329,15 +328,14 @@ let selectedRegion='BD',selectedCode='880';
 function countryLabel(c){return '+'+c[2]+' '+c[1];}
 function setCountry(c){
  selectedRegion=c[0];selectedCode=c[2];
- $('ccBox').value=countryLabel(c);
+ $('ccBox').value=c[0];
 }
 function renderCountries(){
- const dl=$('countryList');dl.innerHTML='';
- COUNTRIES.forEach(c=>{
+ const sel=$('ccBox');sel.innerHTML='';
+ [...COUNTRIES].sort((a,b)=>a[1].localeCompare(b[1])).forEach(c=>{
   const o=document.createElement('option');
-  o.value=countryLabel(c);
-  o.label=flag(c[0])+' '+c[1]+' +'+c[2];
-  dl.appendChild(o);
+  o.value=c[0];o.textContent=flag(c[0])+' +'+c[2]+' '+c[1];
+  sel.appendChild(o);
  });
 }
 function detectCountry(){
@@ -353,20 +351,9 @@ function detectCountry(){
 }
 // Read the country-code box: exact label, country name, or a typed +code.
 function readCountryBox(){
- const v=$('ccBox').value.trim();
- if(!v)return{ok:false};
- const exact=COUNTRIES.find(c=>countryLabel(c).toLowerCase()===v.toLowerCase());
- if(exact){selectedRegion=exact[0];selectedCode=exact[2];return{ok:true,country:exact};}
- const byName=COUNTRIES.find(c=>c[1].toLowerCase()===v.toLowerCase());
- if(byName){selectedRegion=byName[0];selectedCode=byName[2];return{ok:true,country:byName};}
- const m=v.match(/^\+?(\d{1,4})\b/);
- if(m){
-  selectedCode=m[1];
-  const c=COUNTRIES.find(x=>x[2]===m[1]);
-  if(c)selectedRegion=c[0];
-  return{ok:true,country:c||null};
- }
- return{ok:false};
+ const c=byRegion($('ccBox').value);
+ if(!c)return{ok:false};
+ selectedRegion=c[0];selectedCode=c[2];return{ok:true,country:c};
 }
 function showError(text){
  const m=$('msg');
@@ -395,19 +382,7 @@ function build(){
  return{link:link,valid:v,ccState:ccState};
 }
 $('ccBox').addEventListener('input',build);
-$('ccBox').addEventListener('change',()=>{
- const q=$('ccBox').value.trim().toLowerCase();
- const partial=COUNTRIES.filter(c=>c[1].toLowerCase().startsWith(q)||('+'+c[2]).startsWith(q));
- if(partial.length===1)setCountry(partial[0]);
- const st=readCountryBox();
- if(st.ok&&st.country)$('ccBox').value=countryLabel(st.country);
- else if(st.ok)$('ccBox').value='+'+selectedCode;
- build();
-});
-$('ccBox').addEventListener('blur',()=>{
- if(!$('ccBox').value.trim())setCountry(byRegion(selectedRegion)||byRegion('BD'));
- build();
-});
+$('ccBox').addEventListener('change',build);
 $('num').addEventListener('input',build);
 $('text').addEventListener('input',build);
 $('send').addEventListener('click',e=>{
