@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notebook — Free Temp Notes, Autosave, No Sign-Up | Zyno</title>
+<meta name="description" content="Free online notebook and temp note pad: type instantly, autosaves in your browser, multiple notes, word count, copy or download as .txt. Sign up to save notes to your account history.">
+<link rel="canonical" href="https://zynotools.com/notebook/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="Notebook — Free Temp Notes, Autosave, No Sign-Up | Zyno">
+<meta property="og:description" content="A fast temp note pad that autosaves on your device. Multiple notes, word count, download .txt — and save to your account when you sign up.">
+<meta property="og:url" content="https://zynotools.com/notebook/">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src https://ycaoatvojojdqvtsoakz.supabase.co; base-uri 'none'; form-action 'none'">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:640px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}h3{font-size:16px;margin:18px 0 6px}p,li{color:#475569;line-height:1.6}ol,ul{padding-left:22px}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;font-size:16px;padding:13px;border:1.5px solid #cbd5e1;border-radius:11px;outline:none;background:#fff;font-family:inherit}input:focus,select:focus,textarea:focus{border-color:#2563eb}
+.hint{font-size:13px;color:#64748b;margin:6px 0 0;line-height:1.5}
+.send{width:100%;margin-top:16px}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active,.btn:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.green{background:#16a34a}
+.msg{display:none;margin:6px 0 0;font-size:13px;line-height:1.45}.msg.show{display:block}.err{color:#b91c1c}.ok{color:#15803d}.warn{color:#b45309}
+.warnbox{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px 16px;margin-top:18px}.warnbox p{margin:0;color:#92400e}
+table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.92);border-radius:12px;overflow:hidden;font-size:14px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#475569;line-height:1.5;vertical-align:top}th{color:#0f172a;background:#f1f5f9}
+details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}summary{font-weight:750;cursor:pointer}details p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:22px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{margin-top:18px;line-height:1.9}.rel a{color:#2563eb;font-weight:650}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+@media(max-width:480px){h1{font-size:29px}}
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+.tagline{margin:0 auto;font-size:14.5px;font-weight:750;color:#1e3a8a;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(90deg,#dbeafe,#dcfce7);border:1px solid #bfdbfe;padding:7px 14px;border-radius:99px}.tagline b{color:#15803d}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}.tagline{font-size:12px;padding:5px 9px}}
+@media(max-width:360px){.tagline{font-size:11px;padding:4px 7px}.logo{font-size:17px}}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;line-height:1.1;color:#1d4ed8}
+.stat span{font-size:12px;color:#64748b;font-weight:650}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1}
+.secondary{background:#e2e8f0;color:#0f172a}
+.freq{margin:10px 0 0;padding:0;list-style:none}
+.freq li{display:flex;justify-content:space-between;padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#334155}
+.freq li b{color:#1d4ed8}
+
+.note-list{list-style:none;margin:10px 0 0;padding:0}
+.note-list li{display:flex;gap:8px;align-items:center;padding:10px;border:1px solid #e2e8f0;border-radius:12px;margin-top:8px;background:#f8fafc}
+.note-list .grow{flex:1;min-width:0}.note-list b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0f172a}
+.note-list small{color:#64748b}.note-list button{padding:8px 12px;font-size:14px}
+.note-list .del{background:#fee2e2;color:#b91c1c}.note-list li.active{border-color:#2563eb;background:#eff6ff}
+.counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.counts span{background:#f1f5f9;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:650;color:#334155}
+#noteText{min-height:220px;line-height:1.65;resize:vertical}
+.saved-ind{font-size:13px;color:#15803d;font-weight:650}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Zyno Notebook","url":"https://zynotools.com/notebook/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online notebook and temporary note pad with browser autosave, multiple notes, word count, copy and .txt download. Optional account saving for note history across devices."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Zyno","item":"https://zynotools.com/"},{"@type":"ListItem","position":2,"name":"Notebook","item":"https://zynotools.com/notebook/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this notebook free and do I need to sign up?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is free and no sign-up is needed. Start typing and your note autosaves in this browser on this device."}},{"@type":"Question","name":"Where are my guest notes stored?","acceptedAnswer":{"@type":"Answer","text":"Guest notes are stored only in your browser's local storage on this device — they are not uploaded. Clearing browser data or using a different browser or device will not show them, so download important notes or save them to an account."}},{"@type":"Question","name":"What does signing up add?","acceptedAnswer":{"@type":"Answer","text":"With a free Zyno account you can save notes to your account history and load them again later, including on another device after logging in. Guest autosave on this device keeps working either way."}},{"@type":"Question","name":"Are account notes encrypted like the 2FA vault?","acceptedAnswer":{"@type":"Answer","text":"No. Account notes are stored in your account so you can read them on any device; they are protected by your login, but they are not vault-encrypted. Do not store passwords or secret keys in notes — use the Password Generator save and 2FA vault for those."}},{"@type":"Question","name":"Can I download my note?","acceptedAnswer":{"@type":"Answer","text":"Yes. Download saves the current note as a plain .txt file, and Copy puts the text on your clipboard for pasting anywhere."}}]}]}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb">
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">Zyno</span><span class="tagline"><b>Free Tools</b> - No Sign Up</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn" type="button" aria-expanded="true" aria-controls="tools-submenu">Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="tools-submenu"><a href="/2fa/">2FA Authenticator</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a><a href="/image-compressor/">Image Compressor</a><a href="/password-generator/">Password Generator</a><a href="/json-formatter/">JSON Formatter</a><a href="/form-photo/">Form Photo</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/exif-remover/">EXIF Remover</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/notebook/">Notebook</a></div><a href="/signup/">Sign Up</a></nav></div></header>
+<main>
+<h1>Note<span>book</span></h1>
+<p>A fast <b>temp note pad</b> — start typing, it <b>autosaves on this device</b>. Keep several notes, copy or download as .txt. <b>Free, no sign-up needed.</b> Sign up only if you want notes saved to your account history.</p>
+<div class="card" id="mainBox">
+<label for="noteTitle">Title</label>
+<input id="noteTitle" type="text" placeholder="Untitled note" autocomplete="off" maxlength="120">
+<label for="noteText">Your note</label>
+<textarea id="noteText" rows="10" placeholder="Type or paste here… it autosaves as you write." spellcheck="true"></textarea>
+<div class="counts" aria-live="polite"><span id="cWords">0 words</span><span id="cChars">0 characters</span><span id="cLines">0 lines</span><span class="saved-ind" id="savedInd"></span></div>
+<div class="row"><button type="button" id="newBtn" class="secondary">＋ New note</button><button type="button" id="copyBtn" class="secondary">Copy</button><button type="button" id="dlBtn" class="secondary">Download .txt</button><button type="button" id="clearBtn" class="secondary">Clear</button></div>
+<button type="button" id="saveAcctBtn" class="green send">💾 Save to my account</button>
+<div class="row"><button type="button" id="loadAcctBtn" class="secondary">📂 Load my saved notes</button></div>
+<p class="msg" id="msg" role="status"></p>
+<p class="hint" id="acctHint" hidden>Not logged in — guest notes above still autosave on this device. <a href="/signup/">Sign up / log in</a> to save notes to your account history and open them on any device.</p>
+<h3>Notes on this device</h3>
+<ul class="note-list" id="localList"></ul>
+<div id="acctWrap" hidden><h3>Saved in my account</h3><ul class="note-list" id="acctList"></ul></div>
+</div>
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Guest notes live only in this browser — clear your browser data and they are gone. With a free account, tap <b>Save to my account</b> and your note joins your account history, ready to load again on your phone or computer after logging in. Writing and autosave above stay free with no sign-up.</p><a href="/signup/">Sign up</a></section>
+<p class="rel">Related: <a href="/word-counter/">Word Counter</a> · <a href="/facebook-post-designer/">Facebook Post Designer</a> · <a href="/password-generator/">Password Generator</a></p>
+<h2>How it works</h2>
+<ol>
+<li><b>Type</b> — your title and note autosave in this browser as you write. Refresh the page and it is still here.</li>
+<li><b>Keep several notes</b> with ＋ New note; tap Open in the list to switch. Everything stays on this device as a guest.</li>
+<li><b>Copy or download</b> the current note as plain text whenever you need it elsewhere.</li>
+<li><b>Save to your account</b> (optional, free sign-up) to keep a history you can load on another device.</li>
+</ol>
+<h2>Guest notes vs account notes</h2>
+<table>
+<tr><th></th><th>Guest (no sign-up)</th><th>With account</th></tr>
+<tr><td>Autosave</td><td>Yes, this browser/device</td><td>Yes, plus manual account save</td></tr>
+<tr><td>Other device</td><td>No</td><td>Yes, after log in → Load my saved notes</td></tr>
+<tr><td>Survives clearing browser data</td><td>No — download important notes</td><td>Yes, for notes you saved to account</td></tr>
+</table>
+<p>Account notes are stored in your account so you can read them anywhere; they are protected by your login but are <b>not vault-encrypted</b>. Never put passwords or 2FA secret keys in a note — Zyno's vault tools exist for those.</p>
+<h2>Questions</h2>
+<details><summary>Is this notebook free and do I need to sign up?</summary><p>Yes, it is free and no sign-up is needed. Start typing and your note autosaves in this browser on this device.</p></details>
+<details><summary>Where are my guest notes stored?</summary><p>Only in your browser's local storage on this device — not uploaded. Clearing browser data, or another browser/device, will not show them. Download important notes or save them to an account.</p></details>
+<details><summary>What does signing up add?</summary><p>Save notes to your account history and load them later, including on another device after logging in. Guest autosave keeps working either way.</p></details>
+<details><summary>Are account notes encrypted like the 2FA vault?</summary><p>No — they are protected by your login, not vault-encrypted, so you can read them on any device. Do not store passwords or secret keys in notes.</p></details>
+<details><summary>Can I download my note?</summary><p>Yes — Download .txt saves a plain text file; Copy puts the text on your clipboard.</p></details>
+</main>
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">Zyno — Free Tools, Zero Waiting</div></footer>
+<script>
+'use strict';
+function countNote(t){var w=(t.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu)||[]).length;
+ return {words:w,chars:t.length,lines:t?t.split(/\n/).length:0};}
+function noteFileName(title){var s=(title||'').trim().replace(/[^\p{L}\p{N} _-]+/gu,'').trim().replace(/\s+/g,'-').slice(0,60);return (s||'zyno-note')+'.txt';}
+if(typeof document!=='undefined'){(function(){
+var $=function(id){return document.getElementById(id);};
+var LS='zyno.notebook.v1';
+var state={notes:[],activeId:null};
+try{var raw=JSON.parse(localStorage.getItem(LS)||'null');if(raw&&Array.isArray(raw.notes))state=raw;}catch(e){}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function active(){return state.notes.find(function(n){return n.id===state.activeId;})||null;}
+function persist(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
+function msg(t,ok){$('msg').textContent=t;$('msg').className='msg show '+(ok?'ok':'err');}
+function fmtDate(ts){try{return new Date(ts).toLocaleString();}catch(e){return '';}}
+function renderList(){
+ var ul=$('localList');ul.innerHTML='';
+ if(!state.notes.length){ul.innerHTML='<li><span class="grow">No notes yet — start typing above.</span></li>';return;}
+ state.notes.slice().sort(function(a,b){return b.updated-a.updated;}).forEach(function(n){
+  var li=document.createElement('li');if(n.id===state.activeId)li.className='active';
+  var g=document.createElement('span');g.className='grow';
+  var b=document.createElement('b');b.textContent=n.title||'Untitled note';
+  var s=document.createElement('small');s.textContent=countNote(n.text).words+' words · '+fmtDate(n.updated);
+  g.append(b,s);
+  var open=document.createElement('button');open.type='button';open.className='secondary';open.textContent='Open';
+  open.onclick=function(){state.activeId=n.id;persist();showActive();};
+  var del=document.createElement('button');del.type='button';del.className='del';del.textContent='Delete';
+  del.onclick=function(){if(!confirm('Delete "'+(n.title||'Untitled note')+'" from this device?'))return;
+   state.notes=state.notes.filter(function(x){return x.id!==n.id;});
+   if(state.activeId===n.id)state.activeId=state.notes.length?state.notes[0].id:null;
+   persist();showActive();msg('Deleted from this device.',true);};
+  li.append(g,open,del);ul.append(li);
+ });
+}
+function updateCounts(){var c=countNote($('noteText').value);
+ $('cWords').textContent=c.words.toLocaleString()+' words';
+ $('cChars').textContent=c.chars.toLocaleString()+' characters';
+ $('cLines').textContent=c.lines.toLocaleString()+' lines';}
+function showActive(){var n=active();
+ $('noteTitle').value=n?n.title:'';$('noteText').value=n?n.text:'';
+ $('savedInd').textContent=n?'✓ Autosaved on this device':'';
+ updateCounts();renderList();}
+var saveTimer=null;
+function onEdit(){
+ var title=$('noteTitle').value,text=$('noteText').value;
+ if(!active()){if(!title.trim()&&!text.trim()){updateCounts();return;}
+  var n={id:uid(),title:title,text:text,updated:Date.now()};state.notes.push(n);state.activeId=n.id;}
+ else{var a=active();a.title=title;a.text=text;a.updated=Date.now();}
+ $('savedInd').textContent='Saving…';updateCounts();
+ clearTimeout(saveTimer);saveTimer=setTimeout(function(){persist();renderList();
+  $('savedInd').textContent='✓ Autosaved '+new Date().toLocaleTimeString();},350);
+}
+$('noteTitle').addEventListener('input',onEdit);
+$('noteText').addEventListener('input',onEdit);
+$('newBtn').onclick=function(){persist();state.activeId=null;showActive();$('noteTitle').focus();msg('New note — start typing, it autosaves here.',true);};
+$('clearBtn').onclick=function(){if(!$('noteText').value&&!$('noteTitle').value)return;
+ if(!confirm('Clear the current note text?'))return;
+ $('noteTitle').value='';$('noteText').value='';onEdit();persist();renderList();msg('Cleared.',true);};
+$('copyBtn').onclick=async function(){var t=$('noteText').value;if(!t){msg('Nothing to copy yet.',false);return;}
+ try{await navigator.clipboard.writeText(t);msg('✓ Copied.',true);}
+ catch(e){$('noteText').select();document.execCommand('copy');msg('✓ Copied.',true);}};
+$('dlBtn').onclick=function(){var t=$('noteText').value;
+ var blob=new Blob([t],{type:'text/plain;charset=utf-8'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=noteFileName($('noteTitle').value);
+ document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+ msg('✓ Downloaded '+a.download,true);};
+/* ---- account save / load (tool_presets, tool_slug='notebook') ---- */
+var SB_URL="https://ycaoatvojojdqvtsoakz.supabase.co",SB_KEY="sb_publishable_-xCXUlmUsR6gViKqLl5RtQ_tepb0tiw";
+function loadSess(){try{return JSON.parse(localStorage.getItem("zynotools.session.v1")||"null");}catch(e){return null;}}
+async function validSess(){var s=loadSess();if(!s)return null;
+ if(s.expires_at&&s.expires_at<Math.floor(Date.now()/1000)+60){if(!s.refresh_token)return null;
+  var r=await fetch(SB_URL+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.refresh_token})});
+  var d=await r.json().catch(function(){return null;});if(!r.ok||!d||!d.access_token)return null;
+  s={access_token:d.access_token,refresh_token:d.refresh_token||s.refresh_token,expires_at:Math.floor(Date.now()/1000)+(d.expires_in||3600)};
+  try{localStorage.setItem("zynotools.session.v1",JSON.stringify(s));}catch(e){}}
+ return s;}
+async function acctFetch(path,opts){var s=await validSess();if(!s)return null;
+ opts=opts||{};opts.headers=Object.assign({"apikey":SB_KEY,"Authorization":"Bearer "+s.access_token,"Content-Type":"application/json"},opts.headers||{});
+ var r=await fetch(SB_URL+path,opts);
+ var d=await r.json().catch(function(){return null;});
+ if(!r.ok)throw new Error((d&&(d.message||d.msg))||("Request failed ("+r.status+")."));
+ return d;}
+function needLogin(){$('acctHint').hidden=false;
+ msg('Log in or sign up first to save notes to your account — guest autosave on this device still works.',false);}
+$('saveAcctBtn').onclick=async function(){
+ var title=$('noteTitle').value.trim()||'Untitled note',text=$('noteText').value;
+ if(!text.trim()&&title==='Untitled note'){msg('Write something first, then save.',false);return;}
+ $('saveAcctBtn').disabled=true;
+ try{var user=await acctFetch("/auth/v1/user");
+  if(!user||!user.id){needLogin();return;}
+  await acctFetch("/rest/v1/tool_presets",{method:"POST",headers:{"Prefer":"return=minimal"},
+   body:JSON.stringify({user_id:user.id,tool_slug:"notebook",name:title,data:{text:text}})});
+  $('acctHint').hidden=true;msg('✓ Saved "'+title+'" to your account history.',true);
+ }catch(e){msg(e.message,false);}finally{$('saveAcctBtn').disabled=false;}};
+$('loadAcctBtn').onclick=async function(){
+ $('loadAcctBtn').disabled=true;
+ try{var rows=await acctFetch("/rest/v1/tool_presets?tool_slug=eq.notebook&select=id,name,data,created_at&order=created_at.desc");
+  if(rows===null){needLogin();return;}
+  $('acctHint').hidden=true;$('acctWrap').hidden=false;
+  var ul=$('acctList');ul.innerHTML='';
+  if(!rows.length){ul.innerHTML='<li><span class="grow">No account notes yet — write one above and tap Save to my account.</span></li>';}
+  rows.forEach(function(r){
+   var li=document.createElement('li');
+   var g=document.createElement('span');g.className='grow';
+   var b=document.createElement('b');b.textContent=r.name||'Untitled note';
+   var s=document.createElement('small');s.textContent=countNote((r.data&&r.data.text)||'').words+' words · '+fmtDate(r.created_at);
+   g.append(b,s);
+   var open=document.createElement('button');open.type='button';open.className='secondary';open.textContent='Open';
+   open.onclick=function(){var n={id:uid(),title:r.name||'',text:(r.data&&r.data.text)||'',updated:Date.now()};
+    state.notes.push(n);state.activeId=n.id;persist();showActive();
+    msg('Opened "'+(r.name||'Untitled note')+'" — now also autosaved on this device.',true);
+    window.scrollTo({top:0,behavior:'smooth'});};
+   var del=document.createElement('button');del.type='button';del.className='del';del.textContent='Delete';
+   del.onclick=async function(){if(!confirm('Delete "'+(r.name||'Untitled note')+'" from your account?'))return;
+    try{await acctFetch("/rest/v1/tool_presets?id=eq."+encodeURIComponent(r.id),{method:"DELETE"});
+     li.remove();msg('Deleted from your account.',true);}catch(e){msg(e.message,false);}};
+   li.append(g,open,del);ul.append(li);
+  });
+  msg(rows.length?'✓ '+rows.length+' saved note(s) loaded.':'No account notes yet.',true);
+ }catch(e){msg(e.message,false);}finally{$('loadAcctBtn').disabled=false;}};
+showActive();
+})();}
+</script>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
+function toggle(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){var f=m.querySelector('a');if(f)f.focus();}}
+b.addEventListener('click',function(e){e.stopPropagation();toggle();});
+m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
+})();
+</script>
+<script>(function(){var t=document.querySelector('.submenu-btn'),s=document.getElementById('tools-submenu');if(!t||!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});})();</script></body>
+</html>
