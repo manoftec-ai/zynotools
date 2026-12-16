@@ -250,7 +250,7 @@ function preview(){
     drawInto(ctx,w,h,item,$('bg').value,$('whiten').checked);
     if(state.mode==='join'){ctx.save();ctx.translate(0,h);drawInto(ctx,w,sigH,state.signature,'#ffffff',true);ctx.restore();}
   }
-  if(!item){ctx.fillStyle='#64748b';ctx.font='600 20px system-ui';ctx.textAlign='center';ctx.fillText('Upload to preview',w/2,(h+sigH)/2);}
+  if(!item){ctx.fillStyle='#64748b';ctx.font='600 '+Math.max(11,Math.min(20,w/12))+'px system-ui';ctx.textAlign='center';ctx.fillText('Upload to preview',w/2,(h+sigH)/2);}
   $('zoom').value=Math.round((item?item.zoom:1)*100);
   $('makeBtn').disabled=!(state.mode==='join'?(state.photo&&state.signature):cur());
 }
