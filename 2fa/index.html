@@ -3,63 +3,449 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2FA Code — Fast &amp; Private</title>
-<meta name="description" content="Generate a 6-digit 2FA code in your browser. Nothing is saved or sent.">
+<title>2FA Code Generator — Free, Private, No Sign-Up | ZynoTools</title>
+<meta name="description" content="Paste a secret key or otpauth:// link and get a live 2FA / TOTP code with a true countdown. Calculated in your browser — guest secrets are never sent or stored. Free, no sign-up.">
+<link rel="canonical" href="https://zynotools.com/2fa/">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2563eb">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZynoTools">
+<meta property="og:title" content="2FA Code Generator — Free, Private, No Sign-Up | ZynoTools">
+<meta property="og:description" content="Live 2FA / TOTP code from your secret key, calculated in your browser. Nothing sent, nothing stored.">
+<meta property="og:url" content="https://zynotools.com/2fa/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2FA Code Generator — Free, Private, No Sign-Up">
+<meta name="twitter:description" content="Live 2FA code from your secret key, in your browser. Guest secret never sent or stored.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"ZynoTools 2FA Code Generator","url":"https://zynotools.com/2fa/","applicationCategory":"SecurityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and WebCrypto","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Live TOTP code from secret key or otpauth:// link","6, 7 or 8 digits; custom period; SHA-1, SHA-256 and SHA-512","QR setup-image decoding in supporting browsers","Guest secret calculated locally, never sent or stored"]},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://zynotools.com/"},{"@type":"ListItem","position":2,"name":"2FA Code Generator","item":"https://zynotools.com/2fa/"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I get a 2FA code from a secret key?","acceptedAnswer":{"@type":"Answer","text":"Paste the secret (setup) key or the full otpauth:// link into the box above. The live code appears immediately and refreshes every period — usually 30 seconds. Tap the code to copy it, then enter it on the service asking for your authenticator code."}},
+{"@type":"Question","name":"Can I generate a 2FA code without my phone or an authenticator app?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you saved the secret key when you set up two-factor authentication, or you have the setup QR code. Without the secret key, backup codes, or a signed-in session, no tool can recreate your codes — that is the point of 2FA."}},
+{"@type":"Question","name":"Where do I find my secret key?","acceptedAnswer":{"@type":"Answer","text":"Most services show it only during authenticator setup, often behind a Can't scan it? or Enter key manually option next to the QR code. After setup, the secret usually cannot be viewed again; resetting 2FA creates a new secret and invalidates the old one."}},
+{"@type":"Question","name":"Is it safe to paste my secret key into this page?","acceptedAnswer":{"@type":"Answer","text":"In guest mode the code is calculated in your browser and the secret is never sent to or stored by ZynoTools. You can verify this with airplane mode or your browser's Network tab. Still, a website is less safe than an authenticator app for everyday use — browser extensions, clipboard history and screen sharing are risks an app avoids. Use this mainly for backup and recovery."}},
+{"@type":"Question","name":"Why is my 2FA code being rejected?","acceptedAnswer":{"@type":"Answer","text":"The most common cause is a wrong clock on the device generating the code — turn on automatic date and time. Also wait for a fresh code, check you pasted the complete secret for the right account, and confirm the service has not reset 2FA, which creates a new secret. Time zone does not matter; only the actual time does."}},
+{"@type":"Question","name":"What is the difference between a secret key and backup codes?","acceptedAnswer":{"@type":"Answer","text":"The secret key generates a new code every 30 seconds, forever, until 2FA is reset — anyone with it can generate your codes, so guard it like a password. Backup (recovery) codes are one-time codes: each works once, then it is gone."}},
+{"@type":"Question","name":"I lost my phone and never saved the secret key. Can you recover my codes?","acceptedAnswer":{"@type":"Answer","text":"No — honestly, nobody can. Your options are backup codes, a device where you are still signed in, or the service's account-recovery process, which may ask for ID. Any site claiming to recover codes without the secret or backup codes is a scam."}},
+{"@type":"Question","name":"Can I use a screenshot of my setup QR code?","acceptedAnswer":{"@type":"Answer","text":"Yes. Upload or paste the setup QR image above and, in browsers that support it, it is decoded on your device and the secret is filled in for you. The screenshot itself contains your secret, so delete it afterwards and never share it."}},
+{"@type":"Question","name":"Which services and code settings are supported?","acceptedAnswer":{"@type":"Answer","text":"Standard TOTP used by Google, Facebook, Instagram, Microsoft, GitHub, Discord and most other services: 6, 7 or 8 digits, any period from an otpauth:// link, and SHA-1, SHA-256 or SHA-512. Counter-based HOTP links and other algorithms are rejected with an explanation rather than producing a wrong code."}},
+{"@type":"Question","name":"Is my secret stored? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No and no. Guest mode stores nothing — not in local storage, not on a server, not in the URL. Accounts with a saved-code vault are launching soon; the planned design is write-only, meaning a saved secret can never be viewed again, only used to show codes, and can be deleted anytime."}}
+]}
+]}
+</script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(160deg,#eef4ff,#f3fbf7);color:#0f172a;min-height:100vh}
-main{max-width:520px;margin:0 auto;padding:30px 18px 40px}h1{font-size:30px;margin:0 0 6px}h1 span{color:#2563eb}h2{font-size:21px;margin:0 0 8px}p{color:#475569;line-height:1.5}
-.card{background:#fff;border:1px solid #dbe4f0;border-radius:16px;padding:20px;margin-top:18px;box-shadow:0 8px 28px rgba(37,99,235,.08)}
-label{display:block;font-weight:650;margin-bottom:8px}
-input{width:100%;font-size:17px;padding:13px;border:1.5px solid #cbd5e1;border-radius:10px;outline:none}input:focus{border-color:#2563eb}
-.row{display:flex;gap:10px;margin-top:12px}button{flex:1;font-size:16px;padding:12px;border:0;border-radius:10px;background:#2563eb;color:#fff;cursor:pointer;font-weight:600}button:active{transform:scale(.98)}
-button.secondary{background:#e8eef7;color:#0f172a}button.green{background:#16a34a}
-.code{font-size:54px;font-weight:800;letter-spacing:9px;text-align:center;margin:22px 0 4px;font-variant-numeric:tabular-nums;color:#1d4ed8}
-.meta{text-align:center;color:#64748b}.bar{height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:14px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#2563eb);width:100%;transition:width .9s linear}
-.error{color:#b91c1c;min-height:22px;margin:8px 0 0}
-.signup{background:linear-gradient(135deg,#1d4ed8,#0e7490);color:#fff;border-radius:16px;padding:22px;margin-top:18px}
-.signup p{color:#dbeafe;margin:0 0 14px}.signup button{background:#fff;color:#1d4ed8;width:100%}
-.safe{font-size:14px;margin-top:18px}.safe b{color:#0f172a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none;letter-spacing:-.02em}
+.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a);box-shadow:0 6px 16px rgba(37,99,235,.35)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}
+.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px;box-shadow:0 6px 16px rgba(124,58,237,.3)}
+main{max-width:780px;margin:0 auto;padding:30px 18px 26px}
+h1{font-size:clamp(30px,7vw,42px);letter-spacing:-.025em;line-height:1.1;margin:0 0 10px}
+h1 .grad{background:linear-gradient(90deg,#2563eb,#7c3aed 55%,#16a34a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#475569;line-height:1.6;font-size:17px;margin:0 0 6px;max-width:640px}
+.card{background:rgba(255,255,255,.97);border:1px solid #dbe4f0;border-radius:20px;padding:22px;margin-top:20px;box-shadow:0 16px 40px rgba(37,99,235,.12)}
+label.lab{display:block;font-weight:750;margin-bottom:8px}
+input[type=password],input[type=text]{width:100%;font-size:16px;padding:13px;border:1.5px solid #cbd5e1;border-radius:11px;outline:none;background:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+button{flex:1;min-width:96px;font-size:15.5px;padding:12px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:700;font-family:inherit}
+button:active{transform:scale(.98)}
+button.secondary{background:#e8eef7;color:#0f172a}
+button.green{background:linear-gradient(135deg,#16a34a,#0e7490)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.chip{display:none;margin-top:14px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:11px;padding:10px 13px;font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+.chip.on{display:block}.chip b{color:#172554}
+.codewrap{display:flex;align-items:center;gap:14px;margin-top:16px}
+.code{flex:1;border:0;background:transparent;color:#1d4ed8;font-size:clamp(40px,12vw,58px);font-weight:850;letter-spacing:.1em;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer;padding:6px 0;min-width:0;font-family:inherit}
+.code.urgent{color:#dc2626}
+.ring{position:relative;width:62px;height:62px;flex:0 0 62px}
+.ring svg{transform:rotate(-90deg);width:100%;height:100%;display:block}
+button[hidden]{display:none}
+.ring .track{stroke:#e2e8f0}.ring .prog{stroke:#16a34a;stroke-linecap:round}
+.ring.urgent .prog{stroke:#dc2626}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.meta{text-align:center;color:#64748b;font-size:14.5px;margin-top:2px}
+.next{text-align:center;color:#94a3b8;font-size:14px;margin-top:5px;font-variant-numeric:tabular-nums}
+.bar{height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#2563eb);width:100%}
+.bar i.urgent{background:#dc2626}
+.error{color:#b91c1c;line-height:1.5;margin:10px 0 0;min-height:0}
+.error:not(:empty){background:#fef2f2;border:1px solid #fecaca;border-radius:11px;padding:11px 13px}
+.status{color:#166534;line-height:1.5;margin:10px 0 0}
+.status:not(:empty){background:#f0fdf4;border:1px solid #bbf7d0;border-radius:11px;padding:11px 13px}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.opts label{flex:1;min-width:120px;font-size:13.5px;font-weight:700;color:#475569}
+.opts select{display:block;width:100%;margin-top:6px;font-size:15px;padding:10px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff;font-family:inherit}
+.opts select:disabled{background:#f1f5f9;color:#94a3b8}
+.note{font-size:13.5px;color:#64748b;line-height:1.55;margin:10px 0 0}
+.check{display:flex;gap:9px;align-items:flex-start;margin-top:16px;font-size:14.5px;color:#334155;line-height:1.45;cursor:pointer}
+.check input{width:19px;height:19px;flex:0 0 19px;margin-top:1px;accent-color:#2563eb}
+.qr{margin-top:20px;border:1.5px dashed #93c5fd;background:#f8fbff;border-radius:16px;padding:18px}
+.qr h2{font-size:17px;margin:0 0 6px}.qr p{color:#475569;line-height:1.55;margin:0 0 12px;font-size:14.5px}
+.qr .warn{color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px}
+.qr.drag{border-color:#2563eb;background:#eff6ff}
+.fallback{display:none;margin-top:12px;background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:11px;padding:12px 14px;line-height:1.55;font-size:14.5px}
+.fallback.on{display:block}.fallback a{color:#9a3412;font-weight:750}
+.trust{display:grid;gap:12px;margin-top:18px}
+@media(min-width:640px){.trust{grid-template-columns:1fr 1fr 1fr}}
+.trust div{background:rgba(255,255,255,.9);border:1px solid #dbe4f0;border-radius:16px;padding:16px}
+.trust b{display:block;margin-bottom:5px}.trust p{margin:0;color:#475569;font-size:14px;line-height:1.55}
+.ctaCard{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:24px;margin-top:22px;box-shadow:0 14px 34px rgba(37,99,235,.25)}
+.ctaCard h2{margin:0 0 8px;font-size:22px}.ctaCard p{color:#e0e7ff;line-height:1.6;margin:0 0 14px}
+.ctaCard a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:800;text-decoration:none;padding:13px;border-radius:11px}
+section.content{background:rgba(255,255,255,.88);border:1px solid #e2e8f0;border-radius:18px;padding:24px;margin-top:18px}
+section.content h2{font-size:23px;letter-spacing:-.015em;margin:0 0 12px}
+section.content h3{font-size:17px;margin:20px 0 6px}
+section.content p,section.content li{color:#3f4c63;line-height:1.65}
+section.content p{margin:0 0 12px}section.content ul,section.content ol{margin:0 0 12px;padding-left:22px}
+section.content li{margin-bottom:7px}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{counter-increment:s;position:relative;padding-left:46px;margin-bottom:16px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:850;background:linear-gradient(135deg,#2563eb,#7c3aed 60%,#16a34a)}
+.platforms{display:grid;gap:12px}
+@media(min-width:640px){.platforms{grid-template-columns:1fr 1fr}}
+.platforms div{border:1px solid #e2e8f0;border-radius:14px;padding:15px;background:#fff}
+.platforms h3{margin:0 0 5px}.platforms p{margin:0;font-size:14.5px}
+.callout{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:15px 17px;color:#78350f;line-height:1.6;margin:14px 0}
+.callout b{color:#451a03}
+details{border:1px solid #e2e8f0;border-radius:14px;padding:15px 17px;margin-bottom:10px;background:#fff}
+summary{font-weight:750;cursor:pointer;line-height:1.45}
+details p{margin:10px 0 0}
+.related{display:grid;gap:12px;margin-top:18px}
+@media(min-width:640px){.related{grid-template-columns:1fr 1fr 1fr}}
+.related a{display:block;text-decoration:none;background:rgba(255,255,255,.94);border:1px solid #dbe4f0;border-radius:16px;padding:18px;color:#0f172a}
+.related b{display:block;font-size:16.5px;margin-bottom:5px;color:#1d4ed8}
+.related span{color:#475569;font-size:14px;line-height:1.55}
+.foot{max-width:780px;margin:0 auto;padding:10px 18px 36px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}
+.foot a{color:#64748b}
+@media(max-width:420px){.card{padding:18px 15px}.code{letter-spacing:.06em}.ring{width:54px;height:54px;flex-basis:54px}}
 </style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb">
 </head>
 <body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span>Zyno<b>Tools</b></a><nav><a href="/">Tools</a><a class="cta" href="/signup/">Sign up free</a></nav></header>
 <main>
-<h1>2FA <span>Code</span></h1>
-<p>Fast and private. Your secret stays in this browser tab — nothing is saved or sent.</p>
+<h1>2FA <span class="grad">Code Generator</span></h1>
+<p class="sub">Paste your secret key and get a live authenticator (TOTP) code with a true countdown. Calculated in your browser — in guest mode your secret is <b>never sent and never stored</b>. Free, no sign-up.</p>
 
-<section class="card">
-<label for="secret">Secret key</label>
-<input id="secret" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Paste secret key or otpauth:// link">
+<section class="card" aria-label="2FA code generator">
+<label class="lab" for="secret">Secret key or otpauth:// link</label>
+<input id="secret" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" placeholder="e.g. JBSW Y3DP EHPK 3PXP — or otpauth://totp/…">
 <div class="row">
+<button id="paste" class="secondary" type="button" hidden>Paste</button>
 <button id="toggle" class="secondary" type="button">Show</button>
 <button id="clear" class="secondary" type="button">Clear</button>
 </div>
-<div class="code" id="code">------</div>
+<div class="chip" id="chip" aria-live="polite"></div>
+
+<div class="codewrap">
+<button class="code" id="code" type="button" title="Tap to copy" aria-label="Current 2FA code. Tap to copy.">--- ---</button>
+<div class="ring" id="ring" aria-hidden="true">
+<svg width="62" height="62" viewBox="0 0 62 62"><circle class="track" cx="31" cy="31" r="26" fill="none" stroke-width="6"/><circle class="prog" id="ringProg" cx="31" cy="31" r="26" fill="none" stroke-width="6" stroke-dasharray="163.4" stroke-dashoffset="0"/></svg>
+<span id="ringSecs">30</span>
+</div>
+</div>
 <div class="meta" id="meta">Paste a secret to generate a code</div>
-<div class="bar"><i id="bar"></i></div>
-<button id="copy" class="green" type="button">Copy code</button>
+<div class="next" id="next"></div>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<div class="row"><button id="copy" class="green" type="button">Copy code</button></div>
 <p class="error" id="error" role="alert"></p>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+
+<div class="opts">
+<label>Digits<select id="digits"><option value="6" selected>6 digits</option><option value="7">7 digits</option><option value="8">8 digits</option></select></label>
+<label>Period<select id="period"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">60 seconds</option></select></label>
+<label>Algorithm<select id="algorithm"><option value="SHA-1" selected>SHA-1</option><option value="SHA-256">SHA-256</option><option value="SHA-512">SHA-512</option></select></label>
+</div>
+<p class="note" id="optsNote">Standard settings are 6 digits · 30 seconds · SHA-1. Change these only if the service told you to. If you paste an otpauth:// link, its own settings are used automatically.</p>
+
+<label class="check"><input type="checkbox" id="autoClear"><span><b>Auto-clear</b> — wipe the secret and code 2 minutes after my last edit.</span></label>
+
+<div class="qr" id="qrBox">
+<h2>Have a setup QR code instead?</h2>
+<p>Upload or paste a screenshot of the 2FA setup QR code and we will read the secret from it <b>on this device</b> — the image is never uploaded, and the secret is never put in the page URL.</p>
+<p class="warn"><b>Careful:</b> that screenshot contains your full secret key. Anyone who sees it can generate your codes forever. Delete it after use and never share it.</p>
+<div class="row"><button id="qrBtn" type="button">Upload QR image</button></div>
+<p class="note">You can also drag &amp; drop the image here, or copy it and press Ctrl+V / Cmd+V on this page.</p>
+<input id="qrFile" type="file" accept="image/*" hidden>
+<div class="fallback" id="qrFallback">
+<b>This browser can't decode QR images on this page</b> (common on iPhone, Safari, Firefox and Windows). Open our <a href="/qr-scanner/" target="_blank" rel="noopener">QR scanner</a> in a new tab, scan the image there, then paste the decoded <b>otpauth://</b> link back into the box above. Only do this on a device you trust — the decoded text contains your secret.
+</div>
+</div>
 </section>
 
-<section class="signup" id="signup">
+<div class="trust">
+<div><b>Calculated in your browser</b><p>The code is worked out on your device with WebCrypto. This page loads no ads, trackers or third-party scripts.</p></div>
+<div><b>Guest secret never sent or stored</b><p>Not to a server, not in local storage, not in the URL. Close the tab and it is gone. Use Clear to wipe it sooner.</p></div>
+<div><b>Verify it yourself</b><p>Load this page, turn on airplane mode, then paste a secret — codes still generate. Or open DevTools → Network: no requests are made while you type.</p></div>
+</div>
+
+<section class="content">
+<h2>How it works — 3 steps</h2>
+<ol class="steps">
+<li><b>Find your secret key.</b> It is the setup key shown when you turned on authenticator-app 2FA — often behind a “Can't scan it?” link next to the QR code. A full otpauth:// link or the setup QR screenshot works too.</li>
+<li><b>Paste it above.</b> Spaces and lowercase are fine. The live code, countdown ring and next code appear instantly — no sign-up, nothing sent anywhere.</li>
+<li><b>Copy the code and sign in.</b> Tap the code to copy it, then enter it where the service asks for your authenticator code before the countdown ends. Press Clear when you are done.</li>
+</ol>
+<div class="callout"><b>Honest advice:</b> a website is less safe than an authenticator app for everyday use. Browser extensions, clipboard history, screen sharing and a changed web page are all risks an app on your phone avoids. Use this generator mainly as a <b>backup and recovery</b> option — for example when your phone is unavailable — and keep your authenticator app as your daily method.</div>
+</section>
+
+<section class="ctaCard">
 <h2>Tired of pasting your secret key every time?</h2>
-<p>Create a <b>free account</b> and save your accounts by name — then get your codes instantly on any device, no pasting again. Your secret keys stay encrypted and invisible: after saving, no one can view your key again, not even you. Only codes.</p>
-<button id="signupBtn" type="button">Sign up free</button>
-<p id="signupMsg" style="margin:12px 0 0"></p>
+<p>Accounts with a saved-code vault are <b>launching soon</b>. The planned design is write-only: save an account once by name, then get live codes on any device — and after saving, the secret can never be viewed or copied again by anyone, including you. Only codes, and you can delete a saved account anytime. Until the vault launches, the guest tool above stays free with no sign-up.</p>
+<a href="/signup/">Sign up free</a>
 </section>
 
-<p class="safe" id="safe"><b>Is it safe?</b> Guest codes are generated on your device and never leave it. With a free account, saved keys are encrypted on your device with AES-256 — our server only stores scrambled data it cannot read, and saved secrets are write-only: they can be deleted, never viewed again. Forgot your vault password? Saved keys cannot be recovered by anyone. That is how strong the encryption is.</p>
-</main>
+<section class="content">
+<h2>Where to find your secret key</h2>
+<p>Most services show the secret <b>only during setup</b>. If you already finished setup and never saved it, it usually cannot be shown again — you would need to reset 2FA (which creates a new secret and invalidates the old one) or use a backup code. During setup, look for these:</p>
+<div class="platforms">
+<div><h3>Google</h3><p>Google Account → Security → 2-Step Verification → Authenticator app → set up. Under the QR code, tap <b>Can't scan it?</b> to reveal the setup key.</p></div>
+<div><h3>Facebook</h3><p>Settings → Accounts Centre → Password and security → Two-factor authentication → Authenticator app. During setup, choose the option to enter a setup key instead of scanning.</p></div>
+<div><h3>Instagram</h3><p>Settings → Accounts Centre → Password and security → Two-factor authentication → Authentication app. During setup, tap the setup-key option to see the key as text.</p></div>
+<div><h3>Microsoft</h3><p>account.microsoft.com → Security → Advanced security options → Add a sign-in method → Authenticator app. If you can't scan the QR code, choose the manual-entry option to see the secret key.</p></div>
+<div><h3>GitHub</h3><p>Settings → Password and authentication → Two-factor authentication → Authenticator app. Click <b>setup key</b> under the QR code to reveal the secret as text.</p></div>
+<div><h3>Discord</h3><p>User Settings → My Account → Enable Authenticator App. During setup, use the manual-entry key shown with the QR code if you can't scan it.</p></div>
+</div>
+<p style="margin-top:14px">Save the secret somewhere safe and offline when it is shown — for example on paper in a locked drawer. Treat it like a password: anyone who has it can generate your codes.</p>
+</section>
+
+<section class="content">
+<h2>Code rejected? Try these fixes</h2>
+<ul>
+<li><b>Sync your clock.</b> Codes are based on the current time. If the device generating the code has a wrong clock, every code will be rejected. Turn on automatic date &amp; time in your device settings. Your time zone does not matter — only the actual time does.</li>
+<li><b>Wait for a fresh code.</b> If you typed the code as the countdown hit zero, it may have expired in transit. Wait for the next code and enter it promptly.</li>
+<li><b>Check the whole secret.</b> A missing character, or confusing the letter <b>O</b> with zero <b>0</b>, or <b>1</b> with the letter <b>I</b>, produces wrong codes. Base32 secrets use only A–Z and 2–7 — this tool will warn you about impossible characters instead of guessing.</li>
+<li><b>Right account, right settings.</b> Make sure the secret belongs to the account you are signing into. If the service uses 8 digits, a 60-second period or SHA-256, paste the full otpauth:// link so those settings are picked up automatically.</li>
+<li><b>Was 2FA reset?</b> If you (or the service) turned 2FA off and on again, the old secret is dead and only the new one works.</li>
+<li><b>Don't keep guessing.</b> Repeated wrong codes can lock the account temporarily. Fix the cause first, then try once with a fresh code.</li>
+</ul>
+
+<h3>Secret key vs backup codes</h3>
+<p>The <b>secret key</b> generates a new code every 30 seconds, forever, until 2FA is reset. It is the master key — guard it like a password. <b>Backup (recovery) codes</b> are different: each one works <b>once</b>, then it is gone. They will not work in this generator, and this generator's codes do not use them up. Keep both, separately.</p>
+
+<h3>Lost your phone?</h3>
+<p>Honestly: if you never saved the secret key and have no backup codes, <b>nobody can recreate your codes</b> — not us, not any other website. Your real options, in order: use a backup code; use a device where you are still signed in to reset 2FA; or go through the service's account-recovery process, which may ask for ID. Beware of sites or people claiming they can recover codes without the secret or backup codes — that is a scam. For next time: save the secret key and backup codes offline when you set up 2FA, and consider a second authenticator device.</p>
+</section>
+
+<section class="content">
+<h2>Frequently asked questions</h2>
+<details open><summary>How do I get a 2FA code from a secret key?</summary><p>Paste the secret (setup) key or the full otpauth:// link into the box above. The live code appears immediately and refreshes every period — usually 30 seconds. Tap the code to copy it, then enter it on the service asking for your authenticator code.</p></details>
+<details><summary>Can I generate a 2FA code without my phone or an authenticator app?</summary><p>Yes, if you saved the secret key when you set up two-factor authentication, or you have the setup QR code. Without the secret key, backup codes, or a signed-in session, no tool can recreate your codes — that is the point of 2FA.</p></details>
+<details><summary>Where do I find my secret key?</summary><p>Most services show it only during authenticator setup, often behind a “Can't scan it?” or “Enter key manually” option next to the QR code. After setup, the secret usually cannot be viewed again; resetting 2FA creates a new secret and invalidates the old one.</p></details>
+<details><summary>Is it safe to paste my secret key into this page?</summary><p>In guest mode the code is calculated in your browser and the secret is never sent to or stored by ZynoTools. You can verify this with airplane mode or your browser's Network tab. Still, a website is less safe than an authenticator app for everyday use — browser extensions, clipboard history and screen sharing are risks an app avoids. Use this mainly for backup and recovery.</p></details>
+<details><summary>Why is my 2FA code being rejected?</summary><p>The most common cause is a wrong clock on the device generating the code — turn on automatic date and time. Also wait for a fresh code, check you pasted the complete secret for the right account, and confirm the service has not reset 2FA, which creates a new secret. Time zone does not matter; only the actual time does.</p></details>
+<details><summary>What is the difference between a secret key and backup codes?</summary><p>The secret key generates a new code every 30 seconds, forever, until 2FA is reset — anyone with it can generate your codes, so guard it like a password. Backup (recovery) codes are one-time codes: each works once, then it is gone.</p></details>
+<details><summary>I lost my phone and never saved the secret key. Can you recover my codes?</summary><p>No — honestly, nobody can. Your options are backup codes, a device where you are still signed in, or the service's account-recovery process, which may ask for ID. Any site claiming to recover codes without the secret or backup codes is a scam.</p></details>
+<details><summary>Can I use a screenshot of my setup QR code?</summary><p>Yes. Upload or paste the setup QR image above and, in browsers that support it, it is decoded on your device and the secret is filled in for you. The screenshot itself contains your secret, so delete it afterwards and never share it.</p></details>
+<details><summary>Which services and code settings are supported?</summary><p>Standard TOTP used by Google, Facebook, Instagram, Microsoft, GitHub, Discord and most other services: 6, 7 or 8 digits, any period from an otpauth:// link, and SHA-1, SHA-256 or SHA-512. Counter-based HOTP links and other algorithms are rejected with an explanation rather than producing a wrong code.</p></details>
+<details><summary>Is my secret stored? Do I need an account?</summary><p>No and no. Guest mode stores nothing — not in local storage, not on a server, not in the URL. Accounts with a saved-code vault are launching soon; the planned design is write-only, meaning a saved secret can never be viewed again, only used to show codes, and can be deleted anytime.</p></details>
+</section>
+
+<nav class="related" aria-label="Related tools">
+<a href="/qr-scanner/"><b>QR Scanner</b><span>Decode a QR code from an image, screenshot or camera — on your device, no app needed.</span></a>
+<a href="/qr/"><b>QR Generator</b><span>Create a free QR code that never expires, with no sign-up and no watermark.</span></a>
+<a href="/whatsapp/"><b>WhatsApp Without Saving</b><span>Message any WhatsApp number without adding it to your contacts.</span></a>
+</nav>
+<p style="text-align:center;margin:18px 0"><a href="/2fa/is-online-2fa-generator-safe/">📖 Guide: Is an online 2FA generator safe? →</a></p></main>
+<footer class="foot">ZynoTools — fast by design · private by default<br><a href="/2fa/">2FA</a> · <a href="/whatsapp/">WhatsApp</a> · <a href="/qr/">QR Generator</a> · <a href="/qr-scanner/">QR Scanner</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/faq/">FAQ</a></footer>
 <script>
+'use strict';
 const $=id=>document.getElementById(id);
-const secretEl=$('secret'),codeEl=$('code'),metaEl=$('meta'),barEl=$('bar'),errorEl=$('error');
-let currentCode='';
-function parseSecretInput(raw){
-  const value=(raw||'').trim();
-  if(/^otpauth:\/\//i.test(value)){
-    try{return new URL(value).searchParams.get('secret')||'';}
-    catch(e){return value;}
+const secretEl=$('secret'),codeEl=$('code'),metaEl=$('meta'),nextEl=$('next'),barEl=$('bar'),
+errorEl=$('error'),statusEl=$('status'),chipEl=$('chip'),ringEl=$('ring'),ringProg=$('ringProg'),
+ringSecs=$('ringSecs'),digitsEl=$('digits'),periodEl=$('period'),algoEl=$('algorithm'),
+optsNote=$('optsNote'),autoClearEl=$('autoClear'),copyBtn=$('copy');
+const RING_C=163.4;
+let config=null,currentCode='',nextCode='',cachedCounter=null,cachedSig='',refreshToken=0,autoTimer=null;
+
+function normalizeAlgorithm(v){
+  const a=String(v||'SHA1').toUpperCase().replace(/[-_\s]/g,'');
+  if(a==='SHA1')return 'SHA-1';
+  if(a==='SHA256')return 'SHA-256';
+  if(a==='SHA512')return 'SHA-512';
+  throw new Error('Unsupported algorithm "'+v+'". This tool supports SHA-1, SHA-256 and SHA-512 only, so no code was generated — a code from the wrong algorithm would simply be rejected.');
+}
+function base32Decode(input){
+  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  const clean=String(input||'').toUpperCase().replace(/[\s-]/g,'').replace(/=+$/,'');
+  if(!clean)throw new Error('Enter a secret key.');
+  for(const ch of clean){
+    if(alphabet.indexOf(ch)>=0)continue;
+    if(ch==='0')throw new Error('Your secret contains "0" (zero), which never appears in a base32 secret key. You probably meant the letter "O". Fix that character and try again — we will not guess for you.');
+    if(ch==='1')throw new Error('Your secret contains "1" (one), which never appears in a base32 secret key. You probably meant the letter "I" (or sometimes "L"). Fix that character and try again — we will not guess for you.');
+    throw new Error('Your secret contains "'+ch+'", which is not part of a base32 secret key (only A–Z and 2–7). Check for a copying mistake — for example 8 or 9 are never valid.');
   }
-  return value;
+  const rem=clean.length%8;
+  if(rem===1||rem===3||rem===6)throw new Error('This secret looks incomplete — its length cannot be a complete base32 key. Check that you copied the whole key, with no characters missing at the end.');
+  let bits=0,value=0;const bytes=[];
+  for(const ch of clean){
+    value=(value<<5)|alphabet.indexOf(ch);bits+=5;
+    if(bits>=8){bytes.push((value>>>(bits-8))&255);bits-=8;value&=(1<<bits)-1;}
+  }
+  if(bytes.length<5)throw new Error('This secret is too short to be a real 2FA key. Check that you pasted the full secret key, not a 6-digit code or a backup code.');
+  return new Uint8Array(bytes);
+}
+function parseInput(raw,manual){
+  const value=String(raw||'').trim();
+  if(!value)throw new Error('Enter a secret key.');
+  if(/^otpauth:\/\//i.test(value)){
+    let url;
+    try{url=new URL(value);}catch(e){throw new Error('That otpauth:// link could not be read. Check that you copied the complete link.');}
+    const type=(url.hostname||'').toLowerCase();
+    if(type==='hotp')throw new Error('This is a counter-based HOTP link, not a time-based TOTP link. HOTP codes depend on a counter that must stay in sync with the service, so this tool will not generate one — a guessed counter would give a wrong code and could desync your account. Use the authenticator app or method the service gave you for HOTP.');
+    if(type!=='totp')throw new Error('Unsupported otpauth type "'+type+'". Only time-based TOTP links (otpauth://totp/…) are supported, so no code was generated.');
+    const p=url.searchParams;
+    const secret=p.get('secret')||'';
+    if(!secret)throw new Error('This otpauth:// link has no secret= value, so there is nothing to generate a code from.');
+    let digits=6,period=30;
+    if(p.get('digits')!==null){
+      digits=Number(p.get('digits'));
+      if(!Number.isInteger(digits)||digits<6||digits>8)throw new Error('This link asks for '+p.get('digits')+'-digit codes. This tool supports 6, 7 or 8 digits only, so no code was generated rather than showing a wrong-length code.');
+    }
+    if(p.get('period')!==null){
+      period=Number(p.get('period'));
+      if(!Number.isInteger(period)||period<1||period>3600)throw new Error('This link has an invalid period ("'+p.get('period')+'"). Period must be a whole number of seconds, so no code was generated.');
+    }
+    const algorithm=normalizeAlgorithm(p.get('algorithm')||'SHA1');
+    let label='';
+    try{label=decodeURIComponent(url.pathname.replace(/^\//,''));}catch(e){label=url.pathname.replace(/^\//,'');}
+    let issuer=p.get('issuer')||'',account=label;
+    const colon=label.indexOf(':');
+    if(colon>=0){if(!issuer)issuer=label.slice(0,colon).trim();account=label.slice(colon+1).trim();}
+    return {secret:secret,digits:digits,period:period,algorithm:algorithm,issuer:issuer,account:account,source:'otpauth'};
+  }
+  const m=manual||{};
+  const digits=m.digits!==undefined?Number(m.digits):6;
+  const period=m.period!==undefined?Number(m.period):30;
+  if(!Number.isInteger(digits)||digits<6||digits>8)throw new Error('Digits must be 6, 7 or 8.');
+  if(!Number.isInteger(period)||period<1||period>3600)throw new Error('Period must be a whole number of seconds.');
+  return {secret:value,digits:digits,period:period,algorithm:normalizeAlgorithm(m.algorithm||'SHA1'),issuer:'',account:'',source:'plain'};
+}
+async function hotp(keyBytes,counter,digits,algorithm){
+  if(!globalThis.crypto||!crypto.subtle)throw new Error('WebCrypto is not available in this browser or context. Open this page over HTTPS in a current browser to generate codes.');
+  const msg=new ArrayBuffer(8),view=new DataView(msg);
+  if(view.setBigUint64)view.setBigUint64(0,BigInt(counter));
+  else{view.setUint32(0,Math.floor(counter/4294967296));view.setUint32(4,counter>>>0);}
+  const key=await crypto.subtle.importKey('raw',keyBytes,{name:'HMAC',hash:algorithm},false,['sign']);
+  const sig=new Uint8Array(await crypto.subtle.sign('HMAC',key,msg));
+  const offset=sig[sig.length-1]&15;
+  const binary=((sig[offset]&127)<<24)|((sig[offset+1]&255)<<16)|((sig[offset+2]&255)<<8)|(sig[offset+3]&255);
+  return String(binary%(10**digits)).padStart(digits,'0');
+}
+async function totpTest(secret,opts,timeMs){
+  const o=opts||{};
+  const cfg=parseInput(secret,{digits:o.digits,period:o.period,algorithm:o.algorithm||o.algo||o.hash});
+  if(o.digits!==undefined)cfg.digits=Number(o.digits);
+  if(o.period!==undefined)cfg.period=Number(o.period);
+  if(o.algorithm||o.algo||o.hash)cfg.algorithm=normalizeAlgorithm(o.algorithm||o.algo||o.hash);
+  const t=timeMs!==undefined?Number(timeMs):Date.now();
+  const counter=Math.floor(t/1000/cfg.period);
+  return hotp(base32Decode(cfg.secret),counter,cfg.digits,cfg.algorithm);
+}
+window.__totpTest={totp:totpTest};
+
+function group(code){
+  if(code.length===6)return code.slice(0,3)+' '+code.slice(3);
+  if(code.length===8)return code.slice(0,4)+' '+code.slice(4);
+  if(code.length===7)return code.slice(0,3)+' '+code.slice(3);
+  return code;
+}
+function placeholder(digits){return group('-'.repeat(digits||6));}
+function setOptsEnabled(enabled){
+  digitsEl.disabled=periodEl.disabled=algoEl.disabled=!enabled;
+  optsNote.textContent=enabled
+    ?'Standard settings are 6 digits · 30 seconds · SHA-1. Change these only if the service told you to. If you paste an otpauth:// link, its own settings are used automatically.'
+    :'Settings above come from your otpauth:// link and are locked, so the code matches what the service expects.';
+}
+function syncOpts(cfg){
+  digitsEl.value=String(cfg.digits);
+  algoEl.value=cfg.algorithm;
+  if(![...periodEl.options].some(o=>o.value===String(cfg.period))){
+    const opt=document.createElement('option');
+    opt.value=String(cfg.period);opt.textContent=cfg.period+' seconds';
+    periodEl.appendChild(opt);
+  }
+  periodEl.value=String(cfg.period);
+}
+function resetDisplay(message){
+  config=null;currentCode='';nextCode='';cachedCounter=null;cachedSig='';
+  codeEl.textContent=placeholder(6);codeEl.classList.remove('urgent');
+  metaEl.textContent=message||'Paste a secret to generate a code';
+  nextEl.textContent='';chipEl.className='chip';chipEl.textContent='';
+  setOptsEnabled(true);paintCountdown(30);
+}
+async function refresh(){
+  const token=++refreshToken;
+  const raw=secretEl.value.trim();
+  if(!raw){errorEl.textContent='';resetDisplay();return;}
+  let cfg;
+  try{
+    cfg=parseInput(raw,{digits:digitsEl.value,period:periodEl.value,algorithm:algoEl.value});
+    cfg.keyBytes=base32Decode(cfg.secret);
+  }catch(e){
+    config=null;currentCode='';nextCode='';cachedCounter=null;cachedSig='';
+    codeEl.textContent=placeholder(6);nextEl.textContent='';
+    chipEl.className='chip';chipEl.textContent='';
+    metaEl.textContent='No code generated — check the secret key';
+    errorEl.textContent=e.message;setOptsEnabled(!/^otpauth:\/\//i.test(raw));
+    paintCountdown(30);return;
+  }
+  config=cfg;errorEl.textContent='';
+  if(cfg.source==='otpauth'){syncOpts(cfg);setOptsEnabled(false);}else setOptsEnabled(true);
+  const who=[cfg.issuer,cfg.account].filter(Boolean).join(' · ');
+  chipEl.className='chip on';
+  chipEl.textContent='';
+  const b=document.createElement('b');b.textContent=who||'Secret key';
+  chipEl.appendChild(b);
+  chipEl.appendChild(document.createTextNode(' — '+cfg.digits+' digits · '+cfg.period+'s period · '+cfg.algorithm+(cfg.source==='otpauth'?' · from otpauth link':'')));
+  const counter=Math.floor(Date.now()/1000/cfg.period);
+  const sig=cfg.secret.toUpperCase().replace(/[\s-]/g,'')+'|'+cfg.digits+'|'+cfg.period+'|'+cfg.algorithm;
+  if(sig!==cachedSig||counter!==cachedCounter){
+    try{
+      const pair=await Promise.all([
+        hotp(cfg.keyBytes,counter,cfg.digits,cfg.algorithm),
+        hotp(cfg.keyBytes,counter+1,cfg.digits,cfg.algorithm)
+      ]);
+      if(token!==refreshToken)return;
+      currentCode=pair[0];nextCode=pair[1];cachedCounter=counter;cachedSig=sig;
+    }catch(e){
+      if(token!==refreshToken)return;
+      currentCode='';nextCode='';codeEl.textContent=placeholder(cfg.digits);
+      metaEl.textContent='No code generated';errorEl.textContent=e.message;return;
+    }
+  }
+  codeEl.textContent=group(currentCode);
+  codeEl.style.fontSize=cfg.digits===8?'clamp(34px,10vw,50px)':'';
+  nextEl.textContent=nextCode?'Next code: '+group(nextCode):'';
+  paintCountdown(cfg.period);
+}
+function paintCountdown(period){
+  const nowSec=Date.now()/1000;
+  const elapsed=config?nowSec%period:0;
+  const remain=period-elapsed;
+  const secs=Math.max(1,Math.ceil(remain));
+  const frac=remain/period;
+  barEl.style.width=(frac*100)+'%';
+  ringProg.style.strokeDashoffset=String(RING_C*(1-frac));
+  ringSecs.textContent=String(secs);
+  const urgent=!!config&&secs<=5;
+  barEl.className=urgent?'urgent':'';ringEl.className='ring'+(urgent?' urgent':'');
+  codeEl.classList.toggle('urgent',urgent);
+  if(config&&currentCode)metaEl.textContent='New code in '+secs+'s · tap code to copy';
+}
+function tick(){
+  if(config){
+    const counter=Math.floor(Date.now()/1000/config.period);
+    if(counter!==cachedCounter){refresh();return;}
+    paintCountdown(config.period);
+  }
 }
 async function copyText(text){
   try{await navigator.clipboard.writeText(text);return true;}
@@ -71,63 +457,129 @@ async function copyText(text){
     ta.remove();return ok;
   }
 }
-function base32Decode(input){
-  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
-  const clean=input.toUpperCase().replace(/[\s-]/g,'').replace(/=+$/,'');
-  if(!clean) throw new Error('Enter a secret key.');
-  let bits=0,value=0;const bytes=[];
-  for(const ch of clean){
-    const idx=alphabet.indexOf(ch);
-    if(idx<0) throw new Error('Secret key contains an invalid character.');
-    value=(value<<5)|idx;bits+=5;
-    if(bits>=8){bytes.push((value>>>(bits-8))&255);bits-=8;}
+async function doCopy(){
+  if(!currentCode){statusEl.textContent='';errorEl.textContent='Paste a valid secret key first — there is no code to copy yet.';return;}
+  const ok=await copyText(currentCode);
+  if(ok){
+    errorEl.textContent='';statusEl.textContent='Code copied. Paste it promptly — it changes when the countdown ends. Clear your clipboard afterwards if you share this device.';
+    copyBtn.textContent='Copied ✓';
+  }else{
+    statusEl.textContent='';errorEl.textContent='Copy was blocked by this browser. Long-press (or select) the code to copy it manually.';
   }
-  if(!bytes.length) throw new Error('Secret key is too short.');
-  return new Uint8Array(bytes);
+  setTimeout(()=>{copyBtn.textContent='Copy code';},1600);
 }
-async function totp(secret,nowMs=Date.now()){
-  const counter=Math.floor(nowMs/30000);
-  const msg=new ArrayBuffer(8);const view=new DataView(msg);
-  view.setUint32(0,Math.floor(counter/4294967296));view.setUint32(4,counter>>>0);
-  const key=await crypto.subtle.importKey('raw',base32Decode(secret),{name:'HMAC',hash:'SHA-1'},false,['sign']);
-  const sig=new Uint8Array(await crypto.subtle.sign('HMAC',key,msg));
-  const offset=sig[sig.length-1]&15;
-  const binary=((sig[offset]&127)<<24)|((sig[offset+1]&255)<<16)|((sig[offset+2]&255)<<8)|(sig[offset+3]&255);
-  return String(binary%1000000).padStart(6,'0');
-}
-async function update(){
-  const secret=parseSecretInput(secretEl.value).trim();
-  const remain=30-(Math.floor(Date.now()/1000)%30);
-  barEl.style.width=secret?(remain/30*100)+'%':'100%';
-  if(!secret){currentCode='';codeEl.textContent='------';metaEl.textContent='Paste a secret to generate a code';errorEl.textContent='';return;}
-  try{
-    currentCode=await totp(secret);
-    codeEl.textContent=currentCode;
-    metaEl.textContent='New code in '+remain+'s';
-    errorEl.textContent='';
-  }catch(e){
-    currentCode='';codeEl.textContent='------';metaEl.textContent='Check the secret key';errorEl.textContent=e.message;
+function scheduleAutoClear(){
+  clearTimeout(autoTimer);autoTimer=null;
+  if(autoClearEl.checked&&secretEl.value.trim()){
+    autoTimer=setTimeout(()=>{clearAll();statusEl.textContent='Auto-cleared: the secret and code were wiped after 2 minutes.';},120000);
   }
 }
-secretEl.addEventListener('input',update);
+function clearAll(){
+  clearTimeout(autoTimer);autoTimer=null;refreshToken++;
+  secretEl.value='';secretEl.type='password';$('toggle').textContent='Show';
+  $('qrFile').value='';errorEl.textContent='';statusEl.textContent='';
+  resetDisplay();secretEl.focus();
+}
+secretEl.addEventListener('input',()=>{statusEl.textContent='';scheduleAutoClear();refresh();});
+[digitsEl,periodEl,algoEl].forEach(el=>el.addEventListener('change',refresh));
+autoClearEl.addEventListener('change',scheduleAutoClear);
 $('toggle').addEventListener('click',()=>{
   const show=secretEl.type==='password';
   secretEl.type=show?'text':'password';
   $('toggle').textContent=show?'Hide':'Show';
+  if(show)statusEl.textContent='Secret visible — make sure nobody can see or record your screen.';
 });
-$('clear').addEventListener('click',()=>{secretEl.value='';secretEl.type='password';$('toggle').textContent='Show';secretEl.focus();update();});
-$('copy').addEventListener('click',async()=>{
-  if(!currentCode)return;
-  const ok=await copyText(currentCode);
-  $('copy').textContent=ok?'Copied ✓':'Copy failed — long-press code';
-  if(!ok)errorEl.textContent='Copy was blocked by this browser. Long-press the code to copy it manually.';
-  setTimeout(()=>$('copy').textContent='Copy code',1600);
+$('clear').addEventListener('click',clearAll);
+copyBtn.addEventListener('click',doCopy);
+codeEl.addEventListener('click',doCopy);
+if(navigator.clipboard&&navigator.clipboard.readText){
+  const pasteBtn=$('paste');pasteBtn.hidden=false;
+  pasteBtn.addEventListener('click',async()=>{
+    try{
+      const text=await navigator.clipboard.readText();
+      if(!text){errorEl.textContent='Clipboard is empty or contains an image. To use a QR screenshot, upload it below or press Ctrl+V / Cmd+V on this page.';return;}
+      secretEl.value=text.trim();errorEl.textContent='';statusEl.textContent='';
+      scheduleAutoClear();refresh();
+    }catch(e){
+      errorEl.textContent='Clipboard reading was blocked. Long-press the box and tap Paste, or press Ctrl+V / Cmd+V.';
+    }
+  });
+}
+
+/* QR image input — native BarcodeDetector only; graceful fallback, never uploads. */
+const qrBox=$('qrBox'),qrFile=$('qrFile'),qrFallback=$('qrFallback');
+function showQrFallback(){qrFallback.className='fallback on';}
+async function decodeQrImage(file){
+  if(!('BarcodeDetector' in window))return null;
+  if(window.BarcodeDetector.getSupportedFormats){
+    const formats=await BarcodeDetector.getSupportedFormats();
+    if(formats&&formats.length&&formats.indexOf('qr_code')<0)return null;
+  }
+  const detector=new BarcodeDetector({formats:['qr_code']});
+  const bitmap=await createImageBitmap(file);
+  try{
+    let results=await detector.detect(bitmap);
+    if(results&&results.length)return results[0].rawValue||'';
+    /* Retry inverted (white-on-black screenshots) on a canvas. */
+    const canvas=document.createElement('canvas');
+    const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
+    canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+    canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    const ctx=canvas.getContext('2d');
+    ctx.filter='invert(1)';ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+    results=await detector.detect(canvas);
+    if(results&&results.length)return results[0].rawValue||'';
+    return '';
+  }finally{if(bitmap.close)bitmap.close();}
+}
+async function handleQrFile(file){
+  if(!file)return;
+  if(file.type&&file.type.indexOf('image/')!==0){
+    errorEl.textContent='That file is not an image. Choose a screenshot or photo of the setup QR code.';return;
+  }
+  statusEl.textContent='Reading the QR image on this device…';errorEl.textContent='';
+  let raw;
+  try{raw=await decodeQrImage(file);}
+  catch(e){raw=null;}
+  if(raw===null){
+    statusEl.textContent='';showQrFallback();
+    errorEl.textContent='This browser cannot decode QR images here, so nothing was read from your image. Use the fallback below — the image was not uploaded anywhere.';
+    return;
+  }
+  if(!raw){
+    statusEl.textContent='';
+    errorEl.textContent='No QR code was found in that image. Try a sharper screenshot, crop tightly around the QR code, and make sure the whole code including its white border is visible.';
+    return;
+  }
+  const value=raw.trim();
+  if(/^otpauth:\/\//i.test(value)||(/^[A-Za-z2-7\s-]+={0,6}$/.test(value)&&value.replace(/[\s-]/g,'').length>=16)){
+    secretEl.value=value;qrFallback.className='fallback';
+    scheduleAutoClear();await refresh();
+    if(!errorEl.textContent)statusEl.textContent='QR decoded on this device and the secret filled in above. Now delete that screenshot — it contains your full secret key.';
+  }else{
+    statusEl.textContent='';
+    errorEl.textContent='That QR code was decoded, but it is not a 2FA setup code (no otpauth:// link or secret key inside), so nothing was filled in. Its contents are not shown here in case they are private.';
+  }
+}
+$('qrBtn').addEventListener('click',()=>qrFile.click());
+qrFile.addEventListener('change',()=>{handleQrFile(qrFile.files&&qrFile.files[0]);qrFile.value='';});
+['dragenter','dragover'].forEach(ev=>qrBox.addEventListener(ev,e=>{e.preventDefault();qrBox.classList.add('drag');}));
+['dragleave','drop'].forEach(ev=>qrBox.addEventListener(ev,e=>{e.preventDefault();qrBox.classList.remove('drag');}));
+qrBox.addEventListener('drop',e=>{
+  const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+  handleQrFile(f);
 });
-$('signupBtn').addEventListener('click',()=>{
-  $('signupMsg').textContent='Free account signup is coming soon — saved accounts with write-only secret keys, on any device.';
-  $('safe').scrollIntoView({behavior:'smooth',block:'center'});
+document.addEventListener('paste',e=>{
+  const items=e.clipboardData&&e.clipboardData.files;
+  if(items&&items.length){
+    const f=[...items].find(x=>x.type&&x.type.indexOf('image/')===0);
+    if(f){e.preventDefault();handleQrFile(f);}
+  }
 });
-update();setInterval(update,1000);
+if(!('BarcodeDetector' in window))showQrFallback();
+
+resetDisplay();
+setInterval(tick,200);
 </script>
 </body>
 </html>
