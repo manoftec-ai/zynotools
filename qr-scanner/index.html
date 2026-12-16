@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR Code Scanner Online — Scan from Image, Screenshot or Camera | ZynoTools</title>
+<meta name="description" content="Scan a QR code online from an image, screenshot or camera — no app, no sign-up, nothing uploaded. See the link, Wi-Fi password or contact first, before you open anything.">
+<link rel="canonical" href="https://zynotools.com/qr-scanner/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ZynoTools">
+<meta property="og:title" content="QR Code Scanner Online — Scan from Image, Screenshot or Camera | ZynoTools">
+<meta property="og:description" content="Scan a QR code from an image, screenshot or camera. Decoded on your device, nothing uploaded. See what's inside before you open it.">
+<meta property="og:url" content="https://zynotools.com/qr-scanner/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"ZynoTools QR Code Scanner","url":"https://zynotools.com/qr-scanner/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern web browser","browserRequirements":"Requires JavaScript; camera scanning requires HTTPS and camera permission","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Scan QR codes from an image, screenshot, paste or camera, decoded on your device with nothing uploaded."},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ZynoTools","item":"https://zynotools.com/"},{"@type":"ListItem","position":2,"name":"QR Code Scanner","item":"https://zynotools.com/qr-scanner/"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I scan a QR code from an image or screenshot?","acceptedAnswer":{"@type":"Answer","text":"Save or take the screenshot, then upload it above, drag and drop it onto the scanner, or copy it and press Ctrl+V (Cmd+V on Mac) on this page. The code is decoded on your device — the image is never uploaded."}},
+{"@type":"Question","name":"Does it work on iPhone without an app?","acceptedAnswer":{"@type":"Answer","text":"Yes. Safari has no built-in QR decoder for web pages, so this page loads its own self-hosted fallback decoder (only when you first scan) and decodes on your phone. Camera scanning needs you to allow camera access; scanning a screenshot or photo needs no permission at all."}},
+{"@type":"Question","name":"Is my image or camera feed uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Decoding happens entirely in your browser, using either the browser's built-in decoder or our self-hosted fallback decoder served from zynotools.com itself. No image, camera frame or result is sent to a server. You can verify this in your browser's Network tab."}},
+{"@type":"Question","name":"Can it show the Wi-Fi password inside a Wi-Fi QR code?","acceptedAnswer":{"@type":"Answer","text":"Yes. Wi-Fi codes are shown as network name (SSID), security type and password, each with a copy button — handy for typing the password into a laptop or TV. Treat that password like any other: don't share screenshots of it."}},
+{"@type":"Question","name":"Will it open links automatically?","acceptedAnswer":{"@type":"Answer","text":"Never. You always see the full link and its domain first, with safety warnings where relevant, and nothing opens until you tap the Open button yourself."}},
+{"@type":"Question","name":"Why does it say no QR code found?","acceptedAnswer":{"@type":"Answer","text":"Usually the code is too small, blurry, cropped (the white border around it matters), covered by glare, or the photo is a HEIC file your browser can't read. Crop closer to the code, retake it straight-on in good light, or screenshot the code instead of photographing a screen."}},
+{"@type":"Question","name":"Can it scan more than one QR code in a single image?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the decoder finds several codes in one image, each result is listed separately so you can check and copy them one by one."}},
+{"@type":"Question","name":"What if the link inside the QR code is dead or expired?","acceptedAnswer":{"@type":"Answer","text":"That usually means the code was a 'dynamic' QR from a trial service that switched it off. If it's your code, make a free static replacement with our QR Code Generator — static codes never expire."}},
+{"@type":"Question","name":"Does it scan barcodes or PDF files?","acceptedAnswer":{"@type":"Answer","text":"This tool is for QR codes in images, screenshots and camera view. For a PDF, screenshot the page containing the code and scan that image instead."}}
+]}]}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}h3{font-size:16px;margin:16px 0 6px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}
+input[type=file]{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active,.btn:active{transform:scale(.98)}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.danger{background:#dc2626}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.drop{border:2px dashed #93c5fd;border-radius:14px;padding:22px 16px;text-align:center;color:#334155;background:#eff6ff;cursor:pointer}.drop.over{border-color:#2563eb;background:#dbeafe}.drop b{display:block;font-size:17px;margin-bottom:4px}
+.msg{min-height:22px;margin:12px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warnbox{background:#fffbeb;border:1px solid #fcd34d;border-radius:11px;padding:11px 13px;color:#92400e;font-size:14px;line-height:1.55;margin-top:12px}
+video{width:100%;border-radius:14px;background:#0f172a;display:none;margin-top:14px}
+#preview{display:none;max-width:100%;max-height:260px;border-radius:12px;margin:14px auto 0}
+.result{border:1.5px solid #bbf7d0;background:#f0fdf4;border-radius:14px;padding:16px;margin-top:14px}.result h3{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:#15803d}
+.domain{font-size:21px;font-weight:850;word-break:break-all;color:#0f172a}.fullurl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;color:#475569;margin-top:4px}
+.kv{display:grid;grid-template-columns:auto 1fr auto;gap:7px 12px;align-items:center;margin-top:10px}.kv .k{font-weight:700;color:#334155}.kv .v{word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.kv button{padding:7px 12px;font-size:13px}
+.raw{margin-top:12px}.raw summary{font-size:13px;color:#64748b;cursor:pointer;font-weight:650}.raw div{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:#f1f5f9;border-radius:10px;padding:11px;margin-top:8px;white-space:pre-wrap}
+details.faq{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}details.faq summary{font-weight:750;cursor:pointer}details.faq p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:24px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{margin-top:18px;line-height:1.9}.rel a{color:#2563eb;font-weight:650}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.trust span{background:#fff;border:1px solid #dbe4f0;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:650;color:#334155}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb">
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span>Zyno<b>Tools</b></a><nav><a href="/">Tools</a><a class="cta" href="/signup/">Sign up free</a></nav></header>
+<main>
+<h1>QR Code <span>Scanner Online</span></h1>
+<p>Scan a QR code from an <b>image, screenshot or your camera</b> — no app, no sign-up, and nothing is uploaded. You always see what's inside (the link, Wi-Fi password or contact) <b>before</b> anything opens.</p>
+<div class="trust"><span>✓ Decoded on your device</span><span>✓ Never auto-opens links</span><span>✓ Works in modern browsers, incl. iPhone Safari</span></div>
+
+<div class="card" id="tool">
+<div class="drop" id="drop" role="button" tabindex="0" aria-label="Upload, drop or paste an image containing a QR code">
+<b>Drop a QR image here, or tap to choose</b>
+Screenshot, photo or saved image · or copy an image and press <b>Ctrl+V</b> / <b>Cmd+V</b>
+</div>
+<input id="file" type="file" accept="image/*" hidden>
+<img id="preview" alt="Preview of the image you chose to scan">
+<div class="row">
+<button id="start" type="button">📷 Scan with camera</button>
+<button id="switch" type="button" class="secondary" style="display:none">🔄 Switch camera</button>
+<button id="stop" type="button" class="danger" style="display:none">⏹ Stop camera</button>
+</div>
+<video id="video" playsinline muted></video>
+<p class="msg" id="msg" role="status"></p>
+<div id="results"></div>
+</div>
+
+<p class="rel">Related tools: <a href="/qr/">QR Code Generator</a> · <a href="/whatsapp/">WhatsApp without saving number</a> · <a href="/2fa/">2FA Code Generator</a></p>
+
+<h2>How to scan a QR code from a screenshot</h2>
+<p>The code is already on your screen, so your camera can't see it — screenshot it and scan the image here instead:</p>
+<ul>
+<li><b>iPhone / iPad:</b> Side button + Volume Up, then upload the screenshot above (or tap the drop box and pick it from Photos).</li>
+<li><b>Android:</b> Power + Volume Down, then upload the screenshot from your gallery.</li>
+<li><b>Windows:</b> press <b>Win+Shift+S</b>, drag around the code, then come back here and press <b>Ctrl+V</b> — no need to save a file.</li>
+<li><b>Mac:</b> press <b>Cmd+Shift+4</b>, drag around the code, then upload the saved screenshot (or Cmd+Ctrl+Shift+4 to copy it, then Cmd+V here).</li>
+</ul>
+<p>Scanning a printed code or one on another screen? Use <b>Scan with camera</b> instead. Camera scanning needs HTTPS (this page) and your permission — if you tapped “Block” before, allow camera access for zynotools.com in your browser's site settings, then try again. Image and paste scanning never need permission.</p>
+
+<h2>Private by design — and you can check</h2>
+<p>Decoding runs entirely in your browser. Where the browser has a built-in QR decoder we use it; where it doesn't (iPhone Safari, Firefox, Windows), this page loads a fallback decoder <b>from zynotools.com itself</b> — only when you first scan, so the page stays light — and still decodes locally. No image, camera frame or result is sent anywhere. Open your browser's Network tab while scanning: you'll see no upload.</p>
+<p>Honest limits: you need a modern browser with JavaScript; camera needs permission and HTTPS; and some browsers can't read HEIC photos directly — if a HEIC image fails, screenshot the code and scan the screenshot instead.</p>
+
+<h2>Before you open it: quishing safety checklist</h2>
+<p>Fake QR stickers (“quishing”) are stuck over real ones on parking meters, menus and posters to send you to look-alike payment pages. This scanner never opens anything automatically, so use that pause:</p>
+<ul>
+<li><b>Read the domain</b> shown above the link — is it exactly the company you expect, spelled right? Extra words, hyphens or a strange ending are red flags.</li>
+<li><b>Be suspicious of urgency</b> (“pay now or be fined”) and of any page asking for card details, passwords or a login you didn't expect.</li>
+<li><b>Check the physical code</b> — a sticker placed over another code, or a code on a loose flyer, deserves extra doubt.</li>
+<li><b>Prefer the official app or typed address</b> for payments and banking, instead of a scanned link.</li>
+<li>We show you the destination and warn about look-alike signs, but no scanner can guarantee a site is safe — the final check is yours.</li>
+</ul>
+
+<h2>QR code not scanning? Fixes that work</h2>
+<ul>
+<li><b>Crop closer</b> so the code fills more of the image, but keep the white border around it — decoders need that quiet zone.</li>
+<li><b>Straight-on and steady:</b> photograph square to the code, in good light, without glare or shadow across it.</li>
+<li><b>Too small or blurry?</b> Move closer rather than zooming; for a screenshot, capture it at full screen size.</li>
+<li><b>White-on-black (inverted) codes</b> are retried automatically here, including a scaled and inverted pass if the first try fails.</li>
+<li><b>Damaged or partly covered codes</b> may be beyond recovery — ask the owner for a fresh code. If it's your printed code and the link died, it was probably a trial “dynamic” code: replace it with a <a href="/qr/">free static QR code</a> that never expires.</li>
+<li><b>HEIC photo won't load?</b> Screenshot the code and scan the screenshot.</li>
+</ul>
+
+<h2>Questions</h2>
+<details class="faq"><summary>How do I scan a QR code from an image or screenshot?</summary><p>Save or take the screenshot, then upload it above, drag and drop it onto the scanner, or copy it and press Ctrl+V (Cmd+V on Mac) on this page. The code is decoded on your device — the image is never uploaded.</p></details>
+<details class="faq"><summary>Does it work on iPhone without an app?</summary><p>Yes. Safari has no built-in QR decoder for web pages, so this page loads its own self-hosted fallback decoder (only when you first scan) and decodes on your phone. Camera scanning needs you to allow camera access; scanning a screenshot or photo needs no permission at all.</p></details>
+<details class="faq"><summary>Is my image or camera feed uploaded?</summary><p>No. Decoding happens entirely in your browser, using either the browser's built-in decoder or our self-hosted fallback decoder served from zynotools.com itself. No image, camera frame or result is sent to a server. You can verify this in your browser's Network tab.</p></details>
+<details class="faq"><summary>Can it show the Wi-Fi password inside a Wi-Fi QR code?</summary><p>Yes. Wi-Fi codes are shown as network name (SSID), security type and password, each with a copy button — handy for typing the password into a laptop or TV. Treat that password like any other: don't share screenshots of it.</p></details>
+<details class="faq"><summary>Will it open links automatically?</summary><p>Never. You always see the full link and its domain first, with safety warnings where relevant, and nothing opens until you tap the Open button yourself.</p></details>
+<details class="faq"><summary>Why does it say no QR code found?</summary><p>Usually the code is too small, blurry, cropped (the white border around it matters), covered by glare, or the photo is a HEIC file your browser can't read. Crop closer to the code, retake it straight-on in good light, or screenshot the code instead of photographing a screen.</p></details>
+<details class="faq"><summary>Can it scan more than one QR code in a single image?</summary><p>Yes, when the decoder finds several codes in one image, each result is listed separately so you can check and copy them one by one.</p></details>
+<details class="faq"><summary>What if the link inside the QR code is dead or expired?</summary><p>That usually means the code was a “dynamic” QR from a trial service that switched it off. If it's your code, make a free static replacement with our QR Code Generator — static codes never expire.</p></details>
+<details class="faq"><summary>Does it scan barcodes or PDF files?</summary><p>This tool is for QR codes in images, screenshots and camera view. For a PDF, screenshot the page containing the code and scan that image instead.</p></details>
+
+<section class="cta-card"><h2 style="margin-top:0">One free account, every tool handy</h2><p>Save favourite tools and presets, and keep your 2FA accounts ready on any device.</p><a href="/signup/">Create free account</a></section>
+</main>
+<footer class="foot">ZynoTools — fast by design · private by default<br><a href="/2fa/">2FA</a> · <a href="/whatsapp/">WhatsApp</a> · <a href="/qr/">QR Generator</a> · <a href="/qr-scanner/">QR Scanner</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/faq/">FAQ</a> · <a href="/signup/">Sign up free</a></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const VENDOR='/qr-scanner/vendor/';
+let nativeDetector=null,nativeChecked=false,zxing=null,zxingPromise=null;
+let stream=null,scanning=false,busy=false,camDevices=[],camIndex=-1,facing='environment',previewUrl=null;
+
+function setMsg(t,cls){const m=$('msg');m.textContent=t;m.className='msg '+(cls||'');}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1500);}catch(e){setMsg('Copy failed — select the text and copy it manually.','err');}}
+function copyBtn(t,label){const b=el('button','secondary',label||'Copy');b.type='button';b.onclick=()=>copyText(t,b);return b;}
+function actionLink(href,label,cls,external){const a=el('a','btn '+(cls||'green'),label);a.href=href;if(external){a.target='_blank';a.rel='noopener noreferrer';}return a;}
+
+/* ---------- decoders: native first, self-hosted zxing-wasm lazy fallback ---------- */
+async function getNative(){
+  if(nativeChecked)return nativeDetector;nativeChecked=true;
+  try{
+    if('BarcodeDetector' in window){
+      const formats=await BarcodeDetector.getSupportedFormats();
+      if(formats.includes('qr_code'))nativeDetector=new BarcodeDetector({formats:['qr_code']});
+    }
+  }catch(e){nativeDetector=null;}
+  return nativeDetector;
+}
+function loadZxing(){
+  if(zxing)return Promise.resolve(zxing);
+  if(!zxingPromise){
+    zxingPromise=import(VENDOR+'zxing-reader.js').then(mod=>{
+      mod.prepareZXingModule({overrides:{locateFile:path=>VENDOR+path}});
+      zxing=mod;return mod;
+    }).catch(e=>{zxingPromise=null;throw e;});
+  }
+  return zxingPromise;
+}
+const ZX_OPTS={formats:['QRCode'],tryHarder:true,tryRotate:true,tryInvert:true,tryDownscale:true,maxNumberOfSymbols:16};
+async function zxingDecode(imageData,opts){
+  const mod=await loadZxing();
+  const res=await mod.readBarcodes(imageData,Object.assign({},ZX_OPTS,opts||{}));
+  return res.filter(r=>r.isValid&&r.text).map(r=>r.text);
+}
+function dedupe(a){return [...new Set(a)];}
+
+/* ---------- image pipeline: original -> scaled -> inverted ---------- */
+function drawVariant(src,w,h,maxSide,scaleUp,invert){
+  let scale=1;
+  if(Math.max(w,h)>maxSide)scale=maxSide/Math.max(w,h);
+  else if(scaleUp&&Math.max(w,h)<600)scale=Math.min(2,600/Math.max(w,h));
+  const cw=Math.max(1,Math.round(w*scale)),ch=Math.max(1,Math.round(h*scale));
+  const c=document.createElement('canvas');c.width=cw;c.height=ch;
+  const ctx=c.getContext('2d',{willReadFrequently:true});
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,cw,ch);
+  ctx.drawImage(src,0,0,cw,ch);
+  const data=ctx.getImageData(0,0,cw,ch);
+  if(invert){const d=data.data;for(let i=0;i<d.length;i+=4){d[i]=255-d[i];d[i+1]=255-d[i+1];d[i+2]=255-d[i+2];}}
+  return data;
+}
+async function decodeSource(src,w,h){
+  const native=await getNative();
+  if(native){
+    try{const codes=await native.detect(src);const texts=dedupe(codes.map(c=>c.rawValue).filter(Boolean));if(texts.length)return texts;}catch(e){}
+    setMsg('Not found with the built-in decoder — trying the enhanced decoder…');
+  }else{
+    setMsg('Loading the on-device decoder (first scan only)…');
+  }
+  const variants=[
+    ()=>drawVariant(src,w,h,2000,false,false),
+    ()=>drawVariant(src,w,h,1000,true,false),
+    ()=>drawVariant(src,w,h,1400,true,true)
+  ];
+  for(const make of variants){
+    const texts=dedupe(await zxingDecode(make()));
+    if(texts.length)return texts;
+  }
+  return [];
+}
+async function loadImageFile(file){
+  if(window.createImageBitmap){try{return await createImageBitmap(file);}catch(e){}}
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('unreadable'));};
+    img.src=url;
+  });
+}
+async function scanFile(file){
+  if(!file)return;
+  if(file.type&&!file.type.startsWith('image/')&&!/\.(heic|heif)$/i.test(file.name||'')){setMsg('That file is not an image. Choose a screenshot or photo containing a QR code.','err');return;}
+  stopCam();
+  $('results').innerHTML='';
+  if(previewUrl)URL.revokeObjectURL(previewUrl);
+  previewUrl=URL.createObjectURL(file);
+  const pv=$('preview');pv.src=previewUrl;pv.style.display='block';
+  setMsg('Scanning image on your device…');
+  try{
+    const src=await loadImageFile(file);
+    const w=src.width||src.naturalWidth,h=src.height||src.naturalHeight;
+    const texts=await decodeSource(src,w,h);
+    if(src.close)src.close();
+    if(texts.length)showResults(texts);
+    else setMsg('No QR code found in that image. Crop closer (keep the white border), use a sharper screenshot, or see the fixes below.','err');
+  }catch(e){
+    setMsg('Could not read that image in this browser. If it is a HEIC photo, screenshot the code and scan the screenshot instead.','err');
+  }
+}
+
+/* ---------- camera ---------- */
+async function startCam(deviceId){
+  stopCam(true);
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    setMsg('Camera is not available in this browser or context (it needs HTTPS). You can still scan an image or screenshot above.','err');return;
+  }
+  setMsg('Asking for camera permission…');
+  try{
+    const video=deviceId?{deviceId:{exact:deviceId}}:{facingMode:{ideal:facing}};
+    stream=await navigator.mediaDevices.getUserMedia({video:video,audio:false});
+  }catch(e){
+    if(e&&(e.name==='NotAllowedError'||e.name==='SecurityError')){
+      setMsg('Camera permission was denied. To scan with the camera, allow camera access for zynotools.com in your browser site settings (tap the lock/site icon in the address bar), then tap “Scan with camera” again. Scanning an image or screenshot above needs no permission.','err');
+    }else if(e&&(e.name==='NotFoundError'||e.name==='OverconstrainedError')){
+      setMsg('No usable camera was found on this device. You can still scan an image or screenshot above.','err');
+    }else{
+      setMsg('Camera could not be started. Close other apps using the camera, or scan an image or screenshot above.','err');
+    }
+    return;
+  }
+  const v=$('video');v.srcObject=stream;v.style.display='block';
+  try{await v.play();}catch(e){}
+  scanning=true;
+  $('start').style.display='none';$('stop').style.display='block';
+  try{
+    const devices=await navigator.mediaDevices.enumerateDevices();
+    camDevices=devices.filter(d=>d.kind==='videoinput');
+    const track=stream.getVideoTracks()[0];
+    const settings=track&&track.getSettings?track.getSettings():{};
+    camIndex=camDevices.findIndex(d=>d.deviceId===settings.deviceId);
+    $('switch').style.display=camDevices.length>1?'block':'none';
+  }catch(e){$('switch').style.display='none';}
+  const native=await getNative();
+  setMsg(native?'Point your camera at a QR code…':'Loading the on-device decoder (first scan only)…');
+  if(!native){try{await loadZxing();}catch(e){setMsg('The fallback decoder could not be loaded. Check your connection and try again, or scan an image above.','err');stopCam();return;}setMsg('Point your camera at a QR code…');}
+  camLoop();
+}
+async function camLoop(){
+  if(!scanning)return;
+  const v=$('video');
+  if(!busy&&v.videoWidth){
+    busy=true;
+    try{
+      let texts=[];
+      const native=await getNative();
+      if(native){
+        const codes=await native.detect(v);
+        texts=dedupe(codes.map(c=>c.rawValue).filter(Boolean));
+      }else{
+        texts=dedupe(await zxingDecode(drawVariant(v,v.videoWidth,v.videoHeight,960,false,false),{tryHarder:false}));
+      }
+      if(texts.length&&scanning){stopCam();showResults(texts);busy=false;return;}
+    }catch(e){}
+    busy=false;
+  }
+  if(scanning)setTimeout(camLoop,300);
+}
+function stopCam(keepMsg){
+  scanning=false;
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
+  const v=$('video');v.pause();v.srcObject=null;v.style.display='none';
+  $('start').style.display='block';$('stop').style.display='none';$('switch').style.display='none';
+  if(!keepMsg&&$('msg').textContent.startsWith('Point'))setMsg('');
+}
+$('start').onclick=()=>startCam();
+$('stop').onclick=()=>{stopCam();setMsg('Camera stopped.');};
+$('switch').onclick=async()=>{
+  if(camDevices.length>1){camIndex=(camIndex+1)%camDevices.length;await startCam(camDevices[camIndex].deviceId);}
+  else{facing=facing==='environment'?'user':'environment';await startCam();}
+};
+window.addEventListener('pagehide',()=>stopCam(true));
+
+/* ---------- inputs: upload, drag-drop, paste ---------- */
+const drop=$('drop'),fileInput=$('file');
+drop.onclick=()=>fileInput.click();
+drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click();}};
+fileInput.onchange=()=>{scanFile(fileInput.files[0]);fileInput.value='';};
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)scanFile(f);});
+document.addEventListener('paste',e=>{
+  const items=(e.clipboardData&&e.clipboardData.items)||[];
+  for(const item of items){if(item.type&&item.type.startsWith('image/')){const f=item.getAsFile();if(f){e.preventDefault();scanFile(f);return;}}}
+});
+
+/* ---------- result parsing ---------- */
+function kvRows(card,rows){
+  const grid=el('div','kv');
+  rows.forEach(r=>{
+    grid.appendChild(el('span','k',r[0]));
+    grid.appendChild(el('span','v',r[1]));
+    if(r[2])grid.appendChild(copyBtn(r[1]));else grid.appendChild(el('span'));
+  });
+  card.appendChild(grid);
+}
+function warn(card,text){card.appendChild(el('div','warnbox','⚠ '+text));}
+function rawDetails(card,text,masked){
+  const d=el('details','raw'),s=el('summary',null,'Raw decoded text');
+  d.appendChild(s);d.appendChild(el('div',null,masked||text));card.appendChild(d);
+}
+function parseWifi(text){
+  const body=text.slice(5),fields={};let cur='',parts=[];
+  for(let i=0;i<body.length;i++){
+    const ch=body[i];
+    if(ch==='\\'&&i+1<body.length){cur+=body[++i];}
+    else if(ch===';'){parts.push(cur);cur='';}
+    else cur+=ch;
+  }
+  if(cur)parts.push(cur);
+  parts.forEach(p=>{const i=p.indexOf(':');if(i>0)fields[p.slice(0,i).toUpperCase()]=p.slice(i+1);});
+  return fields;
+}
+function parseVCard(text){
+  const lines=text.replace(/\r\n[ \t]/g,'').replace(/\n[ \t]/g,'').split(/\r?\n/);
+  const out=[];
+  const labels={FN:'Name',N:'Name',ORG:'Organisation',TITLE:'Title',TEL:'Phone',EMAIL:'Email',URL:'Website',ADR:'Address',NOTE:'Note'};
+  lines.forEach(line=>{
+    const i=line.indexOf(':');if(i<0)return;
+    const key=line.slice(0,i).split(';')[0].toUpperCase();
+    let val=line.slice(i+1).replace(/\\n/gi,' ').replace(/\\,/g,',').replace(/\\;/g,';').trim();
+    if(key==='ADR')val=val.split(';').filter(Boolean).join(', ');
+    if(key==='N')val=val.split(';').filter(Boolean).reverse().join(' ');
+    if(labels[key]&&val&&!(key==='N'&&out.some(r=>r[0]==='Name')))out.push([labels[key],val,true]);
+  });
+  return out;
+}
+const SHORTENERS=['bit.ly','tinyurl.com','t.co','goo.gl','rb.gy','cutt.ly','shorturl.at','is.gd','ow.ly','buff.ly','rebrand.ly','s.id'];
+function renderUrl(card,text,url){
+  const host=url.hostname.toLowerCase();
+  card.appendChild(el('div','domain',host));
+  card.appendChild(el('div','fullurl',text));
+  const warnings=[];
+  if(url.protocol==='http:')warnings.push('This link uses plain HTTP, not HTTPS — anything you type on that page can be read in transit.');
+  if(host.startsWith('xn--')||host.includes('.xn--'))warnings.push('This domain uses punycode (xn--), which can imitate a well-known name with look-alike characters. Check it very carefully.');
+  if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)||host.startsWith('['))warnings.push('This link goes to a raw IP address instead of a named website — unusual for a legitimate business.');
+  if(url.username||url.password)warnings.push('This link contains embedded credentials before the domain, a classic trick to disguise the real destination.');
+  if(SHORTENERS.includes(host))warnings.push('This is a link shortener, so the real destination is hidden until you open it.');
+  if(host.split('.').length>=5)warnings.push('This domain has many subdomains, which can be used to make a fake address look like a real brand.');
+  warn(card,'Check the domain above is exactly who you expect before opening. We can show you the destination, but no scanner can guarantee a site is safe.'+(warnings.length?' '+warnings.join(' '):''));
+  const row=el('div','row');
+  row.appendChild(actionLink(url.href,'Open link','green',true));
+  row.appendChild(copyBtn(text,'Copy link'));
+  card.appendChild(row);
+}
+function renderOne(text,index,total){
+  const card=el('div','result');
+  const lower=text.trim().toLowerCase();
+  const heading=t=>card.appendChild(el('h3',null,(total>1?'Code '+(index+1)+' of '+total+' · ':'')+t));
+  let m;
+  if(lower.startsWith('otpauth://')){
+    heading('2FA setup code');
+    let label='',issuer='';
+    try{const u=new URL(text.trim());label=decodeURIComponent(u.pathname.replace(/^\//,''));issuer=u.searchParams.get('issuer')||'';}catch(e){}
+    warn(card,'This code contains a 2FA secret key. Anyone who sees it can generate your login codes — do not share it, screenshot it, or send it to anyone.');
+    const rows=[];if(issuer)rows.push(['Issuer',issuer,false]);if(label)rows.push(['Account',label,false]);rows.push(['Secret','•••••••• (hidden)',false]);
+    kvRows(card,rows);
+    const row=el('div','row');
+    row.appendChild(actionLink('/2fa/','Open 2FA Code Generator','purple',false));
+    row.appendChild(copyBtn(text.trim(),'Copy setup link'));
+    card.appendChild(row);
+    card.appendChild(el('p',null,'Paste the setup link into the 2FA tool yourself — for your safety the secret is never put in a web address.'));
+    rawDetails(card,text,text.replace(/secret=[^&\s]+/i,'secret=••••••••'));
+    return card;
+  }
+  if(lower.startsWith('wifi:')){
+    heading('Wi-Fi network');
+    const f=parseWifi(text.trim());
+    const rows=[['Network (SSID)',f.S||'(hidden / not given)',!!f.S],['Security',f.T||'Open / none',false]];
+    if(f.P)rows.push(['Password',f.P,true]);
+    if((f.H||'').toLowerCase()==='true')rows.push(['Hidden network','Yes',false]);
+    kvRows(card,rows);
+    warn(card,'Only join networks you recognise. Anyone with this code has the password — treat screenshots of it like the password itself.');
+    const row=el('div','row');row.appendChild(copyBtn(text.trim(),'Copy raw code'));card.appendChild(row);
+    rawDetails(card,text);return card;
+  }
+  if(lower.startsWith('begin:vcard')){
+    heading('Contact card (vCard)');
+    const rows=parseVCard(text);
+    if(rows.length)kvRows(card,rows);
+    const row=el('div','row');
+    const dl=el('button','green','Download .vcf contact');dl.type='button';
+    dl.onclick=()=>{
+      const blob=new Blob([text],{type:'text/vcard'}),a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);a.download='contact.vcf';document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    };
+    row.appendChild(dl);row.appendChild(copyBtn(text,'Copy contact text'));card.appendChild(row);
+    rawDetails(card,text);return card;
+  }
+  if(lower.startsWith('tel:')){
+    heading('Phone number');
+    const num=text.trim().slice(4);
+    kvRows(card,[['Number',num,true]]);
+    const row=el('div','row');
+    row.appendChild(actionLink('tel:'+num.replace(/[^\d+]/g,''),'Call number','green',false));
+    row.appendChild(actionLink('/whatsapp/','Message on WhatsApp','secondary',false));
+    card.appendChild(row);rawDetails(card,text);return card;
+  }
+  if(lower.startsWith('sms:')||lower.startsWith('smsto:')){
+    heading('Text message');
+    const rest=text.trim().replace(/^smsto:/i,'').replace(/^sms:/i,'');
+    const parts=rest.split(/[:?&]/),num=parts[0]||'';
+    let body='';
+    try{body=new URL(text.trim()).searchParams.get('body')||'';}catch(e){body=parts.slice(1).join(' ')||'';}
+    const rows=[['Number',num,true]];if(body)rows.push(['Message',body,true]);
+    kvRows(card,rows);
+    const row=el('div','row');
+    row.appendChild(actionLink('sms:'+num.replace(/[^\d+]/g,'')+(body?'?&body='+encodeURIComponent(body):''),'Open messages','green',false));
+    row.appendChild(copyBtn(text.trim(),'Copy raw code'));card.appendChild(row);
+    rawDetails(card,text);return card;
+  }
+  if(lower.startsWith('mailto:')){
+    heading('Email');
+    let to='',subject='',body='';
+    try{const u=new URL(text.trim());to=decodeURIComponent(u.pathname);subject=u.searchParams.get('subject')||'';body=u.searchParams.get('body')||'';}catch(e){to=text.trim().slice(7);}
+    const rows=[['To',to,true]];if(subject)rows.push(['Subject',subject,true]);if(body)rows.push(['Message',body,true]);
+    kvRows(card,rows);
+    const row=el('div','row');
+    row.appendChild(actionLink(text.trim(),'Open email app','green',false));
+    row.appendChild(copyBtn(to,'Copy address'));card.appendChild(row);
+    rawDetails(card,text);return card;
+  }
+  if(lower.startsWith('geo:')){
+    heading('Location');
+    const coords=text.trim().slice(4).split(/[?;]/)[0];
+    kvRows(card,[['Coordinates',coords,true]]);
+    const row=el('div','row');
+    row.appendChild(actionLink('https://www.openstreetmap.org/?mlat='+encodeURIComponent(coords.split(',')[0]||'')+'&mlon='+encodeURIComponent(coords.split(',')[1]||'')+'#map=16/'+encodeURIComponent(coords.replace(',','/')),'Open in map','green',true));
+    row.appendChild(copyBtn(coords,'Copy coordinates'));card.appendChild(row);
+    rawDetails(card,text);return card;
+  }
+  const urlText=/^www\./i.test(text.trim())?'https://'+text.trim():text.trim();
+  if(/^https?:\/\//i.test(urlText)){
+    let url=null;try{url=new URL(urlText);}catch(e){}
+    if(url){
+      const host=url.hostname.toLowerCase();
+      if(host==='wa.me'||host==='api.whatsapp.com'||host==='chat.whatsapp.com'){
+        heading('WhatsApp chat link');
+        let num='';
+        if(host==='wa.me')num=url.pathname.replace(/\D/g,'');
+        else num=(url.searchParams.get('phone')||'').replace(/\D/g,'');
+        if(num)kvRows(card,[['WhatsApp number','+'+num,true]]);
+        card.appendChild(el('div','fullurl',text.trim()));
+        warn(card,'Check this is the number you expect before messaging. Never share login codes with anyone who contacts you this way.');
+        const row=el('div','row');
+        row.appendChild(actionLink(url.href,'Open WhatsApp chat','green',true));
+        row.appendChild(actionLink('/whatsapp/','WhatsApp without saving number','secondary',false));
+        card.appendChild(row);rawDetails(card,text);return card;
+      }
+      heading('Link');
+      renderUrl(card,text.trim(),url);
+      rawDetails(card,text);return card;
+    }
+  }
+  if(/^\+?[\d\s()\-]{7,}$/.test(text.trim())&&text.replace(/\D/g,'').length>=7){
+    heading('Phone number');
+    const num=text.trim();
+    kvRows(card,[['Number',num,true]]);
+    const row=el('div','row');
+    row.appendChild(actionLink('tel:'+num.replace(/[^\d+]/g,''),'Call number','green',false));
+    row.appendChild(actionLink('/whatsapp/','Message on WhatsApp','secondary',false));
+    card.appendChild(row);rawDetails(card,text);return card;
+  }
+  heading('Text');
+  const out=el('div','fullurl',text);out.style.fontSize='15px';out.style.color='#0f172a';
+  card.appendChild(out);
+  const row=el('div','row');row.appendChild(copyBtn(text,'Copy text'));card.appendChild(row);
+  return card;
+}
+function showResults(texts){
+  const box=$('results');box.innerHTML='';
+  texts.forEach((t,i)=>box.appendChild(renderOne(t,i,texts.length)));
+  setMsg(texts.length>1?('✓ '+texts.length+' codes found — decoded on your device, nothing uploaded.'):'✓ Code found — decoded on your device, nothing uploaded.','ok');
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+</script>
+</body>
+</html>
