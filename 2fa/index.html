@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2FA Code Generator — Free, Private, No Sign-Up | ZynoTools</title>
+<title>2FA Code Generator — Free, Private, No Sign-Up | Zyno</title>
 <meta name="description" content="Paste a secret key or otpauth:// link and get a live 2FA / TOTP code with a true countdown. Calculated in your browser — guest secrets are never sent or stored. Free, no sign-up.">
 <link rel="canonical" href="https://zynotools.com/2fa/">
 <meta name="robots" content="index,follow">
@@ -11,8 +11,8 @@
 <meta name="theme-color" content="#2563eb">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ZynoTools">
-<meta property="og:title" content="2FA Code Generator — Free, Private, No Sign-Up | ZynoTools">
+<meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="2FA Code Generator — Free, Private, No Sign-Up | Zyno">
 <meta property="og:description" content="Live 2FA / TOTP code from your secret key, calculated in your browser. Nothing sent, nothing stored.">
 <meta property="og:url" content="https://zynotools.com/2fa/">
 <meta name="twitter:card" content="summary">
@@ -20,13 +20,13 @@
 <meta name="twitter:description" content="Live 2FA code from your secret key, in your browser. Guest secret never sent or stored.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"ZynoTools 2FA Code Generator","url":"https://zynotools.com/2fa/","applicationCategory":"SecurityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and WebCrypto","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Live TOTP code from secret key or otpauth:// link","6, 7 or 8 digits; custom period; SHA-1, SHA-256 and SHA-512","QR setup-image decoding in supporting browsers","Guest secret calculated locally, never sent or stored"]},
+{"@type":"WebApplication","name":"Zyno 2FA Code Generator","url":"https://zynotools.com/2fa/","applicationCategory":"SecurityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and WebCrypto","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Live TOTP code from secret key or otpauth:// link","6, 7 or 8 digits; custom period; SHA-1, SHA-256 and SHA-512","QR setup-image decoding in supporting browsers","Guest secret calculated locally, never sent or stored"]},
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://zynotools.com/"},{"@type":"ListItem","position":2,"name":"2FA Code Generator","item":"https://zynotools.com/2fa/"}]},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How do I get a 2FA code from a secret key?","acceptedAnswer":{"@type":"Answer","text":"Paste the secret (setup) key or the full otpauth:// link into the box above. The live code appears immediately and refreshes every period — usually 30 seconds. Tap the code to copy it, then enter it on the service asking for your authenticator code."}},
 {"@type":"Question","name":"Can I generate a 2FA code without my phone or an authenticator app?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you saved the secret key when you set up two-factor authentication, or you have the setup QR code. Without the secret key, backup codes, or a signed-in session, no tool can recreate your codes — that is the point of 2FA."}},
 {"@type":"Question","name":"Where do I find my secret key?","acceptedAnswer":{"@type":"Answer","text":"Most services show it only during authenticator setup, often behind a Can't scan it? or Enter key manually option next to the QR code. After setup, the secret usually cannot be viewed again; resetting 2FA creates a new secret and invalidates the old one."}},
-{"@type":"Question","name":"Is it safe to paste my secret key into this page?","acceptedAnswer":{"@type":"Answer","text":"In guest mode the code is calculated in your browser and the secret is never sent to or stored by ZynoTools. You can verify this with airplane mode or your browser's Network tab. Still, a website is less safe than an authenticator app for everyday use — browser extensions, clipboard history and screen sharing are risks an app avoids. Use this mainly for backup and recovery."}},
+{"@type":"Question","name":"Is it safe to paste my secret key into this page?","acceptedAnswer":{"@type":"Answer","text":"In guest mode the code is calculated in your browser and the secret is never sent to or stored by Zyno. You can verify this with airplane mode or your browser's Network tab. Still, a website is less safe than an authenticator app for everyday use — browser extensions, clipboard history and screen sharing are risks an app avoids. Use this mainly for backup and recovery."}},
 {"@type":"Question","name":"Why is my 2FA code being rejected?","acceptedAnswer":{"@type":"Answer","text":"The most common cause is a wrong clock on the device generating the code — turn on automatic date and time. Also wait for a fresh code, check you pasted the complete secret for the right account, and confirm the service has not reset 2FA, which creates a new secret. Time zone does not matter; only the actual time does."}},
 {"@type":"Question","name":"What is the difference between a secret key and backup codes?","acceptedAnswer":{"@type":"Answer","text":"The secret key generates a new code every 30 seconds, forever, until 2FA is reset — anyone with it can generate your codes, so guard it like a password. Backup (recovery) codes are one-time codes: each works once, then it is gone."}},
 {"@type":"Question","name":"I lost my phone and never saved the secret key. Can you recover my codes?","acceptedAnswer":{"@type":"Answer","text":"No — honestly, nobody can. Your options are backup codes, a device where you are still signed in, or the service's account-recovery process, which may ask for ID. Any site claiming to recover codes without the secret or backup codes is a scam."}},
@@ -129,7 +129,7 @@ details p{margin:10px 0 0}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb">
 </head>
 <body>
-<header class="top"><a class="logo" href="/"><span class="mark">Z</span>Zyno<b>Tools</b></a><nav><a href="/">Tools</a><a class="cta" href="/signup/">Sign up free</a></nav></header>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span>Zyno</a><nav><a href="/">Tools</a><a class="cta" href="/signup/">Sign up</a></nav></header>
 <main>
 <h1>2FA <span class="grad">Code Generator</span></h1>
 <p class="sub">Paste your secret key and get a live authenticator (TOTP) code with a true countdown. Calculated in your browser — in guest mode your secret is <b>never sent and never stored</b>. Free, no sign-up.</p>
@@ -199,7 +199,7 @@ details p{margin:10px 0 0}
 <section class="ctaCard">
 <h2>Tired of pasting your secret key every time?</h2>
 <p>Create a free account and save an account once by name, then get live codes on any device. Saved secrets are encrypted in your browser and write-only: after saving, the secret can never be viewed or copied again by anyone, including you. Only codes, and you can delete a saved account anytime. The guest tool above stays free with no sign-up.</p>
-<a href="/signup/">Sign up free</a>
+<a href="/signup/">Sign up</a>
 </section>
 
 <section class="content">
@@ -239,7 +239,7 @@ details p{margin:10px 0 0}
 <details open><summary>How do I get a 2FA code from a secret key?</summary><p>Paste the secret (setup) key or the full otpauth:// link into the box above. The live code appears immediately and refreshes every period — usually 30 seconds. Tap the code to copy it, then enter it on the service asking for your authenticator code.</p></details>
 <details><summary>Can I generate a 2FA code without my phone or an authenticator app?</summary><p>Yes, if you saved the secret key when you set up two-factor authentication, or you have the setup QR code. Without the secret key, backup codes, or a signed-in session, no tool can recreate your codes — that is the point of 2FA.</p></details>
 <details><summary>Where do I find my secret key?</summary><p>Most services show it only during authenticator setup, often behind a “Can't scan it?” or “Enter key manually” option next to the QR code. After setup, the secret usually cannot be viewed again; resetting 2FA creates a new secret and invalidates the old one.</p></details>
-<details><summary>Is it safe to paste my secret key into this page?</summary><p>In guest mode the code is calculated in your browser and the secret is never sent to or stored by ZynoTools. You can verify this with airplane mode or your browser's Network tab. Still, a website is less safe than an authenticator app for everyday use — browser extensions, clipboard history and screen sharing are risks an app avoids. Use this mainly for backup and recovery.</p></details>
+<details><summary>Is it safe to paste my secret key into this page?</summary><p>In guest mode the code is calculated in your browser and the secret is never sent to or stored by Zyno. You can verify this with airplane mode or your browser's Network tab. Still, a website is less safe than an authenticator app for everyday use — browser extensions, clipboard history and screen sharing are risks an app avoids. Use this mainly for backup and recovery.</p></details>
 <details><summary>Why is my 2FA code being rejected?</summary><p>The most common cause is a wrong clock on the device generating the code — turn on automatic date and time. Also wait for a fresh code, check you pasted the complete secret for the right account, and confirm the service has not reset 2FA, which creates a new secret. Time zone does not matter; only the actual time does.</p></details>
 <details><summary>What is the difference between a secret key and backup codes?</summary><p>The secret key generates a new code every 30 seconds, forever, until 2FA is reset — anyone with it can generate your codes, so guard it like a password. Backup (recovery) codes are one-time codes: each works once, then it is gone.</p></details>
 <details><summary>I lost my phone and never saved the secret key. Can you recover my codes?</summary><p>No — honestly, nobody can. Your options are backup codes, a device where you are still signed in, or the service's account-recovery process, which may ask for ID. Any site claiming to recover codes without the secret or backup codes is a scam.</p></details>
@@ -254,7 +254,7 @@ details p{margin:10px 0 0}
 <a href="/whatsapp/"><b>WhatsApp Without Saving</b><span>Message any WhatsApp number without adding it to your contacts.</span></a>
 </nav>
 <p style="text-align:center;margin:18px 0"><a href="/2fa/is-online-2fa-generator-safe/">📖 Guide: Is an online 2FA generator safe? →</a></p></main>
-<footer class="foot">ZynoTools — fast by design · private by default<br><a href="/2fa/">2FA</a> · <a href="/whatsapp/">WhatsApp</a> · <a href="/qr/">QR Generator</a> · <a href="/qr-scanner/">QR Scanner</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/faq/">FAQ</a></footer>
+<footer class="foot">Zyno — fast by design · private by default<br><a href="/2fa/">2FA</a> · <a href="/whatsapp/">WhatsApp</a> · <a href="/qr/">QR Generator</a> · <a href="/qr-scanner/">QR Scanner</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/faq/">FAQ</a></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
