@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screenshot Redactor — Hide OTP, Numbers &amp; Emails, No Upload | Zyno</title>
+<meta name="description" content="Redact screenshots before sharing: drag black, pixelate or blur boxes over OTPs, phone numbers, emails and names. Flattened PNG/JPG export, EXIF stripped, no sign-up, nothing uploaded.">
+<link rel="canonical" href="https://zynotools.com/screenshot-redactor/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="Screenshot Redactor — Hide Private Info, No Upload | Zyno">
+<meta property="og:description" content="Drag boxes over OTPs, numbers and emails, then export a flattened image. Your screenshot never leaves your device.">
+<meta property="og:url" content="https://zynotools.com/screenshot-redactor/">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Zyno Screenshot Redactor","url":"https://zynotools.com/screenshot-redactor/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser-based screenshot redactor: drag black, pixelate or blur boxes over OTPs, phone numbers, emails and names, then export a flattened PNG or JPG. No sign-up, nothing uploaded, EXIF stripped."}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my screenshot uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The image is opened, redacted and exported entirely in your browser. This page is blocked from making network connections after it loads, so your uncensored screenshot cannot be sent anywhere. You can verify it with airplane mode."}},{"@type":"Question","name":"Black box, pixelate or blur — which is safest?","acceptedAnswer":{"@type":"Answer","text":"Solid black is safest and is the default. Blur and pixelation can sometimes be reversed for short text like OTPs, names and account numbers, especially at low strength. Use black for codes, numbers, emails and anything sensitive; use pixelate or strong blur only for faces or large areas where the exact content does not matter."}},{"@type":"Question","name":"Can the hidden text be recovered from the download?","acceptedAnswer":{"@type":"Answer","text":"Not from a black box: the export is a brand-new flattened image with the box painted into the pixels. There are no layers, no editable shapes and no original metadata. Still zoom in and check every edge before sharing, because anything outside your boxes remains visible."}},{"@type":"Question","name":"Does it automatically find OTPs, numbers or emails?","acceptedAnswer":{"@type":"Answer","text":"No. There is no OCR or automatic detection, and we do not claim there is. You draw the boxes, or use a quick preset box for common areas like the top status bar, then check the result yourself. Manual checking is more reliable than a detector that silently misses something."}},{"@type":"Question","name":"Is EXIF and location data removed?","acceptedAnswer":{"@type":"Answer","text":"Yes. Exporting through a canvas creates a new PNG or JPG from pixels only, so EXIF, GPS and other original metadata are not carried over."}},{"@type":"Question","name":"How do I redact on a phone?","acceptedAnswer":{"@type":"Answer","text":"Choose or paste the screenshot, pick Black, then drag a finger over the private area. Use the zoom slider for small text, Undo if a box lands wrong, then download the flattened PNG and zoom in to verify before sending."}}]}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Zyno","item":"https://zynotools.com/"},{"@type":"ListItem","position":2,"name":"Screenshot Redactor","item":"https://zynotools.com/screenshot-redactor/"}]}
+</script>
+<style>
+
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;font-size:16px;padding:13px;border:1.5px solid #cbd5e1;border-radius:11px;outline:none;background:#fff;font-family:inherit}input:focus,select:focus,textarea:focus{border-color:#2563eb}
+input[type=color]{padding:4px;height:48px;cursor:pointer}input[type=file]{padding:10px;font-size:14px}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1}.row label{margin-top:0}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}.small{font-size:14px;padding:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{flex:1 1 auto;background:#e8eef7;color:#334155;font-size:14px;padding:11px 8px}.tabs button.on{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+
+.msg{min-height:22px;margin:10px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warn{color:#b45309}
+.hint{font-size:13px;color:#64748b;margin:6px 0 0}
+
+.check{display:flex;align-items:center;gap:9px;font-weight:650;margin-top:14px}.check input{width:auto}
+details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}summary{font-weight:750;cursor:pointer}details p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:22px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{display:grid;gap:10px;margin-top:14px}.rel a{display:block;background:rgba(255,255,255,.92);border:1px solid #dbe4f0;border-radius:13px;padding:14px 16px;color:#0f172a;text-decoration:none;font-weight:700}.rel a span{display:block;font-weight:500;color:#64748b;font-size:14px;margin-top:2px}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+.tagline{margin:0 auto;font-size:14.5px;font-weight:750;color:#1e3a8a;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(90deg,#dbeafe,#dcfce7);border:1px solid #bfdbfe;padding:7px 14px;border-radius:99px}.tagline b{color:#15803d}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}.tagline{font-size:12px;padding:5px 9px}}
+@media(max-width:360px){.tagline{font-size:11px;padding:4px 7px}.logo{font-size:17px}}
+
+.filelist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.filelist li{display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:10px 12px}
+.filelist .fname{flex:1;min-width:0;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filelist .fmeta{display:block;font-weight:500;font-size:12px;color:#64748b}
+.filelist button{flex:0 0 auto;width:38px;height:38px;padding:0;font-size:15px;background:#e8eef7;color:#0f172a;border-radius:9px}
+.filelist button:disabled{opacity:.35}
+.drop{border:2px dashed #cbd5e1;border-radius:13px;padding:18px;text-align:center;color:#64748b;margin-top:14px;background:#fbfdff}
+.drop.over{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.drop input{margin-top:10px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:16px}
+.thumb{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
+.thumb img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:6px;background:#fff}
+.thumb p{margin:8px 0;font-size:13px}
+.thumb button{width:100%}
+progress{width:100%;height:10px;margin-top:12px}
+
+.drop{cursor:pointer}.drop strong{color:#0f172a}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.seg button{flex:1 1 30%;background:#e8eef7;color:#334155;font-size:14px;padding:11px 6px}.seg button.on{background:#0f172a;color:#fff}.seg button.on.safe{background:#16a34a}
+.stage{overflow:auto;max-height:72vh;border:1px solid #dbe4f0;border-radius:13px;background:repeating-conic-gradient(#f1f5f9 0 25%,#fff 0 50%) 0 0/20px 20px;margin-top:14px}
+canvas#cv{display:none;height:auto;touch-action:none;cursor:crosshair}
+.warnbox{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;border-radius:12px;padding:12px 14px;margin-top:14px;line-height:1.55;font-size:14px}
+.okbox{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;border-radius:12px;padding:12px 14px;margin-top:14px;line-height:1.55;font-size:14px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.presets button{flex:1 1 42%;font-size:13px;padding:10px 6px}
+input[type=range]{padding:0;border:0}
+#previewWrap{display:none;margin-top:14px}#preview{max-width:100%;border:1px solid #dbe4f0;border-radius:12px}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb">
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">Zyno</span><span class="tagline"><b>Free Tools</b> - No Sign Up</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn" type="button" aria-expanded="true" aria-controls="tools-submenu">Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="tools-submenu"><a href="/2fa/">2FA Authenticator</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a><a href="/image-compressor/">Image Compressor</a><a href="/password-generator/">Password Generator</a><a href="/json-formatter/">JSON Formatter</a><a href="/screenshot-redactor/">Screenshot Redactor</a></div><a href="/form-photo/">Form Photo</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/exif-remover/">EXIF Remover</a><a href="/signup/">Sign Up</a></nav></div></header>
+<main>
+<h1>Screenshot <span>Redactor</span></h1>
+<p>Hide OTPs, phone numbers, emails, names and balances before you share a screenshot — <b>free, no sign-up, nothing uploaded</b>. Drag boxes over anything private, then export a flattened image with the redaction baked in.</p>
+
+<div class="card" id="toolCard">
+<div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose a screenshot"><strong>⬛ Tap to choose a screenshot</strong><br>or drag &amp; drop here, or paste anywhere on this page (Ctrl+V)</div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="row"><button type="button" class="secondary small" id="sampleBtn">Try a sample screenshot</button></div>
+
+<label>Redaction style</label>
+<div class="seg" id="modeSeg" role="group" aria-label="Redaction style">
+<button type="button" data-mode="black" class="on safe">⬛ Black (safest)</button>
+<button type="button" data-mode="pixelate">▦ Pixelate</button>
+<button type="button" data-mode="blur">◐ Blur</button>
+</div>
+<p class="hint" id="modeHint"><b>Black is recommended</b> for OTPs, numbers and emails. Blur/pixelation can sometimes be reversed for short text.</p>
+
+<div class="row">
+<div><label for="strength">Blur / pixel strength</label><input type="range" id="strength" min="4" max="40" value="18"></div>
+<div><label for="zoom">Zoom</label><input type="range" id="zoom" min="100" max="300" value="100" step="25"></div>
+</div>
+
+<label>Quick preset boxes</label>
+<div class="presets">
+<button type="button" class="secondary" data-preset="top" disabled>Hide top bar</button>
+<button type="button" class="secondary" data-preset="bottom" disabled>Hide bottom bar</button>
+<button type="button" class="secondary" data-preset="profile" disabled>Hide profile corner</button>
+<button type="button" class="secondary" data-preset="center" disabled>Hide centre</button>
+</div>
+<p class="hint">Presets are starting points only — no OCR, no automatic detection. Always check the whole image yourself.</p>
+
+<div class="stage" id="stage"><canvas id="cv"></canvas></div>
+<p class="msg" id="meta" aria-live="polite">Add a screenshot to start. Drag on the image to draw a box.</p>
+
+<div class="row">
+<button type="button" class="secondary" id="undo" disabled>↩ Undo</button>
+<button type="button" class="secondary" id="redo" disabled>↪ Redo</button>
+<button type="button" class="secondary" id="clear" disabled>Clear boxes</button>
+</div>
+<div class="row">
+<div><label for="fmt">Export format</label><select id="fmt"><option value="png" selected>PNG (sharp text)</option><option value="jpg">JPG (smaller)</option></select></div>
+<div><label for="quality">JPG quality</label><select id="quality"><option value="0.92" selected>High · 92%</option><option value="0.82">Medium · 82%</option><option value="0.7">Small · 70%</option></select></div>
+</div>
+<div class="row">
+<button type="button" class="green" id="download" disabled>⬇ Download redacted image</button>
+<button type="button" class="purple" id="copy" disabled>Copy image</button>
+</div>
+<div class="row"><button type="button" class="secondary" id="verify" disabled>✓ Verify flattened export</button></div>
+<div id="previewWrap"><p class="hint"><b>Flattened export preview</b> — this is exactly what downloads: one layer, boxes baked into pixels, no EXIF. Zoom in and check every edge.</p><img id="preview" alt="Flattened redacted export preview"></div>
+<div class="warnbox"><b>Before you share:</b> check corners, notification previews, profile photos, usernames, timestamps and reflections. A box only hides what it fully covers — make boxes slightly larger than the text.</div>
+</div>
+
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save Screenshot Redactor as a favourite so it is one tap away whenever you share a screenshot, and when saved box presets arrive with account, reuse your usual top-bar and profile-corner boxes without redrawing them. Your screenshots are never uploaded or stored either way, and redacting stays free with no sign-up.</p><a href="/signup/">Sign up</a></section>
+
+<h2>Why screenshots leak more than you think</h2>
+<p>A screenshot shared to ask for help often carries an OTP, a phone number, an email address, an account balance, a profile photo or a notification from another app. Cropping alone misses the status bar; a translucent marker stroke lets text show through; and sending the original “just to one person” forwards exactly as easily as a public post.</p>
+<p>This redactor keeps the uncensored image on your device. You draw the boxes, the export is flattened into new pixels, and original EXIF/GPS metadata is stripped. Nothing needs a server — load the page, switch on airplane mode, and it still works.</p>
+
+<h2>Black, pixelate or blur?</h2>
+<p><b>Solid black</b> destroys the covered pixels in the export and cannot be reversed. Use it for OTPs, passwords, account and phone numbers, emails, addresses and balances. <b>Pixelate</b> and <b>blur</b> look softer for faces and large areas, but short text can sometimes be reconstructed, especially at low strength — that is why black is the default and the strength slider goes high. When in doubt, black it out and make the box bigger than the text.</p>
+<p>There is deliberately <b>no automatic detection</b>. OCR that misses one digit gives false confidence. Quick preset boxes cover common leak spots — top status bar, bottom navigation, profile corner, centre code area — then you verify the flattened preview yourself.</p>
+
+<h2>Questions</h2>
+<details><summary>Is my screenshot uploaded?</summary><p>No. The image is opened, redacted and exported entirely in your browser. This page is blocked from making network connections after it loads, so your uncensored screenshot cannot be sent anywhere. You can verify it with airplane mode.</p></details>
+<details><summary>Black box, pixelate or blur — which is safest?</summary><p>Solid black is safest and is the default. Blur and pixelation can sometimes be reversed for short text like OTPs, names and account numbers, especially at low strength. Use black for codes, numbers, emails and anything sensitive; use pixelate or strong blur only for faces or large areas where the exact content does not matter.</p></details>
+<details><summary>Can the hidden text be recovered from the download?</summary><p>Not from a black box: the export is a brand-new flattened image with the box painted into the pixels. There are no layers, no editable shapes and no original metadata. Still zoom in and check every edge before sharing, because anything outside your boxes remains visible.</p></details>
+<details><summary>Does it automatically find OTPs, numbers or emails?</summary><p>No. There is no OCR or automatic detection, and we do not claim there is. You draw the boxes, or use a quick preset box for common areas like the top status bar, then check the result yourself. Manual checking is more reliable than a detector that silently misses something.</p></details>
+<details><summary>Is EXIF and location data removed?</summary><p>Yes. Exporting through a canvas creates a new PNG or JPG from pixels only, so EXIF, GPS and other original metadata are not carried over.</p></details>
+<details><summary>How do I redact on a phone?</summary><p>Choose or paste the screenshot, pick Black, then drag a finger over the private area. Use the zoom slider for small text, Undo if a box lands wrong, then download the flattened PNG and zoom in to verify before sending.</p></details>
+
+<h2>Related tools</h2>
+<div class="rel">
+<a href="/image-compressor/">Image Compressor<span>Exact target-KB size for forms, EXIF stripped, nothing uploaded.</span></a>
+<a href="/password-generator/">Password Generator<span>Strong passwords and passphrases generated on your device.</span></a>
+<a href="/2fa/">2FA Code Generator<span>Private authenticator codes from a secret key, in your browser.</span></a>
+<a href="/pdf/">PDF Tools<span>Merge, split and convert PDFs without uploading them.</span></a>
+</div>
+</main>
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">Zyno — Free Tools, Zero Waiting</div></footer>
+<script>
+"use strict";
+/* Zyno Screenshot Redactor — local only. Export is a new flattened
+   canvas encode, so boxes are baked in and EXIF is stripped. */
+function normalizeBox(d){return{x:Math.min(d.x0,d.x1),y:Math.min(d.y0,d.y1),w:Math.abs(d.x1-d.x0),h:Math.abs(d.y1-d.y0)};}
+function clampBox(b,W,H){
+  var x=Math.max(0,Math.min(b.x,W)),y=Math.max(0,Math.min(b.y,H));
+  var x2=Math.max(0,Math.min(b.x+b.w,W)),y2=Math.max(0,Math.min(b.y+b.h,H));
+  return{x:x,y:y,w:Math.max(0,x2-x),h:Math.max(0,y2-y)};
+}
+function presetBox(kind,W,H){
+  if(kind==="top")return{x:0,y:0,w:W,h:Math.round(H*0.07)};
+  if(kind==="bottom")return{x:0,y:Math.round(H*0.93),w:W,h:Math.round(H*0.07)};
+  if(kind==="profile")return{x:0,y:Math.round(H*0.06),w:Math.round(W*0.62),h:Math.round(H*0.13)};
+  if(kind==="center")return{x:Math.round(W*0.18),y:Math.round(H*0.38),w:Math.round(W*0.64),h:Math.round(H*0.24)};
+  return null;
+}
+function pixelBlock(strength){return Math.max(4,Math.round(strength));}
+/* Paint one box onto ctx, sampling from source image/canvas img.
+   makeCanvas(w,h) is injectable for tests. */
+function applyBox(ctx,img,box,mode,strength,makeCanvas){
+  var b=clampBox(box,img.width||img.naturalWidth,img.height||img.naturalHeight);
+  if(b.w<1||b.h<1)return b;
+  if(mode==="black"){ctx.fillStyle="#000";ctx.fillRect(b.x,b.y,b.w,b.h);return b;}
+  if(mode==="pixelate"){
+    var block=pixelBlock(strength);
+    var sw=Math.max(1,Math.round(b.w/block)),sh=Math.max(1,Math.round(b.h/block));
+    var tmp=makeCanvas(sw,sh),tctx=tmp.getContext("2d");
+    tctx.drawImage(img,b.x,b.y,b.w,b.h,0,0,sw,sh);
+    ctx.save();ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(tmp,0,0,sw,sh,b.x,b.y,b.w,b.h);ctx.restore();return b;
+  }
+  /* blur: downscale hard, then upscale with canvas blur if available */
+  var scale=Math.max(2,Math.round(strength/2));
+  var bw=Math.max(1,Math.round(b.w/scale)),bh=Math.max(1,Math.round(b.h/scale));
+  var small=makeCanvas(bw,bh),sctx=small.getContext("2d");
+  sctx.drawImage(img,b.x,b.y,b.w,b.h,0,0,bw,bh);
+  ctx.save();
+  try{ctx.filter="blur("+Math.max(2,Math.round(strength/2))+"px)";}catch(e){}
+  ctx.beginPath();ctx.rect(b.x,b.y,b.w,b.h);ctx.clip();
+  ctx.drawImage(small,0,0,bw,bh,b.x,b.y,b.w,b.h);
+  ctx.restore();return b;
+}
+globalThis.__redactTest={normalizeBox:normalizeBox,clampBox:clampBox,presetBox:presetBox,pixelBlock:pixelBlock,applyBox:applyBox};
+
+if(typeof document!=="undefined"){(function(){
+var $=function(id){return document.getElementById(id);};
+var cv=$("cv"),ctx=cv.getContext("2d");
+var img=null,boxes=[],redoStack=[],drag=null,mode="black",origName="screenshot",previewUrl=null;
+function makeCanvas(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c;}
+function strength(){return parseInt($("strength").value,10)||18;}
+function draw(){
+  if(!img)return;
+  ctx.drawImage(img,0,0,cv.width,cv.height);
+  boxes.forEach(function(b){applyBox(ctx,img,b,b.mode,b.strength,makeCanvas);});
+  if(drag){var r=clampBox(normalizeBox(drag),cv.width,cv.height);
+    applyBox(ctx,img,r,mode,strength(),makeCanvas);
+    ctx.save();ctx.strokeStyle="#2563eb";ctx.lineWidth=Math.max(2,cv.width/400);ctx.setLineDash([8,6]);ctx.strokeRect(r.x,r.y,r.w,r.h);ctx.restore();}
+}
+function sync(){
+  var has=!!img;
+  $("undo").disabled=!boxes.length;$("clear").disabled=!boxes.length;
+  $("redo").disabled=!redoStack.length;
+  $("download").disabled=!has;$("copy").disabled=!has;$("verify").disabled=!has;
+  document.querySelectorAll("[data-preset]").forEach(function(b){b.disabled=!has;});
+  if(has)$("meta").textContent=cv.width+"×"+cv.height+" px · "+boxes.length+" box"+(boxes.length===1?"":"es")+" · drag to add more"+(boxes.length?"":" — add at least one box over private info");
+}
+function setImage(source,name,w,h){
+  img=source;origName=(name||"screenshot").replace(/\.[^.]+$/,"")||"screenshot";
+  cv.width=w;cv.height=h;boxes=[];redoStack=[];drag=null;
+  cv.style.display="block";applyZoom();draw();sync();
+  $("previewWrap").style.display="none";
+}
+async function loadFile(f){
+  if(!f||!f.type||f.type.indexOf("image/")!==0){$("meta").textContent="That file is not an image.";$("meta").className="msg err";return;}
+  try{
+    if(window.createImageBitmap){
+      try{var bmp=await createImageBitmap(f,{imageOrientation:"from-image"});setImage(bmp,f.name,bmp.width,bmp.height);return;}catch(e){}
+    }
+    var url=URL.createObjectURL(f),im=new Image();
+    im.onload=function(){URL.revokeObjectURL(url);setImage(im,f.name,im.naturalWidth,im.naturalHeight);};
+    im.onerror=function(){URL.revokeObjectURL(url);$("meta").textContent="Could not read that image (HEIC may not decode in this browser — try JPG/PNG).";$("meta").className="msg err";};
+    im.src=url;
+  }catch(e){$("meta").textContent="Could not read that image.";$("meta").className="msg err";}
+}
+$("drop").addEventListener("click",function(){$("file").click();});
+$("drop").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click();}});
+$("file").addEventListener("change",function(e){if(e.target.files[0])loadFile(e.target.files[0]);e.target.value="";});
+["dragover","dragleave","drop"].forEach(function(ev){
+  $("drop").addEventListener(ev,function(e){e.preventDefault();$("drop").classList.toggle("over",ev==="dragover");if(ev==="drop"&&e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0]);});
+});
+document.addEventListener("paste",function(e){
+  var files=(e.clipboardData&&e.clipboardData.files)||[];
+  for(var i=0;i<files.length;i++)if(files[i].type.indexOf("image/")===0){loadFile(files[i]);break;}
+});
+$("sampleBtn").addEventListener("click",function(){
+  var c=makeCanvas(720,1280),g=c.getContext("2d");
+  g.fillStyle="#f8fafc";g.fillRect(0,0,720,1280);
+  g.fillStyle="#0f172a";g.fillRect(0,0,720,70);g.fillStyle="#fff";g.font="28px system-ui";g.fillText("9:41   🔔 OTP received",24,45);
+  g.fillStyle="#2563eb";g.beginPath();g.arc(70,150,42,0,7);g.fill();g.fillStyle="#fff";g.font="bold 36px system-ui";g.fillText("A",58,163);
+  g.fillStyle="#0f172a";g.font="bold 34px system-ui";g.fillText("Account Holder",135,145);
+  g.font="28px system-ui";g.fillStyle="#475569";g.fillText("user@example.com",135,185);
+  g.fillStyle="#fff";g.strokeStyle="#e2e8f0";g.beginPath();g.roundRect(40,260,640,300,24);g.fill();g.stroke();
+  g.fillStyle="#475569";g.font="28px system-ui";g.fillText("Your one-time code",70,330);
+  g.fillStyle="#0f172a";g.font="bold 72px system-ui";g.fillText("482 916",70,430);
+  g.font="28px system-ui";g.fillStyle="#475569";g.fillText("Phone: +880 1XXX-XXXXXX",70,500);
+  g.fillStyle="#fff";g.beginPath();g.roundRect(40,620,640,220,24);g.fill();g.stroke();
+  g.fillStyle="#475569";g.font="28px system-ui";g.fillText("Balance",70,690);
+  g.fillStyle="#0f172a";g.font="bold 52px system-ui";g.fillText("Tk 52,340.00",70,770);
+  setImage(c,"sample-screenshot",720,1280);
+  $("meta").textContent="Sample loaded — drag black boxes over the code, email and balance, or tap a preset.";
+});
+$("modeSeg").addEventListener("click",function(e){
+  var b=e.target.closest("[data-mode]");if(!b)return;mode=b.dataset.mode;
+  document.querySelectorAll("#modeSeg button").forEach(function(x){x.classList.toggle("on",x===b);});
+  $("modeHint").innerHTML=mode==="black"?"<b>Black is recommended</b> for OTPs, numbers and emails. Blur/pixelation can sometimes be reversed for short text.":
+    "<b>Warning:</b> "+mode+" can sometimes be reversed for short text. For OTPs and numbers, switch to Black.";
+});
+document.querySelectorAll("[data-preset]").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(!img)return;var box=presetBox(b.dataset.preset,cv.width,cv.height);if(!box)return;
+    box.mode=mode;box.strength=strength();boxes.push(box);redoStack=[];draw();sync();
+  });
+});
+function applyZoom(){if(img)cv.style.width=($("zoom").value)+"%";}
+$("zoom").addEventListener("input",applyZoom);
+function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};}
+cv.addEventListener("pointerdown",function(e){if(!img)return;cv.setPointerCapture(e.pointerId);var p=pos(e);drag={x0:p.x,y0:p.y,x1:p.x,y1:p.y};});
+cv.addEventListener("pointermove",function(e){if(!drag)return;var p=pos(e);drag.x1=p.x;drag.y1=p.y;draw();});
+function endDrag(){
+  if(!drag)return;var r=clampBox(normalizeBox(drag),cv.width,cv.height);drag=null;
+  if(r.w>=4&&r.h>=4){r.mode=mode;r.strength=strength();boxes.push(r);redoStack=[];}
+  draw();sync();
+}
+cv.addEventListener("pointerup",endDrag);cv.addEventListener("pointercancel",endDrag);
+$("undo").addEventListener("click",function(){if(boxes.length){redoStack.push(boxes.pop());draw();sync();}});
+$("redo").addEventListener("click",function(){if(redoStack.length){boxes.push(redoStack.pop());draw();sync();}});
+$("clear").addEventListener("click",function(){redoStack=boxes.slice().reverse();boxes=[];draw();sync();});
+document.addEventListener("keydown",function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();if(e.shiftKey)$("redo").click();else $("undo").click();}
+});
+function flattened(){
+  var out=makeCanvas(cv.width,cv.height),octx=out.getContext("2d");
+  if($("fmt").value==="jpg"){octx.fillStyle="#fff";octx.fillRect(0,0,out.width,out.height);}
+  octx.drawImage(img,0,0,out.width,out.height);
+  boxes.forEach(function(b){applyBox(octx,img,b,b.mode,b.strength,makeCanvas);});
+  return out;
+}
+function exportBlob(){
+  var out=flattened(),fmt=$("fmt").value;
+  return new Promise(function(res){out.toBlob(res,fmt==="jpg"?"image/jpeg":"image/png",parseFloat($("quality").value));});
+}
+function warnNoBoxes(){
+  if(boxes.length)return false;
+  $("meta").textContent="⚠️ No redaction boxes yet — drag over private info first, or the export will show everything.";
+  $("meta").className="msg warn";return true;
+}
+$("download").addEventListener("click",async function(){
+  if(warnNoBoxes())return;
+  var blob=await exportBlob(),a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=origName+"-redacted."+($("fmt").value==="jpg"?"jpg":"png");
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  $("meta").textContent="✓ Downloaded flattened "+$("fmt").value.toUpperCase()+" — boxes baked in, EXIF stripped. Zoom in and check before sharing.";
+  $("meta").className="msg ok";
+});
+$("copy").addEventListener("click",async function(){
+  if(warnNoBoxes())return;
+  try{
+    var out=flattened();
+    var blob=await new Promise(function(r){out.toBlob(r,"image/png");});
+    await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);
+    $("meta").textContent="✓ Copied flattened PNG — paste it where you need it.";$("meta").className="msg ok";
+  }catch(e){$("meta").textContent="Copy is not available in this browser — use Download instead.";$("meta").className="msg err";}
+});
+$("verify").addEventListener("click",async function(){
+  if(warnNoBoxes())return;
+  var blob=await exportBlob();
+  if(previewUrl)URL.revokeObjectURL(previewUrl);
+  previewUrl=URL.createObjectURL(blob);
+  $("preview").src=previewUrl;$("previewWrap").style.display="block";
+  $("meta").textContent="✓ Flattened export rendered below ("+Math.round(blob.size/1024)+" KB) — one layer, no EXIF. Check every edge.";
+  $("meta").className="msg ok";
+});
+})();}
+</script>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
+function toggle(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){var f=m.querySelector('a');if(f)f.focus();}}
+b.addEventListener('click',function(e){e.stopPropagation();toggle();});
+m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
+})();
+</script>
+<script>(function(){var t=document.querySelector('.submenu-btn'),s=document.getElementById('tools-submenu');if(!t||!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});})();</script>
+</body>
+</html>

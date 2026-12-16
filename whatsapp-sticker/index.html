@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Sticker Maker — 512×512 WebP, No Watermark, No Upload | Zyno</title>
+<meta name="description" content="Make WhatsApp stickers from your photos: crop square, add a caption, export 512×512 WebP under 100 KB and build a pack of up to 30. Free, no sign-up, no watermark, photos never uploaded.">
+<link rel="canonical" href="https://zynotools.com/whatsapp-sticker/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="WhatsApp Sticker Maker — No Watermark, No Upload | Zyno">
+<meta property="og:description" content="Turn photos into 512×512 WebP WhatsApp stickers under 100 KB, pack up to 30 in a ZIP. No watermark, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://zynotools.com/whatsapp-sticker/">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Zyno WhatsApp Sticker Maker","url":"https://zynotools.com/whatsapp-sticker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser-based WhatsApp sticker maker: square crop, caption, 512x512 WebP under 100 KB, packs up to 30. No sign-up, no watermark, photos never uploaded."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my photos uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cropping, captions and WebP conversion run in your browser on your device. Your photos are never sent to Zyno or anyone else. Load the page, switch on airplane mode, and it still works."}}, {"@type": "Question", "name": "What size and format does WhatsApp need?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp stickers are 512 by 512 pixels in WebP format, each under 100 KB. This tool exports exactly that size and automatically searches quality to stay under the limit, showing the final file size before you download."}}, {"@type": "Question", "name": "Can Zyno add stickers directly to WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 WhatsApp does not let websites add sticker packs directly. Download the pack ZIP here, then import it with a WhatsApp sticker maker/importer app that accepts WebP files, or use WhatsApp's own Create sticker option from a photo. We state this plainly instead of promising a one-tap add we cannot deliver."}}, {"@type": "Question", "name": "How many stickers can one pack hold?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp packs hold between 3 and 30 stickers. This tool lets you build up to 30, and the ZIP includes a 96 by 96 tray icon made from your first sticker, which importer apps usually ask for."}}, {"@type": "Question", "name": "Why is there no watermark?", "acceptedAnswer": {"@type": "Answer", "text": "Because your sticker should be yours. Many sticker apps add watermarks, ads or upload your photos. Zyno does none of that: no watermark, no sign-up, no upload."}}, {"@type": "Question", "name": "My browser says WebP export is not supported. What can I do?", "acceptedAnswer": {"@type": "Answer", "text": "Some older Safari versions cannot encode WebP from a web page. Try Chrome or Edge on Android or a computer for the export step. Your photo still never leaves the device."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Zyno","item":"https://zynotools.com/"},{"@type":"ListItem","position":2,"name":"WhatsApp Sticker Maker","item":"https://zynotools.com/whatsapp-sticker/"}]}</script>
+<style>
+
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;font-size:16px;padding:13px;border:1.5px solid #cbd5e1;border-radius:11px;outline:none;background:#fff;font-family:inherit}input:focus,select:focus,textarea:focus{border-color:#2563eb}
+input[type=color]{padding:4px;height:48px;cursor:pointer}input[type=file]{padding:10px;font-size:14px}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1}.row label{margin-top:0}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}.small{font-size:14px;padding:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{flex:1 1 auto;background:#e8eef7;color:#334155;font-size:14px;padding:11px 8px}.tabs button.on{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+
+.msg{min-height:22px;margin:10px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warn{color:#b45309}
+.hint{font-size:13px;color:#64748b;margin:6px 0 0}
+
+.check{display:flex;align-items:center;gap:9px;font-weight:650;margin-top:14px}.check input{width:auto}
+details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}summary{font-weight:750;cursor:pointer}details p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:22px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{display:grid;gap:10px;margin-top:14px}.rel a{display:block;background:rgba(255,255,255,.92);border:1px solid #dbe4f0;border-radius:13px;padding:14px 16px;color:#0f172a;text-decoration:none;font-weight:700}.rel a span{display:block;font-weight:500;color:#64748b;font-size:14px;margin-top:2px}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+.tagline{margin:0 auto;font-size:14.5px;font-weight:750;color:#1e3a8a;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(90deg,#dbeafe,#dcfce7);border:1px solid #bfdbfe;padding:7px 14px;border-radius:99px}.tagline b{color:#15803d}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}.tagline{font-size:12px;padding:5px 9px}}
+@media(max-width:360px){.tagline{font-size:11px;padding:4px 7px}.logo{font-size:17px}}
+
+.filelist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.filelist li{display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:10px 12px}
+.filelist .fname{flex:1;min-width:0;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filelist .fmeta{display:block;font-weight:500;font-size:12px;color:#64748b}
+.filelist button{flex:0 0 auto;width:38px;height:38px;padding:0;font-size:15px;background:#e8eef7;color:#0f172a;border-radius:9px}
+.filelist button:disabled{opacity:.35}
+.drop{border:2px dashed #cbd5e1;border-radius:13px;padding:18px;text-align:center;color:#64748b;margin-top:14px;background:#fbfdff}
+.drop.over{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.drop input{margin-top:10px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:16px}
+.thumb{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
+.thumb img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:6px;background:#fff}
+.thumb p{margin:8px 0;font-size:13px}
+.thumb button{width:100%}
+progress{width:100%;height:10px;margin-top:12px}
+
+.previewWrap{display:grid;place-items:center;margin-top:14px;background:repeating-conic-gradient(#e2e8f0 0 25%,#fff 0 50%) 0 0/24px 24px;border:1px solid #dbe4f0;border-radius:14px;padding:12px}
+#preview{width:min(320px,100%);height:auto;border-radius:8px}
+.pack{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:14px}
+.sticker{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px;text-align:center}
+.sticker img{width:100%;height:auto;background:repeating-conic-gradient(#e2e8f0 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:6px}
+.sticker p{font-size:12px;margin:6px 0}
+.sticker button{width:100%}
+input[type=range]{padding:0}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb">
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">Zyno</span><span class="tagline"><b>Free Tools</b> - No Sign Up</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn" type="button" aria-expanded="true" aria-controls="tools-submenu">Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="tools-submenu"><a href="/2fa/">2FA Authenticator</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a><a href="/image-compressor/">Image Compressor</a><a href="/password-generator/">Password Generator</a><a href="/json-formatter/">JSON Formatter</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a></div><a href="/form-photo/">Form Photo</a><a href="/exif-remover/">EXIF Remover</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/signup/">Sign Up</a></nav></div></header>
+<main>
+<h1>WhatsApp <span>Sticker Maker</span></h1>
+<p>Turn a photo into a WhatsApp sticker — <b>free, no sign-up, no watermark</b>. Export is exactly <b>512×512 WebP under 100 KB</b>, made in your browser. Your photos are <b>never uploaded</b>.</p>
+
+<div class="card" id="toolCard">
+<div class="drop" id="drop">Drop a photo here, or choose it below
+<input type="file" id="file" accept="image/*" aria-label="Choose a photo for your sticker"></div>
+<p class="hint" id="fileInfo">JPG, PNG, WebP and most phone photos work. HEIC depends on your browser.</p>
+
+<div class="previewWrap"><canvas id="preview" width="512" height="512" aria-label="Sticker preview"></canvas></div>
+
+<div class="row">
+<div><label for="fit">Crop</label><select id="fit"><option value="cover" selected>Fill square (crop)</option><option value="contain">Fit whole photo</option></select></div>
+<div><label for="bg">Background</label><select id="bg"><option value="transparent" selected>Transparent</option><option value="white">White</option><option value="colour">Colour</option></select></div>
+<div><label for="bgColour">Colour</label><input type="color" id="bgColour" value="#25d366"></div>
+</div>
+<label for="zoom">Zoom</label><input type="range" id="zoom" min="50" max="300" value="100">
+<div class="row">
+<div><label for="offX">Move left / right</label><input type="range" id="offX" min="-100" max="100" value="0"></div>
+<div><label for="offY">Move up / down</label><input type="range" id="offY" min="-100" max="100" value="0"></div>
+</div>
+
+<label for="caption">Caption (optional)</label>
+<input id="caption" maxlength="60" placeholder="e.g. Good morning!" autocomplete="off">
+<div class="row">
+<div><label for="capPos">Caption position</label><select id="capPos"><option value="bottom" selected>Bottom</option><option value="top">Top</option></select></div>
+<div><label for="capColour">Text colour</label><input type="color" id="capColour" value="#ffffff"></div>
+<div><label for="capSize">Text size</label><select id="capSize"><option value="40">Small</option><option value="56" selected>Medium</option><option value="76">Large</option></select></div>
+</div>
+
+<div class="row"><button type="button" id="addBtn" class="green" disabled>Add sticker to pack</button><button type="button" id="singleBtn" class="secondary" disabled>Download this sticker</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+
+<h2 style="font-size:17px;margin-top:22px">Your pack <span id="packCount">(0 / 30)</span></h2>
+<p class="hint">WhatsApp packs hold 3–30 stickers. The ZIP includes each sticker as WebP, a 96×96 tray icon from the first sticker, and import instructions.</p>
+<div class="pack" id="pack"></div>
+<div class="row"><button type="button" id="zipBtn" class="purple" disabled>Download pack ZIP</button><button type="button" id="clearBtn" class="secondary" disabled>Clear pack</button></div>
+<p class="msg" id="packMsg" aria-live="polite"></p>
+</div>
+
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save WhatsApp Sticker Maker as a favourite so your next pack is one tap away on any device, and when saved packs and caption presets arrive with account, rebuild a favourite pack without starting from zero. Making stickers above stays free with no sign-up, no watermark, and your photos are never uploaded either way.</p><a href="/signup/">Sign up</a></section>
+
+<h2>How to get stickers into WhatsApp — honestly</h2>
+<p>WhatsApp does not let any website add a sticker pack directly, so beware of tools promising one-tap adding. The real routes are:</p>
+<ul>
+<li><b>Android:</b> download the pack ZIP, open a WhatsApp sticker maker/importer app that accepts WebP files or ZIP packs, import the stickers, then tap “Add to WhatsApp” inside that app. WhatsApp asks you to confirm the pack.</li>
+<li><b>iPhone:</b> download and unzip the pack in Files, open a sticker importer app that accepts WebP, add the stickers and tray icon, then confirm “Add to WhatsApp” when WhatsApp opens.</li>
+<li><b>One sticker, no extra app:</b> WhatsApp itself can create a sticker from a photo in the sticker picker (“Create sticker” where available) — handy for a single image, but it cannot import a whole pack.</li>
+</ul>
+<p>Every sticker here already meets WhatsApp's technical rules — 512×512, WebP, under 100 KB — so importer apps should accept them without re-encoding or watermarks.</p>
+
+<h2>Why no watermark, no upload?</h2>
+<p>Most sticker apps fund themselves with ads, watermarks on your own photos, or by uploading your pictures to their servers. Zyno needs none of that: the crop, caption and WebP encoding happen on your device, and the page's security policy blocks it from sending data anywhere. Family photos stay family photos.</p>
+
+<h2>Tips for a sticker that reads well</h2>
+<ul>
+<li>Faces and bold shapes survive the small chat size best; zoom in more than you think.</li>
+<li>Short captions in large text beat long sentences. The dark outline keeps white text readable on any photo.</li>
+<li>“Fit whole photo” with a transparent background suits logos and screenshots; “Fill square” suits portraits.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<details><summary>Are my photos uploaded?</summary><p>No. Cropping, captions and WebP conversion run in your browser on your device. Your photos are never sent to Zyno or anyone else. Load the page, switch on airplane mode, and it still works.</p></details><details><summary>What size and format does WhatsApp need?</summary><p>WhatsApp stickers are 512 by 512 pixels in WebP format, each under 100 KB. This tool exports exactly that size and automatically searches quality to stay under the limit, showing the final file size before you download.</p></details><details><summary>Can Zyno add stickers directly to WhatsApp?</summary><p>No — WhatsApp does not let websites add sticker packs directly. Download the pack ZIP here, then import it with a WhatsApp sticker maker/importer app that accepts WebP files, or use WhatsApp's own Create sticker option from a photo. We state this plainly instead of promising a one-tap add we cannot deliver.</p></details><details><summary>How many stickers can one pack hold?</summary><p>WhatsApp packs hold between 3 and 30 stickers. This tool lets you build up to 30, and the ZIP includes a 96 by 96 tray icon made from your first sticker, which importer apps usually ask for.</p></details><details><summary>Why is there no watermark?</summary><p>Because your sticker should be yours. Many sticker apps add watermarks, ads or upload your photos. Zyno does none of that: no watermark, no sign-up, no upload.</p></details><details><summary>My browser says WebP export is not supported. What can I do?</summary><p>Some older Safari versions cannot encode WebP from a web page. Try Chrome or Edge on Android or a computer for the export step. Your photo still never leaves the device.</p></details>
+
+<h2>Related tools</h2>
+<div class="rel">
+<a href="/whatsapp/">WhatsApp Without Saving<span>Message any number without adding a contact.</span></a>
+<a href="/image-compressor/">Image Compressor<span>Exact KB size for forms and uploads, no upload.</span></a>
+<a href="/qr/">QR Code Generator<span>Static QR codes for links and Wi-Fi that never expire.</span></a>
+</div>
+</main>
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">Zyno — Free Tools, Zero Waiting</div></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const LIMIT=100000, MAX_PACK=30;
+// === pure helpers (node-tested) ===
+async function searchQuality(encode,limit){
+  let lo=0.05,hi=0.95,best=null;
+  const first=await encode(hi);
+  if(first.size<=limit)return{blob:first,quality:hi,ok:true};
+  for(let i=0;i<8;i++){const q=(lo+hi)/2,b=await encode(q);
+    if(b.size<=limit){best={blob:b,quality:q,ok:true};lo=q;}else hi=q;}
+  if(best)return best;
+  const low=await encode(lo);
+  return{blob:low,quality:lo,ok:low.size<=limit};
+}
+const CRC_TABLE=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(bytes){let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function makeZipBytes(files){
+  const enc=new TextEncoder();let offset=0;const chunks=[],central=[];
+  for(const f of files){
+    const data=f.data,name=enc.encode(f.name),crc=crc32(data);
+    const head=new DataView(new ArrayBuffer(30));
+    head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);
+    head.setUint32(14,crc,true);head.setUint32(18,data.length,true);head.setUint32(22,data.length,true);head.setUint16(26,name.length,true);
+    chunks.push(new Uint8Array(head.buffer),name,data);
+    const cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+    cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);
+    cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),name);
+    offset+=30+name.length+data.length;
+  }
+  const cenSize=central.reduce((a,c)=>a+c.length,0);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
+  const all=[...chunks,...central,new Uint8Array(end.buffer)];
+  const out=new Uint8Array(all.reduce((a,c)=>a+c.length,0));let p=0;
+  for(const c of all){out.set(c,p);p+=c.length;}
+  return out;
+}
+// === end pure helpers ===
+let img=null,imgName="",pack=[];
+function fmtKB(n){return (n/1024).toFixed(1)+" KB";}
+function draw(ctx,S){
+  ctx.clearRect(0,0,S,S);
+  const bg=$("bg").value;
+  if(bg==="white"){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,S,S);}
+  else if(bg==="colour"){ctx.fillStyle=$("bgColour").value;ctx.fillRect(0,0,S,S);}
+  if(img){
+    const zoom=+$("zoom").value/100,fit=$("fit").value;
+    const base=fit==="cover"?Math.max(S/img.width,S/img.height):Math.min(S/img.width,S/img.height);
+    const w=img.width*base*zoom,h=img.height*base*zoom;
+    const x=(S-w)/2+(+$("offX").value/100)*S/2,y=(S-h)/2+(+$("offY").value/100)*S/2;
+    ctx.drawImage(img,x,y,w,h);
+  }
+  const cap=$("caption").value.trim();
+  if(cap){
+    const size=+$("capSize").value*(S/512);
+    ctx.font="900 "+size+"px system-ui, Arial, sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    const words=cap.split(/\s+/),lines=[];let line="";
+    for(const wd of words){const t=line?line+" "+wd:wd;
+      if(ctx.measureText(t).width>S*0.92&&line){lines.push(line);line=wd;}else line=t;}
+    if(line)lines.push(line);
+    const lh=size*1.15,total=lh*lines.length;
+    let y=$("capPos").value==="top"?total/2+14*(S/512):S-total/2-14*(S/512);
+    ctx.lineJoin="round";ctx.strokeStyle="rgba(0,0,0,.85)";ctx.lineWidth=Math.max(3,size/7);
+    ctx.fillStyle=$("capColour").value;
+    for(const ln of lines){const yy=y-total/2+lh/2;ctx.strokeText(ln,S/2,yy);ctx.fillText(ln,S/2,yy);y+=lh;}
+  }
+}
+function render(){draw($("preview").getContext("2d"),512);}
+async function loadFile(file){
+  if(!file)return;
+  try{
+    img=await createImageBitmap(file);imgName=file.name;
+    $("fileInfo").textContent=file.name+" · "+img.width+"×"+img.height+" · "+fmtKB(file.size)+" — processed on your device, never uploaded.";
+    $("addBtn").disabled=pack.length>=MAX_PACK;$("singleBtn").disabled=false;
+    $("msg").textContent="";render();
+  }catch(e){
+    img=null;$("msg").className="msg err";
+    $("msg").textContent="Could not open that image in this browser. HEIC photos sometimes fail — try a JPG/PNG copy or Chrome.";
+  }
+}
+$("file").addEventListener("change",e=>loadFile(e.target.files[0]));
+const drop=$("drop");
+["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
+drop.addEventListener("drop",e=>loadFile(e.dataTransfer.files[0]));
+["fit","bg","bgColour","zoom","offX","offY","caption","capPos","capColour","capSize"].forEach(id=>$(id).addEventListener("input",render));
+function canvasBlob(canvas,type,q){return new Promise(r=>canvas.toBlob(r,type,q));}
+async function exportSticker(){
+  const c=document.createElement("canvas");c.width=c.height=512;
+  draw(c.getContext("2d"),512);
+  const res=await searchQuality(q=>canvasBlob(c,"image/webp",q),LIMIT);
+  if(!res.blob||res.blob.type!=="image/webp")throw new Error("webp-unsupported");
+  return res;
+}
+function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},400);}
+function showMsg(t,cls){const m=$("msg");m.textContent=t;m.className="msg "+(cls||"");}
+$("singleBtn").addEventListener("click",async()=>{
+  try{const r=await exportSticker();
+    if(!r.ok){showMsg("This sticker is "+fmtKB(r.blob.size)+" even at lowest quality — over WhatsApp's 100 KB limit. Try a simpler background or less detailed crop.","err");return;}
+    download(r.blob,"zyno-sticker.webp");showMsg("✓ Downloaded 512×512 WebP, "+fmtKB(r.blob.size)+".","ok");
+  }catch(e){showMsg("This browser cannot export WebP (some Safari versions). Try Chrome or Edge — your photo still never leaves the device.","err");}
+});
+function renderPack(){
+  $("packCount").textContent="("+pack.length+" / "+MAX_PACK+")";
+  $("zipBtn").disabled=!pack.length;$("clearBtn").disabled=!pack.length;
+  $("addBtn").disabled=!img||pack.length>=MAX_PACK;
+  const box=$("pack");box.innerHTML="";
+  pack.forEach((s,i)=>{
+    const d=document.createElement("div");d.className="sticker";
+    const im=document.createElement("img");im.src=s.url;im.alt="Sticker "+(i+1);
+    const p=document.createElement("p");p.textContent="#"+(i+1)+" · "+fmtKB(s.blob.size);
+    const b=document.createElement("button");b.type="button";b.className="secondary small";b.textContent="Remove";
+    b.addEventListener("click",()=>{URL.revokeObjectURL(s.url);pack.splice(i,1);renderPack();});
+    d.append(im,p,b);box.appendChild(d);
+  });
+  $("packMsg").textContent=pack.length&&pack.length<3?"Add at least 3 stickers — WhatsApp packs need 3–30.":"";
+  $("packMsg").className="msg warn";
+}
+$("addBtn").addEventListener("click",async()=>{
+  if(pack.length>=MAX_PACK)return;
+  try{const r=await exportSticker();
+    if(!r.ok){showMsg("This sticker is "+fmtKB(r.blob.size)+" even at lowest quality — over the 100 KB limit, so it was not added. Try a simpler background.","err");return;}
+    pack.push({blob:r.blob,url:URL.createObjectURL(r.blob)});renderPack();
+    showMsg("✓ Added sticker "+pack.length+" ("+fmtKB(r.blob.size)+"). Choose the next photo or download the pack.","ok");
+  }catch(e){showMsg("This browser cannot export WebP (some Safari versions). Try Chrome or Edge.","err");}
+});
+$("clearBtn").addEventListener("click",()=>{pack.forEach(s=>URL.revokeObjectURL(s.url));pack=[];renderPack();});
+$("zipBtn").addEventListener("click",async()=>{
+  const files=[];
+  for(let i=0;i<pack.length;i++)files.push({name:"sticker-"+String(i+1).padStart(2,"0")+".webp",data:new Uint8Array(await pack[i].blob.arrayBuffer())});
+  try{
+    const first=await createImageBitmap(pack[0].blob);
+    const c=document.createElement("canvas");c.width=c.height=96;
+    c.getContext("2d").drawImage(first,0,0,96,96);
+    const tray=await canvasBlob(c,"image/png");
+    if(tray)files.push({name:"tray.png",data:new Uint8Array(await tray.arrayBuffer())});
+  }catch(e){}
+  const readme="Zyno WhatsApp sticker pack\n===========================\nEach sticker is 512x512 WebP under 100 KB. tray.png is the 96x96 pack icon.\n\nWhatsApp does not let websites add packs directly. Import with a WhatsApp sticker maker/importer app that accepts WebP/ZIP, then confirm Add to WhatsApp. Packs need 3-30 stickers.\nMade free at https://zynotools.com/whatsapp-sticker/ - no watermark, photos never uploaded.\n";
+  files.push({name:"README.txt",data:new TextEncoder().encode(readme)});
+  download(new Blob([makeZipBytes(files)],{type:"application/zip"}),"zyno-whatsapp-stickers.zip");
+  $("packMsg").textContent="✓ Pack ZIP downloaded ("+pack.length+" stickers). Import it with a sticker importer app — see instructions below.";
+  $("packMsg").className="msg ok";
+});
+render();renderPack();
+</script>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
+function toggle(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){var f=m.querySelector('a');if(f)f.focus();}}
+b.addEventListener('click',function(e){e.stopPropagation();toggle();});
+m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
+})();
+</script>
+<script>(function(){var t=document.querySelector('.submenu-btn'),s=document.getElementById('tools-submenu');if(!t||!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});})();</script>
+</body>
+</html>

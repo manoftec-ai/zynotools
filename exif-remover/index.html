@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EXIF Remover — Remove GPS Location &amp; Metadata From Photos Free, No Upload | Zyno</title>
+<meta name="description" content="See the GPS location, camera and date hidden in your photo and remove all EXIF metadata free in your browser. Batch cleaning, verified result, no sign-up — photos are never uploaded.">
+<link rel="canonical" href="https://zynotools.com/exif-remover/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="EXIF Remover — Remove GPS Location &amp; Metadata From Photos, No Upload | Zyno">
+<meta property="og:description" content="Check what your photo leaks — GPS, camera, date — and download a verified-clean copy. Nothing is uploaded.">
+<meta property="og:url" content="https://zynotools.com/exif-remover/">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Zyno EXIF Remover","url":"https://zynotools.com/exif-remover/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser-based EXIF remover: inspect GPS, camera and date metadata in JPG, PNG and WebP photos and download verified metadata-free copies. No sign-up, photos never uploaded."}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What metadata is removed?","acceptedAnswer":{"@type":"Answer","text":"All of it. The cleaned photo is re-encoded from the pixels only, so EXIF, GPS coordinates, camera make/model/serial, dates, software tags, embedded thumbnails, XMP/IPTC blocks and PNG text chunks are gone. The tool then re-checks the cleaned file for metadata segments and shows a verified-clean result before you download."}},{"@type":"Question","name":"Are my photos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Parsing and cleaning run entirely in your browser \u2014 this page is built so it cannot send data anywhere. Uploading an un-cleaned photo to a remover website would hand over the very location you want to hide, so Zyno never sees your photo. You can verify: load the page, turn on airplane mode, and it still works."}},{"@type":"Question","name":"Does removing EXIF hurt quality?","acceptedAnswer":{"@type":"Answer","text":"PNG stays lossless. JPG and WebP are re-encoded at the quality you choose (92% by default), which is visually near-identical but not bit-for-bit the original, and the file size may change. Keep your original somewhere private if you need an archive copy."}},{"@type":"Question","name":"Do social sites strip EXIF anyway?","acceptedAnswer":{"@type":"Answer","text":"Some strip it for viewers but still receive and store your original file. Marketplaces, forums, job forms, email attachments and direct file sharing often keep everything. Cleaning first means you are safe everywhere, not just where a platform happens to strip it."}},{"@type":"Question","name":"Which formats work?","acceptedAnswer":{"@type":"Answer","text":"JPG, PNG and WebP, several at once. HEIC/HEIF photos from iPhones cannot be decoded by most browsers yet \u2014 export or share them as JPG first, then clean the JPG here."}},{"@type":"Question","name":"Will the photo still look the right way up?","acceptedAnswer":{"@type":"Answer","text":"Yes. Orientation from the original EXIF is applied to the pixels before the metadata is removed, so a portrait phone photo stays portrait instead of suddenly rotating sideways."}}]}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Zyno","item":"https://zynotools.com/"},{"@type":"ListItem","position":2,"name":"EXIF Remover","item":"https://zynotools.com/exif-remover/"}]}
+</script>
+<style>
+
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;font-size:16px;padding:13px;border:1.5px solid #cbd5e1;border-radius:11px;outline:none;background:#fff;font-family:inherit}input:focus,select:focus,textarea:focus{border-color:#2563eb}
+input[type=color]{padding:4px;height:48px;cursor:pointer}input[type=file]{padding:10px;font-size:14px}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1}.row label{margin-top:0}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}.small{font-size:14px;padding:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{flex:1 1 auto;background:#e8eef7;color:#334155;font-size:14px;padding:11px 8px}.tabs button.on{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+
+.msg{min-height:22px;margin:10px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warn{color:#b45309}
+.hint{font-size:13px;color:#64748b;margin:6px 0 0}
+
+.check{display:flex;align-items:center;gap:9px;font-weight:650;margin-top:14px}.check input{width:auto}
+details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}summary{font-weight:750;cursor:pointer}details p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:22px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{display:grid;gap:10px;margin-top:14px}.rel a{display:block;background:rgba(255,255,255,.92);border:1px solid #dbe4f0;border-radius:13px;padding:14px 16px;color:#0f172a;text-decoration:none;font-weight:700}.rel a span{display:block;font-weight:500;color:#64748b;font-size:14px;margin-top:2px}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+.tagline{margin:0 auto;font-size:14.5px;font-weight:750;color:#1e3a8a;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(90deg,#dbeafe,#dcfce7);border:1px solid #bfdbfe;padding:7px 14px;border-radius:99px}.tagline b{color:#15803d}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}.tagline{font-size:12px;padding:5px 9px}}
+@media(max-width:360px){.tagline{font-size:11px;padding:4px 7px}.logo{font-size:17px}}
+
+.filelist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.filelist li{display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:10px 12px}
+.filelist .fname{flex:1;min-width:0;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filelist .fmeta{display:block;font-weight:500;font-size:12px;color:#64748b}
+.filelist button{flex:0 0 auto;width:38px;height:38px;padding:0;font-size:15px;background:#e8eef7;color:#0f172a;border-radius:9px}
+.filelist button:disabled{opacity:.35}
+.drop{border:2px dashed #cbd5e1;border-radius:13px;padding:18px;text-align:center;color:#64748b;margin-top:14px;background:#fbfdff}
+.drop.over{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.drop input{margin-top:10px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:16px}
+.thumb{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
+.thumb img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:6px;background:#fff}
+.thumb p{margin:8px 0;font-size:13px}
+.thumb button{width:100%}
+progress{width:100%;height:10px;margin-top:12px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{flex:1 1 auto;background:#e8eef7;color:#334155;font-size:14px;padding:10px 8px}.chips button.on{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+.result{display:flex;gap:12px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:10px}
+.result img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;background:#fff}
+.result .info{flex:1;min-width:0;font-size:14px}.result .info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result button{flex:0 0 auto}
+input[type=range]{padding:0}
+
+.file{border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-top:14px;background:#fbfdff}
+.file h3{margin:0 0 4px;font-size:15px;word-break:break-all}.file .sub{color:#64748b;font-size:13px}
+.tags{margin:10px 0 0;padding:0;list-style:none;line-height:1.65;color:#334155;font-size:14px}
+.tags .warn{color:#b91c1c;font-weight:750}.tags .ok{color:#15803d;font-weight:750}
+.file button{width:100%;margin-top:12px}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb">
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">Zyno</span><span class="tagline"><b>Free Tools</b> - No Sign Up</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn" type="button" aria-expanded="true" aria-controls="tools-submenu">Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="tools-submenu"><a href="/2fa/">2FA Authenticator</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a><a href="/image-compressor/">Image Compressor</a></div><a href="/password-generator/">Password Generator</a><a href="/json-formatter/">JSON Formatter</a><a href="/exif-remover/">EXIF Remover</a><a href="/form-photo/">Form Photo</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/signup/">Sign Up</a></nav></div></header>
+<main>
+<h1>EXIF <span>Remover</span></h1>
+<p>Phone photos can secretly carry your <b>GPS location, camera model and the exact date</b> inside the file. Drop photos to see what they leak, then download cleaned copies — <b>free, no sign-up, never uploaded</b>, because uploading the un-cleaned photo to a remover site would defeat the purpose.</p>
+
+<div class="card">
+<div class="drop" id="drop">📍 Drop photos here, or choose them below
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Choose photos to clean"></div>
+<div class="row">
+<div><label for="format">Output format</label><select id="format"><option value="keep" selected>Keep original format</option><option value="image/jpeg">JPG</option><option value="image/png">PNG (lossless)</option><option value="image/webp">WebP</option></select></div>
+<div><label for="quality">Quality (JPG/WebP)</label><select id="quality"><option value="0.85">85% · smaller</option><option value="0.92" selected>92% · recommended</option><option value="0.97">97% · near-original</option></select></div>
+</div>
+<p class="hint">Changing format or quality re-cleans the photos above. PNG is always lossless.</p>
+<div id="list"></div>
+<div class="row"><button type="button" id="all" class="green" style="display:none">⬇ Download all cleaned (ZIP)</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+</div>
+
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save EXIF Remover as a favourite so cleaning a photo before you share it is one tap on any device, and when saved presets arrive with account, keep your usual format and quality ready. Cleaning above stays free with no sign-up, and your photos are never uploaded either way.</p><a href="/signup/">Sign up</a></section>
+
+<h2>What your photo is telling strangers</h2>
+<p>Every photo from a phone or camera can embed an EXIF block: GPS coordinates precise enough to find your home, the device make and model, sometimes a serial number, the date and time, and the software that edited it. Send that file to a marketplace buyer, a forum, a job portal or a group chat and anyone who downloads it can read all of that. This tool first <b>shows you exactly what is inside</b> — including the actual GPS coordinates when present — then re-encodes the photo from its pixels only, so no metadata survives, and <b>re-checks the cleaned file</b> to prove no EXIF, XMP, IPTC or text segments remain.</p>
+<p>Orientation is baked into the pixels first, so portrait photos stay upright after their EXIF is gone. Batch-clean a whole set before listing items for sale, posting travel photos, or sending documents, and download them individually or as one ZIP.</p>
+
+<h2>Questions</h2>
+<details><summary>What metadata is removed?</summary><p>All of it. The cleaned photo is re-encoded from the pixels only, so EXIF, GPS coordinates, camera make/model/serial, dates, software tags, embedded thumbnails, XMP/IPTC blocks and PNG text chunks are gone. The tool then re-checks the cleaned file for metadata segments and shows a verified-clean result before you download.</p></details>
+<details><summary>Are my photos uploaded?</summary><p>No. Parsing and cleaning run entirely in your browser — this page is built so it cannot send data anywhere. Uploading an un-cleaned photo to a remover website would hand over the very location you want to hide, so Zyno never sees your photo. You can verify: load the page, turn on airplane mode, and it still works.</p></details>
+<details><summary>Does removing EXIF hurt quality?</summary><p>PNG stays lossless. JPG and WebP are re-encoded at the quality you choose (92% by default), which is visually near-identical but not bit-for-bit the original, and the file size may change. Keep your original somewhere private if you need an archive copy.</p></details>
+<details><summary>Do social sites strip EXIF anyway?</summary><p>Some strip it for viewers but still receive and store your original file. Marketplaces, forums, job forms, email attachments and direct file sharing often keep everything. Cleaning first means you are safe everywhere, not just where a platform happens to strip it.</p></details>
+<details><summary>Which formats work?</summary><p>JPG, PNG and WebP, several at once. HEIC/HEIF photos from iPhones cannot be decoded by most browsers yet — export or share them as JPG first, then clean the JPG here.</p></details>
+<details><summary>Will the photo still look the right way up?</summary><p>Yes. Orientation from the original EXIF is applied to the pixels before the metadata is removed, so a portrait phone photo stays portrait instead of suddenly rotating sideways.</p></details>
+
+<h2>Related tools</h2>
+<div class="rel">
+<a href="/image-compressor/">Image Compressor<span>Hit an exact KB limit for forms — EXIF stripped too</span></a>
+<a href="/qr-scanner/">QR Scanner<span>Decode QR codes from photos, nothing uploaded</span></a>
+<a href="/pdf/">PDF Tools<span>Merge, split and convert PDFs in your browser</span></a>
+</div>
+</main>
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">Zyno — Free Tools, Zero Waiting</div></footer>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
+function toggle(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){var f=m.querySelector('a');if(f)f.focus();}}
+b.addEventListener('click',function(e){e.stopPropagation();toggle();});
+m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
+})();
+</script>
+<script>
+const $=id=>document.getElementById(id);
+let results=[],lastFiles=[];
+function fmt(b){return b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2)+' MB';}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+/* --- metadata detection (read-only parsing) --- */
+function parseExif(buf){
+ const v=new DataView(buf),out={found:false,gps:false,items:[]};
+ if(buf.byteLength<4)return out;
+ if(v.getUint16(0)===0xFFD8){ // JPEG segments
+  let o=2;
+  while(o+4<=buf.byteLength){
+   if(v.getUint8(o)!==0xFF)break;
+   const marker=v.getUint8(o+1);
+   if(marker===0xDA||marker===0xD9)break; // start of scan / end
+   const len=v.getUint16(o+2);
+   if(marker===0xE1&&len>8&&v.getUint32(o+4)===0x45786966){out.found=true;readTiff(v,o+10,out);} // "Exif"
+   else if(marker===0xE1)out.items.push('XMP / APP1 metadata block');
+   else if(marker===0xED)out.items.push('IPTC / Photoshop block');
+   else if(marker===0xFE)out.items.push('JPEG comment');
+   o+=2+len;
+  }
+ }else if(v.getUint32(0)===0x89504E47){ // PNG chunks
+  let o=8;
+  while(o+12<=buf.byteLength){
+   const len=v.getUint32(o),type=String.fromCharCode(v.getUint8(o+4),v.getUint8(o+5),v.getUint8(o+6),v.getUint8(o+7));
+   if(type==='eXIf'){out.found=true;out.items.push('EXIF chunk (eXIf)');}
+   if(type==='tEXt'||type==='iTXt'||type==='zTXt')out.items.push('Text chunk ('+type+')');
+   if(type==='tIME')out.items.push('Last-modified time chunk');
+   if(type==='IEND')break;
+   o+=12+len;
+  }
+ }else if(buf.byteLength>12&&v.getUint32(0)===0x52494646&&v.getUint32(8)===0x57454250){ // WebP RIFF
+  let o=12;
+  while(o+8<=buf.byteLength){
+   const type=String.fromCharCode(v.getUint8(o),v.getUint8(o+1),v.getUint8(o+2),v.getUint8(o+3)),len=v.getUint32(o+4,true);
+   if(type==='EXIF'){out.found=true;out.items.push('EXIF chunk');}
+   if(type==='XMP ')out.items.push('XMP chunk');
+   o+=8+len+(len%2);
+  }
+ }
+ return out;
+}
+function readTiff(v,base,out){
+ try{
+  const le=v.getUint16(base)===0x4949; // "II" little-endian, "MM" big
+  const u16=o=>v.getUint16(base+o,le),u32=o=>v.getUint32(base+o,le);
+  const sizes={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8};
+  function val(off,type,count){
+   const total=(sizes[type]||1)*count,at=total<=4?base+off:base+u32(off);
+   if(type===2){let s='';for(let i=0;i<count;i++){const c=v.getUint8(at+i);if(!c)break;s+=String.fromCharCode(c);}return s.trim();}
+   if(type===3)return v.getUint16(at,le);
+   if(type===4)return v.getUint32(at,le);
+   return null;
+  }
+  function ifd(off,depth){
+   if(!off||depth>3)return;
+   const n=u16(off);
+   for(let i=0;i<n;i++){
+    const e=off+2+i*12,tag=u16(e),type=u16(e+2),count=u32(e+4),value=val(e+8,type,count);
+    if(tag===0x010F&&value)out.items.push('Camera make: '+value);
+    else if(tag===0x0110&&value)out.items.push('Camera model: '+value);
+    else if(tag===0x0131&&value)out.items.push('Software: '+value);
+    else if(tag===0x0132&&value)out.items.push('Date/time: '+value);
+    else if(tag===0x9003&&value)out.items.push('Date taken: '+value);
+    else if(tag===0xA431&&value)out.items.push('Camera serial: '+value);
+    else if(tag===0x8769&&typeof value==='number')ifd(value,depth+1); // Exif IFD
+    else if(tag===0x8825&&typeof value==='number'){out.gps=true;gpsIfd(value);}
+   }
+  }
+  function gpsIfd(off){
+   const n=u16(off);let lat=null,lon=null,latRef='',lonRef='';
+   const rat=o=>{const a=u32(o),b=u32(o+4);return b?a/b:0;};
+   for(let i=0;i<n;i++){
+    const e=off+2+i*12,tag=u16(e),type=u16(e+2),count=u32(e+4),value=val(e+8,type,count);
+    if(tag===1)latRef=value;else if(tag===3)lonRef=value;
+    else if(tag===2||tag===4){const at=base+u32(e+8);const d=rat(at-base)+rat(at-base+8)/60+rat(at-base+16)/3600;if(tag===2)lat=d;else lon=d;}
+   }
+   if(lat!==null&&lon!==null)out.items.push('GPS location: '+(latRef==='S'?-lat:lat).toFixed(5)+', '+(lonRef==='W'?-lon:lon).toFixed(5));
+  }
+  ifd(u32(4),0);
+ }catch(e){/* malformed EXIF: presence already reported */}
+}
+function hasMetadata(buf){const r=parseExif(buf);return r.found||r.items.length>0;}
+
+const CRC_TABLE=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(bytes){let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+async function makeZip(files){
+  const enc=new TextEncoder();let offset=0;const chunks=[],central=[];
+  for(const f of files){
+    const data=new Uint8Array(await f.blob.arrayBuffer()),name=enc.encode(f.name),crc=crc32(data);
+    const head=new DataView(new ArrayBuffer(30));
+    head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(8,0,true);
+    head.setUint32(14,crc,true);head.setUint32(18,data.length,true);head.setUint32(22,data.length,true);head.setUint16(26,name.length,true);
+    chunks.push(new Uint8Array(head.buffer),name,data);
+    const cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+    cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);
+    cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),name);
+    offset+=30+name.length+data.length;
+  }
+  const cenSize=central.reduce((a,c)=>a+c.length,0);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
+  return new Blob([...chunks,...central,new Uint8Array(end.buffer)],{type:"application/zip"});
+}
+async function clean(file){
+ const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(file));
+ const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;
+ const ctx=c.getContext('2d');
+ const sel=$('format').value;
+ let type=sel==='keep'?(['image/jpeg','image/png','image/webp'].includes(file.type)?file.type:'image/jpeg'):sel;
+ if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);}
+ ctx.drawImage(bmp,0,0);
+ const q=parseFloat($('quality').value);
+ let blob=await new Promise(r=>c.toBlob(r,type,q));
+ if(!blob||blob.type!==type){type='image/png';blob=await new Promise(r=>c.toBlob(r,type));}
+ const verified=!hasMetadata(await blob.arrayBuffer());
+ return {blob,verified,width:bmp.width,height:bmp.height};
+}
+async function handle(files){
+ files=files.filter(f=>f.type.startsWith('image/'));
+ if(!files.length){$('msg').textContent='Choose JPG, PNG or WebP photos.';$('msg').className='msg err';return;}
+ lastFiles=files;results=[];$('list').innerHTML='';$('all').style.display='none';$('msg').textContent='';
+ for(const f of files){
+  const div=document.createElement('div');div.className='file';
+  div.innerHTML='<h3>'+esc(f.name)+'</h3><div class="sub">'+fmt(f.size)+' · checking metadata…</div>';
+  $('list').appendChild(div);
+  try{
+   const info=parseExif(await f.arrayBuffer());
+   const {blob,verified,width,height}=await clean(f);
+   const name=f.name.replace(/\.[^.]+$/,'')+'-clean.'+blob.type.split('/')[1].replace('jpeg','jpg');
+   results.push({blob,name});
+   let html='<h3>'+esc(f.name)+'</h3><div class="sub">'+width+'×'+height+' px · '+fmt(f.size)+' → '+fmt(blob.size)+'</div><ul class="tags">';
+   if(info.gps)html+='<li class="warn">⚠️ GPS location found in this photo</li>';
+   if(info.items.length)html+=info.items.map(i=>'<li>• '+esc(i)+'</li>').join('');
+   else if(!info.found)html+='<li>No EXIF/metadata found — already clean.</li>';
+   else html+='<li>• EXIF block present</li>';
+   html+=verified?'<li class="ok">✓ Cleaned copy verified: no metadata segments</li>':'<li class="warn">Cleaned copy could not be fully verified — check before sharing</li>';
+   html+='</ul>';
+   div.innerHTML=html;
+   const btn=document.createElement('button');btn.type='button';btn.className='green';btn.textContent='⬇ Download cleaned photo';
+   btn.onclick=()=>download(blob,name);div.appendChild(btn);
+  }catch(e){
+   div.innerHTML='<h3>'+esc(f.name)+'</h3><div class="sub">Could not read this image. JPG, PNG or WebP only — HEIC is not supported yet; export it as JPG first.</div>';
+  }
+ }
+ if(results.length>1)$('all').style.display='block';
+ if(results.length){$('msg').textContent='✓ '+results.length+' photo(s) cleaned on your device.';$('msg').className='msg ok';}
+}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+$('file').onchange=e=>handle([...e.target.files]);
+['dragover','dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.toggle('over',ev==='dragover');if(ev==='drop')handle([...e.dataTransfer.files]);}));
+$('format').onchange=()=>{if(lastFiles.length)handle(lastFiles);};
+$('quality').onchange=()=>{if(lastFiles.length)handle(lastFiles);};
+$('all').onclick=async()=>{download(await makeZip(results),'zyno-cleaned-photos.zip');};
+</script>
+</body>
+</html>

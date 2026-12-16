@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form Photo &amp; Signature Fixer — Exact Pixels &amp; KB, No Upload | Zyno</title>
+<meta name="description" content="Fix rejected form photos and signatures: exact pixel size (413×531, 600×600, signature), min–max KB window, white background, photo+signature joiner. Free, no sign-up, never uploaded.">
+<link rel="canonical" href="https://zynotools.com/form-photo/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="Form Photo &amp; Signature Fixer — Exact Pixels &amp; KB | Zyno">
+<meta property="og:description" content="Exact pixels, KB window, white background and signature whitening — in your browser, nothing uploaded.">
+<meta property="og:url" content="https://zynotools.com/form-photo/">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Zyno Form Photo & Signature Fixer","url":"https://zynotools.com/form-photo/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Resize form photos and signatures to exact pixels and a min-max KB window, whiten signature backgrounds, join photo and signature. No sign-up, files never uploaded."}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why was my form photo rejected?","acceptedAnswer":{"@type":"Answer","text":"Most portals check three things exactly: pixel dimensions, file size in KB (often a minimum and a maximum), and JPG format. A normal phone photo fails all three. This tool sets the exact pixels, then aims the file size into the middle of your KB window and shows a checklist before you download."}},{"@type":"Question","name":"Is my photo or signature uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Cropping, whitening and resizing run in your browser on your device. The page is blocked from sending data anywhere, so ID photos and signatures stay private. You can verify with airplane mode after the page loads."}},{"@type":"Question","name":"My file is below the minimum KB. How do you fix that?","acceptedAnswer":{"@type":"Answer","text":"First we raise JPEG quality. If the image is still smaller than the minimum, we add a standard JPEG comment segment \u2014 harmless padding every viewer and portal ignores \u2014 to reach the window without changing a single pixel. The checklist tells you when padding was used."}},{"@type":"Question","name":"How do I make a signature on white background?","acceptedAnswer":{"@type":"Answer","text":"Choose the Signature preset, upload a photo of your signature on paper, keep Whiten background on, and drag/zoom so the signature fills the frame. Grey paper becomes white and the ink is darkened for contrast."}},{"@type":"Question","name":"Can I join photo and signature into one file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Upload both, tick Join photo + signature, and the signature is stacked under the photo in one JPG at the photo width, fitted to your KB window."}},{"@type":"Question","name":"Does it remove EXIF and GPS data?","acceptedAnswer":{"@type":"Answer","text":"Yes. The output is re-drawn on a canvas, so camera EXIF, GPS location and timestamps from the original are not carried into the downloaded JPG."}}]}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Zyno","item":"https://zynotools.com/"},{"@type":"ListItem","position":2,"name":"Form Photo Fixer","item":"https://zynotools.com/form-photo/"}]}
+</script>
+<style>
+
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;font-size:16px;padding:13px;border:1.5px solid #cbd5e1;border-radius:11px;outline:none;background:#fff;font-family:inherit}input:focus,select:focus,textarea:focus{border-color:#2563eb}
+input[type=color]{padding:4px;height:48px;cursor:pointer}input[type=file]{padding:10px;font-size:14px}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1}.row label{margin-top:0}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}.small{font-size:14px;padding:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{flex:1 1 auto;background:#e8eef7;color:#334155;font-size:14px;padding:11px 8px}.tabs button.on{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+
+.msg{min-height:22px;margin:10px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warn{color:#b45309}
+.hint{font-size:13px;color:#64748b;margin:6px 0 0}
+
+.check{display:flex;align-items:center;gap:9px;font-weight:650;margin-top:14px}.check input{width:auto}
+details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}summary{font-weight:750;cursor:pointer}details p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:22px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{display:grid;gap:10px;margin-top:14px}.rel a{display:block;background:rgba(255,255,255,.92);border:1px solid #dbe4f0;border-radius:13px;padding:14px 16px;color:#0f172a;text-decoration:none;font-weight:700}.rel a span{display:block;font-weight:500;color:#64748b;font-size:14px;margin-top:2px}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+.tagline{margin:0 auto;font-size:14.5px;font-weight:750;color:#1e3a8a;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(90deg,#dbeafe,#dcfce7);border:1px solid #bfdbfe;padding:7px 14px;border-radius:99px}.tagline b{color:#15803d}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}.tagline{font-size:12px;padding:5px 9px}}
+@media(max-width:360px){.tagline{font-size:11px;padding:4px 7px}.logo{font-size:17px}}
+
+
+.drop{border:2px dashed #cbd5e1;border-radius:13px;padding:16px;text-align:center;color:#64748b;margin-top:12px;background:#fbfdff}.drop.over{border-color:#2563eb;background:#eff6ff}
+.cropwrap{display:flex;justify-content:center;margin-top:14px;background:repeating-conic-gradient(#eef2f7 0 25%,#fff 0 50%) 0 0/22px 22px;border:1px solid #dbe4f0;border-radius:13px;padding:14px}
+#crop{max-width:100%;height:auto;border:2px solid #2563eb;border-radius:6px;touch-action:none;cursor:grab;background:#fff}
+#outImg{max-width:100%;height:auto;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
+.checklist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:7px}.checklist li{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 12px;color:#334155}
+input[type=range]{padding:0;border:0}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb">
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">Zyno</span><span class="tagline"><b>Free Tools</b> - No Sign Up</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn" type="button" aria-expanded="true" aria-controls="tools-submenu">Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="tools-submenu"><a href="/2fa/">2FA Authenticator</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a><a href="/image-compressor/">Image Compressor</a><a href="/password-generator/">Password Generator</a><a href="/json-formatter/">JSON Formatter</a><a href="/form-photo/">Form Photo Fixer</a></div><a href="/form-photo/">Form Photo</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/exif-remover/">EXIF Remover</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/signup/">Sign Up</a></nav></div></header>
+<main>
+<h1>Form Photo <span>&amp; Signature Fixer</span></h1>
+<p>Photo rejected for wrong pixels or KB? Set the <b>exact size and KB window</b> your form demands — we crop, whiten and fit the file into the middle of the window. <b>Free, no sign-up, never uploaded.</b></p>
+
+<div class="card" id="toolCard">
+<div class="tabs" role="tablist" aria-label="Mode">
+<button type="button" class="on" data-mode="photo">🪪 Photo</button>
+<button type="button" data-mode="signature">✍️ Signature</button>
+<button type="button" data-mode="join">🧩 Photo + Signature</button>
+</div>
+
+<label for="preset">Form preset</label>
+<select id="preset">
+<option value="413x531x20x100">Passport / ID photo 35×45 mm — 413×531 px, 20–100 KB</option>
+<option value="600x600x20x240">Square photo 2×2 inch — 600×600 px, 20–240 KB</option>
+<option value="300x300x10x100">Square photo small — 300×300 px, 10–100 KB</option>
+<option value="140x60x5x50">Signature — 140×60 px, 5–50 KB</option>
+<option value="300x80x10x100">Signature wide — 300×80 px, 10–100 KB</option>
+<option value="custom">Custom pixels &amp; KB…</option>
+</select>
+<div class="row">
+<div><label for="outW">Width (px)</label><input id="outW" type="number" min="20" max="3000" value="413"></div>
+<div><label for="outH">Height (px)</label><input id="outH" type="number" min="20" max="3000" value="531"></div>
+</div>
+<div class="row">
+<div><label for="minKB">Minimum KB</label><input id="minKB" type="number" min="0" max="5000" value="20"></div>
+<div><label for="maxKB">Maximum KB</label><input id="maxKB" type="number" min="1" max="5000" value="100"></div>
+</div>
+<p class="hint">Copy these numbers from your form's instructions. We aim for the middle of the window so portals don't reject you at the edge.</p>
+
+<label for="photoFile" id="photoLabel">Your photo</label>
+<input type="file" id="photoFile" accept="image/*">
+<div id="sigBox" hidden>
+<label for="sigFile">Your signature photo</label>
+<input type="file" id="sigFile" accept="image/*">
+</div>
+<div class="tabs" id="slotTabs" style="margin-top:14px" hidden>
+<button type="button" class="on" data-slot="photo">Adjust photo</button>
+<button type="button" data-slot="signature">Adjust signature</button>
+</div>
+<div class="cropwrap"><canvas id="crop" width="413" height="531" aria-label="Crop preview. Drag to position."></canvas></div>
+<label for="zoom">Zoom</label>
+<input id="zoom" type="range" min="100" max="400" value="100">
+<div class="row">
+<div><label for="bg">Background</label><select id="bg"><option value="#ffffff">White</option><option value="#eef4ff">Light blue</option><option value="#f1f5f9">Light grey</option></select></div>
+<div><label class="check" style="margin-top:38px"><input type="checkbox" id="whiten"> Whiten + darken ink (signature)</label></div>
+</div>
+<div class="row"><button type="button" id="makeBtn" class="green" disabled>Make my file</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div id="result" hidden>
+<h2 style="font-size:17px">Result</h2>
+<img id="outImg" alt="Fixed form photo preview">
+<ul class="checklist" id="checklist"></ul>
+<div class="row"><button type="button" id="dlBtn">⬇ Download JPG</button></div>
+</div>
+</div>
+
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save the Form Photo Fixer as a favourite for your next application, and when saved form presets arrive with account, reuse your exact pixels and KB window in one tap instead of checking the instructions again. Fixing stays free with no sign-up, and your photo and signature are never uploaded either way.</p><a href="/signup/">Sign up</a></section>
+
+<h2>Why forms reject your photo</h2>
+<p>Application portals are strict robots: width and height must match to the pixel, the file must sit <b>between</b> a minimum and maximum KB (too small is rejected just like too big), and it must be JPG. Phone photos are thousands of pixels and several MB, so they fail instantly. This fixer does the three jobs at once — exact crop, KB-window fit, JPG output — and proves it with the checklist.</p>
+<h2>How the KB window fit works</h2>
+<p>We search JPEG quality to land near the middle of your window. If even the best quality is below your minimum — common for small signatures — we add a standard JPEG comment segment: invisible padding that viewers and portals ignore, changing no pixels. If the lowest quality is still above your maximum, we say so honestly instead of handing you a file that will be rejected.</p>
+<h2>Signature on paper, fixed</h2>
+<p>Sign on plain white paper, photograph it straight-on in good light, choose Signature mode and keep whitening on. Grey paper and shadows become white, ink gets darker, and the crop removes everything else.</p>
+
+<h2>Questions</h2>
+<details><summary>Why was my form photo rejected?</summary><p>Most portals check three things exactly: pixel dimensions, file size in KB (often a minimum and a maximum), and JPG format. A normal phone photo fails all three. This tool sets the exact pixels, then aims the file size into the middle of your KB window and shows a checklist before you download.</p></details><details><summary>Is my photo or signature uploaded?</summary><p>No. Cropping, whitening and resizing run in your browser on your device. The page is blocked from sending data anywhere, so ID photos and signatures stay private. You can verify with airplane mode after the page loads.</p></details><details><summary>My file is below the minimum KB. How do you fix that?</summary><p>First we raise JPEG quality. If the image is still smaller than the minimum, we add a standard JPEG comment segment — harmless padding every viewer and portal ignores — to reach the window without changing a single pixel. The checklist tells you when padding was used.</p></details><details><summary>How do I make a signature on white background?</summary><p>Choose the Signature preset, upload a photo of your signature on paper, keep Whiten background on, and drag/zoom so the signature fills the frame. Grey paper becomes white and the ink is darkened for contrast.</p></details><details><summary>Can I join photo and signature into one file?</summary><p>Yes. Upload both, tick Join photo + signature, and the signature is stacked under the photo in one JPG at the photo width, fitted to your KB window.</p></details><details><summary>Does it remove EXIF and GPS data?</summary><p>Yes. The output is re-drawn on a canvas, so camera EXIF, GPS location and timestamps from the original are not carried into the downloaded JPG.</p></details>
+
+<h2>Related tools</h2>
+<div class="rel">
+<a href="/image-compressor/">Image Compressor<span>Exact target KB for any image, batch + ZIP</span></a>
+<a href="/pdf/">PDF Tools<span>Merge, split and convert application PDFs</span></a>
+<a href="/qr/">QR Generator<span>Static QR codes that never expire</span></a>
+</div>
+</main>
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">Zyno — Free Tools, Zero Waiting</div></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const state={mode:'photo',slot:'photo',photo:null,signature:null,outBlob:null,outName:'zyno-form-photo.jpg'};
+function fmtKB(b){return (b/1024).toFixed(1)+' KB';}
+/* --- KB window logic (pure, node-tested) --- */
+function padJpeg(bytes,target){
+  if(bytes.length>=target)return bytes;
+  if(bytes.length<2||bytes[0]!==0xFF||bytes[1]!==0xD8)throw new Error('not-jpeg');
+  const parts=[bytes.subarray(0,2)];let need=target-bytes.length;
+  while(need>0){
+    const seg=Math.min(need,65535); // marker(2)+length(2)+payload
+    if(seg<4){ // extend previous approach: make room by using a 4-byte segment and overshoot is not allowed; merge into one bigger segment handled below
+      const prev=parts[parts.length-1];
+      // rebuild: increase last segment length by seg
+      const merged=new Uint8Array(prev.length+seg);merged.set(prev);
+      const len=(prev[2]<<8|prev[3])+seg;merged[2]=len>>8;merged[3]=len&255;
+      merged.fill(0x20,prev.length);parts[parts.length-1]=merged;need=0;break;
+    }
+    const s=new Uint8Array(seg);s[0]=0xFF;s[1]=0xFE;const len=seg-2;s[2]=len>>8;s[3]=len&255;s.fill(0x20,4);
+    parts.push(s);need-=seg;
+  }
+  parts.push(bytes.subarray(2));
+  const out=new Uint8Array(target);let o=0;for(const p of parts){out.set(p,o);o+=p.length;}
+  return out;
+}
+async function fitToWindow(encode,minB,maxB){
+  const target=Math.round((minB+maxB)/2);
+  let lo=0.05,hi=0.98,best=null;
+  for(let i=0;i<14;i++){
+    const q=(lo+hi)/2,bytes=await encode(q);
+    if(!best||Math.abs(bytes.length-target)<Math.abs(best.bytes.length-target))best={bytes,q};
+    if(bytes.length<target)lo=q;else hi=q;
+  }
+  const top=await encode(0.98);
+  if(top.length<=maxB&&(top.length>=minB||!best||best.bytes.length<minB))best={bytes:top,q:0.98};
+  let bytes=best.bytes,padded=false,over=false;
+  if(bytes.length<minB){bytes=padJpeg(bytes,Math.max(minB,target));padded=true;}
+  if(bytes.length>maxB){
+    const low=await encode(0.05);
+    if(low.length<bytes.length)bytes=low;
+    over=bytes.length>maxB;
+  }
+  return {bytes,padded,over,quality:best.q};
+}
+/* --- image state --- */
+async function loadImg(file){
+  try{return await createImageBitmap(file,{imageOrientation:'from-image'});}
+  catch(e){return await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file);});}
+}
+function dims(){return {w:Math.max(20,+$('outW').value||413),h:Math.max(20,+$('outH').value||531)};}
+function cur(){return state[state.slot];}
+function drawInto(ctx,W,H,item,bg,whiten){
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  if(!item)return;
+  const iw=item.img.width,ih=item.img.height;
+  const scale=Math.max(W/iw,H/ih)*item.zoom;
+  const dw=iw*scale,dh=ih*scale;
+  const x=(W-dw)/2+item.x,y=(H-dh)/2+item.y;
+  ctx.imageSmoothingQuality='high';
+  ctx.drawImage(item.img,x,y,dw,dh);
+  if(whiten){
+    const d=ctx.getImageData(0,0,W,H),p=d.data;
+    for(let i=0;i<p.length;i+=4){
+      const lum=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2];
+      let v=lum>205?255:Math.max(0,(lum-40)*1.15);
+      p[i]=p[i+1]=p[i+2]=v;
+    }
+    ctx.putImageData(d,0,0);
+  }
+}
+function preview(){
+  const {w,h}=dims(),c=$('crop');
+  const sigH=state.mode==='join'?Math.round(w*0.28):0;
+  c.width=w;c.height=h+sigH;
+  const ctx=c.getContext('2d');
+  const item=cur();
+  if(state.mode==='join'&&state.slot==='signature'){
+    drawInto(ctx,w,h,state.photo,$('bg').value,false);
+    ctx.save();ctx.translate(0,h);drawInto(ctx,w,sigH,state.signature,'#ffffff',true);ctx.restore();
+  }else{
+    drawInto(ctx,w,h,item,$('bg').value,$('whiten').checked);
+    if(state.mode==='join'){ctx.save();ctx.translate(0,h);drawInto(ctx,w,sigH,state.signature,'#ffffff',true);ctx.restore();}
+  }
+  if(!item){ctx.fillStyle='#64748b';ctx.font='600 20px system-ui';ctx.textAlign='center';ctx.fillText('Upload to preview',w/2,(h+sigH)/2);}
+  $('zoom').value=Math.round((item?item.zoom:1)*100);
+  $('makeBtn').disabled=!(state.mode==='join'?(state.photo&&state.signature):cur());
+}
+async function setFile(slot,file){
+  if(!file)return;
+  try{
+    const img=await loadImg(file);
+    state[slot]={img,zoom:1,x:0,y:0,name:file.name};
+    state.slot=slot;syncSlots();preview();
+    $('msg').textContent='';$('result').hidden=true;
+  }catch(e){$('msg').textContent='That image could not be read here. HEIC photos may need converting to JPG first.';$('msg').className='msg err';}
+}
+function syncSlots(){
+  document.querySelectorAll('#slotTabs button').forEach(b=>b.classList.toggle('on',b.dataset.slot===state.slot));
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+  state.mode=b.dataset.mode;
+  document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));
+  $('sigBox').hidden=state.mode!=='join';
+  $('slotTabs').hidden=state.mode!=='join';
+  $('photoLabel').textContent=state.mode==='signature'?'Your signature photo':'Your photo';
+  if(state.mode==='signature'){state.slot='signature';$('preset').value='140x60x5x50';applyPreset();$('whiten').checked=true;}
+  if(state.mode==='photo'){state.slot='photo';}
+  if(state.mode==='join'){state.slot='photo';}
+  syncSlots();preview();
+}));
+document.querySelectorAll('#slotTabs button').forEach(b=>b.addEventListener('click',()=>{state.slot=b.dataset.slot;syncSlots();preview();}));
+function applyPreset(){
+  const v=$('preset').value;if(v==='custom')return;
+  const [w,h,mn,mx]=v.split('x').map(Number);
+  $('outW').value=w;$('outH').value=h;$('minKB').value=mn;$('maxKB').value=mx;preview();
+}
+$('preset').addEventListener('change',applyPreset);
+['outW','outH','bg','whiten'].forEach(id=>$(id).addEventListener('input',preview));
+$('photoFile').addEventListener('change',e=>setFile(state.mode==='signature'?'signature':'photo',e.target.files[0]));
+$('sigFile').addEventListener('change',e=>setFile('signature',e.target.files[0]));
+$('zoom').addEventListener('input',e=>{const it=cur();if(it){it.zoom=e.target.value/100;preview();}});
+let drag=null;
+$('crop').addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};$('crop').setPointerCapture(e.pointerId);});
+$('crop').addEventListener('pointermove',e=>{
+  if(!drag||!cur())return;
+  const r=$('crop').getBoundingClientRect(),sx=$('crop').width/r.width,sy=$('crop').height/r.height;
+  cur().x+=(e.clientX-drag.x)*sx;cur().y+=(e.clientY-drag.y)*sy;
+  drag={x:e.clientX,y:e.clientY};preview();
+});
+$('crop').addEventListener('pointerup',()=>drag=null);
+function canvasBytes(c,q){return new Promise(res=>c.toBlob(async b=>res(new Uint8Array(await b.arrayBuffer())),'image/jpeg',q));}
+$('makeBtn').addEventListener('click',async()=>{
+  const msg=$('msg');msg.className='msg';msg.textContent='Fitting exact pixels and KB window…';
+  try{
+    const {w,h}=dims();
+    const minB=Math.max(0,+$('minKB').value||0)*1024,maxB=Math.max(1,+$('maxKB').value||100)*1024;
+    if(minB>maxB)throw new Error('Minimum KB is bigger than maximum KB — swap them.');
+    const sigH=state.mode==='join'?Math.round(w*0.28):0;
+    const c=document.createElement('canvas');c.width=w;c.height=h+sigH;
+    const ctx=c.getContext('2d');
+    if(state.mode==='join'){
+      drawInto(ctx,w,h,state.photo,$('bg').value,false);
+      ctx.save();ctx.translate(0,h);drawInto(ctx,w,sigH,state.signature,'#ffffff',true);ctx.restore();
+    }else drawInto(ctx,w,h,cur(),$('bg').value,$('whiten').checked);
+    const r=await fitToWindow(q=>canvasBytes(c,q),minB,maxB);
+    state.outBlob=new Blob([r.bytes],{type:'image/jpeg'});
+    state.outName=state.mode==='signature'?'zyno-signature.jpg':state.mode==='join'?'zyno-photo-signature.jpg':'zyno-form-photo.jpg';
+    $('outImg').src=URL.createObjectURL(state.outBlob);
+    const inWin=r.bytes.length>=minB&&r.bytes.length<=maxB;
+    $('checklist').innerHTML=
+      '<li>'+(c.width===w?'✅':'❌')+' Width: <b>'+c.width+' px</b> (needed '+w+')</li>'+
+      '<li>✅ Height: <b>'+c.height+' px</b>'+(sigH?' (photo '+h+' + signature '+sigH+')':' (needed '+h+')')+'</li>'+
+      '<li>'+(inWin?'✅':'⚠️')+' Size: <b>'+fmtKB(r.bytes.length)+'</b> (window '+$('minKB').value+'–'+$('maxKB').value+' KB)'+(r.padded?' — padding added to reach minimum, pixels unchanged':'')+'</li>'+
+      '<li>✅ Format: <b>JPG</b> · EXIF/GPS stripped</li>';
+    $('result').hidden=false;
+    msg.textContent=r.over?'⚠️ Even lowest quality is above your maximum KB. Try smaller pixels or a higher maximum.':'✓ Ready — check the list, then download.';
+    msg.className='msg '+(r.over?'warn':'ok');
+  }catch(e){msg.textContent=e.message;msg.className='msg err';}
+});
+$('dlBtn').addEventListener('click',()=>{
+  if(!state.outBlob)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(state.outBlob);a.download=state.outName;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+});
+preview();
+</script>
+<script>(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));});m.addEventListener('click',function(e){if(e.target.closest('a'))close();});document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close();});})();</script>
+<script>(function(){var t=document.querySelector('.submenu-btn'),s=document.getElementById('tools-submenu');if(!t||!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});})();</script>
+</body>
+</html>
