@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Account — ZynoTools</title>
+<meta name="description" content="Your ZynoTools account: write-only encrypted 2FA vault and favourite tools.">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://ycaoatvojojdqvtsoakz.supabase.co; base-uri 'self'; form-action 'self'">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:760px;margin:0 auto;padding:32px 18px 30px}main.narrow{max-width:560px}
+h1{font-size:34px;letter-spacing:-.025em;line-height:1.12;margin:0 0 10px}h1.center{text-align:center}h1 .grad{background:linear-gradient(90deg,#2563eb,#7c3aed 55%,#16a34a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#475569;line-height:1.55}.sub.center{text-align:center;margin:0 auto 22px;max-width:470px}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:20px;padding:24px 22px;box-shadow:0 16px 40px rgba(37,99,235,.12);margin-top:18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#eef2f7;border-radius:12px;padding:4px;margin-bottom:18px}
+.tabs button{border:0;background:transparent;padding:11px;border-radius:9px;font-size:15px;font-weight:750;color:#64748b;cursor:pointer}.tabs button.on{background:#fff;color:#0f172a;box-shadow:0 3px 10px rgba(15,23,42,.1)}
+label{display:block;font-weight:700;margin:14px 0 7px}
+input,select{width:100%;font-size:16px;padding:13px;border:1.5px solid #cbd5e1;border-radius:11px;outline:none;background:#fff;font-family:inherit}
+input:focus,select:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.submit{width:100%;margin-top:20px;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:850;color:#fff;cursor:pointer;background:linear-gradient(135deg,#2563eb,#7c3aed)}
+button{cursor:pointer;font-family:inherit}button:disabled{opacity:.6;cursor:wait}
+.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:800;background:#2563eb;color:#fff}.btn.secondary{background:#e8eef7;color:#0f172a}.btn.danger{background:#dc2626}.btn.small{padding:8px 12px;font-size:14px}
+.msg{display:none;margin-top:16px;border-radius:12px;padding:13px 15px;line-height:1.5;font-size:14.5px}
+.msg.info{display:block;background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}.msg.ok{display:block;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}.msg.err{display:block;background:#fef2f2;color:#991b1b;border:1px solid #fecaca}.msg.warn{display:block;background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+.fine{color:#94a3b8;font-size:13px;line-height:1.55;text-align:center;margin:16px 0 0}
+.linkbtn{background:none;border:0;color:#2563eb;font-weight:750;padding:0;font-size:14.5px}
+.benefits{display:grid;gap:12px;margin-top:20px}@media(min-width:620px){.benefits{grid-template-columns:1fr 1fr}}
+.ben{background:rgba(255,255,255,.9);border:1px solid #dbe4f0;border-radius:16px;padding:18px}.ben h2{font-size:16.5px;margin:8px 0 5px}.ben p{color:#475569;line-height:1.5;margin:0;font-size:14.5px}
+.safe{font-size:14.5px;line-height:1.6;color:#475569;margin-top:20px;background:rgba(255,255,255,.75);border:1px solid #e2e8f0;border-radius:16px;padding:18px}.safe b{color:#0f172a}
+.foot{max-width:760px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.7}.foot a{color:#64748b}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row .btn{flex:0 1 auto}
+.acct{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;margin-top:12px;background:#fbfdff}
+.acct .name{font-weight:800;word-break:break-word}.acct .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:26px;font-weight:900;letter-spacing:.12em;color:#1d4ed8}
+.fav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.fav button{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:13px;font-weight:750;text-align:left}.fav button.on{border-color:#2563eb;background:#eff6ff}
+.hidden{display:none!important}.muted{color:#64748b;font-size:14px;line-height:1.55}
+</style><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb"></head><body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span>Zyno<b>Tools</b></a><nav><a href="/">Tools</a><a class="cta" href="/signup/">Sign up free</a></nav></header>
+<main>
+<h1>Your <span class="grad">account</span></h1>
+<p class="sub" id="who">Checking your session…</p>
+<div class="msg" id="msg" role="status"></div>
+
+<section class="card hidden" id="vaultCard">
+<h2 style="margin-top:0">🔐 2FA vault</h2>
+<p class="muted">Secrets are encrypted in your browser with your <b>vault password</b> (separate from your login password) using AES-256-GCM + PBKDF2 600,000 iterations. The server stores ciphertext only. Saved secrets are <b>write-only</b>: after saving they can never be viewed, copied or exported again — only live codes are shown. <b>If you forget your vault password, saved accounts cannot be recovered by anyone.</b> Keep your authenticator app / backup codes as your primary method.</p>
+<div id="unlockBox">
+<label for="vaultPw">Vault password</label>
+<input id="vaultPw" type="password" autocomplete="current-password" placeholder="Your vault password (min. 10 characters recommended)">
+<div class="row" style="margin-top:14px"><button class="btn" id="unlockBtn" type="button">Unlock vault</button></div>
+<p class="muted" id="unlockHint"></p>
+</div>
+<div id="vaultOpen" class="hidden">
+<div class="row"><p class="muted" style="margin:0">Vault unlocked for this tab. It locks when you log out, tap Lock, or after 10 minutes.</p><button class="btn secondary small" id="lockBtn" type="button">Lock</button></div>
+<div id="savedList"></div>
+<h3>Add a saved 2FA account</h3>
+<p class="muted">Enter the secret once. After saving it will never be shown again.</p>
+<label for="acctName">Account name</label><input id="acctName" type="text" placeholder="e.g. GitHub" maxlength="80">
+<label for="acctSecret">Secret key or otpauth:// link</label><input id="acctSecret" type="password" autocomplete="off" placeholder="Paste secret key once">
+<div class="row" style="margin-top:14px"><button class="btn" id="addBtn" type="button">Encrypt &amp; save</button></div>
+</div>
+</section>
+
+<section class="card hidden" id="favCard">
+<h2 style="margin-top:0">⭐ Favourite tools</h2>
+<p class="muted">Tap to pin or unpin. Saved to your account.</p>
+<div class="fav" id="favBox"></div>
+</section>
+
+<section class="card hidden" id="dangerCard">
+<h2 style="margin-top:0">Account</h2>
+<div class="row"><button class="btn secondary" id="logoutBtn" type="button">Log out</button></div>
+<p class="muted" style="margin-top:16px"><b>Delete account:</b> first delete your saved data below, then email <a href="mailto:manoftec@gmail.com">manoftec@gmail.com</a> from your account email asking for account deletion — we will remove the login record. Never email secret keys or passwords.</p>
+<div class="row"><button class="btn danger small" id="wipeBtn" type="button">Delete my saved vault accounts &amp; favourites</button></div>
+</section>
+</main><footer class="foot">ZynoTools — fast by design · private by default<br><a href="/2fa/">2FA</a> · <a href="/whatsapp/">WhatsApp</a> · <a href="/qr/">QR Generator</a> · <a href="/qr-scanner/">QR Scanner</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/faq/">FAQ</a> · <a href="/signup/">Sign up free</a></footer>
+<script>'use strict';
+
+const SUPABASE_URL='https://ycaoatvojojdqvtsoakz.supabase.co';
+const SUPABASE_KEY='sb_publishable_-xCXUlmUsR6gViKqLl5RtQ_tepb0tiw';
+const SESSION_KEY='zynotools.session.v1';
+function saveSession(d){if(!d||!d.access_token)return null;const s={access_token:d.access_token,refresh_token:d.refresh_token||null,expires_at:d.expires_at||(Math.floor(Date.now()/1000)+(d.expires_in||3600)),user:d.user||null};try{localStorage.setItem(SESSION_KEY,JSON.stringify(s))}catch(e){}return s}
+function loadSession(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||'null')}catch(e){return null}}
+function clearSession(){try{localStorage.removeItem(SESSION_KEY)}catch(e){}}
+async function authFetch(path,opts={}){const headers=Object.assign({'apikey':SUPABASE_KEY,'Content-Type':'application/json'},opts.headers||{});const res=await fetch(SUPABASE_URL+path,Object.assign({},opts,{headers}));let data=null;try{data=await res.json()}catch(e){}return {res,data}}
+async function refreshSession(s){if(!s||!s.refresh_token)return null;const {res,data}=await authFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:s.refresh_token})});if(!res.ok||!data||!data.access_token){clearSession();return null}return saveSession(data)}
+async function validSession(){let s=loadSession();if(!s)return null;if(s.expires_at&&s.expires_at<Math.floor(Date.now()/1000)+60)s=await refreshSession(s);return s}
+function apiError(data,fallback){return (data&&(data.msg||data.message||data.error_description||data.error))||fallback}
+
+const $=id=>document.getElementById(id);
+let session=null,user=null,records=[],vaultPassword=null,decrypted={},lockTimer=null;
+const TOOLS=[['2fa','🛡️ 2FA Generator','/2fa/'],['whatsapp','💬 WhatsApp Without Saving','/whatsapp/'],['qr','🔳 QR Generator','/qr/'],['qr-scanner','📷 QR Scanner','/qr-scanner/']];
+function show(kind,text){const el=$('msg');el.className='msg'+(kind?' '+kind:'');el.textContent=text}
+async function rest(path,opts={}){const s=await validSession();if(!s)throw new Error('Session expired — please log in again.');session=s;
+ const headers=Object.assign({'apikey':SUPABASE_KEY,'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json'},opts.headers||{});
+ const res=await fetch(SUPABASE_URL+'/rest/v1/'+path,Object.assign({},opts,{headers}));
+ let data=null;try{data=await res.json()}catch(e){}
+ if(!res.ok)throw new Error(apiError(data,'Request failed ('+res.status+').'));
+ return data}
+/* ---- crypto ---- */
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function deriveKey(pw,salt){const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function encryptPayload(pw,payload){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const key=await deriveKey(pw,salt);
+ const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(payload)));
+ return {ciphertext:b64(ct),iv:b64(iv),salt:b64(salt)}}
+async function decryptRecord(pw,r){const key=await deriveKey(pw,unb64(r.salt));
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(r.iv)},key,unb64(r.ciphertext));
+ return JSON.parse(dec.decode(pt))}
+/* ---- TOTP ---- */
+function base32Decode(s){const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';s=s.toUpperCase().replace(/[\s=-]/g,'');let bits=0,val=0,out=[];
+ for(const c of s){const i=A.indexOf(c);if(i<0)throw new Error('Secret contains invalid characters. Base32 uses A–Z and 2–7.');val=(val<<5)|i;bits+=5;if(bits>=8){out.push((val>>>(bits-8))&255);bits-=8}}
+ if(out.length<10)throw new Error('Secret looks too short — check you copied the whole setup key.');
+ return new Uint8Array(out)}
+function parseSecretInput(raw){raw=raw.trim();let p={secret:raw,digits:6,period:30,algorithm:'SHA-1'};
+ if(/^otpauth:\/\//i.test(raw)){const u=new URL(raw);
+  if(!/^totp$/i.test(u.hostname))throw new Error('Only time-based (TOTP) otpauth links are supported.');
+  p.secret=u.searchParams.get('secret')||'';
+  p.digits=parseInt(u.searchParams.get('digits')||'6',10);
+  p.period=parseInt(u.searchParams.get('period')||'30',10);
+  const a=(u.searchParams.get('algorithm')||'SHA1').toUpperCase().replace('-','');
+  p.algorithm={'SHA1':'SHA-1','SHA256':'SHA-256','SHA512':'SHA-512'}[a];
+  if(!p.algorithm)throw new Error('Unsupported algorithm in otpauth link.');
+  if(!p.secret)throw new Error('otpauth link has no secret.');}
+ if(![6,7,8].includes(p.digits))throw new Error('Digits must be 6, 7 or 8.');
+ if(!(p.period>=10&&p.period<=300))throw new Error('Period looks invalid.');
+ base32Decode(p.secret);return p}
+async function totp(p,atSec){const counter=Math.floor(atSec/p.period);const msg=new ArrayBuffer(8);const dv=new DataView(msg);
+ dv.setUint32(0,Math.floor(counter/4294967296));dv.setUint32(4,counter>>>0);
+ const key=await crypto.subtle.importKey('raw',base32Decode(p.secret),{name:'HMAC',hash:p.algorithm},false,['sign']);
+ const sig=new Uint8Array(await crypto.subtle.sign('HMAC',key,msg));
+ const o=sig[sig.length-1]&15;const code=((sig[o]&127)<<24)|((sig[o+1]&255)<<16)|((sig[o+2]&255)<<8)|(sig[o+3]&255);
+ return String(code%(10**p.digits)).padStart(p.digits,'0')}
+/* ---- vault UI ---- */
+function armLock(){clearTimeout(lockTimer);lockTimer=setTimeout(lockVault,10*60*1000)}
+function lockVault(){vaultPassword=null;decrypted={};$('vaultPw').value='';$('vaultOpen').classList.add('hidden');$('unlockBox').classList.remove('hidden');renderSaved();show('info','Vault locked.')}
+async function loadRecords(){records=await rest('saved_2fa_accounts?select=id,name,ciphertext,iv,salt,created_at&order=created_at.asc')||[];
+ $('unlockHint').textContent=records.length?records.length+' saved account(s). Enter your vault password to unlock.':'No saved accounts yet — choose a vault password (10+ characters, different from your login password) and unlock to add your first.'}
+function renderSaved(){const box=$('savedList');box.innerHTML='';
+ if(!records.length){box.innerHTML='<p class="muted">No saved accounts yet.</p>';return}
+ for(const r of records){const d=document.createElement('div');d.className='acct';
+  const left=document.createElement('div');const nm=document.createElement('div');nm.className='name';nm.textContent=r.name;
+  const cd=document.createElement('div');cd.className='code';cd.id='code-'+r.id;cd.textContent=decrypted[r.id]?'······':'🔒 locked';
+  const cd2=document.createElement('div');cd2.className='muted';cd2.id='cd-'+r.id;
+  left.append(nm,cd,cd2);
+  const btns=document.createElement('div');btns.className='row';
+  if(decrypted[r.id]){const cp=document.createElement('button');cp.className='btn small';cp.textContent='Copy code';
+   cp.onclick=async()=>{try{await navigator.clipboard.writeText(cd.textContent.replace(/\s/g,''));show('ok','Code copied for '+r.name+'.')}catch(e){show('err','Copy failed — read the code from the screen.')}};
+   btns.append(cp)}
+  const del=document.createElement('button');del.className='btn danger small';del.textContent='Delete';
+  del.onclick=async()=>{if(!confirm('Delete saved account "'+r.name+'"? Its encrypted secret will be removed permanently.'))return;
+   try{await rest('saved_2fa_accounts?id=eq.'+encodeURIComponent(r.id),{method:'DELETE'});delete decrypted[r.id];await loadRecords();renderSaved();show('ok','Deleted '+r.name+'.')}catch(e){show('err',e.message)}};
+  btns.append(del);d.append(left,btns);box.append(d)}}
+async function tick(){if(!vaultPassword)return;const now=Math.floor(Date.now()/1000);
+ for(const r of records){const p=decrypted[r.id];if(!p)continue;const el=$('code-'+r.id),cd=$('cd-'+r.id);if(!el)continue;
+  try{el.textContent=await totp(p,now);if(cd)cd.textContent='Refreshes in '+(p.period-(now%p.period))+'s'}catch(e){el.textContent='error'}}}
+setInterval(tick,1000);
+$('unlockBtn').onclick=async()=>{const pw=$('vaultPw').value;
+ if(pw.length<10)return show('err','Vault password must be at least 10 characters. Use a different password from your login.');
+ $('unlockBtn').disabled=true;show('info','Unlocking… (key stretching takes a moment)');
+ try{const out={};
+  for(const r of records){try{out[r.id]=await decryptRecord(pw,r)}catch(e){throw new Error('Wrong vault password — saved accounts could not be decrypted. Nothing was changed.')}}
+  vaultPassword=pw;decrypted=out;$('vaultPw').value='';
+  $('unlockBox').classList.add('hidden');$('vaultOpen').classList.remove('hidden');
+  renderSaved();await tick();armLock();
+  show('ok',records.length?'Vault unlocked.':'Vault ready — add your first saved account below. Remember: this vault password cannot be recovered if forgotten.');
+ }catch(e){show('err',e.message)}finally{$('unlockBtn').disabled=false}};
+$('lockBtn').onclick=lockVault;
+$('addBtn').onclick=async()=>{const name=$('acctName').value.trim();let payload;
+ if(!vaultPassword)return show('err','Unlock the vault first.');
+ if(!name)return show('err','Give the account a name, e.g. GitHub.');
+ try{payload=parseSecretInput($('acctSecret').value);await totp(payload,Math.floor(Date.now()/1000))}catch(e){return show('err',e.message)}
+ $('addBtn').disabled=true;
+ try{const sealed=await encryptPayload(vaultPassword,payload);
+  const rows=await rest('saved_2fa_accounts',{method:'POST',headers:{'Prefer':'return=representation'},body:JSON.stringify({user_id:user.id,name,ciphertext:sealed.ciphertext,iv:sealed.iv,salt:sealed.salt})});
+  $('acctSecret').value='';$('acctName').value='';
+  await loadRecords();if(rows&&rows[0])decrypted[rows[0].id]=payload;
+  renderSaved();await tick();armLock();
+  show('ok','Saved "'+name+'". The secret is encrypted and write-only — it will never be shown again.');
+ }catch(e){show('err',e.message)}finally{$('addBtn').disabled=false;payload=null}};
+/* ---- favourites ---- */
+async function loadFavs(){const rows=await rest('favorites?select=tool_slug')||[];const on=new Set(rows.map(r=>r.tool_slug));
+ const box=$('favBox');box.innerHTML='';
+ for(const [slug,label,href] of TOOLS){const b=document.createElement('button');b.type='button';
+  b.className=on.has(slug)?'on':'';b.textContent=(on.has(slug)?'⭐ ':'☆ ')+label;
+  b.onclick=async()=>{b.disabled=true;try{
+    if(on.has(slug))await rest('favorites?user_id=eq.'+user.id+'&tool_slug=eq.'+slug,{method:'DELETE'});
+    else await rest('favorites',{method:'POST',body:JSON.stringify({user_id:user.id,tool_slug:slug})});
+    await loadFavs();
+   }catch(e){show('err',e.message)}finally{b.disabled=false}};
+  box.append(b)}}
+/* ---- session ---- */
+$('logoutBtn').onclick=async()=>{try{await authFetch('/auth/v1/logout',{method:'POST',headers:{'Authorization':'Bearer '+(session?session.access_token:'')}})}catch(e){}
+ lockVault();clearSession();location.replace('/signup/')};
+$('wipeBtn').onclick=async()=>{if(!confirm('Permanently delete ALL saved vault accounts and favourites? This cannot be undone.'))return;
+ try{await rest('saved_2fa_accounts?user_id=eq.'+user.id,{method:'DELETE'});
+ await rest('favorites?user_id=eq.'+user.id,{method:'DELETE'});
+ decrypted={};await loadRecords();renderSaved();await loadFavs();
+ show('ok','Saved data deleted. To delete the login itself, email manoftec@gmail.com from your account email.');
+ }catch(e){show('err',e.message)}};
+(async()=>{session=await validSession();
+ if(!session){location.replace('/signup/');return}
+ try{const {res,data}=await authFetch('/auth/v1/user',{headers:{'Authorization':'Bearer '+session.access_token}});
+  if(!res.ok||!data||!data.id)throw new Error('expired');
+  user=data;
+ }catch(e){clearSession();location.replace('/signup/');return}
+ $('who').textContent='Signed in as '+(user.email||'your account')+'. Guest tools remain free without signing in.';
+ for(const id of ['vaultCard','favCard','dangerCard'])$(''+id).classList.remove('hidden');
+ try{await rest('profiles',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates'},body:JSON.stringify({user_id:user.id})})}catch(e){}
+ try{await loadRecords();renderSaved();await loadFavs()}catch(e){show('err',e.message)}
+})();
+</script></body></html>

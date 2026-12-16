@@ -32,7 +32,7 @@
 {"@type":"Question","name":"I lost my phone and never saved the secret key. Can you recover my codes?","acceptedAnswer":{"@type":"Answer","text":"No — honestly, nobody can. Your options are backup codes, a device where you are still signed in, or the service's account-recovery process, which may ask for ID. Any site claiming to recover codes without the secret or backup codes is a scam."}},
 {"@type":"Question","name":"Can I use a screenshot of my setup QR code?","acceptedAnswer":{"@type":"Answer","text":"Yes. Upload or paste the setup QR image above and, in browsers that support it, it is decoded on your device and the secret is filled in for you. The screenshot itself contains your secret, so delete it afterwards and never share it."}},
 {"@type":"Question","name":"Which services and code settings are supported?","acceptedAnswer":{"@type":"Answer","text":"Standard TOTP used by Google, Facebook, Instagram, Microsoft, GitHub, Discord and most other services: 6, 7 or 8 digits, any period from an otpauth:// link, and SHA-1, SHA-256 or SHA-512. Counter-based HOTP links and other algorithms are rejected with an explanation rather than producing a wrong code."}},
-{"@type":"Question","name":"Is my secret stored? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No and no. Guest mode stores nothing — not in local storage, not on a server, not in the URL. Accounts with a saved-code vault are launching soon; the planned design is write-only, meaning a saved secret can never be viewed again, only used to show codes, and can be deleted anytime."}}
+{"@type":"Question","name":"Is my secret stored? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No and no. Guest mode stores nothing — not in local storage, not on a server, not in the URL. If you create a free account, saved secrets are encrypted in your browser and write-only: a saved secret can never be viewed again, only used to show codes, and can be deleted anytime."}}
 ]}
 ]}
 </script>
@@ -198,7 +198,7 @@ details p{margin:10px 0 0}
 
 <section class="ctaCard">
 <h2>Tired of pasting your secret key every time?</h2>
-<p>Accounts with a saved-code vault are <b>launching soon</b>. The planned design is write-only: save an account once by name, then get live codes on any device — and after saving, the secret can never be viewed or copied again by anyone, including you. Only codes, and you can delete a saved account anytime. Until the vault launches, the guest tool above stays free with no sign-up.</p>
+<p>Create a free account and save an account once by name, then get live codes on any device. Saved secrets are encrypted in your browser and write-only: after saving, the secret can never be viewed or copied again by anyone, including you. Only codes, and you can delete a saved account anytime. The guest tool above stays free with no sign-up.</p>
 <a href="/signup/">Sign up free</a>
 </section>
 
@@ -245,7 +245,7 @@ details p{margin:10px 0 0}
 <details><summary>I lost my phone and never saved the secret key. Can you recover my codes?</summary><p>No — honestly, nobody can. Your options are backup codes, a device where you are still signed in, or the service's account-recovery process, which may ask for ID. Any site claiming to recover codes without the secret or backup codes is a scam.</p></details>
 <details><summary>Can I use a screenshot of my setup QR code?</summary><p>Yes. Upload or paste the setup QR image above and, in browsers that support it, it is decoded on your device and the secret is filled in for you. The screenshot itself contains your secret, so delete it afterwards and never share it.</p></details>
 <details><summary>Which services and code settings are supported?</summary><p>Standard TOTP used by Google, Facebook, Instagram, Microsoft, GitHub, Discord and most other services: 6, 7 or 8 digits, any period from an otpauth:// link, and SHA-1, SHA-256 or SHA-512. Counter-based HOTP links and other algorithms are rejected with an explanation rather than producing a wrong code.</p></details>
-<details><summary>Is my secret stored? Do I need an account?</summary><p>No and no. Guest mode stores nothing — not in local storage, not on a server, not in the URL. Accounts with a saved-code vault are launching soon; the planned design is write-only, meaning a saved secret can never be viewed again, only used to show codes, and can be deleted anytime.</p></details>
+<details><summary>Is my secret stored? Do I need an account?</summary><p>No and no. Guest mode stores nothing — not in local storage, not on a server, not in the URL. If you create a free account, saved secrets are encrypted in your browser and write-only: a saved secret can never be viewed again, only used to show codes, and can be deleted anytime.</p></details>
 </section>
 
 <nav class="related" aria-label="Related tools">
