@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSON Formatter &amp; Validator — No Upload, Private | Zyno</title>
+<meta name="description" content="Format, beautify, minify and validate JSON in your browser — exact error line and column, sort keys, tree view, copy and download. Free, no sign-up, and your JSON is never uploaded.">
+<link rel="canonical" href="https://zynotools.com/json-formatter/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="JSON Formatter &amp; Validator — No Upload, Private | Zyno">
+<meta property="og:description" content="Beautify, minify and validate JSON locally with exact error positions. No sign-up, nothing uploaded — safe for tokens, configs and API payloads.">
+<meta property="og:url" content="https://zynotools.com/json-formatter/">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Zyno JSON Formatter","url":"https://zynotools.com/json-formatter/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser-based JSON formatter and validator: beautify, minify, sort keys, tree view and exact error line/column. No sign-up, JSON never uploaded."}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my JSON uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Formatting, validation and the tree view all run in your browser on your device. This page is built so it cannot send your JSON anywhere — which makes it safe for API responses, config files and payloads containing tokens or personal data. You can verify it: load this page, switch on airplane mode, and it still works."}},{"@type":"Question","name":"How do I find where my JSON is broken?","acceptedAnswer":{"@type":"Answer","text":"Paste the JSON and tap Validate (or Format). If it is invalid, Zyno reports the exact line and column of the first problem with a plain-English explanation, and moves your cursor to that spot so you can fix it immediately."}},{"@type":"Question","name":"What is the difference between format and minify?","acceptedAnswer":{"@type":"Answer","text":"Format (beautify) adds line breaks and indentation so humans can read the structure. Minify removes all unnecessary whitespace so the JSON is as small as possible for sending or storing. Both produce exactly the same data."}},{"@type":"Question","name":"Can it sort JSON keys alphabetically?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tick Sort keys and Format, and every object's keys are ordered A to Z, including nested objects. That makes diffs stable and two payloads easy to compare."}},{"@type":"Question","name":"Why does valid-looking JSON still fail?","acceptedAnswer":{"@type":"Answer","text":"The usual causes are trailing commas, single quotes instead of double quotes, unquoted keys, comments, or values like undefined and NaN — all legal in JavaScript but not in JSON. The error message names the exact spot and the likely cause."}},{"@type":"Question","name":"Is there a size limit?","acceptedAnswer":{"@type":"Answer","text":"There is no limit imposed by us and no daily cap. Very large JSON (many megabytes) is limited only by your device's memory; the tree view may be slow on huge files, so format or minify instead."}}]}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Zyno","item":"https://zynotools.com/"},{"@type":"ListItem","position":2,"name":"JSON Formatter","item":"https://zynotools.com/json-formatter/"}]}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}label:first-child{margin-top:0}
+select,textarea{width:100%;font-size:16px;padding:13px;border:1.5px solid #cbd5e1;border-radius:11px;outline:none;background:#fff;font-family:inherit}select:focus,textarea:focus{border-color:#2563eb}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55;min-height:220px;resize:vertical;white-space:pre;overflow:auto}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.row>*{flex:1}.row label{margin-top:0}
+button{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;font-family:inherit}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}.small{font-size:14px;padding:10px}
+.msg{min-height:22px;margin:10px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}
+.hint{font-size:13px;color:#64748b;margin:6px 0 0}
+.check{display:flex;align-items:center;gap:9px;font-weight:650;margin-top:14px}.check input{width:auto}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.stats span{background:#eef2f7;border:1px solid #e2e8f0;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:650;color:#334155}
+.tree{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;margin-top:14px;background:#fbfdff;border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;overflow:auto;max-height:480px}
+.tree details{background:none;border:0;border-radius:0;padding:0;margin:0 0 0 18px}.tree summary{font-weight:600;cursor:pointer;color:#1d4ed8}
+.tree .leaf{margin-left:18px}.tree .k{color:#7c3aed;font-weight:650}.tree .s{color:#15803d}.tree .n{color:#b45309}.tree .b{color:#db2777}.tree .z{color:#94a3b8}
+details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}summary{font-weight:750;cursor:pointer}details p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:22px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{display:grid;gap:10px;margin-top:14px}.rel a{display:block;background:rgba(255,255,255,.92);border:1px solid #dbe4f0;border-radius:13px;padding:14px 16px;color:#0f172a;text-decoration:none;font-weight:700}.rel a span{display:block;font-weight:500;color:#64748b;font-size:14px;margin-top:2px}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:3.5px;width:44px;height:44px;padding:0;border:0;border-radius:10px;background:transparent;cursor:pointer}
+.menu-btn span{display:block;width:14px;height:1.8px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{background:#f1f5f9}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+.tagline{margin:0 auto;font-size:14.5px;font-weight:750;color:#1e3a8a;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(90deg,#dbeafe,#dcfce7);border:1px solid #bfdbfe;padding:7px 14px;border-radius:99px}.tagline b{color:#15803d}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}.tagline{font-size:12px;padding:5px 9px}}
+@media(max-width:360px){.tagline{font-size:11px;padding:4px 7px}.logo{font-size:17px}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb">
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">Zyno</span><span class="tagline"><b>Free Tools</b> - No Sign Up</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn" type="button" aria-expanded="true" aria-controls="tools-submenu">Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="tools-submenu"><a href="/2fa/">2FA Authenticator</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a></div><a href="/image-compressor/">Image Compressor</a><a href="/password-generator/">Password Generator</a><a href="/signup/">Sign Up</a></nav></div></header>
+<main>
+<h1>JSON <span>Formatter</span></h1>
+<p>Format, minify and validate JSON — <b>free, no sign-up, no upload</b>. Everything runs in your browser, so API responses, configs and payloads with tokens or personal data never leave your device.</p>
+
+<div class="card" id="toolCard">
+<label for="input">Your JSON</label>
+<textarea id="input" placeholder='Paste JSON here, e.g. {"name":"Zyno","tools":["qr","pdf"],"free":true}' spellcheck="false" autocomplete="off"></textarea>
+<div class="row">
+<div><label for="indent">Indent</label><select id="indent"><option value="2" selected>2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select></div>
+<div><label class="check" style="margin-top:38px"><input type="checkbox" id="sortKeys"> Sort keys A–Z</label></div>
+</div>
+<div class="row">
+<button type="button" id="formatBtn" class="green">✨ Format</button>
+<button type="button" id="minifyBtn">Minify</button>
+<button type="button" id="validateBtn" class="secondary">✓ Validate</button>
+</div>
+<div class="row">
+<button type="button" id="treeBtn" class="purple small">🌳 Tree view</button>
+<button type="button" id="copyBtn" class="secondary small">📋 Copy</button>
+<button type="button" id="downloadBtn" class="secondary small">⬇ Download .json</button>
+</div>
+<div class="row">
+<button type="button" id="sampleBtn" class="secondary small">Sample JSON</button>
+<button type="button" id="openBtn" class="secondary small">📂 Open .json file</button>
+<button type="button" id="clearBtn" class="secondary small">Clear</button>
+</div>
+<input type="file" id="fileInput" accept=".json,application/json,text/plain" hidden>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="stats" id="stats" hidden></div>
+<div class="tree" id="tree" hidden></div>
+<p class="hint">Files you open are read locally in your browser — nothing is uploaded, and this page cannot send data anywhere.</p>
+</div>
+
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save JSON Formatter as a favourite so it is one tap away on any device, and when saved snippets and formatting presets arrive with account, keep your usual indent and sort settings ready instead of setting them up again. Formatting above stays free with no sign-up, and your JSON is never uploaded either way.</p><a href="/signup/">Sign up</a></section>
+
+<h2>Why “no upload” matters for JSON</h2>
+<p>JSON is rarely harmless. API responses carry access tokens, config files carry keys, and debug payloads carry names, emails and order details. Pasting that into a random “online formatter” means sending it to a stranger's server and trusting their logs, ads and analytics.</p>
+<p>Zyno's formatter runs entirely in your browser, and the page is locked down so it cannot make network requests with your data at all. Don't take our word for it: load this page, turn on airplane mode, and format something — it still works, because nothing needs a server.</p>
+
+<h2>Format, minify, validate — what's what?</h2>
+<p><b>Format</b> (beautify) rewrites JSON with line breaks and the indent you choose — 2 spaces, 4 spaces or tabs — so the structure is readable. Tick <b>Sort keys</b> to order every object's keys A–Z, which makes two payloads easy to diff. <b>Minify</b> strips all unnecessary whitespace for the smallest possible file. <b>Validate</b> checks the syntax and, when something is wrong, tells you the exact line and column with a plain-English reason and puts your cursor there.</p>
+<p>The classic breakages are trailing commas, single quotes, unquoted keys, comments, and JavaScript values like <code>undefined</code> or <code>NaN</code> — all fine in code, all invalid in JSON. The <b>tree view</b> shows nested objects and arrays as collapsible branches when you need to explore a big response instead of reading it raw.</p>
+
+<h2>Questions</h2>
+<details><summary>Is my JSON uploaded to a server?</summary><p>No. Formatting, validation and the tree view all run in your browser on your device. This page is built so it cannot send your JSON anywhere — which makes it safe for API responses, config files and payloads containing tokens or personal data. You can verify it: load this page, switch on airplane mode, and it still works.</p></details>
+<details><summary>How do I find where my JSON is broken?</summary><p>Paste the JSON and tap Validate (or Format). If it is invalid, Zyno reports the exact line and column of the first problem with a plain-English explanation, and moves your cursor to that spot so you can fix it immediately.</p></details>
+<details><summary>What is the difference between format and minify?</summary><p>Format (beautify) adds line breaks and indentation so humans can read the structure. Minify removes all unnecessary whitespace so the JSON is as small as possible for sending or storing. Both produce exactly the same data.</p></details>
+<details><summary>Can it sort JSON keys alphabetically?</summary><p>Yes. Tick Sort keys and Format, and every object's keys are ordered A to Z, including nested objects. That makes diffs stable and two payloads easy to compare.</p></details>
+<details><summary>Why does valid-looking JSON still fail?</summary><p>The usual causes are trailing commas, single quotes instead of double quotes, unquoted keys, comments, or values like undefined and NaN — all legal in JavaScript but not in JSON. The error message names the exact spot and the likely cause.</p></details>
+<details><summary>Is there a size limit?</summary><p>There is no limit imposed by us and no daily cap. Very large JSON (many megabytes) is limited only by your device's memory; the tree view may be slow on huge files, so format or minify instead.</p></details>
+
+<h2>Related tools</h2>
+<div class="rel">
+<a href="/2fa/">2FA Code Generator<span>Free authenticator codes from a secret key, private and in your browser.</span></a>
+<a href="/word-counter/">Word Counter<span>Words, characters and reading time, counted on your device.</span></a>
+<a href="/pdf/">PDF Tools<span>Merge, split and convert PDFs without uploading them.</span></a>
+<a href="/qr/">QR Code Generator<span>Static QR codes for links and Wi-Fi that never expire, no watermark.</span></a>
+</div>
+</main>
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">Zyno — Free Tools, Zero Waiting</div></footer>
+<script>
+"use strict";
+/* Zyno JSON Formatter — 100% client-side. A small hand-written parser
+   gives exact error positions with friendly messages in every browser
+   (native JSON.parse messages differ and often lack line/column). */
+function parseJson(text){
+  const s=String(text); let i=0; const n=s.length;
+  function err(pos,msg){const e=new Error(msg);e.pos=pos;throw e;}
+  function ws(){while(i<n&&(s[i]===" "||s[i]==="\t"||s[i]==="\n"||s[i]==="\r"))i++;}
+  function value(depth){
+    if(depth>500)err(i,"JSON is nested too deeply (over 500 levels).");
+    ws();
+    if(i>=n)err(i,"Unexpected end of input — a value was expected here.");
+    const c=s[i];
+    if(c==="{")return object(depth);
+    if(c==="[")return array(depth);
+    if(c==='"')return string();
+    if(c==="'")err(i,"Single quotes are not valid JSON — use double quotes for strings.");
+    if(c==="-"||(c>="0"&&c<="9"))return number();
+    if(s.startsWith("true",i)){i+=4;return true;}
+    if(s.startsWith("false",i)){i+=5;return false;}
+    if(s.startsWith("null",i)){i+=4;return null;}
+    if(s.startsWith("undefined",i))err(i,"“undefined” is not valid JSON — use null, or remove this value.");
+    if(s.startsWith("NaN",i))err(i,"“NaN” is not valid JSON — use null or a number.");
+    if(s.startsWith("Infinity",i))err(i,"“Infinity” is not valid JSON — use null or a number.");
+    if(c==="/")err(i,"Comments are not allowed in JSON — remove the comment.");
+    err(i,"Unexpected character “"+c+"” — a value (object, array, string, number, true, false or null) was expected here.");
+  }
+  function object(depth){
+    const out={}; i++; ws();
+    if(s[i]==="}"){i++;return out;}
+    for(;;){
+      ws();
+      if(i>=n)err(i,"Unexpected end of input inside an object — expected a key or “}”.");
+      if(s[i]==="'")err(i,"Single quotes are not valid JSON — keys need double quotes.");
+      if(s[i]!=='"'){
+        if(s[i]==="}")err(i,"Trailing comma — remove the comma before “}”.");
+        err(i,"Object keys must be double-quoted strings, e.g. \"name\": …");
+      }
+      const key=string(); ws();
+      if(s[i]!==":")err(i,"Expected “:” after the key \""+key+"\".");
+      i++;
+      out[key]=value(depth+1); ws();
+      if(s[i]===","){i++;continue;}
+      if(s[i]==="}"){i++;return out;}
+      if(i>=n)err(i,"Unexpected end of input inside an object — expected “,” or “}”.");
+      err(i,"Expected “,” or “}” here, but found “"+s[i]+"”.");
+    }
+  }
+  function array(depth){
+    const out=[]; i++; ws();
+    if(s[i]==="]"){i++;return out;}
+    for(;;){
+      ws();
+      if(s[i]==="]")err(i,"Trailing comma — remove the comma before “]”.");
+      out.push(value(depth+1)); ws();
+      if(s[i]===","){i++;continue;}
+      if(s[i]==="]"){i++;return out;}
+      if(i>=n)err(i,"Unexpected end of input inside an array — expected “,” or “]”.");
+      err(i,"Expected “,” or “]” here, but found “"+s[i]+"”.");
+    }
+  }
+  function string(){
+    let out=""; i++;
+    for(;;){
+      if(i>=n)err(i,"Unterminated string — a closing double quote is missing.");
+      const c=s[i];
+      if(c==='"'){i++;return out;}
+      if(c==="\\"){
+        const e=s[i+1];
+        if(e==='"'||e==="\\"||e==="/"){out+=e;i+=2;}
+        else if(e==="b"){out+="\b";i+=2;}
+        else if(e==="f"){out+="\f";i+=2;}
+        else if(e==="n"){out+="\n";i+=2;}
+        else if(e==="r"){out+="\r";i+=2;}
+        else if(e==="t"){out+="\t";i+=2;}
+        else if(e==="u"){
+          const hex=s.slice(i+2,i+6);
+          if(!/^[0-9a-fA-F]{4}$/.test(hex))err(i,"Invalid \\u escape — it needs exactly 4 hex digits.");
+          out+=String.fromCharCode(parseInt(hex,16)); i+=6;
+        }
+        else err(i,"Invalid escape “\\"+(e||"")+"” in a string.");
+        continue;
+      }
+      if(c.charCodeAt(0)<0x20)err(i,"Control characters (like a raw line break) must be escaped inside strings, e.g. \\n.");
+      out+=c; i++;
+    }
+  }
+  function number(){
+    const start=i;
+    if(s[i]==="-")i++;
+    if(s[i]==="0")i++;
+    else if(s[i]>="1"&&s[i]<="9"){while(i<n&&s[i]>="0"&&s[i]<="9")i++;}
+    else err(start,"Invalid number.");
+    if(s[i]==="."){
+      i++;
+      if(!(s[i]>="0"&&s[i]<="9"))err(i,"Invalid number — digits are needed after the decimal point.");
+      while(i<n&&s[i]>="0"&&s[i]<="9")i++;
+    }
+    if(s[i]==="e"||s[i]==="E"){
+      i++;
+      if(s[i]==="+"||s[i]==="-")i++;
+      if(!(s[i]>="0"&&s[i]<="9"))err(i,"Invalid number — digits are needed in the exponent.");
+      while(i<n&&s[i]>="0"&&s[i]<="9")i++;
+    }
+    if(s[i]>="0"&&s[i]<="9")err(i,"Invalid number — leading zeros are not allowed in JSON.");
+    return Number(s.slice(start,i));
+  }
+  ws();
+  if(i>=n)err(0,"Paste some JSON first.");
+  const v=value(0); ws();
+  if(i<n)err(i,"Extra content after the JSON value, starting with “"+s[i]+"”. One JSON document has exactly one top-level value.");
+  return v;
+}
+function lineCol(text,pos){
+  let line=1,last=-1;
+  for(let k=0;k<pos&&k<text.length;k++)if(text[k]==="\n"){line++;last=k;}
+  return {line:line,column:pos-last};
+}
+function sortKeysDeep(v){
+  if(Array.isArray(v))return v.map(sortKeysDeep);
+  if(v&&typeof v==="object"){
+    const out={};
+    Object.keys(v).sort().forEach(k=>{out[k]=sortKeysDeep(v[k]);});
+    return out;
+  }
+  return v;
+}
+function formatJson(text,indent,sort){
+  let v=parseJson(text);
+  if(sort)v=sortKeysDeep(v);
+  return JSON.stringify(v,null,indent==="tab"?"\t":Number(indent));
+}
+function minifyJson(text,sort){
+  let v=parseJson(text);
+  if(sort)v=sortKeysDeep(v);
+  return JSON.stringify(v);
+}
+function jsonStats(v,text){
+  let keys=0,objects=0,arrays=0,depth=0;
+  (function walk(x,d){
+    depth=Math.max(depth,d);
+    if(Array.isArray(x)){arrays++;x.forEach(y=>walk(y,d+1));}
+    else if(x&&typeof x==="object"){objects++;Object.keys(x).forEach(k=>{keys++;walk(x[k],d+1);});}
+  })(v,1);
+  const bytes=new Blob([text]).size;
+  return {keys:keys,objects:objects,arrays:arrays,depth:depth,bytes:bytes,
+    type:Array.isArray(v)?"array":(v===null?"null":typeof v)};
+}
+globalThis.__jsonTest={parseJson:parseJson,formatJson:formatJson,minifyJson:minifyJson,sortKeysDeep:sortKeysDeep,lineCol:lineCol,jsonStats:jsonStats};
+
+if(typeof document!=="undefined"){(function(){
+const $=id=>document.getElementById(id);
+const input=$("input"),msg=$("msg"),stats=$("stats"),tree=$("tree");
+function fmtBytes(n){if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1).replace(/\.0$/,"")+" KB";return (n/1048576).toFixed(2)+" MB";}
+function showStats(v){
+  const st=jsonStats(v,input.value);
+  stats.hidden=false;
+  stats.innerHTML="";
+  ["Valid JSON ✓","Type: "+st.type,st.keys+" keys",st.objects+" objects",st.arrays+" arrays","Depth "+st.depth,fmtBytes(st.bytes)].forEach(t=>{
+    const sp=document.createElement("span");sp.textContent=t;stats.appendChild(sp);
+  });
+}
+function fail(e){
+  const pos=(e&&typeof e.pos==="number")?e.pos:0;
+  const lc=lineCol(input.value,pos);
+  msg.textContent="✗ Line "+lc.line+", column "+lc.column+": "+e.message;
+  msg.className="msg err"; stats.hidden=true;
+  input.focus();
+  try{input.setSelectionRange(pos,Math.min(pos+1,input.value.length));}catch(_){}
+}
+function run(fn,okText){
+  tree.hidden=true;
+  try{
+    const out=fn();
+    if(out!==null)input.value=out;
+    msg.textContent=okText; msg.className="msg ok";
+    showStats(parseJson(input.value));
+  }catch(e){fail(e);}
+}
+$("formatBtn").addEventListener("click",()=>run(
+  ()=>formatJson(input.value,$("indent").value,$("sortKeys").checked),
+  "✓ Formatted — valid JSON."));
+$("minifyBtn").addEventListener("click",()=>run(
+  ()=>minifyJson(input.value,$("sortKeys").checked),
+  "✓ Minified — valid JSON, smallest size."));
+$("validateBtn").addEventListener("click",()=>run(()=>{parseJson(input.value);return null;},
+  "✓ Valid JSON — no errors found."));
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function treeHtml(v){
+  if(Array.isArray(v)){
+    if(!v.length)return '<span class="z">[]</span>';
+    return "<details open><summary>Array ["+v.length+"]</summary>"+
+      v.map((x,idx)=>'<div class="leaf"><span class="k">'+idx+':</span> '+treeHtml(x)+"</div>").join("")+"</details>";
+  }
+  if(v&&typeof v==="object"){
+    const ks=Object.keys(v);
+    if(!ks.length)return '<span class="z">{}</span>';
+    return "<details open><summary>Object {"+ks.length+"}</summary>"+
+      ks.map(k=>'<div class="leaf"><span class="k">"'+esc(k)+'":</span> '+treeHtml(v[k])+"</div>").join("")+"</details>";
+  }
+  if(typeof v==="string")return '<span class="s">"'+esc(v)+'"</span>';
+  if(typeof v==="number")return '<span class="n">'+v+"</span>";
+  if(typeof v==="boolean")return '<span class="b">'+v+"</span>";
+  return '<span class="z">null</span>';
+}
+$("treeBtn").addEventListener("click",()=>{
+  try{
+    const v=parseJson(input.value);
+    tree.innerHTML=treeHtml(v); tree.hidden=false;
+    msg.textContent="✓ Valid JSON — tap a branch to collapse or expand it."; msg.className="msg ok";
+    showStats(v);
+  }catch(e){tree.hidden=true;fail(e);}
+});
+$("copyBtn").addEventListener("click",async()=>{
+  if(!input.value){msg.textContent="Nothing to copy yet.";msg.className="msg err";return;}
+  try{await navigator.clipboard.writeText(input.value);msg.textContent="✓ Copied to clipboard.";msg.className="msg ok";}
+  catch(e){input.select();document.execCommand("copy");msg.textContent="✓ Copied to clipboard.";msg.className="msg ok";}
+});
+$("downloadBtn").addEventListener("click",()=>{
+  try{parseJson(input.value);}catch(e){fail(e);return;}
+  const blob=new Blob([input.value],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="zyno.json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  msg.textContent="✓ Downloaded zyno.json.";msg.className="msg ok";
+});
+$("sampleBtn").addEventListener("click",()=>{
+  input.value='{"name":"Zyno","free":true,"tools":[{"id":"qr","uploads":false},{"id":"pdf","uploads":false}],"limits":{"daily":null,"signUpRequired":false},"version":1}';
+  $("formatBtn").click();
+});
+$("openBtn").addEventListener("click",()=>$("fileInput").click());
+$("fileInput").addEventListener("change",e=>{
+  const f=e.target.files[0]; e.target.value="";
+  if(!f)return;
+  f.text().then(t=>{
+    input.value=t; tree.hidden=true;
+    try{const v=parseJson(t);msg.textContent="✓ Opened "+f.name+" — valid JSON. Tap Format to beautify.";msg.className="msg ok";showStats(v);}
+    catch(err){fail(err);}
+  }).catch(()=>{msg.textContent="That file could not be read.";msg.className="msg err";});
+});
+$("clearBtn").addEventListener("click",()=>{
+  input.value="";msg.textContent="";msg.className="msg";stats.hidden=true;tree.hidden=true;input.focus();
+});
+})();}
+</script>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
+function toggle(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){var f=m.querySelector('a');if(f)f.focus();}}
+b.addEventListener('click',function(e){e.stopPropagation();toggle();});
+m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
+})();
+</script>
+<script>(function(){var t=document.querySelector('.submenu-btn'),s=document.getElementById('tools-submenu');if(!t||!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});})();</script></body>
+</html>

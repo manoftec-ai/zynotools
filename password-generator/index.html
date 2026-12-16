@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strong Password Generator — Private, No Upload | Zyno</title>
+<meta name="description" content="Generate strong random passwords and passphrases on your device with Web Crypto. Free, no sign-up, never sent or stored. Entropy meter, length and character controls.">
+<link rel="canonical" href="https://zynotools.com/password-generator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="Strong Password Generator — Private, No Upload | Zyno">
+<meta property="og:description" content="Strong passwords and passphrases generated in your browser. Never sent, never stored.">
+<meta property="og:url" content="https://zynotools.com/password-generator/">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Zyno Password Generator","url":"https://zynotools.com/password-generator/","applicationCategory":"SecurityApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser-based strong password and passphrase generator using Web Crypto. Passwords are never sent or stored."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this password generator safe?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Passwords are generated on your device with the Web Crypto API (crypto.getRandomValues), the same secure randomness browsers use for encryption keys. Nothing is sent to a server, stored, or logged \u2014 this page is blocked from making network connections by its Content Security Policy. You can verify: load the page, turn on airplane mode, and it still generates."}}, {"@type": "Question", "name": "What is a strong password length?", "acceptedAnswer": {"@type": "Answer", "text": "For most accounts, 16 characters or more with mixed character types gives well over 90 bits of entropy. For important accounts like email and banking, use 20+ characters or a 5\u20136 word passphrase, and always turn on two-factor authentication."}}, {"@type": "Question", "name": "What are entropy bits?", "acceptedAnswer": {"@type": "Answer", "text": "Entropy measures how hard a password is to guess: each extra bit doubles the number of guesses an attacker needs. Around 60 bits resists casual attacks, 80+ bits is strong, and 100+ bits is effectively unguessable with current technology. The meter here calculates it from the actual character pool and length you choose."}}, {"@type": "Question", "name": "Password or passphrase \u2014 which is better?", "acceptedAnswer": {"@type": "Answer", "text": "Passphrases of 5\u20136 random words are easier to type and remember and can be just as strong as random characters. Use character passwords for accounts stored in a password manager, and passphrases for the few passwords you must memorize, like your device or password-manager master password."}}, {"@type": "Question", "name": "Should I exclude ambiguous characters?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you will read or type the password by hand \u2014 it removes look-alikes like 0/O and 1/l/I. It slightly reduces the character pool, so add a character or two of length to compensate."}}, {"@type": "Question", "name": "Do you store the passwords I generate?", "acceptedAnswer": {"@type": "Answer", "text": "No. Generated passwords exist only on this page until you copy them. They are never sent anywhere, saved to an account, or written to browser storage. Close the tab and they are gone."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Zyno","item":"https://zynotools.com/"},{"@type":"ListItem","position":2,"name":"Password Generator","item":"https://zynotools.com/password-generator/"}]}</script>
+<style>
+
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;font-size:16px;padding:13px;border:1.5px solid #cbd5e1;border-radius:11px;outline:none;background:#fff;font-family:inherit}input:focus,select:focus,textarea:focus{border-color:#2563eb}
+input[type=color]{padding:4px;height:48px;cursor:pointer}input[type=file]{padding:10px;font-size:14px}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1}.row label{margin-top:0}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}.small{font-size:14px;padding:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{flex:1 1 auto;background:#e8eef7;color:#334155;font-size:14px;padding:11px 8px}.tabs button.on{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+
+.msg{min-height:22px;margin:10px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warn{color:#b45309}
+.hint{font-size:13px;color:#64748b;margin:6px 0 0}
+
+.check{display:flex;align-items:center;gap:9px;font-weight:650;margin-top:14px}.check input{width:auto}
+details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}summary{font-weight:750;cursor:pointer}details p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:22px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{display:grid;gap:10px;margin-top:14px}.rel a{display:block;background:rgba(255,255,255,.92);border:1px solid #dbe4f0;border-radius:13px;padding:14px 16px;color:#0f172a;text-decoration:none;font-weight:700}.rel a span{display:block;font-weight:500;color:#64748b;font-size:14px;margin-top:2px}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+.tagline{margin:0 auto;font-size:14.5px;font-weight:750;color:#1e3a8a;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(90deg,#dbeafe,#dcfce7);border:1px solid #bfdbfe;padding:7px 14px;border-radius:99px}.tagline b{color:#15803d}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}.tagline{font-size:12px;padding:5px 9px}}
+@media(max-width:360px){.tagline{font-size:11px;padding:4px 7px}.logo{font-size:17px}}
+
+.filelist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.filelist li{display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:10px 12px}
+.filelist .fname{flex:1;min-width:0;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filelist .fmeta{display:block;font-weight:500;font-size:12px;color:#64748b}
+.filelist button{flex:0 0 auto;width:38px;height:38px;padding:0;font-size:15px;background:#e8eef7;color:#0f172a;border-radius:9px}
+.filelist button:disabled{opacity:.35}
+.drop{border:2px dashed #cbd5e1;border-radius:13px;padding:18px;text-align:center;color:#64748b;margin-top:14px;background:#fbfdff}
+.drop.over{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.drop input{margin-top:10px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:16px}
+.thumb{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
+.thumb img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:6px;background:#fff}
+.thumb p{margin:8px 0;font-size:13px}
+.thumb button{width:100%}
+progress{width:100%;height:10px;margin-top:12px}
+
+.pw-out{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;word-break:break-all;background:#f8fafc;border:1.5px solid #dbe4f0;border-radius:12px;padding:16px;min-height:58px}
+.meter{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:12px}.meter i{display:block;height:100%;width:0;background:#dc2626;transition:width .2s,background .2s}
+input[type=range]{padding:0;border:0} .opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px} .pw-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px} .pw-list li{display:flex;gap:8px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:10px 12px} .pw-list code{flex:1;word-break:break-all;font-size:14px} .pw-list button{flex:0 0 auto;padding:8px 12px;font-size:14px}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb">
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">Zyno</span><span class="tagline"><b>Free Tools</b> - No Sign Up</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn" type="button" aria-expanded="true" aria-controls="tools-submenu">Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="tools-submenu"><a href="/2fa/">2FA Authenticator</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a><a href="/password-generator/">Password Generator</a></div><a href="/image-compressor/">Image Compressor</a><a href="/json-formatter/">JSON Formatter</a><a href="/signup/">Sign Up</a></nav></div></header>
+<main>
+<h1>Password <span>Generator</span></h1>
+<p>Strong random passwords and passphrases, generated <b>on your device</b> with Web Crypto — <b>free, no sign-up, never sent or stored</b>. Close the tab and they are gone.</p>
+<div class="card">
+<div class="tabs" role="tablist" aria-label="Mode"><button type="button" class="on" data-mode="password">🔑 Password</button><button type="button" data-mode="passphrase">💬 Passphrase</button></div>
+<div class="pw-out" id="out" aria-live="polite" style="margin-top:16px"></div>
+<div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
+<p class="hint" id="meta"></p>
+<div class="row"><button type="button" id="copyBtn" class="green">📋 Copy</button><button type="button" id="regenBtn" class="secondary">↻ Regenerate</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div id="pwOpts">
+<label for="len">Length: <span id="lenVal">16</span></label>
+<input type="range" id="len" min="8" max="64" value="16">
+<div class="opts">
+<label class="check"><input type="checkbox" id="upper" checked> Uppercase A–Z</label>
+<label class="check"><input type="checkbox" id="lower" checked> Lowercase a–z</label>
+<label class="check"><input type="checkbox" id="digits" checked> Numbers 0–9</label>
+<label class="check"><input type="checkbox" id="symbols" checked> Symbols !@#$…</label>
+<label class="check"><input type="checkbox" id="ambig"> Exclude ambiguous (0 O 1 l I)</label>
+</div>
+</div>
+<div id="ppOpts" hidden>
+<label for="words">Words: <span id="wordsVal">6</span></label>
+<input type="range" id="words" min="3" max="10" value="6">
+<div class="row"><div><label for="sep">Separator</label><select id="sep"><option value="-">Hyphen -</option><option value="_">Underscore _</option><option value=".">Dot .</option><option value=" ">Space</option><option value="">None</option></select></div>
+<div><label for="ppNum">Add number</label><select id="ppNum"><option value="0">No</option><option value="1" selected>Yes, 2 digits</option></select></div></div>
+<label class="check"><input type="checkbox" id="ppCap" checked> Capitalize each word</label>
+</div>
+<label for="count">How many?</label>
+<select id="count"><option value="1">1</option><option value="5">5</option><option value="10">10</option></select>
+<ul class="pw-list" id="list"></ul>
+</div>
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save Password Generator as a favourite for one-tap access on any device, and pair it with your saved 2FA accounts in the encrypted vault — strong password plus authenticator code, together. Generating stays free with no sign-up, and generated passwords are never stored either way.</p><a href="/signup/">Sign up</a></section>
+<h2>Generated on your device — verifiably</h2>
+<p>Many “password generator” sites generate on their server, meaning your new password travels over the network and exists in someone else's logs. Zyno uses <b>crypto.getRandomValues</b>, the browser's cryptographically secure random source, with rejection sampling so every character is equally likely (no modulo bias). This page's security policy blocks network connections entirely (<b>connect-src 'none'</b>). Test it: load the page, switch on airplane mode, generate — it works, because nothing leaves your device.</p>
+<h2>How strong is strong enough?</h2>
+<p>The meter shows <b>entropy bits</b>: length × log₂(character pool) for passwords, words × log₂(word list) for passphrases. Under 60 bits is weak against offline attacks, 80+ bits is strong, and 100+ bits is beyond practical guessing. Length beats complexity — a 20-character password or 6-word passphrase is far stronger than a short one stuffed with symbols. Use a unique password for every account and turn on <a href="/2fa/">two-factor authentication</a> wherever it is offered.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Is this password generator safe?</summary><p>Yes. Passwords are generated on your device with the Web Crypto API (crypto.getRandomValues), the same secure randomness browsers use for encryption keys. Nothing is sent to a server, stored, or logged — this page is blocked from making network connections by its Content Security Policy. You can verify: load the page, turn on airplane mode, and it still generates.</p></details>
+<details><summary>What is a strong password length?</summary><p>For most accounts, 16 characters or more with mixed character types gives well over 90 bits of entropy. For important accounts like email and banking, use 20+ characters or a 5–6 word passphrase, and always turn on two-factor authentication.</p></details>
+<details><summary>What are entropy bits?</summary><p>Entropy measures how hard a password is to guess: each extra bit doubles the number of guesses an attacker needs. Around 60 bits resists casual attacks, 80+ bits is strong, and 100+ bits is effectively unguessable with current technology. The meter here calculates it from the actual character pool and length you choose.</p></details>
+<details><summary>Password or passphrase — which is better?</summary><p>Passphrases of 5–6 random words are easier to type and remember and can be just as strong as random characters. Use character passwords for accounts stored in a password manager, and passphrases for the few passwords you must memorize, like your device or password-manager master password.</p></details>
+<details><summary>Should I exclude ambiguous characters?</summary><p>Only if you will read or type the password by hand — it removes look-alikes like 0/O and 1/l/I. It slightly reduces the character pool, so add a character or two of length to compensate.</p></details>
+<details><summary>Do you store the passwords I generate?</summary><p>No. Generated passwords exist only on this page until you copy them. They are never sent anywhere, saved to an account, or written to browser storage. Close the tab and they are gone.</p></details>
+<h2>Related tools</h2>
+<div class="rel"><a href="/2fa/">2FA Authenticator<span>Private authenticator codes with a true 30-second countdown</span></a><a href="/qr/">QR Code Generator<span>Static QR codes that never expire</span></a><a href="/pdf/">PDF Tools<span>Merge, split and convert PDFs — never uploaded</span></a></div>
+</main>
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">Zyno — Free Tools, Zero Waiting</div></footer>
+<script>
+(function(){
+"use strict";
+var WORDS=["apple", "river", "tiger", "ocean", "mountain", "silver", "golden", "copper", "velvet", "harbor", "meadow", "forest", "desert", "island", "valley", "canyon", "glacier", "thunder", "lightning", "rainbow", "sunset", "sunrise", "autumn", "winter", "spring", "summer", "garden", "orchard", "lemon", "orange", "mango", "banana", "grape", "peach", "plum", "cherry", "melon", "berry", "coffee", "cocoa", "honey", "sugar", "pepper", "ginger", "garlic", "basil", "mint", "rosemary", "cedar", "maple", "oak", "pine", "birch", "willow", "bamboo", "coral", "pearl", "ruby", "emerald", "sapphire", "diamond", "crystal", "marble", "granite", "quartz", "amber", "ivory", "silk", "cotton", "linen", "wool", "leather", "canvas", "paper", "glass", "metal", "wooden", "stone", "brick", "castle", "tower", "bridge", "tunnel", "lighthouse", "beacon", "anchor", "sailor", "captain", "pilot", "rocket", "planet", "comet", "meteor", "galaxy", "nebula", "star", "moon", "solar", "lunar", "eclipse", "orbit", "gravity", "magnet", "electric", "circuit", "battery", "engine", "motor", "wheel", "gear", "lever", "pulley", "hammer", "anvil", "forge", "furnace", "kettle", "lantern", "candle", "mirror", "window", "door", "gate", "fence", "ladder", "stair", "roof", "chimney", "kitchen", "bedroom", "library", "museum", "theater", "concert", "violin", "piano", "guitar", "trumpet", "drum", "flute", "harp", "melody", "rhythm", "harmony", "chorus", "singer", "dancer", "painter", "sculptor", "poet", "writer", "reader", "teacher", "doctor", "farmer", "baker", "tailor", "carpenter", "plumber", "electrician", "mechanic", "engineer", "scientist", "explorer", "hunter", "fisher", "shepherd", "knight", "warrior", "archer", "wizard", "dragon", "phoenix", "unicorn", "griffin", "mermaid", "fairy", "goblin", "elf", "dwarf", "giant", "troll", "witch", "warlock", "vampire", "zombie", "ghost", "phantom", "spirit", "angel", "demon", "cherub", "seraph", "titan", "atlas", "zeus", "hera", "apollo", "artemis", "athena", "ares", "hermes", "dionysus", "poseidon", "hades", "demeter", "persephone", "hephaestus", "aphrodite", "eros", "nike", "iris", "hebe", "hestia", "pan", "selene", "helios", "eos", "boreas", "zephyrus", "notus", "eurus", "oceanus", "tethys", "hyperion", "theia", "phoebe", "coeus", "crius", "iapetus", "themis", "mnemosyne", "kronos", "rhea", "chaos", "gaia", "uranos", "pontus", "tartarus", "nyx", "erebus", "aether", "hemera", "moros", "thanatos", "hypnos", "oneiros", "nemesis", "tyche", "eris", "apate", "dolos", "momus", "oizys"];
+function randInt(n){var a=new Uint32Array(1);var lim=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a);}while(a[0]>=lim);return a[0]%n;}
+function poolFor(o){var sets=[];if(o.upper)sets.push("ABCDEFGHIJKLMNOPQRSTUVWXYZ");if(o.lower)sets.push("abcdefghijklmnopqrstuvwxyz");if(o.digits)sets.push("0123456789");if(o.symbols)sets.push("!@#$%^&*()-_=+[]{};:,.<>?/");if(o.ambig)sets=sets.map(function(s){return s.replace(/[0O1lI]/g,"");});return sets;}
+function genPassword(len,sets){var pool=sets.join("");var chars=sets.map(function(s){return s[randInt(s.length)];});while(chars.length<len)chars.push(pool[randInt(pool.length)]);for(var i=chars.length-1;i>0;i--){var j=randInt(i+1);var t=chars[i];chars[i]=chars[j];chars[j]=t;}return chars.join("");}
+function genPassphrase(n,sep,cap,num){var w=[];for(var i=0;i<n;i++){var x=WORDS[randInt(WORDS.length)];w.push(cap?x[0].toUpperCase()+x.slice(1):x);}var s=w.join(sep);if(num)s+=sep+String(randInt(90)+10);return s;}
+function entropyPassword(len,poolSize){return len*Math.log2(poolSize);}
+function entropyPassphrase(n,num){return n*Math.log2(WORDS.length)+(num?Math.log2(90):0);}
+if(typeof module!=="undefined"){module.exports={randInt:randInt,poolFor:poolFor,genPassword:genPassword,genPassphrase:genPassphrase,entropyPassword:entropyPassword,entropyPassphrase:entropyPassphrase,WORDS:WORDS};return;}
+var $=function(id){return document.getElementById(id);};
+var mode="password",current="";
+function opts(){return {upper:$("upper").checked,lower:$("lower").checked,digits:$("digits").checked,symbols:$("symbols").checked,ambig:$("ambig").checked};}
+function strength(bits){if(bits<50)return["Weak","#dc2626",25];if(bits<70)return["Fair","#f59e0b",45];if(bits<90)return["Strong","#16a34a",70];if(bits<120)return["Very strong","#15803d",88];return["Excellent","#0e7490",100];}
+function one(){if(mode==="password"){var sets=poolFor(opts());if(!sets.length)return null;return genPassword(+$("len").value,sets);}return genPassphrase(+$("words").value,$("sep").value,$("ppCap").checked,$("ppNum").value==="1");}
+function bits(){if(mode==="password"){var sets=poolFor(opts());return sets.length?entropyPassword(+$("len").value,sets.join("").length):0;}return entropyPassphrase(+$("words").value,$("ppNum").value==="1");}
+function render(){$("lenVal").textContent=$("len").value;$("wordsVal").textContent=$("words").value;var first=one();var msg=$("msg");msg.textContent="";msg.className="msg";
+if(first===null){$("out").textContent="Select at least one character type.";$("meta").textContent="";$("meterFill").style.width="0";$("list").innerHTML="";current="";return;}
+current=first;$("out").textContent=first;var b=bits(),s=strength(b);$("meterFill").style.width=s[2]+"%";$("meterFill").style.background=s[1];
+$("meta").textContent="≈ "+Math.round(b)+" bits of entropy · "+s[0]+(mode==="password"?" · pool of "+poolFor(opts()).join("").length+" characters":" · "+WORDS.length+"-word list");
+var n=+$("count").value,list=$("list");list.innerHTML="";
+for(var i=1;i<n;i++){(function(){var v=one();var li=document.createElement("li");var c=document.createElement("code");c.textContent=v;var btn=document.createElement("button");btn.type="button";btn.className="secondary";btn.textContent="Copy";btn.addEventListener("click",function(){copy(v);});li.appendChild(c);li.appendChild(btn);list.appendChild(li);})();}}
+function copy(v){var done=function(){$("msg").textContent="✓ Copied. Paste it into your password manager now — it is not stored here.";$("msg").className="msg ok";};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(done,function(){fallback(v,done);});else fallback(v,done);}
+function fallback(v,done){var ta=document.createElement("textarea");ta.value=v;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){$("msg").textContent="Copy failed — select the password and copy manually.";$("msg").className="msg err";}ta.remove();}
+document.querySelectorAll("[data-mode]").forEach(function(b){b.addEventListener("click",function(){mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(function(x){x.classList.toggle("on",x===b);});$("pwOpts").hidden=mode!=="password";$("ppOpts").hidden=mode!=="passphrase";render();});});
+["len","words","upper","lower","digits","symbols","ambig","sep","ppNum","ppCap","count"].forEach(function(id){$(id).addEventListener("input",render);$(id).addEventListener("change",render);});
+$("regenBtn").addEventListener("click",render);
+$("copyBtn").addEventListener("click",function(){if(current)copy(current);});
+render();
+})();
+</script>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
+function toggle(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){var f=m.querySelector('a');if(f)f.focus();}}
+b.addEventListener('click',function(e){e.stopPropagation();toggle();});
+m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
+})();
+</script>
+<script>(function(){var t=document.querySelector('.submenu-btn'),s=document.getElementById('tools-submenu');if(!t||!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});})();</script></body>
+</html>
