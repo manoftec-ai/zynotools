@@ -11,9 +11,9 @@
 <meta property="og:description" content="Strong passwords and passphrases generated in your browser. Never sent, never stored.">
 <meta property="og:url" content="https://zynotools.com/password-generator/">
 <meta name="twitter:card" content="summary">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://ycaoatvojojdqvtsoakz.supabase.co; base-uri 'self'; form-action 'none'; object-src 'none'">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Zyno Password Generator","url":"https://zynotools.com/password-generator/","applicationCategory":"SecurityApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser-based strong password and passphrase generator using Web Crypto. Passwords are never sent or stored."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this password generator safe?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Passwords are generated on your device with the Web Crypto API (crypto.getRandomValues), the same secure randomness browsers use for encryption keys. Nothing is sent to a server, stored, or logged \u2014 this page is blocked from making network connections by its Content Security Policy. You can verify: load the page, turn on airplane mode, and it still generates."}}, {"@type": "Question", "name": "What is a strong password length?", "acceptedAnswer": {"@type": "Answer", "text": "For most accounts, 16 characters or more with mixed character types gives well over 90 bits of entropy. For important accounts like email and banking, use 20+ characters or a 5\u20136 word passphrase, and always turn on two-factor authentication."}}, {"@type": "Question", "name": "What are entropy bits?", "acceptedAnswer": {"@type": "Answer", "text": "Entropy measures how hard a password is to guess: each extra bit doubles the number of guesses an attacker needs. Around 60 bits resists casual attacks, 80+ bits is strong, and 100+ bits is effectively unguessable with current technology. The meter here calculates it from the actual character pool and length you choose."}}, {"@type": "Question", "name": "Password or passphrase \u2014 which is better?", "acceptedAnswer": {"@type": "Answer", "text": "Passphrases of 5\u20136 random words are easier to type and remember and can be just as strong as random characters. Use character passwords for accounts stored in a password manager, and passphrases for the few passwords you must memorize, like your device or password-manager master password."}}, {"@type": "Question", "name": "Should I exclude ambiguous characters?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you will read or type the password by hand \u2014 it removes look-alikes like 0/O and 1/l/I. It slightly reduces the character pool, so add a character or two of length to compensate."}}, {"@type": "Question", "name": "Do you store the passwords I generate?", "acceptedAnswer": {"@type": "Answer", "text": "No. Generated passwords exist only on this page until you copy them. They are never sent anywhere, saved to an account, or written to browser storage. Close the tab and they are gone."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this password generator safe?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Passwords are generated on your device with the Web Crypto API (crypto.getRandomValues), the same secure randomness browsers use for encryption keys. Nothing is sent to a server, stored, or logged \u2014 this page's Content Security Policy allows network connections only to Zyno's account server, and only when you tap Save. You can verify: load the page, turn on airplane mode, and it still generates."}}, {"@type": "Question", "name": "What is a strong password length?", "acceptedAnswer": {"@type": "Answer", "text": "For most accounts, 16 characters or more with mixed character types gives well over 90 bits of entropy. For important accounts like email and banking, use 20+ characters or a 5\u20136 word passphrase, and always turn on two-factor authentication."}}, {"@type": "Question", "name": "What are entropy bits?", "acceptedAnswer": {"@type": "Answer", "text": "Entropy measures how hard a password is to guess: each extra bit doubles the number of guesses an attacker needs. Around 60 bits resists casual attacks, 80+ bits is strong, and 100+ bits is effectively unguessable with current technology. The meter here calculates it from the actual character pool and length you choose."}}, {"@type": "Question", "name": "Password or passphrase \u2014 which is better?", "acceptedAnswer": {"@type": "Answer", "text": "Passphrases of 5\u20136 random words are easier to type and remember and can be just as strong as random characters. Use character passwords for accounts stored in a password manager, and passphrases for the few passwords you must memorize, like your device or password-manager master password."}}, {"@type": "Question", "name": "Should I exclude ambiguous characters?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you will read or type the password by hand \u2014 it removes look-alikes like 0/O and 1/l/I. It slightly reduces the character pool, so add a character or two of length to compensate."}}, {"@type": "Question", "name": "Do you store the passwords I generate?", "acceptedAnswer": {"@type": "Answer", "text": "No. Generated passwords exist only on this page until you copy them. By default, no. Only if you tap “Save to my account” is a password saved — encrypted in your browser with your vault password first, so the server stores ciphertext only. Unsaved passwords are gone when you close the tab."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Zyno","item":"https://zynotools.com/"},{"@type":"ListItem","position":2,"name":"Password Generator","item":"https://zynotools.com/password-generator/"}]}</script>
 <style>
 
@@ -99,13 +99,22 @@ input[type=range]{padding:0;border:0} .opts{display:grid;grid-template-columns:1
 <header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">Zyno</span><span class="tagline"><b>Free Tools</b> - No Sign Up</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn" type="button" aria-expanded="true" aria-controls="tools-submenu">Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="tools-submenu"><a href="/2fa/">2FA Authenticator</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a><a href="/password-generator/">Password Generator</a></div><a href="/image-compressor/">Image Compressor</a><a href="/json-formatter/">JSON Formatter</a><a href="/form-photo/">Form Photo</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/exif-remover/">EXIF Remover</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/signup/">Sign Up</a></nav></div></header>
 <main>
 <h1>Password <span>Generator</span></h1>
-<p>Strong random passwords and passphrases, generated <b>on your device</b> with Web Crypto — <b>free, no sign-up, never sent or stored</b>. Close the tab and they are gone.</p>
+<p>Strong random passwords and passphrases, generated <b>on your device</b> with Web Crypto — <b>free, no sign-up, never sent or stored</b> — unless you tap “Save to my account”, which encrypts it with your vault password first. Close the tab and unsaved passwords are gone.</p>
 <div class="card">
 <div class="tabs" role="tablist" aria-label="Mode"><button type="button" class="on" data-mode="password">🔑 Password</button><button type="button" data-mode="passphrase">💬 Passphrase</button></div>
 <div class="pw-out" id="out" aria-live="polite" style="margin-top:16px"></div>
 <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
 <p class="hint" id="meta"></p>
 <div class="row"><button type="button" id="copyBtn" class="green">📋 Copy</button><button type="button" id="regenBtn" class="secondary">↻ Regenerate</button></div>
+<div class="row" style="margin-top:10px"><button type="button" id="saveBtn" class="secondary">🔐 Save to my account</button></div>
+<div id="saveBox" hidden>
+<p class="hint">Saved encrypted with your <b>vault password</b> (same as your 2FA vault, min. 10 characters) — the server stores ciphertext only, never the plain password. Reveal it later in your account after unlocking.</p>
+<label for="saveName">Name</label><input id="saveName" type="text" placeholder="e.g. Gmail" maxlength="80">
+<label for="saveUser">Username / email (optional)</label><input id="saveUser" type="text" autocomplete="off" maxlength="120">
+<label for="saveUrl">Website URL (optional)</label><input id="saveUrl" type="url" placeholder="https://" maxlength="300">
+<label for="saveVaultPw">Vault password</label><input id="saveVaultPw" type="password" autocomplete="current-password" placeholder="Your vault password">
+<div class="row" style="margin-top:12px"><button type="button" id="saveConfirm" class="green">Encrypt &amp; save</button></div>
+</div>
 <p class="msg" id="msg" aria-live="polite"></p>
 <div id="pwOpts">
 <label for="len">Length: <span id="lenVal">16</span></label>
@@ -129,18 +138,18 @@ input[type=range]{padding:0;border:0} .opts{display:grid;grid-template-columns:1
 <select id="count"><option value="1">1</option><option value="5">5</option><option value="10">10</option></select>
 <ul class="pw-list" id="list"></ul>
 </div>
-<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save Password Generator as a favourite for one-tap access on any device, and pair it with your saved 2FA accounts in the encrypted vault — strong password plus authenticator code, together. Generating stays free with no sign-up, and generated passwords are never stored either way.</p><a href="/signup/">Sign up</a></section>
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save generated passwords to your account — encrypted in your browser with your vault password, revealable only after you unlock, beside your saved 2FA accounts. Generating stays free with no sign-up; nothing is stored unless you tap Save.</p><a href="/signup/">Sign up</a></section>
 <h2>Generated on your device — verifiably</h2>
-<p>Many “password generator” sites generate on their server, meaning your new password travels over the network and exists in someone else's logs. Zyno uses <b>crypto.getRandomValues</b>, the browser's cryptographically secure random source, with rejection sampling so every character is equally likely (no modulo bias). This page's security policy blocks network connections entirely (<b>connect-src 'none'</b>). Test it: load the page, switch on airplane mode, generate — it works, because nothing leaves your device.</p>
+<p>Many “password generator” sites generate on their server, meaning your new password travels over the network and exists in someone else's logs. Zyno uses <b>crypto.getRandomValues</b>, the browser's cryptographically secure random source, with rejection sampling so every character is equally likely (no modulo bias). This page's security policy allows connections only to Zyno's account server, used only when you tap Save to my account. Test it: load the page, switch on airplane mode, generate — it works, because generating never leaves your device.</p>
 <h2>How strong is strong enough?</h2>
 <p>The meter shows <b>entropy bits</b>: length × log₂(character pool) for passwords, words × log₂(word list) for passphrases. Under 60 bits is weak against offline attacks, 80+ bits is strong, and 100+ bits is beyond practical guessing. Length beats complexity — a 20-character password or 6-word passphrase is far stronger than a short one stuffed with symbols. Use a unique password for every account and turn on <a href="/2fa/">two-factor authentication</a> wherever it is offered.</p>
 <h2>Frequently asked questions</h2>
-<details><summary>Is this password generator safe?</summary><p>Yes. Passwords are generated on your device with the Web Crypto API (crypto.getRandomValues), the same secure randomness browsers use for encryption keys. Nothing is sent to a server, stored, or logged — this page is blocked from making network connections by its Content Security Policy. You can verify: load the page, turn on airplane mode, and it still generates.</p></details>
+<details><summary>Is this password generator safe?</summary><p>Yes. Passwords are generated on your device with the Web Crypto API (crypto.getRandomValues), the same secure randomness browsers use for encryption keys. Nothing is sent to a server or logged unless you choose to save it encrypted — this page's Content Security Policy allows network connections only to Zyno's account server, and only when you tap Save. You can verify: load the page, turn on airplane mode, and it still generates.</p></details>
 <details><summary>What is a strong password length?</summary><p>For most accounts, 16 characters or more with mixed character types gives well over 90 bits of entropy. For important accounts like email and banking, use 20+ characters or a 5–6 word passphrase, and always turn on two-factor authentication.</p></details>
 <details><summary>What are entropy bits?</summary><p>Entropy measures how hard a password is to guess: each extra bit doubles the number of guesses an attacker needs. Around 60 bits resists casual attacks, 80+ bits is strong, and 100+ bits is effectively unguessable with current technology. The meter here calculates it from the actual character pool and length you choose.</p></details>
 <details><summary>Password or passphrase — which is better?</summary><p>Passphrases of 5–6 random words are easier to type and remember and can be just as strong as random characters. Use character passwords for accounts stored in a password manager, and passphrases for the few passwords you must memorize, like your device or password-manager master password.</p></details>
 <details><summary>Should I exclude ambiguous characters?</summary><p>Only if you will read or type the password by hand — it removes look-alikes like 0/O and 1/l/I. It slightly reduces the character pool, so add a character or two of length to compensate.</p></details>
-<details><summary>Do you store the passwords I generate?</summary><p>No. Generated passwords exist only on this page until you copy them. They are never sent anywhere, saved to an account, or written to browser storage. Close the tab and they are gone.</p></details>
+<details><summary>Do you store the passwords I generate?</summary><p>No. Generated passwords exist only on this page until you copy them. By default, no. Only if you tap “Save to my account” is a password saved — encrypted in your browser with your vault password first, so the server stores ciphertext only. Unsaved passwords are gone when you close the tab.</p></details>
 <h2>Related tools</h2>
 <div class="rel"><a href="/2fa/">2FA Authenticator<span>Private authenticator codes with a true 30-second countdown</span></a><a href="/qr/">QR Code Generator<span>Static QR codes that never expire</span></a><a href="/pdf/">PDF Tools<span>Merge, split and convert PDFs — never uploaded</span></a></div>
 </main>
@@ -175,6 +184,47 @@ document.querySelectorAll("[data-mode]").forEach(function(b){b.addEventListener(
 ["len","words","upper","lower","digits","symbols","ambig","sep","ppNum","ppCap","count"].forEach(function(id){$(id).addEventListener("input",render);$(id).addEventListener("change",render);});
 $("regenBtn").addEventListener("click",render);
 $("copyBtn").addEventListener("click",function(){if(current)copy(current);});
+
+/* ---- save to account (vault-encrypted) ---- */
+var SB_URL="https://ycaoatvojojdqvtsoakz.supabase.co",SB_KEY="sb_publishable_-xCXUlmUsR6gViKqLl5RtQ_tepb0tiw";
+function loadSess(){try{return JSON.parse(localStorage.getItem("zynotools.session.v1")||"null");}catch(e){return null;}}
+async function validSess(){var s=loadSess();if(!s)return null;
+ if(s.expires_at&&s.expires_at<Math.floor(Date.now()/1000)+60){if(!s.refresh_token)return null;
+  var r=await fetch(SB_URL+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.refresh_token})});
+  var d=await r.json().catch(function(){return null;});if(!r.ok||!d||!d.access_token)return null;
+  s={access_token:d.access_token,refresh_token:d.refresh_token||s.refresh_token,expires_at:d.expires_at||(Math.floor(Date.now()/1000)+(d.expires_in||3600)),user:d.user||s.user||null};
+  try{localStorage.setItem("zynotools.session.v1",JSON.stringify(s));}catch(e){}}
+ return s;}
+async function encryptPw(vaultPw,payload){var enc=new TextEncoder();
+ var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ var base=await crypto.subtle.importKey("raw",enc.encode(vaultPw),"PBKDF2",false,["deriveKey"]);
+ var key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:600000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt"]);
+ var ct=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,enc.encode(JSON.stringify(payload)));
+ var b64=function(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b)));};
+ return {ciphertext:b64(ct),iv:b64(iv),salt:b64(salt)};}
+function saveMsg(t,ok){$("msg").textContent=t;$("msg").className="msg "+(ok?"ok":"err");}
+$("saveBtn").addEventListener("click",async function(){
+ if(!current){saveMsg("Generate a password first.",false);return;}
+ var s=await validSess();
+ if(!s){saveMsg("Log in or sign up first, then tap Save again — your generated password stays on this page.",false);
+  setTimeout(function(){location.href="/signup/";},1200);return;}
+ $("saveBox").hidden=false;$("saveName").focus();});
+$("saveConfirm").addEventListener("click",async function(){
+ var name=$("saveName").value.trim(),vaultPw=$("saveVaultPw").value;
+ if(!current){saveMsg("Generate a password first.",false);return;}
+ if(!name){saveMsg("Give it a name, e.g. Gmail.",false);return;}
+ if(vaultPw.length<10){saveMsg("Vault password must be at least 10 characters (same one as your 2FA vault).",false);return;}
+ $("saveConfirm").disabled=true;saveMsg("Encrypting…",true);
+ try{var s=await validSess();if(!s)throw new Error("Session expired — log in again, then save.");
+  var ur=await fetch(SB_URL+"/auth/v1/user",{headers:{"apikey":SB_KEY,"Authorization":"Bearer "+s.access_token}});
+  var user=await ur.json().catch(function(){return null;});if(!ur.ok||!user||!user.id)throw new Error("Session expired — log in again, then save.");
+  var sealed=await encryptPw(vaultPw,{password:current,username:$("saveUser").value.trim(),url:$("saveUrl").value.trim(),note:""});
+  var r=await fetch(SB_URL+"/rest/v1/tool_presets",{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+s.access_token,"Content-Type":"application/json","Prefer":"return=minimal"},
+   body:JSON.stringify({user_id:user.id,tool_slug:"password-vault",name:name,data:sealed})});
+  if(!r.ok){var d=await r.json().catch(function(){return null;});throw new Error((d&&(d.message||d.msg))||("Save failed ("+r.status+")."));}
+  $("saveVaultPw").value="";$("saveBox").hidden=true;
+  saveMsg("✓ Saved “"+name+"” encrypted. Reveal it in your account after unlocking the vault.",true);
+ }catch(e){saveMsg(e.message,false);}finally{$("saveConfirm").disabled=false;}});
 render();
 })();
 </script>
