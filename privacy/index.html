@@ -44,10 +44,10 @@ video{width:100%;border-radius:14px;background:#0f172a;display:none;margin-top:1
 <p>Our tools — the 2FA generator, WhatsApp link maker, and QR generator/scanner — run <b>entirely in your browser</b>. The secret keys, phone numbers, QR images and camera frames you use are processed on your device and are <b>not sent to, stored on, or seen by</b> our server.</p>
 <h2>Cookies and tracking</h2>
 <p>ZynoTools currently uses <b>no tracking cookies and no analytics</b>. If that ever changes, this page will be updated first and only privacy-respecting, aggregate analytics will be considered.</p>
-<h2>Accounts (when signup launches)</h2>
-<p>If you create a free account, we store only what's needed to provide it: your email address, favourite tools and presets, and — if you save 2FA accounts — <b>encrypted</b> secret data. Vault secrets are encrypted on your device (AES-256-GCM) before upload; our server stores ciphertext only and cannot read your secret keys. Saved secrets are write-only: after saving, they can never be viewed again, by you or by us. You can delete saved accounts, and your whole account, at any time.</p>
+<h2>Accounts</h2>
+<p>If you create a free account, our auth/database provider Supabase stores your email address and login record, your favourite tools, and — if you save 2FA accounts — <b>encrypted</b> secret data plus the account names you choose. Vault secrets are encrypted on your device (AES-256-GCM, vault password stretched with PBKDF2) before upload; the server stores ciphertext only and cannot read your secret keys or vault password. Saved secrets are write-only: after saving, they can never be viewed again, by you or by us. To stay signed in, your browser keeps a session token in local storage — log out on shared devices. You can delete saved accounts and favourites in your account page, and request full account deletion via the contact page.</p>
 <h2>Third parties</h2>
-<p>The site is hosted on Vercel, which processes standard technical request data (such as IP address) to deliver pages. When you tap a WhatsApp link, you go to WhatsApp/Meta under their own privacy policy. We do not sell personal data, ever.</p>
+<p>The site is hosted on Vercel, which processes standard technical request data (such as IP address) to deliver pages. Accounts use Supabase for authentication and database storage under its privacy policy. When you tap a WhatsApp link, you go to WhatsApp/Meta under their own privacy policy. We do not sell personal data, ever.</p>
 <h2>Contact</h2>
 <p>Privacy questions: see our <a href="/contact/">contact page</a>.</p>
 </main>
