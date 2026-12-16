@@ -29,8 +29,22 @@ main{max-width:720px;margin:0 auto;padding:34px 18px 30px}h1{font-size:34px;line
 .site-menu nav{display:block}
 .site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
 .site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
 </style></head><body>
-<header class="top"><a class="logo" href="/"><span class="mark">Z</span>Zyno</a><nav class="top-actions" aria-label="Primary"><a class="cta" href="/signup/">Sign up</a><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home / All tools</a><a href="/2fa/">2FA Authenticator</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/signup/">Sign up</a><a href="/signup/">Log in</a></nav></div></header>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span>Zyno</a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn" type="button" aria-expanded="true" aria-controls="tools-submenu">Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="tools-submenu"><a href="/2fa/">2FA Authenticator</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a></div><a href="/signup/">Sign Up</a></nav></div></header>
 <main><p class="crumb"><a href="/">Home</a> › <a href="/whatsapp/">WhatsApp</a> › Guide</p>
 <article class="card"><h1>wa.me Link Not Working? How to Fix It</h1><p>“Phone number shared via URL is invalid” is WhatsApp's way of saying the number in your wa.me link is not in the exact international format it expects. The good news: it is almost always a formatting problem, not a broken account.</p>
 <h2>The format WhatsApp expects</h2>
@@ -45,7 +59,7 @@ main{max-width:720px;margin:0 auto;padding:34px 18px 30px}h1{font-size:34px;line
 <p>Paste the number into our <a href="/whatsapp/">WhatsApp without saving number</a> tool. It cleans spaces, brackets, trunk zeros and the country quirks above, warns honestly if the length looks wrong for the country, and gives you a corrected wa.me link with optional prefilled message and a QR code for print. Then test the link on your own phone before sharing it, and turn it into a printable sign with the <a href="/qr/">QR generator</a>.</p>
 <div class="cta-box"><b>Build a correct wa.me link</b><br>Clean number, prefilled message, copyable link and QR — free, no sign-up.<br><a href="/whatsapp/">Open the WhatsApp tool →</a></div>
 <p>Only message people who expect to hear from you: your number is visible to the recipient, and bulk unsolicited messages can get a WhatsApp account restricted.</p><h2>Frequently asked questions</h2><h3>Why does WhatsApp say the number shared via URL is invalid?</h3><p>Usually the number is missing its country code, still has a leading zero or brackets, or contains spaces or a plus sign. wa.me needs digits only: country code plus number.</p><h3>Should a wa.me link include the + sign?</h3><p>No. Use digits only, for example https://wa.me/14155552671.</p><h3>Why does my link open WhatsApp but say the number is not on WhatsApp?</h3><p>The format is valid but that exact number may not have a WhatsApp account, or a digit is wrong. Recheck the country code and every digit.</p></article></main>
-<footer class="foot">Zyno — fast by design · private by default<br><a href="/2fa/">2FA</a> · <a href="/whatsapp/">WhatsApp</a> · <a href="/qr/">QR Generator</a> · <a href="/qr-scanner/">QR Scanner</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/faq/">FAQ</a> · <a href="/signup/">Sign up</a></footer><script>
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">Zyno — fast by design · private by default</div></footer><script>
 (function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
 function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
 function toggle(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){var f=m.querySelector('a');if(f)f.focus();}}
@@ -55,4 +69,4 @@ document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
 })();
 </script>
-</body></html>
+<script>(function(){var t=document.querySelector('.submenu-btn'),s=document.getElementById('tools-submenu');if(!t||!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});})();</script></body></html>
