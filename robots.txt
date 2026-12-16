@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zynotools.com/sitemap.xml
