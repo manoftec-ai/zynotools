@@ -1,0 +1,18 @@
+name: Submit sitemap to IndexNow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit URLs from sitemap to IndexNow (Bing/Yandex/Naver/Seznam)
+        run: |
+          sleep 60
+          URLS=$(curl -s https://zynotools.com/sitemap.xml | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' | python3 -c "import sys,json; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))")
+          echo "Submitting: $URLS"
+          curl -s -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json' \
+            -d "{\"host\":\"zynotools.com\",\"key\":\"70d27a7ca49e49649ed33ae1f946c961\",\"keyLocation\":\"https://zynotools.com/70d27a7ca49e49649ed33ae1f946c961.txt\",\"urlList\":$URLS}" \
+            -w '\nHTTP %{http_code}\n'
