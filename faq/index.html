@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FAQ | ZynoTools</title>
-<meta name="description" content="Answers about ZynoTools: are tools free, is my data uploaded, do QR codes expire, and how do accounts work?">
+<title>FAQ | Zyno</title>
+<meta name="description" content="Answers about Zyno: are tools free, is my data uploaded, do QR codes expire, and how do accounts work?">
 <link rel="canonical" href="https://zynotools.com/faq/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="ZynoTools">
-<meta property="og:title" content="FAQ | ZynoTools">
-<meta property="og:description" content="Answers about ZynoTools: are tools free, is my data uploaded, do QR codes expire, and how do accounts work?">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="FAQ | Zyno">
+<meta property="og:description" content="Answers about Zyno: are tools free, is my data uploaded, do QR codes expire, and how do accounts work?">
 <meta property="og:url" content="https://zynotools.com/faq/">
 <meta name="twitter:card" content="summary">
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
@@ -32,23 +32,45 @@ details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:1
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;padding:14px;text-align:center}.stat b{display:block;font-size:24px;color:#1d4ed8}.stat span{font-size:12px;color:#64748b}
 video{width:100%;border-radius:14px;background:#0f172a;display:none;margin-top:14px}canvas.qr{display:block;margin:16px auto;max-width:280px;width:100%;height:auto;background:#fff;border-radius:12px}
 .tabs{display:flex;gap:8px}.tabs button{background:#e8eef7;color:#334155}.tabs button.on{background:#2563eb;color:#fff}
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb">
 </head>
 <body>
-<header class="top"><a class="logo" href="/"><span class="mark">Z</span>Zyno<b>Tools</b></a><nav><a href="/">Tools</a><a class="cta" href="/signup/">Sign up free</a></nav></header>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span>Zyno</a><nav class="top-actions" aria-label="Primary"><a class="cta" href="/signup/">Sign up</a><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home / All tools</a><a href="/2fa/">2FA Authenticator</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/signup/">Sign up</a><a href="/signup/">Log in</a></nav></div></header>
 <main>
 <h1>Frequently Asked <span>Questions</span></h1>
 <details><summary>Are the tools really free?</summary><p>Yes. Every guest tool is free with no sign-up, no watermark and no daily limit.</p></details>
 <details><summary>Is my data uploaded to a server?</summary><p>No. Guest tools run in your browser — secret keys, numbers, photos, camera frames and text stay on your device. See our <a href="/privacy/">privacy policy</a>.</p></details>
-<details><summary>Do ZynoTools QR codes expire?</summary><p>Never. They are static codes with the content inside the pattern — no redirect server, no trial, no account needed. <a href="/qr/">Make one</a>.</p></details>
+<details><summary>Do Zyno QR codes expire?</summary><p>Never. They are static codes with the content inside the pattern — no redirect server, no trial, no account needed. <a href="/qr/">Make one</a>.</p></details>
 <details><summary>How do I message on WhatsApp without saving the number?</summary><p>Enter the number in our <a href="/whatsapp/">WhatsApp tool</a> and tap Open — the chat opens directly, no contact saving.</p></details>
-<details><summary>What does a free account add?</summary><p>Saved 2FA accounts on any device (write-only encrypted secrets), favourite tools, and synced presets for future tools. Guest use stays free forever. <a href="/signup/">Sign up free</a>.</p></details>
+<details><summary>What does a free account add?</summary><p>Saved 2FA accounts on any device (write-only encrypted secrets), favourite tools, and synced presets for future tools. Guest use stays free forever. <a href="/signup/">Sign up</a>.</p></details>
 <details><summary>Can you recover my saved 2FA secret?</summary><p>No — by design. Secrets are write-only and end-to-end encrypted; after saving, no one can view them again. Keep your original backup codes safe.</p></details>
 <details><summary>Which tool should I request next?</summary><p>Tell us on the <a href="/contact/">contact page</a>. Tools are built in order of real demand.</p></details>
-<section class="cta-card"><h2 style="margin-top:0">One free account, every tool handy</h2><p>Save favourite tools and presets, and keep your 2FA accounts ready on any device — with write-only encrypted secrets.</p><a href="/signup/">Create free account</a></section>
+<section class="cta-card"><h2 style="margin-top:0">One free account, every tool handy</h2><p>Save favourite tools and presets, and keep your 2FA accounts ready on any device — with write-only encrypted secrets.</p><a href="/signup/">Sign up</a></section>
 </main>
-<footer class="foot">ZynoTools — fast by design · private by default · works on any device<br><a href="/2fa/">2FA</a> · <a href="/whatsapp/">WhatsApp</a> · <a href="/qr/">QR Generator</a> · <a href="/qr-scanner/">QR Scanner</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/faq/">FAQ</a> · <a href="/signup/">Sign up free</a></footer>
+<footer class="foot">Zyno — fast by design · private by default · works on any device<br><a href="/2fa/">2FA</a> · <a href="/whatsapp/">WhatsApp</a> · <a href="/qr/">QR Generator</a> · <a href="/qr-scanner/">QR Scanner</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/faq/">FAQ</a> · <a href="/signup/">Sign up</a></footer>
 
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
+function toggle(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){var f=m.querySelector('a');if(f)f.focus();}}
+b.addEventListener('click',function(e){e.stopPropagation();toggle();});
+m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
+})();
+</script>
 </body>
 </html>

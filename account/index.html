@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your Account — ZynoTools</title>
-<meta name="description" content="Your ZynoTools account: write-only encrypted 2FA vault and favourite tools.">
+<title>Your Account — Zyno</title>
+<meta name="description" content="Your Zyno account: write-only encrypted 2FA vault and favourite tools.">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://ycaoatvojojdqvtsoakz.supabase.co; base-uri 'self'; form-action 'self'">
 <style>
@@ -35,8 +35,20 @@ button{cursor:pointer;font-family:inherit}button:disabled{opacity:.6;cursor:wait
 .acct .name{font-weight:800;word-break:break-word}.acct .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:26px;font-weight:900;letter-spacing:.12em;color:#1d4ed8}
 .fav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.fav button{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:13px;font-weight:750;text-align:left}.fav button.on{border-color:#2563eb;background:#eff6ff}
 .hidden{display:none!important}.muted{color:#64748b;font-size:14px;line-height:1.55}
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
 </style><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb"></head><body>
-<header class="top"><a class="logo" href="/"><span class="mark">Z</span>Zyno<b>Tools</b></a><nav><a href="/">Tools</a><a class="cta" href="/signup/">Sign up free</a></nav></header>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span>Zyno</a><nav class="top-actions" aria-label="Primary"><a class="cta" href="/signup/">Sign up</a><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home / All tools</a><a href="/2fa/">2FA Authenticator</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/signup/">Sign up</a><a href="/signup/">Log in</a></nav></div></header>
 <main>
 <h1>Your <span class="grad">account</span></h1>
 <p class="sub" id="who">Checking your session…</p>
@@ -74,7 +86,7 @@ button{cursor:pointer;font-family:inherit}button:disabled{opacity:.6;cursor:wait
 <p class="muted" style="margin-top:16px"><b>Delete account:</b> first delete your saved data below, then email <a href="mailto:manoftec@gmail.com">manoftec@gmail.com</a> from your account email asking for account deletion — we will remove the login record. Never email secret keys or passwords.</p>
 <div class="row"><button class="btn danger small" id="wipeBtn" type="button">Delete my saved vault accounts &amp; favourites</button></div>
 </section>
-</main><footer class="foot">ZynoTools — fast by design · private by default<br><a href="/2fa/">2FA</a> · <a href="/whatsapp/">WhatsApp</a> · <a href="/qr/">QR Generator</a> · <a href="/qr-scanner/">QR Scanner</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/faq/">FAQ</a> · <a href="/signup/">Sign up free</a></footer>
+</main><footer class="foot">Zyno — fast by design · private by default<br><a href="/2fa/">2FA</a> · <a href="/whatsapp/">WhatsApp</a> · <a href="/qr/">QR Generator</a> · <a href="/qr-scanner/">QR Scanner</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/faq/">FAQ</a> · <a href="/signup/">Sign up</a></footer>
 <script>'use strict';
 
 const SUPABASE_URL='https://ycaoatvojojdqvtsoakz.supabase.co';
@@ -213,4 +225,14 @@ $('wipeBtn').onclick=async()=>{if(!confirm('Permanently delete ALL saved vault a
  try{await rest('profiles',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates'},body:JSON.stringify({user_id:user.id})})}catch(e){}
  try{await loadRecords();renderSaved();await loadFavs()}catch(e){show('err',e.message)}
 })();
-</script></body></html>
+</script><script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
+function toggle(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){var f=m.querySelector('a');if(f)f.focus();}}
+b.addEventListener('click',function(e){e.stopPropagation();toggle();});
+m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
+})();
+</script>
+</body></html>
