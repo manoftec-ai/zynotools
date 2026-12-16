@@ -28,9 +28,9 @@ h1 .grad{background:linear-gradient(90deg,#2563eb,#7c3aed 55%,#16a34a);-webkit-b
 .sub{color:#475569;font-size:17px;line-height:1.55;margin:0 auto;max-width:540px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 4px}
 .chips span{background:rgba(255,255,255,.85);border:1px solid #e2e8f0;border-radius:99px;padding:7px 12px;font-size:13px;font-weight:650;color:#334155}
-.tools{display:grid;gap:14px;margin-top:26px}
-@media(min-width:620px){.tools{grid-template-columns:1fr 1fr}.tools .wide{grid-column:1/-1}}
-a.tool{display:block;background:rgba(255,255,255,.94);border:1px solid #dbe4f0;border-radius:18px;padding:20px;text-decoration:none;color:#0f172a;box-shadow:0 10px 30px rgba(37,99,235,.08);transition:transform .15s,box-shadow .15s}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.tools .wide{grid-column:auto}.tools .soon{grid-column:1/-1}
+
+a.tool{display:block;padding:16px;background:rgba(255,255,255,.94);border:1px solid #dbe4f0;border-radius:18px;text-decoration:none;color:#0f172a;box-shadow:0 10px 30px rgba(37,99,235,.08);transition:transform .15s,box-shadow .15s}
 a.tool:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(37,99,235,.14)}
 a.tool:active{transform:scale(.99)}
 .icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;font-size:24px;margin-bottom:12px;color:#fff}
@@ -38,7 +38,7 @@ a.tool:active{transform:scale(.99)}
 .tool h2{font-size:20px;margin:0 0 6px}.tool p{color:#475569;line-height:1.5;margin:0}
 .chips span{font-size:13px;padding:6px 11px}.go{margin-top:12px;font-weight:800;color:#2563eb}
 .badge{display:inline-block;background:#dcfce7;color:#166534;font-size:11px;font-weight:800;letter-spacing:.06em;border-radius:99px;padding:3px 9px;margin-bottom:10px}
-.soon{background:rgba(248,250,252,.8);border:1px dashed #cbd5e1;border-radius:18px;padding:20px;color:#64748b;text-align:center;line-height:1.5}
+.soon{background:rgba(248,250,252,.8);border:1px dashed #cbd5e1;border-radius:18px;color:#64748b;text-align:center;line-height:1.5}
 .account{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:20px;padding:26px 22px;margin-top:22px;box-shadow:0 16px 38px rgba(37,99,235,.28)}
 .account h2{margin:0 0 8px;font-size:24px}.account p{color:#e0e7ff;line-height:1.55;margin:0 0 16px}
 .account ul{margin:0 0 18px;padding-left:20px;color:#eef2ff;line-height:1.7}
@@ -86,8 +86,8 @@ a.tool:active{transform:scale(.99)}
 <span class="pill">⚡ Instant · 🔒 Private · 🆓 Free</span>
 <h1><span class="grad">Free Online Tools.</span><br>No Signup. No Data Uploads.</h1>
 <p class="sub">Simple tools for everyday tasks. Fast, private, and free to use.</p>
-<p style="margin:18px 0 4px"><a href="#tools" style="display:inline-block;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:800;text-decoration:none;padding:13px 26px;border-radius:99px;box-shadow:0 8px 20px rgba(124,58,237,.3)">Explore Free Tools ↓</a></p>
-<div class="chips"><span>✓ No uploads</span><span>✓ No tracking</span><span>✓ Works on any device</span></div>
+<p style="margin:18px auto 4px;max-width:560px"><a href="#tools" style="display:inline-block;display:block;background:#eef2f7;color:#0f172a;font-weight:800;text-decoration:none;padding:16px 26px;border-radius:14px">Explore Free Tools</a></p>
+<div class="chips"><span style="background:#dcfce7;color:#15803d;border-color:#bbf7d0">100% Free</span><span>Privacy First</span><span>No Signup</span></div>
 </section>
 
 <div class="tools" id="tools">
