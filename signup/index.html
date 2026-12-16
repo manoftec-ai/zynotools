@@ -1,163 +1,130 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sign Up Free — ZynoTools Account</title>
-<meta name="description" content="ZynoTools accounts are launching soon: saved 2FA accounts with write-only encrypted secrets are planned. Guest tools are free now, no sign-up needed.">
+<meta name="description" content="Create a free ZynoTools account: saved 2FA codes in a write-only encrypted vault and favourite tools on any device. Guest tools stay free, no sign-up needed.">
 <link rel="canonical" href="https://zynotools.com/signup/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ZynoTools">
 <meta property="og:title" content="Sign Up Free — ZynoTools Account">
-<meta property="og:description" content="Accounts launching soon. Guest tools are free now — no sign-up needed.">
-<meta property="og:url" content="https://zynotools.com/signup/">
-<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Free account with a write-only encrypted 2FA vault. Guest tools stay free — no sign-up needed.">
+<meta property="og:url" content="https://zynotools.com/signup/"><meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://ycaoatvojojdqvtsoakz.supabase.co; base-uri 'self'; form-action 'self'">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
-.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
-.logo{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none;letter-spacing:-.02em}
-.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
-.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a);box-shadow:0 6px 16px rgba(37,99,235,.35)}
-.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}
-.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px;box-shadow:0 6px 16px rgba(124,58,237,.3)}
-main{max-width:560px;margin:0 auto;padding:34px 18px 30px}
-h1{font-size:34px;letter-spacing:-.025em;line-height:1.12;margin:0 0 10px;text-align:center}
-h1 .grad{background:linear-gradient(90deg,#2563eb,#7c3aed 55%,#16a34a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:#475569;line-height:1.55;text-align:center;margin:0 auto 22px;max-width:470px}
-.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:20px;padding:24px 22px;box-shadow:0 16px 40px rgba(37,99,235,.12)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:760px;margin:0 auto;padding:32px 18px 30px}main.narrow{max-width:560px}
+h1{font-size:34px;letter-spacing:-.025em;line-height:1.12;margin:0 0 10px}h1.center{text-align:center}h1 .grad{background:linear-gradient(90deg,#2563eb,#7c3aed 55%,#16a34a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#475569;line-height:1.55}.sub.center{text-align:center;margin:0 auto 22px;max-width:470px}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:20px;padding:24px 22px;box-shadow:0 16px 40px rgba(37,99,235,.12);margin-top:18px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;background:#eef2f7;border-radius:12px;padding:4px;margin-bottom:18px}
-.tabs button{border:0;background:transparent;padding:11px;border-radius:9px;font-size:15px;font-weight:750;color:#64748b;cursor:pointer}
-.tabs button.on{background:#fff;color:#0f172a;box-shadow:0 3px 10px rgba(15,23,42,.1)}
-.google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:13px;font-size:16px;font-weight:700;cursor:pointer;color:#0f172a}
-.google:active{transform:scale(.99)}
-.g{font-weight:900;font-size:19px;background:linear-gradient(90deg,#4285f4,#ea4335 45%,#fbbc05 70%,#34a853);-webkit-background-clip:text;background-clip:text;color:transparent}
-.or{display:flex;align-items:center;gap:12px;color:#94a3b8;font-size:13px;margin:18px 0}
-.or:before,.or:after{content:"";flex:1;height:1px;background:#e2e8f0}
+.tabs button{border:0;background:transparent;padding:11px;border-radius:9px;font-size:15px;font-weight:750;color:#64748b;cursor:pointer}.tabs button.on{background:#fff;color:#0f172a;box-shadow:0 3px 10px rgba(15,23,42,.1)}
 label{display:block;font-weight:700;margin:14px 0 7px}
-input{width:100%;font-size:16px;padding:13px;border:1.5px solid #cbd5e1;border-radius:11px;outline:none;background:#fff}
-input:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
-.submit{width:100%;margin-top:20px;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:850;color:#fff;cursor:pointer;background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 10px 24px rgba(124,58,237,.3)}
-.submit:active{transform:scale(.99)}.submit:disabled{opacity:.6;cursor:wait}
+input,select{width:100%;font-size:16px;padding:13px;border:1.5px solid #cbd5e1;border-radius:11px;outline:none;background:#fff;font-family:inherit}
+input:focus,select:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.submit{width:100%;margin-top:20px;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:850;color:#fff;cursor:pointer;background:linear-gradient(135deg,#2563eb,#7c3aed)}
+button{cursor:pointer;font-family:inherit}button:disabled{opacity:.6;cursor:wait}
+.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:800;background:#2563eb;color:#fff}.btn.secondary{background:#e8eef7;color:#0f172a}.btn.danger{background:#dc2626}.btn.small{padding:8px 12px;font-size:14px}
 .msg{display:none;margin-top:16px;border-radius:12px;padding:13px 15px;line-height:1.5;font-size:14.5px}
-.msg.info{display:block;background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
-.msg.ok{display:block;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
-.msg.err{display:block;background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.msg.info{display:block;background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}.msg.ok{display:block;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}.msg.err{display:block;background:#fef2f2;color:#991b1b;border:1px solid #fecaca}.msg.warn{display:block;background:#fffbeb;color:#92400e;border:1px solid #fde68a}
 .fine{color:#94a3b8;font-size:13px;line-height:1.55;text-align:center;margin:16px 0 0}
-.benefits{display:grid;gap:12px;margin-top:20px}
-@media(min-width:620px){.benefits{grid-template-columns:1fr 1fr}}
-.ben{background:rgba(255,255,255,.9);border:1px solid #dbe4f0;border-radius:16px;padding:18px}
-.ben .ic{font-size:24px}.ben h2{font-size:16.5px;margin:8px 0 5px}.ben p{color:#475569;line-height:1.5;margin:0;font-size:14.5px}
-.safe{font-size:14.5px;line-height:1.6;color:#475569;margin-top:20px;background:rgba(255,255,255,.75);border:1px solid #e2e8f0;border-radius:16px;padding:18px}
-.safe b{color:#0f172a}
-.foot{max-width:560px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.7}
-.foot a{color:#64748b}
-</style>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb">
-</head>
-<body>
+.linkbtn{background:none;border:0;color:#2563eb;font-weight:750;padding:0;font-size:14.5px}
+.benefits{display:grid;gap:12px;margin-top:20px}@media(min-width:620px){.benefits{grid-template-columns:1fr 1fr}}
+.ben{background:rgba(255,255,255,.9);border:1px solid #dbe4f0;border-radius:16px;padding:18px}.ben h2{font-size:16.5px;margin:8px 0 5px}.ben p{color:#475569;line-height:1.5;margin:0;font-size:14.5px}
+.safe{font-size:14.5px;line-height:1.6;color:#475569;margin-top:20px;background:rgba(255,255,255,.75);border:1px solid #e2e8f0;border-radius:16px;padding:18px}.safe b{color:#0f172a}
+.foot{max-width:760px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.7}.foot a{color:#64748b}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row .btn{flex:0 1 auto}
+.acct{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;margin-top:12px;background:#fbfdff}
+.acct .name{font-weight:800;word-break:break-word}.acct .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:26px;font-weight:900;letter-spacing:.12em;color:#1d4ed8}
+.fav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.fav button{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:13px;font-weight:750;text-align:left}.fav button.on{border-color:#2563eb;background:#eff6ff}
+.hidden{display:none!important}.muted{color:#64748b;font-size:14px;line-height:1.55}
+</style><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2563eb"></head><body>
 <header class="top"><a class="logo" href="/"><span class="mark">Z</span>Zyno<b>Tools</b></a><nav><a href="/">Tools</a><a class="cta" href="/signup/">Sign up free</a></nav></header>
-<main>
-<h1>Your tools,<br><span class="grad">handy everywhere.</span></h1>
-<p class="sub">One free account for ZynoTools — saved 2FA codes, favourite tools and synced presets on any device. Guest tools stay free forever, no sign-up needed.</p>
-
+<main class="narrow">
+<h1 class="center">Your tools,<br><span class="grad">handy everywhere.</span></h1>
+<p class="sub center">One free account for ZynoTools — saved 2FA codes and favourite tools on any device. Guest tools stay free forever, no sign-up needed.</p>
 <section class="card">
-<div class="tabs" role="tablist">
-<button id="tabSignup" class="on" type="button">Sign up free</button>
-<button id="tabLogin" type="button">Log in</button>
-</div>
-<button class="google" id="googleBtn" type="button"><span class="g">G</span> Continue with Google</button>
-<div class="or">or with email</div>
+<div class="tabs" role="tablist"><button id="tabSignup" class="on" type="button">Sign up free</button><button id="tabLogin" type="button">Log in</button></div>
 <form id="authForm" novalidate>
-<label for="email">Email</label>
-<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-<label for="password">Password</label>
-<input id="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8">
+<label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8">
 <button class="submit" id="submitBtn" type="submit">Create free account</button>
 </form>
+<form id="resetForm" class="hidden" novalidate>
+<label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8">
+<button class="submit" type="submit">Set new password</button>
+</form>
 <div class="msg" id="msg" role="status"></div>
-<p class="fine">Free forever for core tools. No card, no spam. Your password is handled by our auth provider (Supabase) and is never stored by ZynoTools.</p>
+<p class="fine"><button class="linkbtn" id="forgotBtn" type="button">Forgot password?</button></p>
+<p class="fine">Free core tools. No card, no spam. Login is handled by Supabase; ZynoTools never sees or stores your password. Google sign-in is coming later — email sign-up works now.</p>
 </section>
-
 <div class="benefits">
-<div class="ben"><span class="ic">🛡️</span><h2>Saved 2FA accounts</h2><p>Save accounts by name and get live codes instantly on any device — no pasting secret keys again.</p></div>
-<div class="ben"><span class="ic">🔐</span><h2>Write-only secrets</h2><p>After saving, a secret key can never be viewed or copied again — by anyone, including you. Only codes. Delete anytime.</p></div>
-<div class="ben"><span class="ic">⭐</span><h2>Favourite tools</h2><p>Pin the tools you use most. Your ZynoTools home, your way, on phone and computer.</p></div>
-<div class="ben"><span class="ic">🔄</span><h2>Synced presets</h2><p>Password settings, image quality, and future tools' presets and history — synced across devices.</p></div>
+<div class="ben"><h2>🛡️ Saved 2FA accounts</h2><p>Save accounts by name and get live codes on any device — no pasting secret keys again.</p></div>
+<div class="ben"><h2>🔐 Write-only secrets</h2><p>After saving, a secret can never be viewed or copied again — by anyone, including you. Only codes. Delete anytime.</p></div>
+<div class="ben"><h2>⭐ Favourite tools</h2><p>Pin the tools you use most, synced to your account.</p></div>
+<div class="ben"><h2>🧰 Guest tools stay free</h2><p>2FA, WhatsApp and QR tools work fully without an account, forever.</p></div>
 </div>
+<p class="safe"><b>How the vault protects you:</b> saved 2FA secrets are encrypted in your browser with a separate vault password (AES-256-GCM, PBKDF2 600,000 iterations) before upload. The server stores ciphertext only and cannot read your secrets. That also means <b>a forgotten vault password cannot be recovered</b> — not by us, not by anyone. Your login session token is kept in this browser's local storage so you stay signed in; log out on shared devices.</p>
+</main><footer class="foot">ZynoTools — fast by design · private by default<br><a href="/2fa/">2FA</a> · <a href="/whatsapp/">WhatsApp</a> · <a href="/qr/">QR Generator</a> · <a href="/qr-scanner/">QR Scanner</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/faq/">FAQ</a> · <a href="/signup/">Sign up free</a></footer>
+<script>'use strict';
 
-<p class="safe"><b>Accounts are launching soon.</b> The planned vault will encrypt saved 2FA secrets on your device (AES-256-GCM, vault password stretched with PBKDF2) so the server only stores ciphertext it cannot read, and saved secrets will be write-only — never viewable again after saving. That also means a forgotten vault password could not be recovered. <b>Until accounts launch, nothing you type here is sent or saved.</b> Guest tools work fully without an account.</p>
-</main>
-<footer class="foot">ZynoTools — fast by design · private by default · works on any device<br><a href="/2fa/">2FA</a> · <a href="/whatsapp/">WhatsApp</a> · <a href="/qr/">QR Generator</a> · <a href="/qr-scanner/">QR Scanner</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="/faq/">FAQ</a> · <a href="/signup/">Sign up free</a></footer>
-<script>
-/* ===== Supabase config — fill these in after creating the free Supabase project.
-   The anon key is a public client key (safe in the browser); row-level
-   security in the database is what protects user data. See SIGNUP-ARCHITECTURE.md. */
-const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLIC-KEY';
-const configured = !SUPABASE_URL.includes('YOUR-') && !SUPABASE_ANON_KEY.includes('YOUR-');
+const SUPABASE_URL='https://ycaoatvojojdqvtsoakz.supabase.co';
+const SUPABASE_KEY='sb_publishable_-xCXUlmUsR6gViKqLl5RtQ_tepb0tiw';
+const SESSION_KEY='zynotools.session.v1';
+function saveSession(d){if(!d||!d.access_token)return null;const s={access_token:d.access_token,refresh_token:d.refresh_token||null,expires_at:d.expires_at||(Math.floor(Date.now()/1000)+(d.expires_in||3600)),user:d.user||null};try{localStorage.setItem(SESSION_KEY,JSON.stringify(s))}catch(e){}return s}
+function loadSession(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||'null')}catch(e){return null}}
+function clearSession(){try{localStorage.removeItem(SESSION_KEY)}catch(e){}}
+async function authFetch(path,opts={}){const headers=Object.assign({'apikey':SUPABASE_KEY,'Content-Type':'application/json'},opts.headers||{});const res=await fetch(SUPABASE_URL+path,Object.assign({},opts,{headers}));let data=null;try{data=await res.json()}catch(e){}return {res,data}}
+async function refreshSession(s){if(!s||!s.refresh_token)return null;const {res,data}=await authFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:s.refresh_token})});if(!res.ok||!data||!data.access_token){clearSession();return null}return saveSession(data)}
+async function validSession(){let s=loadSession();if(!s)return null;if(s.expires_at&&s.expires_at<Math.floor(Date.now()/1000)+60)s=await refreshSession(s);return s}
+function apiError(data,fallback){return (data&&(data.msg||data.message||data.error_description||data.error))||fallback}
 
-const $ = id => document.getElementById(id);
-let mode = 'signup';
-function setMode(m){
-  mode = m;
-  $('tabSignup').classList.toggle('on', m === 'signup');
-  $('tabLogin').classList.toggle('on', m === 'login');
-  $('submitBtn').textContent = m === 'signup' ? 'Create free account' : 'Log in';
-  $('password').autocomplete = m === 'signup' ? 'new-password' : 'current-password';
-  show('', '');
-}
-function show(kind, text){
-  const el = $('msg');
-  el.className = 'msg' + (kind ? ' ' + kind : '');
-  el.textContent = text;
-}
-$('tabSignup').onclick = () => setMode('signup');
-$('tabLogin').onclick = () => setMode('login');
-
-function launchingSoon(){
-  show('info', 'Accounts are launching soon — we are finishing the encrypted vault setup. Guest tools are fully free meanwhile: try the 2FA, WhatsApp and QR tools from the home page. Nothing you typed was sent or saved.');
-}
-
-$('googleBtn').onclick = () => {
-  if (!configured) return launchingSoon();
-  const redirect = encodeURIComponent('https://zynotools.com/signup/');
-  location.href = SUPABASE_URL + '/auth/v1/authorize?provider=google&redirect_to=' + redirect;
+const $=id=>document.getElementById(id);let mode='signup',recoveryToken=null;
+function show(kind,text){const el=$('msg');el.className='msg'+(kind?' '+kind:'');el.textContent=text}
+function setMode(m){mode=m;$('tabSignup').classList.toggle('on',m==='signup');$('tabLogin').classList.toggle('on',m==='login');$('submitBtn').textContent=m==='signup'?'Create free account':'Log in';$('password').autocomplete=m==='signup'?'new-password':'current-password';show('','')}
+$('tabSignup').onclick=()=>setMode('signup');$('tabLogin').onclick=()=>setMode('login');
+(async()=>{
+ const hash=new URLSearchParams(location.hash.replace(/^#/,''));const type=hash.get('type');const at=hash.get('access_token');
+ if(location.hash)history.replaceState(null,'',location.pathname);
+ if(at&&type==='recovery'){recoveryToken=at;$('authForm').classList.add('hidden');$('resetForm').classList.remove('hidden');show('info','Set a new password for your account.');return}
+ if(at&&(type==='signup'||type==='magiclink'||type==='invite')){saveSession({access_token:at,refresh_token:hash.get('refresh_token'),expires_in:parseInt(hash.get('expires_in')||'3600',10)});location.replace('/account/');return}
+ if(hash.get('error_description'))show('err',hash.get('error_description'));
+ const s=await validSession();if(s)location.replace('/account/');
+})();
+$('forgotBtn').onclick=async()=>{
+ const email=$('email').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return show('err','Enter your account email above first, then tap Forgot password.');
+ $('forgotBtn').disabled=true;
+ try{const {res,data}=await authFetch('/auth/v1/recover?redirect_to='+encodeURIComponent('https://zynotools.com/signup/'),{method:'POST',body:JSON.stringify({email})});
+ show(res.ok?'ok':'err',res.ok?'If an account exists for that email, a password-reset link is on its way. Check your inbox and spam folder.':apiError(data,'Could not send reset email. Please try again.'));
+ }catch(e){show('err','Network error — please check your connection and try again.')}finally{$('forgotBtn').disabled=false}
 };
-
-$('authForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  if (!configured) return launchingSoon();
-  const email = $('email').value.trim();
-  const password = $('password').value;
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return show('err', 'Please enter a valid email address.');
-  if (password.length < 8) return show('err', 'Password must be at least 8 characters.');
-  const btn = $('submitBtn');
-  btn.disabled = true;
-  try {
-    const url = mode === 'signup'
-      ? SUPABASE_URL + '/auth/v1/signup'
-      : SUPABASE_URL + '/auth/v1/token?grant_type=password';
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password })
-    });
-    const data = await res.json().catch(() => ({}));
-    $('password').value = '';
-    if (!res.ok) {
-      show('err', data.msg || data.error_description || data.message || 'Something went wrong. Please try again.');
-    } else if (mode === 'signup' && !data.access_token) {
-      show('ok', 'Account created. Please check your email and tap the confirmation link, then log in here to set up your encrypted vault.');
-    } else {
-      /* Session token is intentionally NOT persisted yet (dashboard phase).
-         Never store the password or vault secrets in browser storage. */
-      show('ok', 'Welcome to ZynoTools. You are signed in for this tab. Your encrypted vault and saved tools are being finished — guest tools work as always.');
-    }
-  } catch (err) {
-    show('err', 'Network error — please check your connection and try again.');
-  } finally {
-    btn.disabled = false;
+$('resetForm').addEventListener('submit',async e=>{e.preventDefault();const pw=$('newPassword').value;
+ if(pw.length<8)return show('err','Password must be at least 8 characters.');
+ try{const {res,data}=await authFetch('/auth/v1/user',{method:'PUT',headers:{'Authorization':'Bearer '+recoveryToken},body:JSON.stringify({password:pw})});
+ $('newPassword').value='';
+ if(!res.ok)return show('err',apiError(data,'Could not set the new password. The reset link may have expired — request a new one.'));
+ show('ok','Password updated. Log in with your new password.');$('resetForm').classList.add('hidden');$('authForm').classList.remove('hidden');setMode('login');
+ }catch(err){show('err','Network error — please try again.')}});
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();
+ const email=$('email').value.trim(),password=$('password').value;
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return show('err','Please enter a valid email address.');
+ if(password.length<8)return show('err','Password must be at least 8 characters.');
+ const btn=$('submitBtn');btn.disabled=true;
+ try{
+  if(mode==='signup'){
+   const {res,data}=await authFetch('/auth/v1/signup?redirect_to='+encodeURIComponent('https://zynotools.com/signup/'),{method:'POST',body:JSON.stringify({email,password})});
+   $('password').value='';
+   if(!res.ok)show('err',apiError(data,'Sign-up failed. Please try again.'));
+   else if(data&&data.access_token){saveSession(data);location.replace('/account/')}
+   else show('ok','Account created. We sent a confirmation link to '+email+' — open it to confirm, then log in here. Check spam if it does not arrive in a few minutes.');
+  }else{
+   const {res,data}=await authFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})});
+   $('password').value='';
+   if(!res.ok){const m=apiError(data,'Log in failed.');show('err',/confirm/i.test(m)?'Please confirm your email first — open the confirmation link we sent you, then log in.':(/invalid/i.test(m)?'Email or password is incorrect. If you just signed up, confirm your email first.':m))}
+   else{saveSession(data);location.replace('/account/')}
   }
+ }catch(err){show('err','Network error — please check your connection and try again.')}finally{btn.disabled=false}
 });
-</script>
-</body>
-</html>
+</script></body></html>
