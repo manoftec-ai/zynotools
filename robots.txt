@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /account/
 
 Sitemap: https://zynotools.com/sitemap.xml
