@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2FA Code — Fast &amp; Private</title>
+<meta name="description" content="Generate a 6-digit 2FA code in your browser. Nothing is saved or sent.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(160deg,#eef4ff,#f3fbf7);color:#0f172a;min-height:100vh}
+main{max-width:520px;margin:0 auto;padding:30px 18px 40px}h1{font-size:30px;margin:0 0 6px}h1 span{color:#2563eb}h2{font-size:21px;margin:0 0 8px}p{color:#475569;line-height:1.5}
+.card{background:#fff;border:1px solid #dbe4f0;border-radius:16px;padding:20px;margin-top:18px;box-shadow:0 8px 28px rgba(37,99,235,.08)}
+label{display:block;font-weight:650;margin-bottom:8px}
+input{width:100%;font-size:17px;padding:13px;border:1.5px solid #cbd5e1;border-radius:10px;outline:none}input:focus{border-color:#2563eb}
+.row{display:flex;gap:10px;margin-top:12px}button{flex:1;font-size:16px;padding:12px;border:0;border-radius:10px;background:#2563eb;color:#fff;cursor:pointer;font-weight:600}button:active{transform:scale(.98)}
+button.secondary{background:#e8eef7;color:#0f172a}button.green{background:#16a34a}
+.code{font-size:54px;font-weight:800;letter-spacing:9px;text-align:center;margin:22px 0 4px;font-variant-numeric:tabular-nums;color:#1d4ed8}
+.meta{text-align:center;color:#64748b}.bar{height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:14px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#2563eb);width:100%;transition:width .9s linear}
+.error{color:#b91c1c;min-height:22px;margin:8px 0 0}
+.signup{background:linear-gradient(135deg,#1d4ed8,#0e7490);color:#fff;border-radius:16px;padding:22px;margin-top:18px}
+.signup p{color:#dbeafe;margin:0 0 14px}.signup button{background:#fff;color:#1d4ed8;width:100%}
+.safe{font-size:14px;margin-top:18px}.safe b{color:#0f172a}
+</style>
+</head>
+<body>
+<main>
+<h1>2FA <span>Code</span></h1>
+<p>Fast and private. Your secret stays in this browser tab — nothing is saved or sent.</p>
+
+<section class="card">
+<label for="secret">Secret key</label>
+<input id="secret" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Paste secret key or otpauth:// link">
+<div class="row">
+<button id="toggle" class="secondary" type="button">Show</button>
+<button id="clear" class="secondary" type="button">Clear</button>
+</div>
+<div class="code" id="code">------</div>
+<div class="meta" id="meta">Paste a secret to generate a code</div>
+<div class="bar"><i id="bar"></i></div>
+<button id="copy" class="green" type="button">Copy code</button>
+<p class="error" id="error" role="alert"></p>
+</section>
+
+<section class="signup" id="signup">
+<h2>Tired of pasting your secret key every time?</h2>
+<p>Create a <b>free account</b> and save your accounts by name — then get your codes instantly on any device, no pasting again. Your secret keys stay encrypted and invisible: after saving, no one can view your key again, not even you. Only codes.</p>
+<button id="signupBtn" type="button">Sign up free</button>
+<p id="signupMsg" style="margin:12px 0 0"></p>
+</section>
+
+<p class="safe" id="safe"><b>Is it safe?</b> Guest codes are generated on your device and never leave it. With a free account, saved keys are encrypted on your device with AES-256 — our server only stores scrambled data it cannot read, and saved secrets are write-only: they can be deleted, never viewed again. Forgot your vault password? Saved keys cannot be recovered by anyone. That is how strong the encryption is.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const secretEl=$('secret'),codeEl=$('code'),metaEl=$('meta'),barEl=$('bar'),errorEl=$('error');
+let currentCode='';
+function parseSecretInput(raw){
+  const value=(raw||'').trim();
+  if(/^otpauth:\/\//i.test(value)){
+    try{return new URL(value).searchParams.get('secret')||'';}
+    catch(e){return value;}
+  }
+  return value;
+}
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text);return true;}
+  catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy');}catch(_){}
+    ta.remove();return ok;
+  }
+}
+function base32Decode(input){
+  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  const clean=input.toUpperCase().replace(/[\s-]/g,'').replace(/=+$/,'');
+  if(!clean) throw new Error('Enter a secret key.');
+  let bits=0,value=0;const bytes=[];
+  for(const ch of clean){
+    const idx=alphabet.indexOf(ch);
+    if(idx<0) throw new Error('Secret key contains an invalid character.');
+    value=(value<<5)|idx;bits+=5;
+    if(bits>=8){bytes.push((value>>>(bits-8))&255);bits-=8;}
+  }
+  if(!bytes.length) throw new Error('Secret key is too short.');
+  return new Uint8Array(bytes);
+}
+async function totp(secret,nowMs=Date.now()){
+  const counter=Math.floor(nowMs/30000);
+  const msg=new ArrayBuffer(8);const view=new DataView(msg);
+  view.setUint32(0,Math.floor(counter/4294967296));view.setUint32(4,counter>>>0);
+  const key=await crypto.subtle.importKey('raw',base32Decode(secret),{name:'HMAC',hash:'SHA-1'},false,['sign']);
+  const sig=new Uint8Array(await crypto.subtle.sign('HMAC',key,msg));
+  const offset=sig[sig.length-1]&15;
+  const binary=((sig[offset]&127)<<24)|((sig[offset+1]&255)<<16)|((sig[offset+2]&255)<<8)|(sig[offset+3]&255);
+  return String(binary%1000000).padStart(6,'0');
+}
+async function update(){
+  const secret=parseSecretInput(secretEl.value).trim();
+  const remain=30-(Math.floor(Date.now()/1000)%30);
+  barEl.style.width=secret?(remain/30*100)+'%':'100%';
+  if(!secret){currentCode='';codeEl.textContent='------';metaEl.textContent='Paste a secret to generate a code';errorEl.textContent='';return;}
+  try{
+    currentCode=await totp(secret);
+    codeEl.textContent=currentCode;
+    metaEl.textContent='New code in '+remain+'s';
+    errorEl.textContent='';
+  }catch(e){
+    currentCode='';codeEl.textContent='------';metaEl.textContent='Check the secret key';errorEl.textContent=e.message;
+  }
+}
+secretEl.addEventListener('input',update);
+$('toggle').addEventListener('click',()=>{
+  const show=secretEl.type==='password';
+  secretEl.type=show?'text':'password';
+  $('toggle').textContent=show?'Hide':'Show';
+});
+$('clear').addEventListener('click',()=>{secretEl.value='';secretEl.type='password';$('toggle').textContent='Show';secretEl.focus();update();});
+$('copy').addEventListener('click',async()=>{
+  if(!currentCode)return;
+  const ok=await copyText(currentCode);
+  $('copy').textContent=ok?'Copied ✓':'Copy failed — long-press code';
+  if(!ok)errorEl.textContent='Copy was blocked by this browser. Long-press the code to copy it manually.';
+  setTimeout(()=>$('copy').textContent='Copy code',1600);
+});
+$('signupBtn').addEventListener('click',()=>{
+  $('signupMsg').textContent='Free account signup is coming soon — saved accounts with write-only secret keys, on any device.';
+  $('safe').scrollIntoView({behavior:'smooth',block:'center'});
+});
+update();setInterval(update,1000);
+</script>
+</body>
+</html>
