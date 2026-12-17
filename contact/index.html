@@ -72,14 +72,40 @@ video{width:100%;border-radius:14px;background:#0f172a;display:none;margin-top:1
 <h1>Contact <span>Zyno</span></h1>
 <p>Tool request, bug report, or feedback? We read everything.</p>
 <div class="card">
+<form id="contact-form">
+<label for="cf-name">Your name</label>
+<input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Your name">
+<label for="cf-email">Your email</label>
+<input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+<label for="cf-subject">Subject</label>
+<input id="cf-subject" name="subject" type="text" placeholder="Tool request, bug report, feedback…">
+<label for="cf-message">Message</label>
+<textarea id="cf-message" name="message" rows="6" required placeholder="Write your message…"></textarea>
+<div class="row"><button type="submit" class="green">Send message</button></div>
+<p class="msg" id="cf-msg" aria-live="polite"></p>
+</form>
+<p style="margin:14px 0 0">Or email us directly: <a href="mailto:contact@zynotools.com"><b>contact@zynotools.com</b></a></p>
 <p><b>GitHub:</b> <a href="https://github.com/manoftec-ai/zynotools" rel="noopener">github.com/manoftec-ai/zynotools</a> — open an issue for bugs and tool ideas.</p>
-<p><b>Email:</b> <a href="mailto:contact@zynotools.com">contact@zynotools.com</a></p>
 </div>
 <p>For account or privacy matters, please don't send secret keys, passwords, or OTP codes by email or GitHub — we will never ask for them.</p>
 <p class="rel">Meanwhile, try: <a href="/2fa/">2FA</a> · <a href="/whatsapp/">WhatsApp</a> · <a href="/qr/">QR Generator</a> · <a href="/faq/">FAQ</a></p>
 </main>
 <footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">Zyno — Free Tools, Zero Waiting</div></footer>
 
+<script>
+(function(){var f=document.getElementById('contact-form');if(!f)return;
+f.addEventListener('submit',function(e){e.preventDefault();
+var name=document.getElementById('cf-name').value.trim();
+var email=document.getElementById('cf-email').value.trim();
+var subject=document.getElementById('cf-subject').value.trim()||'Message for Zyno';
+var message=document.getElementById('cf-message').value.trim();
+var msg=document.getElementById('cf-msg');
+if(!message){msg.className='msg err';msg.textContent='Please write a message first.';return;}
+var body=message+'\n\n— '+(name||'Zyno user')+(email?'\nReply to: '+email:'');
+msg.className='msg ok';msg.textContent='Opening your mail app…';
+window.location.href='mailto:contact@zynotools.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+});})();
+</script>
 <script>
 (function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
 function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
