@@ -1,6 +1,7 @@
 /* Zyno advanced tool search: instant narrowing, synonyms/intent, typo-tolerant.
-   Injects a search box into the site menu (every page) and the homepage hero,
-   and live-filters homepage tool cards. No network, no storage. */
+   Injects a compact search box into the header (every page, where the old
+   tagline badge was) and live-filters homepage tool cards.
+   No network, no storage. */
 (function () {
   'use strict';
   var TOOLS = [
@@ -121,10 +122,17 @@
     '.zy-results a b{display:block;font-size:15px}.zy-results a small{display:block;color:#64748b;font-size:13px;line-height:1.35}',
     '.zy-results a[aria-selected="true"],.zy-results a:hover{background:#eff6ff}',
     '.zy-none{padding:14px;color:#475569;font-size:14px;line-height:1.5}.zy-none b{color:#0f172a}',
-    '.zy-hero-search{max-width:560px;margin:20px auto 2px;text-align:left}',
-    '.zy-hero-search input{padding-top:15px;padding-bottom:15px;border-radius:14px;box-shadow:0 10px 30px rgba(37,99,235,.10)}',
     '.zy-count{font-size:13px;color:#64748b;text-align:center;margin:10px 0 0}',
-    '@media(max-width:480px){.zy-results a{padding:13px}}'
+    /* Header search: logo left, search centre (flexes), hamburger right */
+    '.top{gap:10px}.top .logo{flex:0 1 auto;min-width:0}',
+    '.zy-header-search{flex:1 1 auto;min-width:0;max-width:440px;margin:0 auto}',
+    '.zy-header-search input{padding:9px 34px 9px 36px;border-radius:99px;background:rgba(255,255,255,.92)}',
+    '.zy-header-search .zy-ic{left:13px;font-size:15px}',
+    '.zy-header-search .zy-x{right:4px;width:30px;height:30px}',
+    /* Results drop full-width under the sticky header, readable on phones */
+    '.zy-header-search .zy-results{position:fixed;top:72px;left:12px;right:12px;width:auto;max-width:480px;margin:0 auto}',
+    '@media(max-width:480px){.zy-results a{padding:13px}.top{gap:8px}.zy-header-search .zy-results{top:68px}}',
+    '@media(max-width:360px){.top .brand-name{display:none}}'
   ].join('\n');
 
   function buildBox(placeholder, idSuffix) {
@@ -211,28 +219,22 @@
     var style = document.createElement('style'); style.textContent = CSS;
     document.head.appendChild(style);
 
-    /* 1) Menu search — top of the hamburger menu on every page */
-    var menuNav = document.querySelector('#site-menu nav');
-    if (menuNav) {
-      var menuBox = buildBox('Search tools… e.g. photo kb', 'menu');
-      menuNav.insertBefore(menuBox, menuNav.firstChild);
-      wire(menuBox);
-    }
+    /* Header search — centre of the sticky header on every page */
+    var header = document.querySelector('header.top');
+    if (!header) return;
+    var box = buildBox('Search tools…', 'header');
+    box.classList.add('zy-header-search');
+    var actions = header.querySelector('.top-actions');
+    if (actions) header.insertBefore(box, actions); else header.appendChild(box);
 
-    /* 2) Homepage hero search + live card filtering */
-    var hero = document.querySelector('.hero');
+    /* Homepage: header search also live-filters the tool cards */
     var grid = document.getElementById('tools');
-    if (hero && grid && location.pathname === '/') {
-      var heroBox = buildBox('Search tools… try “passport photo”, “hide otp”, “pdf kb”', 'hero');
-      heroBox.classList.add('zy-hero-search');
-      var explore = hero.querySelector('a[href="#tools"]');
-      var anchor = explore ? explore.closest('p') || explore : null;
-      if (anchor) hero.insertBefore(heroBox, anchor); else hero.appendChild(heroBox);
+    if (grid && location.pathname === '/') {
       var count = document.createElement('p');
       count.className = 'zy-count'; count.setAttribute('aria-live', 'polite'); count.hidden = true;
       grid.parentNode.insertBefore(count, grid);
       var cards = Array.prototype.slice.call(grid.querySelectorAll('a.tool'));
-      wire(heroBox, function (q) {
+      wire(box, function (q) {
         if (!q.trim()) {
           cards.forEach(function (c) { c.style.display = ''; });
           count.hidden = true; return;
@@ -250,6 +252,8 @@
           ? 'No matching tool below — see suggestions above.'
           : shown + (shown === 1 ? ' tool matches' : ' tools match') + ' — tap a suggestion or a card.';
       });
+    } else {
+      wire(box);
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
