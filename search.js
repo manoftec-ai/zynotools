@@ -1,0 +1,257 @@
+/* Zyno advanced tool search: instant narrowing, synonyms/intent, typo-tolerant.
+   Injects a search box into the site menu (every page) and the homepage hero,
+   and live-filters homepage tool cards. No network, no storage. */
+(function () {
+  'use strict';
+  var TOOLS = [
+    { name: 'Image Compressor', url: '/image-compressor/', icon: '🖼️', desc: 'Compress image to exact KB size, no upload.',
+      aka: 'photo picture image compress resize reduce shrink smaller kb size jpg jpeg png webp file size exact kb 20kb 50kb 100kb 200kb passport upload rejected too large optimize optimise' },
+    { name: 'Form Photo + Signature', url: '/form-photo/', icon: '🪪', desc: 'Exact px and KB photo & signature for forms.',
+      aka: 'passport photo signature sign form exam job application id photo 413x531 600x600 dimension pixel resize crop white background whiten signature size rejected' },
+    { name: 'WhatsApp Without Saving', url: '/whatsapp/', icon: '💬', desc: 'Message on WhatsApp without saving the number.',
+      aka: 'whatsapp wa message chat number without save saving contact link wa.me copy link send direct open chat unknown number' },
+    { name: 'Screenshot Redactor', url: '/screenshot-redactor/', icon: '⬛', desc: 'Hide OTP, number, email in screenshots.',
+      aka: 'screenshot hide blur black pixelate redact censor mask otp code password bank balance email phone number privacy cover secret' },
+    { name: 'EXIF Remover', url: '/exif-remover/', icon: '📍', desc: 'Remove GPS location and photo metadata.',
+      aka: 'exif metadata gps location remove strip photo privacy camera model date taken geotag clean' },
+    { name: 'QR Code Generator', url: '/qr/', icon: '🔳', desc: 'Create static QR codes that never expire.',
+      aka: 'qr code generate make create wifi whatsapp vcard link barcode print tent card static' },
+    { name: 'QR Scanner', url: '/qr-scanner/', icon: '📷', desc: 'Scan QR from image or camera, on device.',
+      aka: 'qr scan scanner read decode barcode camera image upload' },
+    { name: 'PDF Tools', url: '/pdf/', icon: '📄', desc: 'Merge, split, compress PDF to exact KB, PDF to images.',
+      aka: 'pdf merge join combine split compress exact kb reduce size optimize optimise pages extract images jpg png document' },
+    { name: 'WhatsApp Sticker Maker', url: '/whatsapp-sticker/', icon: '😀', desc: '512×512 WhatsApp stickers, no watermark.',
+      aka: 'whatsapp sticker make create pack webp 512 caption meme' },
+    { name: '2FA Authenticator', url: '/2fa/', icon: '🔐', desc: 'Live 2FA / TOTP codes from your secret key.',
+      aka: '2fa totp authenticator two factor otp code secret key google authenticator login verification' },
+    { name: 'Password Generator', url: '/password-generator/', icon: '🔑', desc: 'Strong passwords & passphrases on your device.',
+      aka: 'password generate strong random passphrase secure create' },
+    { name: 'Word Counter', url: '/word-counter/', icon: '🔤', desc: 'Words, characters, sentences, reading time.',
+      aka: 'word count counter character letter sentence paragraph reading speaking time essay length' },
+    { name: 'JSON Formatter', url: '/json-formatter/', icon: '🧩', desc: 'Format, validate and minify JSON, no upload.',
+      aka: 'json format formatter beautify validate minify pretty print parse developer' },
+    { name: 'Facebook Post Designer', url: '/facebook-post-designer/', icon: '✍️', desc: 'Fancy English text styles for Facebook.',
+      aka: 'facebook post fancy text font style bold italic script copy paste designer caption' },
+    { name: 'Notebook', url: '/notebook/', icon: '📓', desc: 'Temp notes with autosave and history.',
+      aka: 'note notebook temp temporary text write save memo draft scratchpad' }
+  ];
+
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  function lev(a, b) { /* edit distance, capped */
+    if (Math.abs(a.length - b.length) > 2) return 3;
+    var d = [], i, j;
+    for (i = 0; i <= b.length; i++) d[i] = i;
+    for (i = 1; i <= a.length; i++) {
+      var prev = d[0]; d[0] = i;
+      for (j = 1; j <= b.length; j++) {
+        var t = d[j];
+        d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+        prev = t;
+      }
+    }
+    return d[b.length];
+  }
+  function tokenScore(q, words) {
+    var best = 0;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (w === q) return 100;
+      if (w.indexOf(q) === 0) best = Math.max(best, q.length === 1 ? 55 : 70 + Math.min(20, q.length * 4));
+      else if (q.length >= 3 && w.indexOf(q) > 0) best = Math.max(best, 55);
+      else if (q.length >= 4 && lev(q, w) === 1) best = Math.max(best, 48);
+      else if (q.length >= 6 && lev(q, w) === 2) best = Math.max(best, 46);
+    }
+    return best;
+  }
+  /* Returns {results:[{tool,score}], confident:boolean} */
+  function search(query) {
+    var q = norm(query);
+    if (!q) return { results: [], confident: false };
+    var qt = q.split(' ').filter(Boolean);
+    var out = [];
+    TOOLS.forEach(function (tool) {
+      var nameN = norm(tool.name), descN = norm(tool.desc), akaN = norm(tool.aka);
+      var nameW = nameN.split(' '), allW = (nameN + ' ' + descN + ' ' + akaN).split(' ');
+      var score = 0;
+      if (nameN === q) score += 500;
+      else if (nameN.indexOf(q) === 0) score += 260;
+      else if (q.length >= 3 && nameN.indexOf(q) >= 0) score += 200;
+      if (q.length >= 4 && akaN.indexOf(q) >= 0) score += 150;      /* intent phrase */
+      if (q.length >= 4 && descN.indexOf(q) >= 0) score += 90;
+      var matched = 0;
+      qt.forEach(function (t) {
+        var s = Math.max(tokenScore(t, nameW) * 1.6, tokenScore(t, allW));
+        if (s > 0) matched++;
+        score += s;
+      });
+      if (qt.length > 1) {
+        if (matched === qt.length) score += 120;                    /* all words hit: narrows hard */
+        else score -= (qt.length - matched) * 90;                   /* missing words push it down/out */
+      }
+      if (score > 0) out.push({ tool: tool, score: Math.round(score), matched: matched });
+    });
+    out.sort(function (a, b) { return b.score - a.score; });
+    /* Keep only results reasonably close to the best, so typing narrows. */
+    if (out.length) {
+      var top = out[0].score;
+      out = out.filter(function (r) { return r.score >= (q.length <= 2 ? 45 : Math.max(45, top * 0.38)); });
+    }
+    /* "Not found" only when confident: a real query (>=3 chars) with no decent hit. */
+    var confident = q.replace(/ /g, '').length >= 3 && (!out.length || out[0].score < 70);
+    if (confident) out = out.filter(function (r) { return r.score >= 45; }).slice(0, 3);
+    return { results: out.slice(0, 6), confident: confident };
+  }
+
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { search: search, TOOLS: TOOLS }; }
+  if (typeof document === 'undefined') return;
+
+  var CSS = [
+    '.zy-search{position:relative;margin:2px 0 8px}',
+    '.zy-search input{width:100%;box-sizing:border-box;padding:12px 38px 12px 38px;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#0f172a;outline:none}',
+    '.zy-search input:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.18)}',
+    '.zy-search .zy-ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none}',
+    '.zy-search .zy-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:8px;background:none;font-size:16px;color:#64748b;cursor:pointer;display:none}',
+    '.zy-results{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:80;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 18px 45px rgba(15,23,42,.20);overflow:hidden;max-height:min(420px,70dvh);overflow-y:auto;text-align:left}',
+    '.zy-results[hidden]{display:none}',
+    '.zy-results a{display:flex;gap:11px;align-items:center;padding:11px 13px;text-decoration:none;color:#0f172a}',
+    '.zy-results a .zy-tic{font-size:22px;flex:none;width:34px;text-align:center}',
+    '.zy-results a b{display:block;font-size:15px}.zy-results a small{display:block;color:#64748b;font-size:13px;line-height:1.35}',
+    '.zy-results a[aria-selected="true"],.zy-results a:hover{background:#eff6ff}',
+    '.zy-none{padding:14px;color:#475569;font-size:14px;line-height:1.5}.zy-none b{color:#0f172a}',
+    '.zy-hero-search{max-width:560px;margin:20px auto 2px;text-align:left}',
+    '.zy-hero-search input{padding-top:15px;padding-bottom:15px;border-radius:14px;box-shadow:0 10px 30px rgba(37,99,235,.10)}',
+    '.zy-count{font-size:13px;color:#64748b;text-align:center;margin:10px 0 0}',
+    '@media(max-width:480px){.zy-results a{padding:13px}}'
+  ].join('\n');
+
+  function buildBox(placeholder, idSuffix) {
+    var wrap = document.createElement('div');
+    wrap.className = 'zy-search';
+    wrap.innerHTML = '<span class="zy-ic" aria-hidden="true">🔍</span>' +
+      '<input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" ' +
+      'role="combobox" aria-expanded="false" aria-controls="zy-list-' + idSuffix + '" aria-autocomplete="list" ' +
+      'aria-label="Search tools" placeholder="' + placeholder + '">' +
+      '<button type="button" class="zy-x" aria-label="Clear search">✕</button>' +
+      '<div class="zy-results" id="zy-list-' + idSuffix + '" role="listbox" aria-label="Tool suggestions" hidden></div>';
+    return wrap;
+  }
+
+  function wire(wrap, onQuery) {
+    var input = wrap.querySelector('input'), list = wrap.querySelector('.zy-results'),
+        clear = wrap.querySelector('.zy-x'), sel = -1, items = [];
+    function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); sel = -1; }
+    function render() {
+      var q = input.value;
+      clear.style.display = q ? 'block' : 'none';
+      if (onQuery) onQuery(q);
+      if (!q.trim()) { close(); return; }
+      var r = search(q);
+      items = r.results;
+      list.innerHTML = '';
+      if (!items.length || r.confident) {
+        var d = document.createElement('div'); d.className = 'zy-none';
+        if (r.confident) {
+          d.innerHTML = '<b>No tool found</b> for “<span></span>”.<br>We don’t have that tool yet — ' +
+            '<a href="/contact/" style="color:#2563eb;font-weight:700">tell us</a> and we may build it.' +
+            (items.length ? '<br><br>Closest we have:' : '');
+          d.querySelector('span').textContent = q.trim();
+        } else {
+          d.textContent = 'Keep typing…';
+        }
+        list.appendChild(d);
+      }
+      items.forEach(function (r2, i) {
+        var a = document.createElement('a');
+        a.href = r2.tool.url; a.setAttribute('role', 'option');
+        a.id = list.id + '-' + i; a.setAttribute('aria-selected', 'false');
+        a.innerHTML = '<span class="zy-tic" aria-hidden="true"></span><span><b></b><small></small></span>';
+        a.querySelector('.zy-tic').textContent = r2.tool.icon;
+        a.querySelector('b').textContent = r2.tool.name;
+        a.querySelector('small').textContent = r2.tool.desc;
+        list.appendChild(a);
+      });
+      sel = items.length ? 0 : -1;
+      paint();
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+    }
+    function paint() {
+      var links = list.querySelectorAll('a[role="option"]');
+      links.forEach(function (a, i) { a.setAttribute('aria-selected', String(i === sel)); });
+      if (sel >= 0 && links[sel]) {
+        input.setAttribute('aria-activedescendant', links[sel].id);
+        if (links[sel].scrollIntoView) links[sel].scrollIntoView({ block: 'nearest' });
+      } else input.removeAttribute('aria-activedescendant');
+    }
+    input.addEventListener('input', render);
+    input.addEventListener('focus', function () { if (input.value.trim()) render(); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (list.hidden) { render(); return; }
+        if (!items.length) return;
+        sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        paint();
+      } else if (e.key === 'Enter') {
+        if (!list.hidden && sel >= 0 && items[sel]) { e.preventDefault(); location.href = items[sel].tool.url; }
+      } else if (e.key === 'Escape') {
+        if (!list.hidden) { e.stopPropagation(); close(); }
+        else if (input.value) { input.value = ''; render(); }
+      }
+    });
+    clear.addEventListener('click', function () { input.value = ''; render(); input.focus(); });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) close(); });
+    return input;
+  }
+
+  function init() {
+    var style = document.createElement('style'); style.textContent = CSS;
+    document.head.appendChild(style);
+
+    /* 1) Menu search — top of the hamburger menu on every page */
+    var menuNav = document.querySelector('#site-menu nav');
+    if (menuNav) {
+      var menuBox = buildBox('Search tools… e.g. photo kb', 'menu');
+      menuNav.insertBefore(menuBox, menuNav.firstChild);
+      wire(menuBox);
+    }
+
+    /* 2) Homepage hero search + live card filtering */
+    var hero = document.querySelector('.hero');
+    var grid = document.getElementById('tools');
+    if (hero && grid && location.pathname === '/') {
+      var heroBox = buildBox('Search tools… try “passport photo”, “hide otp”, “pdf kb”', 'hero');
+      heroBox.classList.add('zy-hero-search');
+      var explore = hero.querySelector('a[href="#tools"]');
+      var anchor = explore ? explore.closest('p') || explore : null;
+      if (anchor) hero.insertBefore(heroBox, anchor); else hero.appendChild(heroBox);
+      var count = document.createElement('p');
+      count.className = 'zy-count'; count.setAttribute('aria-live', 'polite'); count.hidden = true;
+      grid.parentNode.insertBefore(count, grid);
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('a.tool'));
+      wire(heroBox, function (q) {
+        if (!q.trim()) {
+          cards.forEach(function (c) { c.style.display = ''; });
+          count.hidden = true; return;
+        }
+        var r = search(q), urls = {};
+        r.results.forEach(function (x) { urls[x.tool.url] = true; });
+        var shown = 0;
+        cards.forEach(function (c) {
+          var on = !!urls[c.getAttribute('href')];
+          c.style.display = on ? '' : 'none';
+          if (on) shown++;
+        });
+        count.hidden = false;
+        count.textContent = r.confident
+          ? 'No matching tool below — see suggestions above.'
+          : shown + (shown === 1 ? ' tool matches' : ' tools match') + ' — tap a suggestion or a card.';
+      });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
