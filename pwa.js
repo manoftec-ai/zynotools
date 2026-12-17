@@ -9,12 +9,14 @@
    if Chrome gives us the native prompt, "Add" triggers it; otherwise "Add"
    shows the manual browser-menu steps for that exact tool.
 
-   Frequency rules (anti-irritation):
+   Frequency rules (anti-irritation, session-scoped):
    - Cancelling (✕, or declining the native prompt) silences ONLY that tool
-     (or the home page) for 7 days. Other tools still show their banner.
-   - At most 3 banner shows per day across the whole site.
-   - 3 cancellations in one day pauses all banners for 3 days.
-   - Ignoring it auto-hides after 20s and does not silence that tool.
+     for the rest of this session. Other tools can still show their banner.
+   - A return visit (new session) is eligible again, even if cancelled before.
+   - Using a tool (main action button / file picked) re-offers the prompt
+     once per session, even if it was cancelled earlier in that session.
+   - Hard cap: at most 2 banner shows per session across the whole site.
+   - Ignoring it auto-hides after 20s.
    - Never on guide/about/privacy/account/signup pages, never when installed
      or already running standalone, mobile/touch devices only (desktop only
      if Chrome itself offers the native prompt). */
@@ -42,26 +44,21 @@
   if (!slug && !isHome) return; /* home + tool pages only */
   var label = slug ? TOOLS[slug] : 'ZYNO';
   var pageId = slug || 'site';
-  var key = 'zyno.pwa.dismiss.' + pageId;
-  var DAY = 24 * 3600 * 1000;
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   if (lsGet('zyno.pwa.installed.' + pageId)) return;
-  var dismissedAt = +lsGet(key) || 0;
-  if (Date.now() - dismissedAt < 7 * DAY) return; /* this tool only */
-
-  /* Global daily cap state: {d:'YYYY-M-D', shows:n, cancels:n, pauseUntil:ts} */
-  function today() { var t = new Date(); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate(); }
-  function cap() {
+  /* Session state only: a return visit (new tab/session) starts fresh, so a
+     previous cancel never blocks the prompt on a later visit.
+     {shows:n, shown:{page:1}, cancelled:{page:1}, useShown:0|1} */
+  function sess() {
     var c = null;
-    try { c = JSON.parse(lsGet('zyno.pwa.cap') || 'null'); } catch (e) {}
-    if (!c || c.d !== today()) c = { d: today(), shows: 0, cancels: 0, pauseUntil: (c && c.pauseUntil) || 0 };
+    try { c = JSON.parse(sessionStorage.getItem('zyno.pwa.session') || 'null'); } catch (e) {}
+    if (!c || typeof c.shows !== 'number') c = { shows: 0, shown: {}, cancelled: {}, useShown: 0 };
+    c.shown = c.shown || {}; c.cancelled = c.cancelled || {};
     return c;
   }
-  function saveCap(c) { lsSet('zyno.pwa.cap', JSON.stringify(c)); }
-  var c0 = cap();
-  if (c0.pauseUntil && Date.now() < c0.pauseUntil) return;
-  if (c0.shows >= 3) return;
+  function saveSess(c) { try { sessionStorage.setItem('zyno.pwa.session', JSON.stringify(c)); } catch (e) {} }
+  var SESSION_CAP = 2;
 
   var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
   var isSafari = isIOS && /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios/i.test(navigator.userAgent);
@@ -73,19 +70,24 @@
 
   function removeBox() { var el = document.getElementById('zynoPwa'); if (el) el.remove(); }
   function dismiss() {
-    /* Silence THIS tool/home only for 7 days; other tools unaffected. */
-    lsSet(key, String(Date.now()));
-    var c = cap(); c.cancels += 1;
-    if (c.cancels >= 3) c.pauseUntil = Date.now() + 3 * DAY; /* stop nagging */
-    saveCap(c);
+    /* Silence THIS tool/home for this session only; a return visit or using
+       the tool can offer it again (within the session cap). */
+    var c = sess(); c.cancelled[pageId] = 1; saveSess(c);
     removeBox();
   }
-  function show() {
-    if (shown || document.getElementById('zynoPwa')) return;
-    var c = cap();
-    if ((c.pauseUntil && Date.now() < c.pauseUntil) || c.shows >= 3) return;
+  function show(reason) {
+    if (document.getElementById('zynoPwa')) return;
+    var c = sess();
+    if (c.shows >= SESSION_CAP) return;
+    if (reason === 'use') {
+      if (c.useShown) return; /* one after-use offer per session */
+      c.useShown = 1;
+    } else {
+      /* Arrival offer: once per page per session, not if cancelled here. */
+      if (c.shown[pageId] || c.cancelled[pageId]) return;
+    }
     shown = true;
-    c.shows += 1; saveCap(c);
+    c.shows += 1; c.shown[pageId] = 1; saveSess(c);
     var css = document.createElement('style');
     css.textContent = '#zynoPwa{position:fixed;left:12px;right:12px;bottom:78px;z-index:9998;max-width:430px;margin:0 auto;background:#fff;border:1px solid #dbe4f0;border-radius:16px;box-shadow:0 14px 40px rgba(15,23,42,.22);padding:13px 14px;display:flex;gap:11px;align-items:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;animation:zpUp .35s ease}' +
       '@keyframes zpUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}' +
@@ -105,7 +107,7 @@
       (isSafari ? '' : '<button class="za" type="button">Add</button>') +
       '<button class="zx" type="button" aria-label="Not now">✕</button>';
     document.body.appendChild(box);
-    /* Ignored = auto-hide, no per-tool silence (daily show cap still applies). */
+    /* Ignored = auto-hide after 20s (session cap still applies). */
     hideTimer = setTimeout(removeBox, 20000);
     box.querySelector('.zx').addEventListener('click', function () { clearTimeout(hideTimer); dismiss(); });
     var add = box.querySelector('.za');
@@ -131,13 +133,33 @@
     });
   }
   function schedule(ms) {
-    if (timer || shown) return;
-    timer = setTimeout(function () { timer = null; show(); }, ms);
+    if (timer) return;
+    timer = setTimeout(function () { timer = null; show('arrival'); }, ms);
   }
   addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault(); deferred = e;
     schedule(1200); /* native prompt ready — Add will trigger it directly */
   });
+  /* After tool use: offer again even if cancelled before, once per session.
+     A main-area action button or a picked file counts as using the tool. */
+  if (slug && touchLike) {
+    var useTimer = null;
+    var onUse = function () {
+      if (useTimer || document.getElementById('zynoPwa')) return;
+      useTimer = setTimeout(function () { useTimer = null; show('use'); }, 1800);
+    };
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('button,a[download]') : null;
+      if (!t || !t.closest('main')) return;
+      if (t.closest('#zynoPwa,header,nav,footer')) return;
+      var card = t.closest('[class*="signup"],[id*="signup"]');
+      if (card) return;
+      onUse();
+    }, true);
+    document.addEventListener('change', function (e) {
+      if (e.target && e.target.type === 'file' && e.target.files && e.target.files.length) onUse();
+    }, true);
+  }
   addEventListener('appinstalled', function () {
     lsSet('zyno.pwa.installed.' + pageId, '1');
     removeBox();
