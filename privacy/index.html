@@ -83,7 +83,7 @@ video{width:100%;border-radius:14px;background:#0f172a;display:none;margin-top:1
 <h2>Guest tools: nothing is uploaded</h2>
 <p>Our tools — the 2FA generator, WhatsApp link maker, and QR generator/scanner — run <b>entirely in your browser</b>. The secret keys, phone numbers, QR images and camera frames you use are processed on your device and are <b>not sent to, stored on, or seen by</b> our server.</p>
 <h2>Cookies and tracking</h2>
-<p>Zyno currently uses <b>no tracking cookies and no analytics</b>. If that ever changes, this page will be updated first and only privacy-respecting, aggregate analytics will be considered.</p>
+<p>Zyno uses <b>no tracking cookies</b>. We use Vercel Web Analytics, a privacy-respecting aggregate counter (page views and visitor counts only, no cookies, no cross-site tracking, and never the contents of your files or tool inputs), so we can see which tools people actually use.</p>
 <h2>Accounts</h2>
 <p>If you create a free account, our auth/database provider Supabase stores your email address and login record, your favourite tools, and — if you save 2FA accounts — <b>encrypted</b> secret data plus the account names you choose. Vault secrets are encrypted on your device (AES-256-GCM, vault password stretched with PBKDF2) before upload; the server stores ciphertext only and cannot read your secret keys or vault password. Saved secrets are write-only: after saving, they can never be viewed again, by you or by us. To stay signed in, your browser keeps a session token in local storage — log out on shared devices. You can delete saved accounts and favourites in your account page, and request full account deletion via the contact page.</p>
 <h2>Third parties</h2>
@@ -103,5 +103,6 @@ document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
 })();
 </script>
-<script>(function(){document.querySelectorAll('.submenu-btn').forEach(function(t){var s=document.getElementById(t.getAttribute('aria-controls'));if(!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});});var p=location.pathname;document.querySelectorAll('.site-menu a').forEach(function(a){if(a.getAttribute('href')===p)a.setAttribute('aria-current','page');});})();</script><script src="/favourites.js" defer></script><script src="/search.js" defer></script><script src="/pwa.js?v=4" defer></script></body>
+<script>(function(){document.querySelectorAll('.submenu-btn').forEach(function(t){var s=document.getElementById(t.getAttribute('aria-controls'));if(!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});});var p=location.pathname;document.querySelectorAll('.site-menu a').forEach(function(a){if(a.getAttribute('href')===p)a.setAttribute('aria-current','page');});})();</script><script src="/favourites.js" defer></script><script src="/search.js" defer></script><script src="/pwa.js?v=4" defer></script><script defer src="/_vercel/insights/script.js"></script>
+</body>
 </html>
