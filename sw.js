@@ -1,7 +1,7 @@
 /* ZYNO service worker — tiny: network-first pages, cache-first static shell.
    Never caches account/signup or cross-origin (Supabase) requests. */
-var V = 'zyno-v3';
-var SHELL = ['/', '/search.js', '/favourites.js', '/pwa.js', '/favicon.svg',
+var V = 'zyno-v4';
+var SHELL = ['/', '/search.js', '/favourites.js', '/pwa.js?v=4', '/favicon.svg',
   '/icons/icon-192.png', '/icons/icon-512.png', '/site.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
@@ -23,6 +23,14 @@ self.addEventListener('fetch', function (e) {
     }).catch(function () {
       return caches.match(e.request).then(function (m) { return m || caches.match('/'); });
     }));
+    return;
+  }
+  if (/^\/(pwa|search|favourites|save-history)\.js$/.test(u.pathname)) {
+    e.respondWith(fetch(e.request).then(function (r) {
+      var copy = r.clone();
+      caches.open(V).then(function (c) { c.put(e.request, copy); });
+      return r;
+    }).catch(function () { return caches.match(e.request); }));
     return;
   }
   if (/\.(js|css|svg|png|webmanifest)$/.test(u.pathname)) {

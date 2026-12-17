@@ -9,14 +9,18 @@
    if Chrome gives us the native prompt, "Add" triggers it; otherwise "Add"
    shows the manual browser-menu steps for that exact tool.
 
-   Frequency rules (anti-irritation, session-scoped):
-   - Cancelling (✕, or declining the native prompt) silences ONLY that tool
-     for the rest of this session. Other tools can still show their banner.
+   Frequency rules (session-scoped, per page — NO site-wide show cap: a cap
+   was why browsing to a new tool showed nothing after the first pages):
+   - Every distinct tool page (and home) gets its own arrival banner once
+     per session, whether or not earlier pages showed theirs and whether
+     or not the visitor cancelled on a different page.
+   - Cancelling (✕, or declining the native prompt) silences ONLY that
+     page for the rest of this session.
    - A return visit (new session) is eligible again, even if cancelled before.
    - Using a tool (main action button / file picked) re-offers the prompt
-     once per session, even if it was cancelled earlier in that session.
-   - Hard cap: at most 2 banner shows per session across the whole site.
-   - Ignoring it auto-hides after 20s.
+     once per tool per session, even if cancelled earlier in that session.
+   - Ignoring it auto-hides after 15s; that page is not re-offered on
+     arrival again this session, but the next tool still shows.
    - Never on guide/about/privacy/account/signup pages, never when installed
      or already running standalone, mobile/touch devices only (desktop only
      if Chrome itself offers the native prompt). */
@@ -48,17 +52,17 @@
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   if (lsGet('zyno.pwa.installed.' + pageId)) return;
   /* Session state only: a return visit (new tab/session) starts fresh, so a
-     previous cancel never blocks the prompt on a later visit.
-     {shows:n, shown:{page:1}, cancelled:{page:1}, useShown:0|1} */
+     previous cancel never blocks the prompt on a later visit. Key is v2 so
+     state saved by the old capped logic can never block a page again.
+     {shown:{page:1}, cancelled:{page:1}, useShown:{page:1}} */
   function sess() {
     var c = null;
-    try { c = JSON.parse(sessionStorage.getItem('zyno.pwa.session') || 'null'); } catch (e) {}
-    if (!c || typeof c.shows !== 'number') c = { shows: 0, shown: {}, cancelled: {}, useShown: 0 };
-    c.shown = c.shown || {}; c.cancelled = c.cancelled || {};
+    try { c = JSON.parse(sessionStorage.getItem('zyno.pwa.session.v2') || 'null'); } catch (e) {}
+    if (!c || typeof c !== 'object') c = {};
+    c.shown = c.shown || {}; c.cancelled = c.cancelled || {}; c.useShown = c.useShown || {};
     return c;
   }
-  function saveSess(c) { try { sessionStorage.setItem('zyno.pwa.session', JSON.stringify(c)); } catch (e) {} }
-  var SESSION_CAP = 2;
+  function saveSess(c) { try { sessionStorage.setItem('zyno.pwa.session.v2', JSON.stringify(c)); } catch (e) {} }
 
   var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
   var isSafari = isIOS && /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios/i.test(navigator.userAgent);
@@ -66,7 +70,7 @@
     (window.matchMedia && matchMedia('(pointer: coarse)').matches) ||
     ('ontouchstart' in window && Math.min(screen.width, screen.height) <= 820);
 
-  var deferred = null, shown = false, timer = null, hideTimer = null;
+  var deferred = null, timer = null, hideTimer = null;
 
   function removeBox() { var el = document.getElementById('zynoPwa'); if (el) el.remove(); }
   function dismiss() {
@@ -78,16 +82,15 @@
   function show(reason) {
     if (document.getElementById('zynoPwa')) return;
     var c = sess();
-    if (c.shows >= SESSION_CAP) return;
     if (reason === 'use') {
-      if (c.useShown) return; /* one after-use offer per session */
-      c.useShown = 1;
+      if (c.useShown[pageId]) return; /* one after-use offer per tool per session */
+      c.useShown[pageId] = 1;
     } else {
-      /* Arrival offer: once per page per session, not if cancelled here. */
+      /* Arrival offer: once per distinct page per session, not if cancelled
+         on THIS page. Shows on other pages never block this one. */
       if (c.shown[pageId] || c.cancelled[pageId]) return;
     }
-    shown = true;
-    c.shows += 1; c.shown[pageId] = 1; saveSess(c);
+    c.shown[pageId] = 1; saveSess(c);
     var css = document.createElement('style');
     css.textContent = '#zynoPwa{position:fixed;left:12px;right:12px;bottom:78px;z-index:9998;max-width:430px;margin:0 auto;background:#fff;border:1px solid #dbe4f0;border-radius:16px;box-shadow:0 14px 40px rgba(15,23,42,.22);padding:13px 14px;display:flex;gap:11px;align-items:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;animation:zpUp .35s ease}' +
       '@keyframes zpUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}' +
@@ -107,8 +110,8 @@
       (isSafari ? '' : '<button class="za" type="button">Add</button>') +
       '<button class="zx" type="button" aria-label="Not now">✕</button>';
     document.body.appendChild(box);
-    /* Ignored = auto-hide after 20s (session cap still applies). */
-    hideTimer = setTimeout(removeBox, 20000);
+    /* Ignored = auto-hide after 15s; next distinct tool still shows. */
+    hideTimer = setTimeout(removeBox, 15000);
     box.querySelector('.zx').addEventListener('click', function () { clearTimeout(hideTimer); dismiss(); });
     var add = box.querySelector('.za');
     if (add) add.addEventListener('click', function () {
@@ -140,7 +143,7 @@
     e.preventDefault(); deferred = e;
     schedule(1200); /* native prompt ready — Add will trigger it directly */
   });
-  /* After tool use: offer again even if cancelled before, once per session.
+  /* After tool use: offer again even if cancelled before, once per tool.
      A main-area action button or a picked file counts as using the tool. */
   if (slug && touchLike) {
     var useTimer = null;
@@ -165,5 +168,5 @@
     removeBox();
   });
   /* Every tool page gets its own chance, even when Chrome stays silent. */
-  if (touchLike) schedule(3000);
+  if (touchLike) schedule(2000);
 })();
