@@ -25,6 +25,9 @@ input,select,textarea{width:100%;font-size:16px;padding:13px;border:1.5px solid 
 .send{width:100%;margin-top:16px}
 button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active,.btn:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
 .green{background:#16a34a}
+.copybtn{width:100%;margin-top:10px;background:#fff;color:#15803d;border:1.5px solid #86efac}
+.copybtn:hover{background:#f0fdf4}
+.linkprev{font-size:13px;color:#64748b;margin:8px 0 0;text-align:center;word-break:break-all;line-height:1.5}
 .msg{display:none;margin:6px 0 0;font-size:13px;line-height:1.45}.msg.show{display:block}.err{color:#b91c1c}.ok{color:#15803d}.warn{color:#b45309}
 .warnbox{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px 16px;margin-top:18px}.warnbox p{margin:0;color:#92400e}
 table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.92);border-radius:12px;overflow:hidden;font-size:14px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#475569;line-height:1.5;vertical-align:top}th{color:#0f172a;background:#f1f5f9}
@@ -108,6 +111,8 @@ details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:1
 <label for="text">Message (optional)</label>
 <textarea id="text" rows="3" placeholder="Hi! Is this still available?"></textarea>
 <a class="btn green send" id="send" href="#" target="_blank" rel="noopener">Send Message</a>
+<button type="button" class="copybtn" id="copyLink">🔗 Copy Link</button>
+<p class="linkprev" id="linkPreview" aria-live="polite">Your wa.me link will appear here</p>
 </div>
 <section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save this tool as a favourite and keep it one tap away on any device. Saved numbers and message templates are coming with account, so messaging the same people again will take seconds instead of typing everything from scratch. Sending above stays free with no sign-up.</p><a href="/signup/">Sign up</a></section>
 <div class="warnbox"><p><b>Message responsibly.</b> Only message people who expect to hear from you — your own number is visible to the recipient, and bulk or unsolicited messages can get your WhatsApp account banned. Zyno is not affiliated with WhatsApp or Meta.</p></div>
@@ -118,7 +123,7 @@ details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:1
 <li><b>Check the country code.</b> It is filled in for you — search inside that box to change it.</li>
 <li><b>Enter the phone number.</b> Spaces, dashes and brackets are fine — we clean them up silently.</li>
 <li><b>Add a message if you like.</b> It will be pre-typed in the chat box, ready to edit. Nothing is sent until you press send in WhatsApp.</li>
-<li><b>Tap “Send Message”</b> — the chat opens in WhatsApp, ready for you to press send there.</li>
+<li><b>Tap “Send Message”</b> — the chat opens in WhatsApp, ready for you to press send there. Or tap <b>“Copy Link”</b> to copy the wa.me link and paste it anywhere — a post, profile, or message.</li>
 </ol>
 <p>Behind the scenes this uses WhatsApp's official click-to-chat format, <b>wa.me/&lt;country code + number&gt;</b> — digits only, no plus sign, spaces, brackets or (usually) leading zero. The tricky part is that “usually”: a few countries break the simple rules, and this tool handles them (see the format table below).</p>
 
@@ -385,12 +390,13 @@ function build(){
  const t=$('text').value.trim();
  const link=num?'https://wa.me/'+num+(t?'?text='+encodeURIComponent(t):''):'';
  $('send').href=link||'#';
- if(!raw.trim()){showError('');return{link:'',valid:null,ccState:ccState};}
- if(!ccState.ok){showError('Choose a country code, e.g. +880.');return{link:'',valid:null,ccState:ccState};}
+ const preview=$('linkPreview');
+ if(!raw.trim()){showError('');preview.textContent='Your wa.me link will appear here';return{link:'',valid:null,ccState:ccState};}
+ if(!ccState.ok){showError('Choose a country code, e.g. +880.');preview.textContent='Your wa.me link will appear here';return{link:'',valid:null,ccState:ccState};}
  const v=validate(num,selectedRegion);
- if(v.level==='error')showError(v.message);
- else if(v.level==='warn')showError(v.message,true);
- else showError('');
+ if(v.level==='error'){showError(v.message);preview.textContent='Your wa.me link will appear here';}
+ else if(v.level==='warn'){showError(v.message,true);preview.textContent=link;}
+ else{showError('');preview.textContent=link;}
  return{link:link,valid:v,ccState:ccState};
 }
 $('ccBox').addEventListener('input',build);
@@ -405,6 +411,26 @@ $('send').addEventListener('click',e=>{
   if(!$('num').value.trim())showError('Enter the phone number first.');
   $('num').focus();
  }
+});
+$('copyLink').addEventListener('click',async()=>{
+ const r=build();
+ if(!r.link||(r.valid&&r.valid.level==='error')){
+  if(!$('num').value.trim())showError('Enter the phone number first.');
+  $('num').focus();
+  return;
+ }
+ const btn=$('copyLink');
+ try{
+  await navigator.clipboard.writeText(r.link);
+ }catch(e){
+  const ta=document.createElement('textarea');
+  ta.value=r.link;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');}catch(e2){}
+  ta.remove();
+ }
+ btn.textContent='✓ Copied!';
+ setTimeout(()=>{btn.textContent='🔗 Copy Link';},2000);
 });
 renderCountries();detectCountry();build();
 }
