@@ -9,6 +9,10 @@
   var LOCAL_KEY = 'zyno.favourites.v1';
   var TOOLS = [
     ['image-compressor', '🖼️ Image Compressor', '/image-compressor/'],
+    ['image-resizer', '📐 Image Resizer', '/image-resizer/'],
+    ['image-converter', '🔄 JPG/PNG/WebP Converter', '/image-converter/'],
+    ['image-cropper', '✂️ Image Cropper', '/image-cropper/'],
+    ['passport-photo', '🛂 Passport / Visa Photo Maker', '/passport-photo/'],
     ['form-photo', '🪪 Form Photo + Signature', '/form-photo/'],
     ['screenshot-redactor', '⬛ Screenshot Redactor', '/screenshot-redactor/'],
     ['exif-remover', '📍 EXIF Remover', '/exif-remover/'],

@@ -40,7 +40,9 @@
     'json-formatter': 'JSON Formatter', 'form-photo': 'Form Photo',
     'whatsapp-sticker': 'WhatsApp Sticker', 'exif-remover': 'EXIF Remover',
     'screenshot-redactor': 'Screenshot Redactor', 'facebook-post-designer': 'Fancy Text',
-    'notebook': 'Notebook'
+    'notebook': 'Notebook', 'image-resizer': 'Image Resizer',
+    'image-converter': 'Image Converter', 'image-cropper': 'Image Cropper',
+    'passport-photo': 'Passport Photo'
   };
   var seg = location.pathname.split('/').filter(Boolean);
   var slug = (seg.length === 1 && TOOLS[seg[0]]) ? seg[0] : null;

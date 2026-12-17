@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passport Photo Maker — Visa Photo Size + Print Sheet, No Upload | Zyno</title>
+<meta name="description" content="Make passport and visa photos at home: US 2×2, UK/EU 35×45, Bangladesh 45×55 and more, with a 4×6 print sheet. Free, no upload, check official rules.">
+<link rel="canonical" href="https://zynotools.com/passport-photo/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="Passport Photo Maker — Visa Photo Size + Print Sheet, No Upload | Zyno">
+<meta property="og:description" content="Frame your face in the guide, pick your country size, download the photo plus a 4×6 print sheet — on your device.">
+<meta property="og:url" content="https://zynotools.com/passport-photo/">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src https://ycaoatvojojdqvtsoakz.supabase.co; base-uri 'self'; form-action 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self' blob:">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Zyno Passport / Visa Photo Maker", "url": "https://zynotools.com/passport-photo/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free browser-based passport and visa photo maker with country size presets, face guide, zoom and drag positioning, background colour choice and a 4x6 inch print sheet. No sign-up, photos never uploaded. Always check the official authority's current photo rules."}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my photos uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser on your device. Your portrait never leaves your phone or computer, and EXIF/GPS metadata is stripped from downloads."}}, {"@type": "Question", "name": "What size is a US passport photo?", "acceptedAnswer": {"@type": "Answer", "text": "2×2 inches — 51×51 mm, which is 600×600 pixels at 300 DPI. Choose the United States preset and the tool uses exactly that."}}, {"@type": "Question", "name": "What size is a UK, EU or Schengen visa photo?", "acceptedAnswer": {"@type": "Answer", "text": "Commonly 35×45 mm (413×531 px at 300 DPI). India and Australia also commonly use 35×45 mm; Bangladesh e-passport is commonly 45×55 mm. Always confirm with the official authority, as rules change."}}, {"@type": "Question", "name": "Does this remove my photo background?", "acceptedAnswer": {"@type": "Answer", "text": "No — and it does not claim to. The background colour choice only fills frame edges your photo does not cover. For acceptance, take the photo against a plain light wall; a busy background is a common rejection reason."}}, {"@type": "Question", "name": "How do I print the photos?", "acceptedAnswer": {"@type": "Answer", "text": "Download the 4×6 print sheet and print it as a standard 4×6 inch photo at actual size (no crop, no stretch, no fit-to-page scaling), then cut along the light guides."}}, {"@type": "Question", "name": "Will my photo definitely be accepted?", "acceptedAnswer": {"@type": "Answer", "text": "No tool can promise that. Authorities also judge lighting, expression, glasses, head size and recency. This tool gets size and framing right; check the official checklist for your document before submitting."}}]}</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zyno", "item": "https://zynotools.com/"}, {"@type": "ListItem", "position": 2, "name": "Passport / Visa Photo Maker", "item": "https://zynotools.com/passport-photo/"}]}
+</script>
+<style>
+
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;font-size:16px;padding:13px;border:1.5px solid #cbd5e1;border-radius:11px;outline:none;background:#fff;font-family:inherit}input:focus,select:focus,textarea:focus{border-color:#2563eb}
+input[type=color]{padding:4px;height:48px;cursor:pointer}input[type=file]{padding:10px;font-size:14px}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1}.row label{margin-top:0}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}.small{font-size:14px;padding:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{flex:1 1 auto;background:#e8eef7;color:#334155;font-size:14px;padding:11px 8px}.tabs button.on{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+
+.msg{min-height:22px;margin:10px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warn{color:#b45309}
+.hint{font-size:13px;color:#64748b;margin:6px 0 0}
+
+.check{display:flex;align-items:center;gap:9px;font-weight:650;margin-top:14px}.check input{width:auto}
+details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}summary{font-weight:750;cursor:pointer}details p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:22px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{display:grid;gap:10px;margin-top:14px}.rel a{display:block;background:rgba(255,255,255,.92);border:1px solid #dbe4f0;border-radius:13px;padding:14px 16px;color:#0f172a;text-decoration:none;font-weight:700}.rel a span{display:block;font-weight:500;color:#64748b;font-size:14px;margin-top:2px}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}}
+@media(max-width:360px){.logo{font-size:17px}}
+
+.filelist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.filelist li{display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:10px 12px}
+.filelist .fname{flex:1;min-width:0;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filelist .fmeta{display:block;font-weight:500;font-size:12px;color:#64748b}
+.filelist button{flex:0 0 auto;width:38px;height:38px;padding:0;font-size:15px;background:#e8eef7;color:#0f172a;border-radius:9px}
+.filelist button:disabled{opacity:.35}
+.drop{border:2px dashed #cbd5e1;border-radius:13px;padding:18px;text-align:center;color:#64748b;margin-top:14px;background:#fbfdff}
+.drop.over{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.drop input{margin-top:10px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:16px}
+.thumb{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
+.thumb img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:6px;background:#fff}
+.thumb p{margin:8px 0;font-size:13px}
+.thumb button{width:100%}
+progress{width:100%;height:10px;margin-top:12px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{flex:1 1 auto;background:#e8eef7;color:#334155;font-size:14px;padding:10px 8px}.chips button.on{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+.result{display:flex;gap:12px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:10px}
+.result img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;background:#fff}
+.result .info{flex:1;min-width:0;font-size:14px}.result .info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result button{flex:0 0 auto}
+input[type=range]{padding:0}
+
+/* Zyno grouped menu + My Account */
+.site-menu{width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.menu-group-btn{margin-top:4px;color:#475569;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-group-btn .chev{font-size:14px}
+.site-menu a[aria-current="page"]{background:#e0e7ff;color:#1d4ed8}
+.menu-account{margin-top:10px;padding:8px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff}
+.menu-account-title{padding:4px 12px 2px;color:#2563eb;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-account a{font-weight:650}
+@media (max-width:480px){.site-menu a,.submenu-btn{padding-top:12px;padding-bottom:12px}.submenu a{padding-top:11px;padding-bottom:11px}}
+
+
+.pass-wrap{position:relative;margin:14px auto 0;max-width:340px;line-height:0;border-radius:12px;overflow:hidden;border:1px solid #dbe4f0;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none;cursor:move}
+.pass-wrap canvas{width:100%;height:auto;display:block}
+.face-guide{position:absolute;inset:0;pointer-events:none}
+.face-oval{position:absolute;left:22%;right:22%;top:8%;height:62%;border:2px dashed rgba(37,99,235,.75);border-radius:50%}
+.eye-line{position:absolute;left:8%;right:8%;top:42%;border-top:2px dashed rgba(219,39,119,.65)}
+.warn-box{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:13px;padding:14px 16px;margin-top:16px;line-height:1.6;font-size:14px}
+
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifests/passport-photo.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Passport"><meta name="theme-color" content="#2563eb">
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">ZYNO</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-photo-privacy">Photo & Privacy <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-photo-privacy" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/image-cropper/">Image Cropper</a><a href="/passport-photo/">Passport / Visa Photo Maker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-whatsapp-qr">WhatsApp & QR <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-whatsapp-qr" hidden><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-pdf-text-notes">PDF, Text & Notes <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-pdf-text-notes" hidden><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-security">Security <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-security" hidden><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><div class="menu-account"><div class="menu-account-title">My Account</div><a href="/account/">👤 My Account</a><a href="/signup/">Sign Up / Log In</a><a href="/account/#histCard">🕘 Saved History</a><a href="/account/#vaultCard">🔐 Saved 2FA &amp; Passwords</a></div></nav></div></header>
+<main>
+<h1>Passport / Visa <span>Photo Maker</span></h1>
+<p>Pick your country size, frame your face inside the guide, and download the exact-size photo — plus a <b>4×6 print sheet</b> with copies and cut guides. <b>Free, no sign-up, nothing uploaded:</b> your face photo never leaves your device. <b>Always confirm the current rules with the official authority</b> before you submit or print.</p>
+
+<div class="card">
+<div class="drop" id="drop">Drop your portrait photo here, or choose it below
+<input type="file" id="files" accept="image/*" aria-label="Choose a portrait photo"></div>
+<label for="preset">Country / document size</label>
+<select id="preset">
+<option value="us">United States passport/visa — 51×51 mm (2×2 in)</option>
+<option value="uk">UK / EU / Schengen — 35×45 mm</option>
+<option value="bd">Bangladesh e-passport — 45×55 mm</option>
+<option value="in">India passport/visa — 35×45 mm</option>
+<option value="cn">China visa — 33×48 mm</option>
+<option value="ca">Canada passport — 50×70 mm</option>
+<option value="au">Australia passport — 35×45 mm</option>
+<option value="custom">Custom size (mm)…</option>
+</select>
+<div class="row" id="customBox" hidden>
+<div><label for="mmW">Width mm</label><input type="number" id="mmW" min="10" max="120" value="35" inputmode="decimal"></div>
+<div><label for="mmH">Height mm</label><input type="number" id="mmH" min="10" max="120" value="45" inputmode="decimal"></div>
+</div>
+<p class="hint" id="sizeInfo"></p>
+<div class="pass-wrap" id="passWrap" hidden>
+<canvas id="preview"></canvas>
+<div class="face-guide" aria-hidden="true"><div class="face-oval"></div><div class="eye-line"></div></div>
+</div>
+<p class="hint">Drag the photo to position your face inside the oval. Eyes should sit near the dashed line; leave space above your head.</p>
+<label for="zoom">Zoom <span id="zVal">100%</span></label>
+<input type="range" id="zoom" min="50" max="300" value="100">
+<label>Background colour <span class="hint">(fills the frame edges only — it does not remove your photo's background)</span></label>
+<div class="chips" id="bgChips">
+<button type="button" data-bg="#ffffff" class="on">White</button><button type="button" data-bg="#dbeafe">Light blue</button><button type="button" data-bg="#e5e7eb">Light grey</button>
+</div>
+<div class="row">
+<div><label for="copies">Print sheet</label><select id="copies"><option value="auto" selected>4×6 in sheet — as many as fit</option><option value="4">4×6 in sheet — 4 copies</option><option value="6">4×6 in sheet — 6 copies</option><option value="8">4×6 in sheet — 8 copies</option></select></div>
+<div><label for="format">Photo format</label><select id="format"><option value="image/jpeg" selected>JPG</option><option value="image/png">PNG</option></select></div>
+</div>
+<div class="row"><button type="button" id="photoBtn" class="green" disabled>Download photo</button><button type="button" id="sheetBtn" class="purple" disabled>Download print sheet</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="warn-box"><b>⚠️ Please check before you submit:</b> sizes here are the commonly published dimensions for each document, but photo rules change and each authority also judges background, lighting, expression, glasses and head size. This tool sizes and frames your photo — it cannot guarantee acceptance, and it does not remove or replace your photo's background. Confirm the current official requirements for your exact document, and retake against a plain light wall if your background is busy.</div>
+<div id="results"></div>
+</div>
+
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save Passport Photo Maker as a favourite so the next visa, passport or ID photo — exact size plus print sheet — is one tap away on any device. Making photos above stays free with no sign-up, and your face photo is never uploaded either way.</p><a href="/signup/">Sign up</a></section>
+
+<h2>Common sizes, exact pixels at 300 DPI</h2>
+<p>US passport and visa photos are 2×2 inches (51×51 mm, 600×600 px). The UK, EU/Schengen, India and Australia commonly use 35×45 mm (413×531 px). Bangladesh e-passport photos are commonly 45×55 mm (531×650 px), China visa 33×48 mm, and Canada passport 50×70 mm. Pick a preset and the tool works at exact 300 DPI pixels; choose Custom for any other millimetre size a form demands.</p>
+<h2>Frame it like the guidelines</h2>
+<p>Use a recent, front-facing photo against a plain light background, even light on your face, neutral expression, no shadows behind your head. Drag so your face fills the oval guide with space above your head, eyes near the dashed line, shoulders at the bottom edge. Zoom if you are too far away — but start from a sharp photo, because zooming cannot invent detail.</p>
+<h2>Print sheet for the photo shop</h2>
+<p>One tap makes a standard 4×6 inch sheet (1200×1800 px at 300 DPI) filled with copies of your photo and light cut guides between them. Print it as a normal 4×6 photo — tell the shop “print at actual size, do not crop or stretch” — then cut along the guides. The single photo download is for online forms; if that form also has a KB limit, finish it in the <a href="/image-compressor/">Image Compressor</a>.</p>
+<h2>Private by design</h2>
+<p>Your portrait is processed on a canvas on your device and re-encoded from pixels, so EXIF and GPS data are stripped and nothing is uploaded. For a face photo tied to your identity documents, that is exactly how it should be.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary>Are my photos uploaded to a server?</summary><p>No. Everything runs in your browser on your device. Your portrait never leaves your phone or computer, and EXIF/GPS metadata is stripped from downloads.</p></details>
+<details><summary>What size is a US passport photo?</summary><p>2×2 inches — 51×51 mm, which is 600×600 pixels at 300 DPI. Choose the United States preset and the tool uses exactly that.</p></details>
+<details><summary>What size is a UK, EU or Schengen visa photo?</summary><p>Commonly 35×45 mm (413×531 px at 300 DPI). India and Australia also commonly use 35×45 mm; Bangladesh e-passport is commonly 45×55 mm. Always confirm with the official authority, as rules change.</p></details>
+<details><summary>Does this remove my photo background?</summary><p>No — and it does not claim to. The background colour choice only fills frame edges your photo does not cover. For acceptance, take the photo against a plain light wall; a busy background is a common rejection reason.</p></details>
+<details><summary>How do I print the photos?</summary><p>Download the 4×6 print sheet and print it as a standard 4×6 inch photo at actual size (no crop, no stretch, no fit-to-page scaling), then cut along the light guides.</p></details>
+<details><summary>Will my photo definitely be accepted?</summary><p>No tool can promise that. Authorities also judge lighting, expression, glasses, head size and recency. This tool gets size and framing right; check the official checklist for your document before submitting.</p></details>
+
+<h2>Related tools</h2>
+<div class="rel">
+<a href="/form-photo/">Form Photo + Signature<span>Exact px and KB window for application forms</span></a>
+<a href="/image-compressor/">Image Compressor<span>Hit the form's exact KB limit</span></a>
+<a href="/image-cropper/">Image Cropper<span>Free crop with ID ratio preset</span></a>
+<a href="/image-resizer/">Image Resizer<span>Exact pixels for any other rule</span></a>
+</div>
+</main>
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">ZYNO — Free Tools, Zero Waiting</div></footer>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+function fmt(b){return b<1024?b+" B":b<1048576?(b/1024).toFixed(1)+" KB":(b/1048576).toFixed(2)+" MB";}
+function extFor(type){return type==="image/png"?"png":type==="image/webp"?"webp":"jpg";}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+async function decode(file){try{return await createImageBitmap(file,{imageOrientation:"from-image"});}catch(e){return await createImageBitmap(file);}}
+function canvasBlob(canvas,type,quality){return new Promise((res,rej)=>canvas.toBlob(b=>b?res(b):rej(new Error("encode failed")),type,quality));}
+function wireDrop(dropId,inputId,onFiles){
+  const drop=$(dropId),input=$(inputId);
+  input.addEventListener("change",e=>{onFiles(e.target.files);e.target.value="";});
+  ["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
+  ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
+  drop.addEventListener("drop",e=>onFiles(e.dataTransfer.files));
+}
+const CRC_TABLE=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(bytes){let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+async function makeZip(files){
+  const enc=new TextEncoder(),seen={};let offset=0;const chunks=[],central=[];
+  for(const f of files){
+    let fname=f.name;const k=fname.toLowerCase();
+    if(seen[k]){seen[k]++;const d=fname.lastIndexOf(".");fname=d>0?fname.slice(0,d)+" ("+seen[k]+")"+fname.slice(d):fname+" ("+seen[k]+")";}else seen[k]=1;
+    const data=new Uint8Array(await f.blob.arrayBuffer()),name=enc.encode(fname),crc=crc32(data);
+    const head=new DataView(new ArrayBuffer(30));
+    head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(6,0x0800,true);
+    head.setUint32(14,crc,true);head.setUint32(18,data.length,true);head.setUint32(22,data.length,true);head.setUint16(26,name.length,true);
+    chunks.push(new Uint8Array(head.buffer),name,data);
+    const cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);cen.setUint16(8,0x0800,true);
+    cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);
+    cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),name);offset+=30+name.length+data.length;
+  }
+  const cenSize=central.reduce((a,c)=>a+c.length,0);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
+  return new Blob([...chunks,...central,new Uint8Array(end.buffer)],{type:"application/zip"});
+}
+function resultRow(blob,name,meta,note,noteClass){
+  const div=document.createElement("div");div.className="result";
+  div.innerHTML='<img alt=""><div class="info"><b></b><span></span><br><span></span></div><button type="button" class="green small">Download</button>';
+  div.querySelector("img").src=URL.createObjectURL(blob);
+  div.querySelector("b").textContent=name;
+  const spans=div.querySelectorAll("span");spans[0].textContent=meta;spans[1].textContent=note||"";spans[1].className=noteClass||"";
+  div.querySelector("button").addEventListener("click",()=>download(blob,name));
+  return div;
+}
+
+
+const PRESETS={us:{label:"US 51×51 mm (2×2 in)",mmW:50.8,mmH:50.8},uk:{label:"UK/EU 35×45 mm",mmW:35,mmH:45},
+bd:{label:"Bangladesh 45×55 mm",mmW:45,mmH:55},in:{label:"India 35×45 mm",mmW:35,mmH:45},
+cn:{label:"China 33×48 mm",mmW:33,mmH:48},ca:{label:"Canada 50×70 mm",mmW:50,mmH:70},
+au:{label:"Australia 35×45 mm",mmW:35,mmH:45}};
+// Pure helpers
+function mmToPx(mm,dpi){return Math.round(mm/25.4*(dpi||300));}
+function presetPx(mmW,mmH){return{w:mmToPx(mmW),h:mmToPx(mmH)};}
+function sheetLayout(photoW,photoH,sheetW,sheetH,gap,margin,want){
+  sheetW=sheetW||1200;sheetH=sheetH||1800;gap=gap==null?24:gap;margin=margin==null?36:margin;
+  const cols=Math.max(1,Math.floor((sheetW-2*margin+gap)/(photoW+gap)));
+  const rows=Math.max(1,Math.floor((sheetH-2*margin+gap)/(photoH+gap)));
+  let count=cols*rows;if(want&&want>0)count=Math.min(count,want);
+  const usedCols=Math.min(cols,count),usedRows=Math.ceil(count/cols);
+  const gridW=usedCols*photoW+(usedCols-1)*gap,gridH=usedRows*photoH+(usedRows-1)*gap;
+  return{cols:cols,rows:rows,count:count,sheetW:sheetW,sheetH:sheetH,
+    startX:Math.round((sheetW-gridW)/2),startY:Math.round((sheetH-gridH)/2),gap:gap};
+}
+let bmp=null,fileName="passport-photo",bg="#ffffff",zoom=1,offX=0,offY=0;
+function currentSize(){
+  if($("preset").value==="custom"){
+    const mmW=Math.max(10,Math.min(120,parseFloat($("mmW").value)||35));
+    const mmH=Math.max(10,Math.min(120,parseFloat($("mmH").value)||45));
+    return{label:"Custom "+mmW+"×"+mmH+" mm",mmW:mmW,mmH:mmH,...presetPx(mmW,mmH)};
+  }
+  const p=PRESETS[$("preset").value]||PRESETS.us;return{...p,...presetPx(p.mmW,p.mmH)};
+}
+function drawPhoto(canvas){
+  const s=currentSize();canvas.width=s.w;canvas.height=s.h;
+  const ctx=canvas.getContext("2d");
+  ctx.fillStyle=bg;ctx.fillRect(0,0,s.w,s.h);
+  if(!bmp)return s;
+  const cover=Math.max(s.w/bmp.width,s.h/bmp.height)*zoom;
+  const dw=bmp.width*cover,dh=bmp.height*cover;
+  const dx=(s.w-dw)/2+offX*s.w,dy=(s.h-dh)/2+offY*s.h;
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+  ctx.drawImage(bmp,dx,dy,dw,dh);
+  return s;
+}
+function refresh(){
+  const s=currentSize();
+  $("customBox").hidden=$("preset").value!=="custom";
+  $("sizeInfo").textContent=s.label+" → "+s.w+"×"+s.h+" px at 300 DPI. Print sheet: 4×6 in (1200×1800 px).";
+  if(bmp)drawPhoto($("preview"));
+}
+async function addFiles(list){
+  const f=[...list].find(f=>f.type.startsWith("image/"));
+  if(!f){$("msg").textContent="Choose a portrait image — JPG, PNG or WebP.";$("msg").className="msg err";return;}
+  try{
+    if(bmp&&bmp.close)bmp.close();
+    bmp=await decode(f);fileName=f.name.replace(/\.[^.]+$/,"");
+    zoom=1;offX=0;offY=0;$("zoom").value=100;$("zVal").textContent="100%";
+    $("passWrap").hidden=false;$("photoBtn").disabled=false;$("sheetBtn").disabled=false;
+    $("results").innerHTML="";refresh();
+    $("msg").textContent="Drag to position your face in the oval, adjust zoom, then download.";$("msg").className="msg";
+  }catch(e){$("msg").textContent="Could not read this image. HEIC/HEIF may not decode in this browser — convert to JPG first.";$("msg").className="msg err";}
+}
+wireDrop("drop","files",addFiles);
+$("preset").addEventListener("change",refresh);
+["mmW","mmH"].forEach(id=>$(id).addEventListener("input",refresh));
+$("zoom").addEventListener("input",()=>{zoom=+$("zoom").value/100;$("zVal").textContent=$("zoom").value+"%";refresh();});
+$("bgChips").addEventListener("click",e=>{
+  const b=e.target.dataset&&e.target.dataset.bg;if(!b)return;bg=b;
+  document.querySelectorAll("#bgChips button").forEach(x=>x.classList.toggle("on",x===e.target));refresh();
+});
+let drag=null;
+$("passWrap").addEventListener("pointerdown",e=>{
+  if(!bmp)return;e.preventDefault();
+  drag={x:e.clientX,y:e.clientY,ox:offX,oy:offY,w:$("passWrap").clientWidth,h:$("passWrap").clientHeight};
+  e.currentTarget.setPointerCapture&&e.currentTarget.setPointerCapture(e.pointerId);
+});
+$("passWrap").addEventListener("pointermove",e=>{
+  if(!drag)return;
+  offX=drag.ox+(e.clientX-drag.x)/drag.w;offY=drag.oy+(e.clientY-drag.y)/drag.h;refresh();
+});
+["pointerup","pointercancel"].forEach(ev=>$("passWrap").addEventListener(ev,()=>drag=null));
+$("photoBtn").addEventListener("click",async()=>{
+  if(!bmp)return;
+  const c=document.createElement("canvas");const s=drawPhoto(c);
+  const type=$("format").value;
+  const blob=await canvasBlob(c,type,0.95);
+  const name=fileName+"-passport-"+s.w+"x"+s.h+"."+extFor(blob.type||type);
+  $("results").innerHTML="";
+  $("results").appendChild(resultRow(blob,name,fmt(blob.size)+" · "+s.label+" · "+s.w+"×"+s.h+" px @300 DPI","Check official rules before submitting · EXIF/GPS stripped","warn"));
+  download(blob,name);
+  $("msg").textContent="Photo downloaded at exact size. Check the official checklist before you submit.";$("msg").className="msg ok";
+});
+$("sheetBtn").addEventListener("click",async()=>{
+  if(!bmp)return;
+  const photo=document.createElement("canvas");const s=drawPhoto(photo);
+  const want=$("copies").value==="auto"?0:parseInt($("copies").value);
+  const L=sheetLayout(s.w,s.h,1200,1800,24,36,want);
+  const sheet=document.createElement("canvas");sheet.width=L.sheetW;sheet.height=L.sheetH;
+  const ctx=sheet.getContext("2d");
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,L.sheetW,L.sheetH);
+  for(let i=0;i<L.count;i++){
+    const col=i%L.cols,row=Math.floor(i/L.cols);
+    const x=L.startX+col*(s.w+L.gap),y=L.startY+row*(s.h+L.gap);
+    ctx.drawImage(photo,x,y);
+    ctx.strokeStyle="#cbd5e1";ctx.lineWidth=2;ctx.setLineDash([8,8]);
+    ctx.strokeRect(x-6,y-6,s.w+12,s.h+12);ctx.setLineDash([]);
+  }
+  const blob=await canvasBlob(sheet,"image/jpeg",0.95);
+  const name=fileName+"-passport-print-sheet-4x6.jpg";
+  $("results").innerHTML="";
+  $("results").appendChild(resultRow(blob,name,fmt(blob.size)+" · "+L.count+" copies · 4×6 in @300 DPI","Print at actual size, do not crop or stretch, then cut on the guides","warn"));
+  download(blob,name);
+  $("msg").textContent="Print sheet downloaded ("+L.count+" copies). Print as 4×6 at actual size.";$("msg").className="msg ok";
+});
+refresh();
+
+</script>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
+function toggle(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){var f=m.querySelector('a');if(f)f.focus();}}
+b.addEventListener('click',function(e){e.stopPropagation();toggle();});
+m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
+})();
+</script>
+<script>(function(){document.querySelectorAll('.submenu-btn').forEach(function(t){var s=document.getElementById(t.getAttribute('aria-controls'));if(!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});});var p=location.pathname;document.querySelectorAll('.site-menu a').forEach(function(a){if(a.getAttribute('href')===p)a.setAttribute('aria-current','page');});})();</script>
+<script src="/save-history.js" defer></script><script src="/favourites.js" defer></script><script src="/search.js" defer></script><script src="/pwa.js?v=4" defer></script></body>
+</html>

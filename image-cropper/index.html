@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Cropper — Crop Photos to Any Shape, No Upload | Zyno</title>
+<meta name="description" content="Crop images free in your browser: drag the box, lock 1:1, 4:3, 16:9 and more, exact pixel inputs. No upload, no sign-up, EXIF stripped.">
+<link rel="canonical" href="https://zynotools.com/image-cropper/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="Image Cropper — Crop Photos to Any Shape, No Upload | Zyno">
+<meta property="og:description" content="Crop out the extra people, fit the square, frame the banner — drag, lock a ratio, download. Nothing uploaded.">
+<meta property="og:url" content="https://zynotools.com/image-cropper/">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src https://ycaoatvojojdqvtsoakz.supabase.co; base-uri 'self'; form-action 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self' blob:">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Zyno Image Cropper", "url": "https://zynotools.com/image-cropper/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free browser-based image cropper with drag box, aspect-ratio presets (1:1, 4:3, 3:4, 16:9, 9:16), exact pixel controls and JPG/PNG/WebP output. No sign-up, files never uploaded."}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my images uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cropping runs in your browser on your device. The photo never leaves your phone or computer, and EXIF/GPS metadata is stripped from the output."}}, {"@type": "Question", "name": "How do I crop an image into a square?", "acceptedAnswer": {"@type": "Answer", "text": "Add the image, tap the 1:1 ratio, drag the box over the part you want, then tap Crop & download. The same works for 4:3, 3:4, 16:9, 9:16 and 35:45 ID shape."}}, {"@type": "Question", "name": "Can I crop to exact pixel coordinates?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type X and Y for the top-left corner plus width and height in image pixels; the box updates to match, clamped inside the image."}}, {"@type": "Question", "name": "Does cropping reduce quality?", "acceptedAnswer": {"@type": "Answer", "text": "The kept pixels are not resized, so sharpness stays. JPG/WebP re-encode at the quality you set (92% default); choose PNG for a lossless crop."}}, {"@type": "Question", "name": "What if I crop the wrong part?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing is changed until you download, and your original file is never touched. Move the box and crop again as many times as you like."}}]}</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zyno", "item": "https://zynotools.com/"}, {"@type": "ListItem", "position": 2, "name": "Image Cropper", "item": "https://zynotools.com/image-cropper/"}]}
+</script>
+<style>
+
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;font-size:16px;padding:13px;border:1.5px solid #cbd5e1;border-radius:11px;outline:none;background:#fff;font-family:inherit}input:focus,select:focus,textarea:focus{border-color:#2563eb}
+input[type=color]{padding:4px;height:48px;cursor:pointer}input[type=file]{padding:10px;font-size:14px}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1}.row label{margin-top:0}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}.small{font-size:14px;padding:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{flex:1 1 auto;background:#e8eef7;color:#334155;font-size:14px;padding:11px 8px}.tabs button.on{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+
+.msg{min-height:22px;margin:10px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warn{color:#b45309}
+.hint{font-size:13px;color:#64748b;margin:6px 0 0}
+
+.check{display:flex;align-items:center;gap:9px;font-weight:650;margin-top:14px}.check input{width:auto}
+details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}summary{font-weight:750;cursor:pointer}details p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:22px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{display:grid;gap:10px;margin-top:14px}.rel a{display:block;background:rgba(255,255,255,.92);border:1px solid #dbe4f0;border-radius:13px;padding:14px 16px;color:#0f172a;text-decoration:none;font-weight:700}.rel a span{display:block;font-weight:500;color:#64748b;font-size:14px;margin-top:2px}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}}
+@media(max-width:360px){.logo{font-size:17px}}
+
+.filelist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.filelist li{display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:10px 12px}
+.filelist .fname{flex:1;min-width:0;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filelist .fmeta{display:block;font-weight:500;font-size:12px;color:#64748b}
+.filelist button{flex:0 0 auto;width:38px;height:38px;padding:0;font-size:15px;background:#e8eef7;color:#0f172a;border-radius:9px}
+.filelist button:disabled{opacity:.35}
+.drop{border:2px dashed #cbd5e1;border-radius:13px;padding:18px;text-align:center;color:#64748b;margin-top:14px;background:#fbfdff}
+.drop.over{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.drop input{margin-top:10px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:16px}
+.thumb{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
+.thumb img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:6px;background:#fff}
+.thumb p{margin:8px 0;font-size:13px}
+.thumb button{width:100%}
+progress{width:100%;height:10px;margin-top:12px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{flex:1 1 auto;background:#e8eef7;color:#334155;font-size:14px;padding:10px 8px}.chips button.on{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+.result{display:flex;gap:12px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:10px}
+.result img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;background:#fff}
+.result .info{flex:1;min-width:0;font-size:14px}.result .info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result button{flex:0 0 auto}
+input[type=range]{padding:0}
+
+/* Zyno grouped menu + My Account */
+.site-menu{width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.menu-group-btn{margin-top:4px;color:#475569;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-group-btn .chev{font-size:14px}
+.site-menu a[aria-current="page"]{background:#e0e7ff;color:#1d4ed8}
+.menu-account{margin-top:10px;padding:8px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff}
+.menu-account-title{padding:4px 12px 2px;color:#2563eb;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-account a{font-weight:650}
+@media (max-width:480px){.site-menu a,.submenu-btn{padding-top:12px;padding-bottom:12px}.submenu a{padding-top:11px;padding-bottom:11px}}
+
+
+.crop-wrap{position:relative;margin-top:14px;line-height:0;border-radius:12px;overflow:hidden;background:#0f172a;touch-action:none;user-select:none;-webkit-user-select:none}
+.crop-wrap img{width:100%;height:auto;display:block;pointer-events:none}
+.crop-box{position:absolute;border:2px solid #fff;outline:2px solid #2563eb;box-shadow:0 0 0 9999px rgba(15,23,42,.5);cursor:move;touch-action:none}
+.crop-handle{position:absolute;right:-14px;bottom:-14px;width:28px;height:28px;border-radius:50%;background:#2563eb;border:3px solid #fff;cursor:nwse-resize;touch-action:none}
+
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifests/image-cropper.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Crop"><meta name="theme-color" content="#2563eb">
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">ZYNO</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-photo-privacy">Photo & Privacy <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-photo-privacy" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/image-cropper/">Image Cropper</a><a href="/passport-photo/">Passport / Visa Photo Maker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-whatsapp-qr">WhatsApp & QR <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-whatsapp-qr" hidden><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-pdf-text-notes">PDF, Text & Notes <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-pdf-text-notes" hidden><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-security">Security <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-security" hidden><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><div class="menu-account"><div class="menu-account-title">My Account</div><a href="/account/">👤 My Account</a><a href="/signup/">Sign Up / Log In</a><a href="/account/#histCard">🕘 Saved History</a><a href="/account/#vaultCard">🔐 Saved 2FA &amp; Passwords</a></div></nav></div></header>
+<main>
+<h1>Image <span>Cropper</span></h1>
+<p>Too much background, wrong shape for the profile circle, banner needs <b>16:9</b>? Drag the crop box, lock a ratio if you need one, and download exactly the part you framed. <b>Free, no sign-up, nothing uploaded</b> — cropping runs on your device and EXIF/GPS data is stripped.</p>
+
+<div class="card">
+<div class="drop" id="drop">Drop an image here, or choose one below
+<input type="file" id="files" accept="image/*" aria-label="Choose an image to crop"></div>
+<p class="hint" id="imgInfo">No image yet. Drag the box to move it, drag its corner to resize.</p>
+<div class="crop-wrap" id="cropWrap" hidden>
+<img id="preview" alt="Image to crop">
+<div class="crop-box" id="cropBox"><div class="crop-handle" id="cropHandle" aria-hidden="true"></div></div>
+</div>
+<label>Aspect ratio</label>
+<div class="chips" id="ratioChips">
+<button type="button" data-ratio="0" class="on">Free</button><button type="button" data-ratio="1">1:1</button><button type="button" data-ratio="1.3333">4:3</button><button type="button" data-ratio="0.75">3:4</button><button type="button" data-ratio="1.7778">16:9</button><button type="button" data-ratio="0.5625">9:16</button><button type="button" data-ratio="0.7778">35:45 ID</button>
+</div>
+<div class="row">
+<div><label for="cx">X px</label><input type="number" id="cx" min="0" inputmode="numeric"></div>
+<div><label for="cy">Y px</label><input type="number" id="cy" min="0" inputmode="numeric"></div>
+<div><label for="cw">Width px</label><input type="number" id="cw" min="1" inputmode="numeric"></div>
+<div><label for="ch">Height px</label><input type="number" id="ch" min="1" inputmode="numeric"></div>
+</div>
+<div class="row">
+<div><label for="format">Format</label><select id="format"><option value="image/jpeg" selected>JPG</option><option value="image/png">PNG — keep transparency</option><option value="image/webp">WebP</option></select></div>
+<div><label for="quality">Quality <span id="qVal">92%</span></label><input type="range" id="quality" min="10" max="100" value="92"></div>
+</div>
+<div class="row"><button type="button" id="centerBtn" class="secondary" disabled>Centre crop</button><button type="button" id="cropBtn" class="green" disabled>Crop &amp; download</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div id="results"></div>
+</div>
+
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save Image Cropper as a favourite so framing the next profile, banner or ID photo is one tap away on any device. Cropping above stays free with no sign-up, and your photos are never uploaded either way.</p><a href="/signup/">Sign up</a></section>
+
+<h2>Drag, lock a ratio, or type exact pixels</h2>
+<p>The crop box moves with your finger or mouse, and its corner handle resizes it. Pick <b>1:1</b> for profile pictures, <b>16:9</b> for banners and thumbnails, <b>9:16</b> for stories, <b>3:4</b> or <b>35:45</b> for ID-style portraits — the box then keeps that shape while you frame. Prefer precision? Type X, Y, width and height in real image pixels and the box follows exactly.</p>
+<h2>Private by design</h2>
+<p>The cropped output is re-encoded from pixels on a canvas on your device, so EXIF, GPS coordinates and camera data from the original are not carried over, and the photo itself is never sent anywhere. That matters when the part you are cropping out is exactly what you do not want to share. Verify it: load the page, turn on airplane mode, crop — it still works.</p>
+<h2>Good next steps</h2>
+<p>Cropping changes shape, not file size rules. If a form then wants exact pixels, finish in the <a href="/image-resizer/">Image Resizer</a>; if it wants an exact KB limit, the <a href="/image-compressor/">Image Compressor</a> targets it directly; for a passport-size photo with a print sheet, use the <a href="/passport-photo/">Passport / Visa Photo Maker</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary>Are my images uploaded to a server?</summary><p>No. Cropping runs in your browser on your device. The photo never leaves your phone or computer, and EXIF/GPS metadata is stripped from the output.</p></details>
+<details><summary>How do I crop an image into a square?</summary><p>Add the image, tap the 1:1 ratio, drag the box over the part you want, then tap Crop & download. The same works for 4:3, 3:4, 16:9, 9:16 and 35:45 ID shape.</p></details>
+<details><summary>Can I crop to exact pixel coordinates?</summary><p>Yes. Type X and Y for the top-left corner plus width and height in image pixels; the box updates to match, clamped inside the image.</p></details>
+<details><summary>Does cropping reduce quality?</summary><p>The kept pixels are not resized, so sharpness stays. JPG/WebP re-encode at the quality you set (92% default); choose PNG for a lossless crop.</p></details>
+<details><summary>What if I crop the wrong part?</summary><p>Nothing is changed until you download, and your original file is never touched. Move the box and crop again as many times as you like.</p></details>
+
+<h2>Related tools</h2>
+<div class="rel">
+<a href="/passport-photo/">Passport / Visa Photo Maker<span>ID size presets with print sheet</span></a>
+<a href="/image-resizer/">Image Resizer<span>Exact pixels or percent after cropping</span></a>
+<a href="/image-compressor/">Image Compressor<span>Exact KB limit for forms</span></a>
+<a href="/screenshot-redactor/">Screenshot Redactor<span>Hide secrets instead of cropping them out</span></a>
+</div>
+</main>
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">ZYNO — Free Tools, Zero Waiting</div></footer>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+function fmt(b){return b<1024?b+" B":b<1048576?(b/1024).toFixed(1)+" KB":(b/1048576).toFixed(2)+" MB";}
+function extFor(type){return type==="image/png"?"png":type==="image/webp"?"webp":"jpg";}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+async function decode(file){try{return await createImageBitmap(file,{imageOrientation:"from-image"});}catch(e){return await createImageBitmap(file);}}
+function canvasBlob(canvas,type,quality){return new Promise((res,rej)=>canvas.toBlob(b=>b?res(b):rej(new Error("encode failed")),type,quality));}
+function wireDrop(dropId,inputId,onFiles){
+  const drop=$(dropId),input=$(inputId);
+  input.addEventListener("change",e=>{onFiles(e.target.files);e.target.value="";});
+  ["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
+  ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
+  drop.addEventListener("drop",e=>onFiles(e.dataTransfer.files));
+}
+const CRC_TABLE=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(bytes){let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+async function makeZip(files){
+  const enc=new TextEncoder(),seen={};let offset=0;const chunks=[],central=[];
+  for(const f of files){
+    let fname=f.name;const k=fname.toLowerCase();
+    if(seen[k]){seen[k]++;const d=fname.lastIndexOf(".");fname=d>0?fname.slice(0,d)+" ("+seen[k]+")"+fname.slice(d):fname+" ("+seen[k]+")";}else seen[k]=1;
+    const data=new Uint8Array(await f.blob.arrayBuffer()),name=enc.encode(fname),crc=crc32(data);
+    const head=new DataView(new ArrayBuffer(30));
+    head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(6,0x0800,true);
+    head.setUint32(14,crc,true);head.setUint32(18,data.length,true);head.setUint32(22,data.length,true);head.setUint16(26,name.length,true);
+    chunks.push(new Uint8Array(head.buffer),name,data);
+    const cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);cen.setUint16(8,0x0800,true);
+    cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);
+    cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),name);offset+=30+name.length+data.length;
+  }
+  const cenSize=central.reduce((a,c)=>a+c.length,0);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
+  return new Blob([...chunks,...central,new Uint8Array(end.buffer)],{type:"application/zip"});
+}
+function resultRow(blob,name,meta,note,noteClass){
+  const div=document.createElement("div");div.className="result";
+  div.innerHTML='<img alt=""><div class="info"><b></b><span></span><br><span></span></div><button type="button" class="green small">Download</button>';
+  div.querySelector("img").src=URL.createObjectURL(blob);
+  div.querySelector("b").textContent=name;
+  const spans=div.querySelectorAll("span");spans[0].textContent=meta;spans[1].textContent=note||"";spans[1].className=noteClass||"";
+  div.querySelector("button").addEventListener("click",()=>download(blob,name));
+  return div;
+}
+
+
+let bmp=null,fileName="image",natW=0,natH=0,crop={x:0,y:0,w:0,h:0},ratio=0,result=null;
+// Pure crop geometry
+function clampCrop(c,W,H){
+  let w=Math.max(1,Math.min(Math.round(c.w),W)),h=Math.max(1,Math.min(Math.round(c.h),H));
+  let x=Math.max(0,Math.min(Math.round(c.x),W-w)),y=Math.max(0,Math.min(Math.round(c.y),H-h));
+  return{x:x,y:y,w:w,h:h};
+}
+function centerCrop(W,H,r){
+  if(!r)return clampCrop({x:W*0.1,y:H*0.1,w:W*0.8,h:H*0.8},W,H);
+  let w=W,h=w/r;if(h>H){h=H;w=h*r;}
+  return clampCrop({x:(W-w)/2,y:(H-h)/2,w:w,h:h},W,H);
+}
+function fitRatio(c,W,H,r){
+  if(!r)return clampCrop(c,W,H);
+  let w=c.w,h=w/r;
+  if(h>H){h=H;w=h*r;}
+  if(w>W){w=W;h=w/r;}
+  return clampCrop({x:c.x,y:c.y,w:w,h:h},W,H);
+}
+function render(){
+  if(!natW)return;
+  const box=$("cropBox");
+  box.style.left=(crop.x/natW*100)+"%";box.style.top=(crop.y/natH*100)+"%";
+  box.style.width=(crop.w/natW*100)+"%";box.style.height=(crop.h/natH*100)+"%";
+  $("cx").value=crop.x;$("cy").value=crop.y;$("cw").value=crop.w;$("ch").value=crop.h;
+  $("imgInfo").textContent=fileName+" · "+natW+"×"+natH+" px · crop "+crop.w+"×"+crop.h+" px at ("+crop.x+", "+crop.y+")";
+}
+function setCrop(c){crop=ratio?fitRatio(c,natW,natH,ratio):clampCrop(c,natW,natH);render();}
+async function addFiles(list){
+  const f=[...list].find(f=>f.type.startsWith("image/"));
+  if(!f){$("msg").textContent="Choose an image file — JPG, PNG or WebP.";$("msg").className="msg err";return;}
+  try{
+    if(bmp&&bmp.close)bmp.close();
+    bmp=await decode(f);fileName=f.name;natW=bmp.width;natH=bmp.height;
+    const c=document.createElement("canvas");c.width=natW;c.height=natH;
+    c.getContext("2d").drawImage(bmp,0,0);
+    $("preview").src=await new Promise(r=>c.toBlob(b=>r(URL.createObjectURL(b)),"image/png"));
+    $("cropWrap").hidden=false;$("cropBtn").disabled=false;$("centerBtn").disabled=false;
+    $("results").innerHTML="";result=null;
+    crop=centerCrop(natW,natH,ratio);render();
+    $("msg").textContent="Drag the box to frame your crop, then tap Crop & download.";$("msg").className="msg";
+  }catch(e){$("msg").textContent="Could not read this image. HEIC/HEIF may not decode in this browser — convert to JPG first.";$("msg").className="msg err";}
+}
+wireDrop("drop","files",addFiles);
+$("ratioChips").addEventListener("click",e=>{
+  const r=e.target.dataset&&e.target.dataset.ratio;if(r===undefined)return;ratio=parseFloat(r)||0;
+  document.querySelectorAll("#ratioChips button").forEach(b=>b.classList.toggle("on",b===e.target));
+  if(natW)setCrop(crop);
+});
+["cx","cy","cw","ch"].forEach(id=>$(id).addEventListener("input",()=>{
+  if(!natW)return;
+  setCrop({x:parseInt($("cx").value)||0,y:parseInt($("cy").value)||0,w:parseInt($("cw").value)||1,h:parseInt($("ch").value)||1});
+}));
+$("centerBtn").addEventListener("click",()=>{if(natW){crop=centerCrop(natW,natH,ratio);render();}});
+$("quality").addEventListener("input",()=>$("qVal").textContent=$("quality").value+"%");
+// Drag move / corner resize (pointer events: mouse + touch)
+let drag=null;
+function toImage(e){
+  const r=$("cropWrap").getBoundingClientRect();
+  return{x:(e.clientX-r.left)/r.width*natW,y:(e.clientY-r.top)/r.height*natH};
+}
+$("cropBox").addEventListener("pointerdown",e=>{
+  if(!natW)return;e.preventDefault();
+  const p=toImage(e);
+  drag={mode:e.target.id==="cropHandle"?"resize":"move",startX:p.x,startY:p.y,orig:{...crop}};
+  e.target.setPointerCapture&&e.target.setPointerCapture(e.pointerId);
+});
+$("cropBox").addEventListener("pointermove",e=>{
+  if(!drag)return;const p=toImage(e),dx=p.x-drag.startX,dy=p.y-drag.startY,o=drag.orig;
+  if(drag.mode==="move")setCrop({x:o.x+dx,y:o.y+dy,w:o.w,h:o.h});
+  else if(ratio)setCrop({x:o.x,y:o.y,w:Math.max(8,o.w+dx),h:Math.max(8,(o.w+dx)/ratio)});
+  else setCrop({x:o.x,y:o.y,w:Math.max(8,o.w+dx),h:Math.max(8,o.h+dy)});
+});
+["pointerup","pointercancel"].forEach(ev=>$("cropBox").addEventListener(ev,()=>drag=null));
+$("cropBtn").addEventListener("click",async()=>{
+  if(!bmp)return;
+  const type=$("format").value,quality=+$("quality").value/100;
+  const c=document.createElement("canvas");c.width=crop.w;c.height=crop.h;
+  const ctx=c.getContext("2d");
+  if(type==="image/jpeg"){ctx.fillStyle="#fff";ctx.fillRect(0,0,crop.w,crop.h);}
+  ctx.drawImage(bmp,crop.x,crop.y,crop.w,crop.h,0,0,crop.w,crop.h);
+  const blob=await canvasBlob(c,type,quality);
+  const name=fileName.replace(/\.[^.]+$/,"")+"-cropped-"+crop.w+"x"+crop.h+"."+extFor(blob.type||type);
+  result={blob:blob,name:name};
+  $("results").innerHTML="";
+  $("results").appendChild(resultRow(blob,name,fmt(blob.size)+" · "+crop.w+"×"+crop.h+" px","✓ Cropped · EXIF/GPS stripped","ok"));
+  download(blob,name);
+  $("msg").textContent="Cropped image downloaded. Adjust the box and crop again if needed.";$("msg").className="msg ok";
+});
+
+</script>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
+function toggle(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){var f=m.querySelector('a');if(f)f.focus();}}
+b.addEventListener('click',function(e){e.stopPropagation();toggle();});
+m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
+})();
+</script>
+<script>(function(){document.querySelectorAll('.submenu-btn').forEach(function(t){var s=document.getElementById(t.getAttribute('aria-controls'));if(!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});});var p=location.pathname;document.querySelectorAll('.site-menu a').forEach(function(a){if(a.getAttribute('href')===p)a.setAttribute('aria-current','page');});})();</script>
+<script src="/save-history.js" defer></script><script src="/favourites.js" defer></script><script src="/search.js" defer></script><script src="/pwa.js?v=4" defer></script></body>
+</html>
