@@ -124,7 +124,7 @@
     '.zy-none{padding:14px;color:#475569;font-size:14px;line-height:1.5}.zy-none b{color:#0f172a}',
     '.zy-count{font-size:13px;color:#64748b;text-align:center;margin:10px 0 0}',
     /* Header search: logo left, search centre (flexes), hamburger right */
-    '.top{gap:10px}.top .logo{flex:none}.top .brand{flex:none}.top .brand-name{display:inline!important;white-space:nowrap}',
+    '.top{gap:10px}.top .logo{flex:none}.top .brand{flex:none}.top .brand-name{display:inline!important;white-space:nowrap;letter-spacing:.06em}',
     '.zy-header-search{flex:1 1 auto;min-width:0;max-width:440px;margin:0 auto}',
     '.zy-header-search input{padding:9px 34px 9px 36px;border-radius:99px;background:rgba(255,255,255,.92)}',
     '.zy-header-search .zy-ic{left:13px;font-size:15px}',
@@ -222,7 +222,7 @@
     /* Header search — centre of the sticky header on every page */
     var header = document.querySelector('header.top');
     if (!header) return;
-    var box = buildBox(window.innerWidth <= 480 ? 'Search…' : 'Search tools…', 'header');
+    var box = buildBox('Search tools here…', 'header');
     box.classList.add('zy-header-search');
     var actions = header.querySelector('.top-actions');
     if (actions) header.insertBefore(box, actions); else header.appendChild(box);
