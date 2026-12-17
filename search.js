@@ -125,13 +125,13 @@
     '.zy-count{font-size:13px;color:#64748b;text-align:center;margin:10px 0 0}',
     /* Header search: logo left, search centre (flexes), hamburger right */
     '.top{gap:10px}.top .logo{flex:none}.top .brand{flex:none}.top .brand-name{display:inline!important;white-space:nowrap;letter-spacing:.06em}',
-    '.zy-header-search{flex:1 1 auto;min-width:0;max-width:440px;margin:0 auto}',
+    '.zy-header-search{flex:0 1 min(320px,56vw);min-width:0;margin:0 18px}',
     '.zy-header-search input{padding:9px 34px 9px 36px;border-radius:99px;background:rgba(255,255,255,.92)}',
     '.zy-header-search .zy-ic{left:13px;font-size:15px}',
     '.zy-header-search .zy-x{right:4px;width:30px;height:30px}',
     /* Results drop full-width under the sticky header, readable on phones */
     '.zy-header-search .zy-results{position:fixed;top:72px;left:12px;right:12px;width:auto;max-width:480px;margin:0 auto}',
-    '@media(max-width:480px){.zy-results a{padding:13px}.top{gap:6px;padding:10px}.top .logo{gap:6px;font-size:17px}.top .mark{width:28px;height:28px}.zy-header-search input{padding:8px 28px 8px 32px}.zy-header-search .zy-ic{left:10px}.zy-header-search .zy-results{top:68px}}',
+    '@media(max-width:480px){.zy-results a{padding:13px}.top{gap:4px;padding:10px}.zy-header-search{margin:0 12px}.top .logo{gap:6px;font-size:17px}.top .mark{width:28px;height:28px}.zy-header-search input{padding:8px 28px 8px 32px}.zy-header-search .zy-ic{left:10px}.zy-header-search .zy-results{top:68px}}',
     '@media(max-width:360px){.top{gap:5px;padding:9px 8px}.top .logo{font-size:16px;gap:5px}.top .mark{width:26px;height:26px;border-radius:8px}.top .menu-btn{width:40px;height:40px}.zy-header-search input{padding:8px 26px 8px 30px}}'
   ].join('\n');
 
