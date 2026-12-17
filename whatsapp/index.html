@@ -177,7 +177,8 @@ const COUNTRIES=[
 ['HU','Hungary','36',8,9],['IL','Israel','972',9,9],['JO','Jordan','962',9,9],['LB','Lebanon','961',7,8],
 ['NZ','New Zealand','64',8,10],['AF','Afghanistan','93',9,9],['YE','Yemen','967',9,9],['CM','Cameroon','237',9,9],
 ['CI',"Côte d'Ivoire",'225',10,10,1],['AO','Angola','244',9,9],['MZ','Mozambique','258',9,9],['ZM','Zambia','260',9,9],
-['SN','Senegal','221',9,9],['SD','Sudan','249',9,9]];
+['SN','Senegal','221',9,9],['SD','Sudan','249',9,9],
+['BY','Belarus','375',9,9],['UZ','Uzbekistan','998',9,9],['GE','Georgia','995',9,9],['AM','Armenia','374',8,8],['AZ','Azerbaijan','994',9,9],['HR','Croatia','385',8,9],['SK','Slovakia','421',9,9],['SI','Slovenia','386',8,8],['LT','Lithuania','370',8,8],['LV','Latvia','371',8,8],['EE','Estonia','372',7,8],['IS','Iceland','354',7,7],['CY','Cyprus','357',8,8],['MT','Malta','356',8,8],['AL','Albania','355',9,9],['RS','Serbia','381',8,9],['BA','Bosnia and Herzegovina','387',8,9],['MK','North Macedonia','389',8,8],['ME','Montenegro','382',8,8],['MD','Moldova','373',8,8],['KG','Kyrgyzstan','996',9,9],['TJ','Tajikistan','992',9,9],['TM','Turkmenistan','993',8,8],['MN','Mongolia','976',8,8],['BN','Brunei','673',7,7],['MV','Maldives','960',7,7],['BT','Bhutan','975',8,8],['FJ','Fiji','679',7,7],['PG','Papua New Guinea','675',8,8],['SY','Syria','963',9,9],['PS','Palestine','970',9,9],['BH','Bahrain','973',8,8],['LY','Libya','218',9,9],['TN','Tunisia','216',8,8],['RW','Rwanda','250',9,9],['ZW','Zimbabwe','263',9,9],['BW','Botswana','267',8,8],['NA','Namibia','264',9,9],['MW','Malawi','265',9,9],['MG','Madagascar','261',9,9],['CD','DR Congo','243',9,9],['CG','Congo','242',9,9],['ML','Mali','223',8,8],['BF','Burkina Faso','226',8,8],['NE','Niger','227',8,8],['TG','Togo','228',8,8],['MR','Mauritania','222',8,8],['SO','Somalia','252',9,9],['SS','South Sudan','211',9,9],['CU','Cuba','53',8,8],['JM','Jamaica','1',10,10],['TT','Trinidad and Tobago','1',10,10],['BS','Bahamas','1',10,10],['BB','Barbados','1',10,10],['GY','Guyana','592',7,7],['HT','Haiti','509',8,8],['NI','Nicaragua','505',8,8],['CR','Costa Rica','506',8,8],['PA','Panama','507',8,8],['SV','El Salvador','503',8,8],['HN','Honduras','504',8,8],['PR','Puerto Rico','1',10,10],['LA','Laos','856',9,10],['TL','Timor-Leste','670',8,8]];
 const byRegion=r=>COUNTRIES.find(c=>c[0]===r);
 function matchCountry(digits,preferRegion){
  let best=null;
@@ -339,13 +340,14 @@ function renderCountries(){
  });
 }
 function detectCountry(){
- let region='';
- try{region=(new Intl.Locale(navigator.language).region||'').toUpperCase();}catch(e){}
- if(!region){const m=(navigator.language||'').match(/[-_]([A-Za-z]{2})\b/);if(m)region=m[1].toUpperCase();}
+ // Timezone first: phone language is often en-US even for users elsewhere, and a
+ // wrong default country silently turns a local number into a wrong wa.me link.
+ const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
+ const zones={'Asia/Kolkata':'IN','Asia/Jakarta':'ID','Asia/Makassar':'ID','America/Sao_Paulo':'BR','America/New_York':'US','America/Chicago':'US','America/Denver':'US','America/Los_Angeles':'US','America/Toronto':'CA','America/Vancouver':'CA','Asia/Karachi':'PK','Africa/Lagos':'NG','America/Mexico_City':'MX','Europe/Berlin':'DE','Europe/London':'GB','Europe/Madrid':'ES','Europe/Rome':'IT','Europe/Istanbul':'TR','Africa/Cairo':'EG','Asia/Dhaka':'BD','Asia/Manila':'PH','Asia/Ho_Chi_Minh':'VN','Asia/Bangkok':'TH','America/Argentina/Buenos_Aires':'AR','America/Bogota':'CO','Europe/Paris':'FR','Europe/Amsterdam':'NL','Europe/Warsaw':'PL','Australia/Sydney':'AU','Australia/Perth':'AU','Asia/Kuala_Lumpur':'MY','Asia/Riyadh':'SA','Asia/Dubai':'AE','Africa/Johannesburg':'ZA','Africa/Nairobi':'KE','Asia/Tokyo':'JP','Asia/Seoul':'KR','Asia/Shanghai':'CN','Asia/Singapore':'SG','Asia/Colombo':'LK','Asia/Kathmandu':'NP','Asia/Qatar':'QA','Asia/Kuwait':'KW','Asia/Muscat':'OM','America/Lima':'PE','America/Santiago':'CL','Europe/Kyiv':'UA','Europe/Moscow':'RU','Asia/Almaty':'KZ','Asia/Tehran':'IR','Asia/Baghdad':'IQ','Africa/Casablanca':'MA','Africa/Algiers':'DZ','Africa/Accra':'GH','Africa/Dar_es_Salaam':'TZ','Africa/Kampala':'UG','Africa/Addis_Ababa':'ET','Europe/Lisbon':'PT','Europe/Bucharest':'RO','Asia/Yangon':'MM','Asia/Phnom_Penh':'KH','America/Caracas':'VE','America/Guayaquil':'EC','America/Santo_Domingo':'DO','America/Guatemala':'GT','America/La_Paz':'BO','America/Asuncion':'PY','America/Montevideo':'UY','Europe/Dublin':'IE','Europe/Stockholm':'SE','Europe/Oslo':'NO','Europe/Copenhagen':'DK','Europe/Helsinki':'FI','Europe/Brussels':'BE','Europe/Zurich':'CH','Europe/Vienna':'AT','Europe/Athens':'GR','Europe/Prague':'CZ','Europe/Budapest':'HU','Asia/Jerusalem':'IL','Asia/Amman':'JO','Asia/Beirut':'LB','Pacific/Auckland':'NZ','Asia/Kabul':'AF','Asia/Aden':'YE','Africa/Douala':'CM','Africa/Abidjan':'CI','Africa/Dakar':'SN','Africa/Luanda':'AO','Africa/Maputo':'MZ','Africa/Lusaka':'ZM','Africa/Khartoum':'SD','Europe/Minsk':'BY','Asia/Tashkent':'UZ','Asia/Tbilisi':'GE','Asia/Yerevan':'AM','Asia/Baku':'AZ','Europe/Zagreb':'HR','Europe/Bratislava':'SK','Europe/Ljubljana':'SI','Europe/Vilnius':'LT','Europe/Riga':'LV','Europe/Tallinn':'EE','Atlantic/Reykjavik':'IS','Asia/Nicosia':'CY','Europe/Malta':'MT','Europe/Tirane':'AL','Europe/Belgrade':'RS','Europe/Sarajevo':'BA','Europe/Skopje':'MK','Europe/Podgorica':'ME','Europe/Chisinau':'MD','Asia/Bishkek':'KG','Asia/Dushanbe':'TJ','Asia/Ashgabat':'TM','Asia/Ulaanbaatar':'MN','Asia/Brunei':'BN','Indian/Maldives':'MV','Asia/Thimphu':'BT','Pacific/Fiji':'FJ','Pacific/Port_Moresby':'PG','Asia/Damascus':'SY','Asia/Hebron':'PS','Asia/Bahrain':'BH','Africa/Tripoli':'LY','Africa/Tunis':'TN','Africa/Kigali':'RW','Africa/Harare':'ZW','Africa/Gaborone':'BW','Africa/Windhoek':'NA','Africa/Blantyre':'MW','Indian/Antananarivo':'MG','Africa/Kinshasa':'CD','Africa/Brazzaville':'CG','Africa/Bamako':'ML','Africa/Ouagadougou':'BF','Africa/Niamey':'NE','Africa/Lome':'TG','Africa/Nouakchott':'MR','Africa/Mogadishu':'SO','Africa/Juba':'SS','America/Havana':'CU','America/Jamaica':'JM','America/Port_of_Spain':'TT','America/Nassau':'BS','America/Barbados':'BB','America/Guyana':'GY','America/Port-au-Prince':'HT','America/Managua':'NI','America/Costa_Rica':'CR','America/Panama':'PA','America/El_Salvador':'SV','America/Tegucigalpa':'HN','America/Puerto_Rico':'PR','Asia/Vientiane':'LA','Asia/Dili':'TL'};
+ let region=zones[tz]||'';
  if(!byRegion(region)){
-  const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
-  const zones={'Asia/Kolkata':'IN','Asia/Jakarta':'ID','Asia/Makassar':'ID','America/Sao_Paulo':'BR','America/New_York':'US','America/Chicago':'US','America/Denver':'US','America/Los_Angeles':'US','America/Toronto':'CA','America/Vancouver':'CA','Asia/Karachi':'PK','Africa/Lagos':'NG','America/Mexico_City':'MX','Europe/Berlin':'DE','Europe/London':'GB','Europe/Madrid':'ES','Europe/Rome':'IT','Europe/Istanbul':'TR','Africa/Cairo':'EG','Asia/Dhaka':'BD','Asia/Manila':'PH','Asia/Ho_Chi_Minh':'VN','Asia/Bangkok':'TH','America/Argentina/Buenos_Aires':'AR','America/Bogota':'CO','Europe/Paris':'FR','Europe/Amsterdam':'NL','Europe/Warsaw':'PL','Australia/Sydney':'AU','Australia/Perth':'AU','Asia/Kuala_Lumpur':'MY','Asia/Riyadh':'SA','Asia/Dubai':'AE','Africa/Johannesburg':'ZA','Africa/Nairobi':'KE','Asia/Tokyo':'JP','Asia/Seoul':'KR','Asia/Shanghai':'CN','Asia/Singapore':'SG','Asia/Colombo':'LK','Asia/Kathmandu':'NP','Asia/Qatar':'QA','Asia/Kuwait':'KW','Asia/Muscat':'OM','America/Lima':'PE','America/Santiago':'CL','Europe/Kyiv':'UA','Europe/Moscow':'RU','Asia/Almaty':'KZ','Asia/Tehran':'IR','Asia/Baghdad':'IQ','Africa/Casablanca':'MA','Africa/Algiers':'DZ','Africa/Accra':'GH','Africa/Dar_es_Salaam':'TZ','Africa/Kampala':'UG','Africa/Addis_Ababa':'ET','Europe/Lisbon':'PT','Europe/Bucharest':'RO','Asia/Yangon':'MM','Asia/Phnom_Penh':'KH','America/Caracas':'VE','America/Guayaquil':'EC','America/Santo_Domingo':'DO','America/Guatemala':'GT','America/La_Paz':'BO','America/Asuncion':'PY','America/Montevideo':'UY','Europe/Dublin':'IE','Europe/Stockholm':'SE','Europe/Oslo':'NO','Europe/Copenhagen':'DK','Europe/Helsinki':'FI','Europe/Brussels':'BE','Europe/Zurich':'CH','Europe/Vienna':'AT','Europe/Athens':'GR','Europe/Prague':'CZ','Europe/Budapest':'HU','Asia/Jerusalem':'IL','Asia/Amman':'JO','Asia/Beirut':'LB','Pacific/Auckland':'NZ','Asia/Kabul':'AF','Asia/Aden':'YE','Africa/Douala':'CM','Africa/Abidjan':'CI','Africa/Dakar':'SN','Africa/Luanda':'AO','Africa/Maputo':'MZ','Africa/Lusaka':'ZM','Africa/Khartoum':'SD'};
-  region=zones[tz]||'BD';
+  try{region=(new Intl.Locale(navigator.language).region||'').toUpperCase();}catch(e){}
+  if(!byRegion(region)){const m=(navigator.language||'').match(/[-_]([A-Za-z]{2})\b/);if(m)region=m[1].toUpperCase();}
  }
  setCountry(byRegion(region)||byRegion('BD'));
 }
@@ -355,9 +357,9 @@ function readCountryBox(){
  if(!c)return{ok:false};
  selectedRegion=c[0];selectedCode=c[2];return{ok:true,country:c};
 }
-function showError(text){
+function showError(text,warn){
  const m=$('msg');
- if(text){m.textContent=text;m.className='msg err show';}
+ if(text){m.textContent=text;m.className='msg '+(warn?'warn':'err')+' show';}
  else{m.textContent='';m.className='msg err';}
 }
 function build(){
@@ -377,13 +379,14 @@ function build(){
  if(!ccState.ok){showError('Choose a country code, e.g. +880.');return{link:'',valid:null,ccState:ccState};}
  const v=validate(num,selectedRegion);
  if(v.level==='error')showError(v.message);
- else if(v.level==='warn')showError(v.message);
+ else if(v.level==='warn')showError(v.message,true);
  else showError('');
  return{link:link,valid:v,ccState:ccState};
 }
 $('ccBox').addEventListener('input',build);
 $('ccBox').addEventListener('change',build);
 $('num').addEventListener('input',build);
+$('num').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('send').click();}});
 $('text').addEventListener('input',build);
 $('send').addEventListener('click',e=>{
  const r=build();

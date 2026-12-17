@@ -175,7 +175,7 @@ function parseExif(buf){
    const marker=v.getUint8(o+1);
    if(marker===0xDA||marker===0xD9)break; // start of scan / end
    const len=v.getUint16(o+2);
-   if(marker===0xE1&&len>8&&v.getUint32(o+4)===0x45786966){out.found=true;readTiff(v,o+10,out);} // "Exif"
+   if(marker===0xE1&&len>8&&o+8<=buf.byteLength&&v.getUint32(o+4)===0x45786966){out.found=true;readTiff(v,o+10,out);} // "Exif"
    else if(marker===0xE1)out.items.push('XMP / APP1 metadata block');
    else if(marker===0xED)out.items.push('IPTC / Photoshop block');
    else if(marker===0xFE)out.items.push('JPEG comment');
@@ -185,7 +185,7 @@ function parseExif(buf){
   let o=8;
   while(o+12<=buf.byteLength){
    const len=v.getUint32(o),type=String.fromCharCode(v.getUint8(o+4),v.getUint8(o+5),v.getUint8(o+6),v.getUint8(o+7));
-   if(type==='eXIf'){out.found=true;out.items.push('EXIF chunk (eXIf)');}
+   if(type==='eXIf'){out.found=true;out.items.push('EXIF chunk (eXIf)');readTiff(v,o+8,out);} // surface GPS/camera inside PNG EXIF too
    if(type==='tEXt'||type==='iTXt'||type==='zTXt')out.items.push('Text chunk ('+type+')');
    if(type==='tIME')out.items.push('Last-modified time chunk');
    if(type==='IEND')break;
@@ -195,7 +195,7 @@ function parseExif(buf){
   let o=12;
   while(o+8<=buf.byteLength){
    const type=String.fromCharCode(v.getUint8(o),v.getUint8(o+1),v.getUint8(o+2),v.getUint8(o+3)),len=v.getUint32(o+4,true);
-   if(type==='EXIF'){out.found=true;out.items.push('EXIF chunk');}
+   if(type==='EXIF'){out.found=true;out.items.push('EXIF chunk');readTiff(v,o+8,out);} // surface GPS/camera inside WebP EXIF too
    if(type==='XMP ')out.items.push('XMP chunk');
    o+=8+len+(len%2);
   }
@@ -247,15 +247,17 @@ function hasMetadata(buf){const r=parseExif(buf);return r.found||r.items.length>
 const CRC_TABLE=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
 function crc32(bytes){let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
 async function makeZip(files){
-  const enc=new TextEncoder();let offset=0;const chunks=[],central=[];
+  const enc=new TextEncoder(),seen={};let offset=0;const chunks=[],central=[];
   for(const f of files){
-    const data=new Uint8Array(await f.blob.arrayBuffer()),name=enc.encode(f.name),crc=crc32(data);
+    let fname=f.name;const seenKey=fname.toLowerCase();
+    if(seen[seenKey]){seen[seenKey]++;const dot=fname.lastIndexOf('.');fname=dot>0?fname.slice(0,dot)+' ('+seen[seenKey]+')'+fname.slice(dot):fname+' ('+seen[seenKey]+')';}else seen[seenKey]=1;
+    const data=new Uint8Array(await f.blob.arrayBuffer()),name=enc.encode(fname),crc=crc32(data);
     const head=new DataView(new ArrayBuffer(30));
-    head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(8,0,true);
+    head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(6,0x0800,true);head.setUint16(8,0,true);
     head.setUint32(14,crc,true);head.setUint32(18,data.length,true);head.setUint32(22,data.length,true);head.setUint16(26,name.length,true);
     chunks.push(new Uint8Array(head.buffer),name,data);
     const cen=new DataView(new ArrayBuffer(46));
-    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);cen.setUint16(8,0x0800,true);
     cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);
     cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
     central.push(new Uint8Array(cen.buffer),name);
@@ -269,17 +271,18 @@ async function makeZip(files){
 }
 async function clean(file){
  const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(file));
- const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;
+ const bw=bmp.width,bh=bmp.height;
+ const c=document.createElement('canvas');c.width=bw;c.height=bh;
  const ctx=c.getContext('2d');
  const sel=$('format').value;
  let type=sel==='keep'?(['image/jpeg','image/png','image/webp'].includes(file.type)?file.type:'image/jpeg'):sel;
  if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);}
- ctx.drawImage(bmp,0,0);
+ ctx.drawImage(bmp,0,0);bmp.close&&bmp.close();
  const q=parseFloat($('quality').value);
  let blob=await new Promise(r=>c.toBlob(r,type,q));
  if(!blob||blob.type!==type){type='image/png';blob=await new Promise(r=>c.toBlob(r,type));}
  const verified=!hasMetadata(await blob.arrayBuffer());
- return {blob,verified,width:bmp.width,height:bmp.height};
+ return {blob,verified,width:bw,height:bh};
 }
 async function handle(files){
  files=files.filter(f=>f.type.startsWith('image/'));
@@ -312,7 +315,7 @@ async function handle(files){
  if(results.length){$('msg').textContent='✓ '+results.length+' photo(s) cleaned on your device.';$('msg').className='msg ok';}
 }
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
-$('file').onchange=e=>handle([...e.target.files]);
+$('file').onchange=e=>{handle([...e.target.files]);e.target.value='';};
 ['dragover','dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.toggle('over',ev==='dragover');if(ev==='drop')handle([...e.dataTransfer.files]);}));
 $('format').onchange=()=>{if(lastFiles.length)handle(lastFiles);};
 $('quality').onchange=()=>{if(lastFiles.length)handle(lastFiles);};

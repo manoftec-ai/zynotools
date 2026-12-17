@@ -168,19 +168,26 @@ async function findBest(encode,minBytes,maxBytes,lossless){
   const scales=[1,.85,.7,.55,.42,.32,.24,.18,.13];
   let inWindow=null,under=null,smallest=null;
   for(const scale of scales){
-    let lo=.05,hi=1,bestAtScale=null;
-    const tries=lossless?1:9;
-    for(let i=0;i<tries;i++){
-      const q=lossless?1:(lo+hi)/2;
-      const r=await encode(scale,q); r.scale=scale; r.quality=q;
-      if(!smallest||r.size<smallest.size)smallest=r;
-      if(r.size<=maxBytes){bestAtScale=r;lo=q;}else{hi=q;}
-      if(lossless)break;
+    let bestAtScale=null;
+    const probe=async q=>{const r=await encode(scale,q);r.scale=scale;r.quality=q;if(!smallest||r.size<smallest.size)smallest=r;return r;};
+    if(lossless){
+      const r=await probe(1);
+      if(r.size<=maxBytes)bestAtScale=r;
+    }else{
+      const top=await probe(1); // already fits at max quality: one encode is enough
+      if(top.size<=maxBytes)bestAtScale=top;
+      else{
+        const low=await probe(.05); // even lowest quality too big: skip to a smaller scale
+        if(low.size<=maxBytes){
+          bestAtScale=low;let lo=.05,hi=1;
+          for(let i=0;i<7;i++){const q=(lo+hi)/2,r=await probe(q);if(r.size<=maxBytes){bestAtScale=r;lo=q;}else hi=q;}
+        }
+      }
     }
     if(bestAtScale){
       if(!under||bestAtScale.size>under.size)under=bestAtScale;
       if(bestAtScale.size>=minBytes){inWindow=bestAtScale;break;} // largest scale that fits window wins
-      if(scale===1&&bestAtScale.quality>.97)break; // already max quality, cannot grow into window
+      if(bestAtScale.quality>=1)break; // max quality still below minimum; smaller scales only shrink further
     }
   }
   if(inWindow)return{result:inWindow,status:"window"};
@@ -206,25 +213,27 @@ function renderList(){
   $("compressBtn").disabled=!items.length;
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function clearResults(){$("results").innerHTML="";$("zipBtn").disabled=true;items.forEach(it=>it.result=null);}
 async function addFiles(list){
+  let skipped=0;
   for(const f of list){
-    if(!f.type.startsWith("image/"))continue;
+    if(!f.type.startsWith("image/")){skipped++;continue;}
     const it={file:f,result:null};
     try{const b=await decode(f);it.w=b.width;it.h=b.height;b.close&&b.close();}catch(e){}
     items.push(it);
   }
-  renderList();
-  $("msg").textContent=items.length?items.length+" image(s) ready. Set your limit and tap Compress.":"";
+  renderList();clearResults();
+  $("msg").textContent=items.length?items.length+" image(s) ready. Set your limit and tap Compress."+(skipped?" "+skipped+" non-image file(s) skipped.":""):(skipped?"Those files are not images — choose JPG, PNG or WebP.":"");
   $("msg").className="msg";
 }
-$("files").addEventListener("change",e=>addFiles(e.target.files));
+$("files").addEventListener("change",e=>{addFiles(e.target.files);e.target.value="";});
 const drop=$("drop");
 ["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
 ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
 drop.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
 $("fileList").addEventListener("click",e=>{
   const i=e.target.dataset&&e.target.dataset.remove;
-  if(i!==undefined&&i!==null&&i!==""){items.splice(+i,1);renderList();}
+  if(i!==undefined&&i!==null&&i!==""){items.splice(+i,1);renderList();clearResults();$("msg").textContent=items.length?items.length+" image(s) ready. Set your limit and tap Compress.":"";}
 });
 $("presets").addEventListener("click",e=>{
   const kb=e.target.dataset&&e.target.dataset.kb;if(kb===undefined)return;
@@ -242,7 +251,7 @@ $("compressBtn").addEventListener("click",async()=>{
   $("compressBtn").disabled=true;$("zipBtn").disabled=true;$("results").innerHTML="";
   let done=0;
   for(const it of items){
-    $("msg").textContent="Compressing "+escapeHtml(it.file.name)+" ("+(++done)+"/"+items.length+")…";$("msg").className="msg";
+    $("msg").textContent="Compressing "+it.file.name+" ("+(++done)+"/"+items.length+")…";$("msg").className="msg";
     try{
       const bmp=await decode(it.file);
       let baseW=bmp.width,baseH=bmp.height;
@@ -253,19 +262,20 @@ $("compressBtn").addEventListener("click",async()=>{
       else out=await findBest(encode,minKB*1024,maxKB*1024,type==="image/png");
       bmp.close&&bmp.close();
       const r=out.result;
-      const name=it.file.name.replace(/\.[^.]+$/,"")+"-zyno."+extFor(type);
+      const name=it.file.name.replace(/\.[^.]+$/,"")+"-zyno."+extFor(r.blob.type||type);
       it.result={blob:r.blob,name};
       const note=out.status==="window"?"✓ Inside your "+minKB+"–"+maxKB+" KB window":
         out.status==="under"?"✓ Under your "+maxKB+" KB limit":
         out.status==="below-window"?"⚠️ Under the limit but below your "+minKB+" KB minimum — even maximum quality is smaller. Add dimensions or accept it if the form allows.":
         out.status==="unreachable"?"⚠️ Could not reach "+maxKB+" KB — this is the smallest possible. Try JPG/WebP or a higher limit.":
-        "Manual quality "+$("quality").value+"%";
+        type==="image/png"?"Lossless PNG — manual quality does not apply":"Manual quality "+$("quality").value+"%";
+      const fallback=r.blob.type&&r.blob.type!==type?" (this browser cannot encode "+extFor(type).toUpperCase()+", saved as "+extFor(r.blob.type).toUpperCase()+" instead)":"";
       const div=document.createElement("div");div.className="result";
       div.innerHTML='<img alt=""><div class="info"><b></b><span></span><br><span class="'+(out.status.startsWith("✓")||note.startsWith("✓")?"ok":note.startsWith("⚠️")?"warn":"")+'"></span></div><button type="button" class="green small">Download</button>';
       div.querySelector("img").src=URL.createObjectURL(r.blob);
       div.querySelector("b").textContent=name;
       div.querySelectorAll("span")[0].textContent=fmt(it.file.size)+" ("+(it.w||"?")+"×"+(it.h||"?")+") → "+fmt(r.size)+" ("+r.w+"×"+r.h+") · EXIF/GPS stripped";
-      div.querySelectorAll("span")[1].textContent=note;
+      div.querySelectorAll("span")[1].textContent=note+fallback;
       div.querySelector("button").addEventListener("click",()=>download(r.blob,name));
       $("results").appendChild(div);
     }catch(e){
@@ -282,15 +292,17 @@ $("compressBtn").addEventListener("click",async()=>{
 const CRC_TABLE=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
 function crc32(bytes){let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
 async function makeZip(files){
-  const enc=new TextEncoder();let offset=0;const chunks=[],central=[];
+  const enc=new TextEncoder(),seen={};let offset=0;const chunks=[],central=[];
   for(const f of files){
-    const data=new Uint8Array(await f.blob.arrayBuffer()),name=enc.encode(f.name),crc=crc32(data);
+    let fname=f.name;const seenKey=fname.toLowerCase();
+    if(seen[seenKey]){seen[seenKey]++;const dot=fname.lastIndexOf('.');fname=dot>0?fname.slice(0,dot)+' ('+seen[seenKey]+')'+fname.slice(dot):fname+' ('+seen[seenKey]+')';}else seen[seenKey]=1;
+    const data=new Uint8Array(await f.blob.arrayBuffer()),name=enc.encode(fname),crc=crc32(data);
     const head=new DataView(new ArrayBuffer(30));
-    head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(8,0,true);
+    head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(6,0x0800,true);head.setUint16(8,0,true);
     head.setUint32(14,crc,true);head.setUint32(18,data.length,true);head.setUint32(22,data.length,true);head.setUint16(26,name.length,true);
     chunks.push(new Uint8Array(head.buffer),name,data);
     const cen=new DataView(new ArrayBuffer(46));
-    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);cen.setUint16(8,0x0800,true);
     cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);
     cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
     central.push(new Uint8Array(cen.buffer),name);

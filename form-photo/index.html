@@ -131,7 +131,7 @@ input[type=range]{padding:0;border:0}
 </div>
 <div class="cropwrap"><canvas id="crop" width="413" height="531" aria-label="Crop preview. Drag to position."></canvas></div>
 <label for="zoom">Zoom</label>
-<input id="zoom" type="range" min="100" max="400" value="100">
+<input id="zoom" type="range" min="40" max="400" value="100">
 <div class="row">
 <div><label for="bg">Background</label><select id="bg"><option value="#ffffff">White</option><option value="#eef4ff">Light blue</option><option value="#f1f5f9">Light grey</option></select></div>
 <div><label class="check" style="margin-top:38px"><input type="checkbox" id="whiten"> Whiten + darken ink (signature)</label></div>
@@ -169,31 +169,30 @@ input[type=range]{padding:0;border:0}
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const state={mode:'photo',slot:'photo',photo:null,signature:null,outBlob:null,outName:'zyno-form-photo.jpg'};
+const state={mode:'photo',slot:'photo',photo:null,signature:null,outBlob:null,outName:'zyno-form-photo.jpg',saved:{}};
 function fmtKB(b){return (b/1024).toFixed(1)+' KB';}
 /* --- KB window logic (pure, node-tested) --- */
 function padJpeg(bytes,target){
   if(bytes.length>=target)return bytes;
   if(bytes.length<2||bytes[0]!==0xFF||bytes[1]!==0xD8)throw new Error('not-jpeg');
-  const parts=[bytes.subarray(0,2)];let need=target-bytes.length;
-  while(need>0){
-    const seg=Math.min(need,65535); // marker(2)+length(2)+payload
-    if(seg<4){ // extend previous approach: make room by using a 4-byte segment and overshoot is not allowed; merge into one bigger segment handled below
-      const prev=parts[parts.length-1];
-      // rebuild: increase last segment length by seg
-      const merged=new Uint8Array(prev.length+seg);merged.set(prev);
-      const len=(prev[2]<<8|prev[3])+seg;merged[2]=len>>8;merged[3]=len&255;
-      merged.fill(0x20,prev.length);parts[parts.length-1]=merged;need=0;break;
-    }
-    const s=new Uint8Array(seg);s[0]=0xFF;s[1]=0xFE;const len=seg-2;s[2]=len>>8;s[3]=len&255;s.fill(0x20,4);
-    parts.push(s);need-=seg;
-  }
-  parts.push(bytes.subarray(2));
-  const out=new Uint8Array(target);let o=0;for(const p of parts){out.set(p,o);o+=p.length;}
+  let need=target-bytes.length;
+  // COM segments are at least 4 bytes (marker+length), so a 1-3 byte gap cannot be
+  // filled exactly: overshoot by at most 3 bytes instead of corrupting the JPEG.
+  const segs=[];
+  while(need>65535){segs.push(65535);need-=65535;}
+  if(need<4){
+    if(segs.length){segs[segs.length-1]-=(4-need);segs.push(4);}
+    else segs.push(4);
+  }else segs.push(need);
+  const out=new Uint8Array(bytes.length+segs.reduce((a,s)=>a+s,0));
+  out.set(bytes.subarray(0,2),0);
+  let o=2;
+  for(const seg of segs){out[o]=0xFF;out[o+1]=0xFE;const len=seg-2;out[o+2]=len>>8;out[o+3]=len&255;out.fill(0x20,o+4,o+seg);o+=seg;}
+  out.set(bytes.subarray(2),o);
   return out;
 }
 async function fitToWindow(encode,minB,maxB){
-  const target=Math.round((minB+maxB)/2);
+  const target=minB>0?Math.round((minB+maxB)/2):Math.round(maxB*0.97); // no minimum: aim near the limit, not half of it
   let lo=0.05,hi=0.98,best=null;
   for(let i=0;i<14;i++){
     const q=(lo+hi)/2,bytes=await encode(q);
@@ -205,9 +204,8 @@ async function fitToWindow(encode,minB,maxB){
   let bytes=best.bytes,padded=false,over=false;
   if(bytes.length<minB){bytes=padJpeg(bytes,Math.max(minB,target));padded=true;}
   if(bytes.length>maxB){
-    const low=await encode(0.05);
-    if(low.length<bytes.length)bytes=low;
-    over=bytes.length>maxB;
+    if(padded&&bytes.length<=maxB+3)over=true; // <=3-byte pad overshoot: keep the valid JPEG
+    else{const low=await encode(0.05);if(low.length<bytes.length)bytes=low;over=bytes.length>maxB;}
   }
   return {bytes,padded,over,quality:best.q};
 }
@@ -216,7 +214,7 @@ async function loadImg(file){
   try{return await createImageBitmap(file,{imageOrientation:'from-image'});}
   catch(e){return await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file);});}
 }
-function dims(){return {w:Math.max(20,+$('outW').value||413),h:Math.max(20,+$('outH').value||531)};}
+function dims(){return {w:Math.min(3000,Math.max(20,+$('outW').value||413)),h:Math.min(3000,Math.max(20,+$('outH').value||531))};}
 function cur(){return state[state.slot];}
 function drawInto(ctx,W,H,item,bg,whiten){
   ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
@@ -266,15 +264,18 @@ async function setFile(slot,file){
 function syncSlots(){
   document.querySelectorAll('#slotTabs button').forEach(b=>b.classList.toggle('on',b.dataset.slot===state.slot));
 }
+function saveSettings(){state.saved[state.mode]={preset:$('preset').value,w:$('outW').value,h:$('outH').value,mn:$('minKB').value,mx:$('maxKB').value,whiten:$('whiten').checked};}
+function restoreSettings(mode){const s=state.saved[mode];if(!s)return false;$('preset').value=s.preset;$('outW').value=s.w;$('outH').value=s.h;$('minKB').value=s.mn;$('maxKB').value=s.mx;$('whiten').checked=s.whiten;return true;}
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.mode===state.mode)return;
+  saveSettings(); // each mode keeps its own preset/pixels/KB, so Photo is not left at signature size
   state.mode=b.dataset.mode;
   document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));
   $('sigBox').hidden=state.mode!=='join';
   $('slotTabs').hidden=state.mode!=='join';
   $('photoLabel').textContent=state.mode==='signature'?'Your signature photo':'Your photo';
-  if(state.mode==='signature'){state.slot='signature';$('preset').value='140x60x5x50';applyPreset();$('whiten').checked=true;}
-  if(state.mode==='photo'){state.slot='photo';}
-  if(state.mode==='join'){state.slot='photo';}
+  if(state.mode==='signature'){state.slot='signature';if(!restoreSettings('signature')){$('preset').value='140x60x5x50';applyPreset();$('whiten').checked=true;}}
+  else{state.slot='photo';restoreSettings(state.mode);}
   syncSlots();preview();
 }));
 document.querySelectorAll('#slotTabs button').forEach(b=>b.addEventListener('click',()=>{state.slot=b.dataset.slot;syncSlots();preview();}));
@@ -285,8 +286,8 @@ function applyPreset(){
 }
 $('preset').addEventListener('change',applyPreset);
 ['outW','outH','bg','whiten'].forEach(id=>$(id).addEventListener('input',preview));
-$('photoFile').addEventListener('change',e=>setFile(state.mode==='signature'?'signature':'photo',e.target.files[0]));
-$('sigFile').addEventListener('change',e=>setFile('signature',e.target.files[0]));
+$('photoFile').addEventListener('change',e=>{setFile(state.mode==='signature'?'signature':'photo',e.target.files[0]);e.target.value='';});
+$('sigFile').addEventListener('change',e=>{setFile('signature',e.target.files[0]);e.target.value='';});
 $('zoom').addEventListener('input',e=>{const it=cur();if(it){it.zoom=e.target.value/100;preview();}});
 let drag=null;
 $('crop').addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};$('crop').setPointerCapture(e.pointerId);});

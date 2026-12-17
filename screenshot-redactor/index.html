@@ -237,16 +237,21 @@ var cv=$("cv"),ctx=cv.getContext("2d");
 var img=null,boxes=[],redoStack=[],drag=null,mode="black",origName="screenshot",previewUrl=null;
 function makeCanvas(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c;}
 function strength(){return parseInt($("strength").value,10)||18;}
+$("strength").addEventListener("input",function(){
+  var last=boxes[boxes.length-1];
+  if(last&&last.mode===mode&&mode!=="black"){last.strength=strength();draw();}
+});
 function draw(){
   if(!img)return;
   ctx.drawImage(img,0,0,cv.width,cv.height);
-  boxes.forEach(function(b){applyBox(ctx,img,b,b.mode,b.strength,makeCanvas);});
+  boxes.forEach(function(b){applyBox(ctx,cv,b,b.mode,b.strength,makeCanvas);});
   if(drag){var r=clampBox(normalizeBox(drag),cv.width,cv.height);
-    applyBox(ctx,img,r,mode,strength(),makeCanvas);
+    applyBox(ctx,cv,r,mode,strength(),makeCanvas);
     ctx.save();ctx.strokeStyle="#2563eb";ctx.lineWidth=Math.max(2,cv.width/400);ctx.setLineDash([8,6]);ctx.strokeRect(r.x,r.y,r.w,r.h);ctx.restore();}
 }
 function sync(){
   var has=!!img;
+  $("meta").className="msg";
   $("undo").disabled=!boxes.length;$("clear").disabled=!boxes.length;
   $("redo").disabled=!redoStack.length;
   $("download").disabled=!has;$("copy").disabled=!has;$("verify").disabled=!has;
@@ -260,6 +265,7 @@ function setImage(source,name,w,h){
   $("previewWrap").style.display="none";
 }
 async function loadFile(f){
+  if(boxes.length&&!confirm("Replace the current screenshot? Your "+boxes.length+" redaction box(es) will be lost."))return;
   if(!f||!f.type||f.type.indexOf("image/")!==0){$("meta").textContent="That file is not an image.";$("meta").className="msg err";return;}
   try{
     if(window.createImageBitmap){
@@ -282,17 +288,18 @@ document.addEventListener("paste",function(e){
   for(var i=0;i<files.length;i++)if(files[i].type.indexOf("image/")===0){loadFile(files[i]);break;}
 });
 $("sampleBtn").addEventListener("click",function(){
+  if(boxes.length&&!confirm("Replace the current screenshot? Your "+boxes.length+" redaction box(es) will be lost."))return;
   var c=makeCanvas(720,1280),g=c.getContext("2d");
   g.fillStyle="#f8fafc";g.fillRect(0,0,720,1280);
   g.fillStyle="#0f172a";g.fillRect(0,0,720,70);g.fillStyle="#fff";g.font="28px system-ui";g.fillText("9:41   🔔 OTP received",24,45);
   g.fillStyle="#2563eb";g.beginPath();g.arc(70,150,42,0,7);g.fill();g.fillStyle="#fff";g.font="bold 36px system-ui";g.fillText("A",58,163);
   g.fillStyle="#0f172a";g.font="bold 34px system-ui";g.fillText("Account Holder",135,145);
   g.font="28px system-ui";g.fillStyle="#475569";g.fillText("user@example.com",135,185);
-  g.fillStyle="#fff";g.strokeStyle="#e2e8f0";g.beginPath();g.roundRect(40,260,640,300,24);g.fill();g.stroke();
+  g.fillStyle="#fff";g.strokeStyle="#e2e8f0";g.beginPath();if(g.roundRect)g.roundRect(40,260,640,300,24);else g.rect(40,260,640,300);g.fill();g.stroke();
   g.fillStyle="#475569";g.font="28px system-ui";g.fillText("Your one-time code",70,330);
   g.fillStyle="#0f172a";g.font="bold 72px system-ui";g.fillText("482 916",70,430);
   g.font="28px system-ui";g.fillStyle="#475569";g.fillText("Phone: +880 1XXX-XXXXXX",70,500);
-  g.fillStyle="#fff";g.beginPath();g.roundRect(40,620,640,220,24);g.fill();g.stroke();
+  g.fillStyle="#fff";g.beginPath();if(g.roundRect)g.roundRect(40,620,640,220,24);else g.rect(40,620,640,220);g.fill();g.stroke();
   g.fillStyle="#475569";g.font="28px system-ui";g.fillText("Balance",70,690);
   g.fillStyle="#0f172a";g.font="bold 52px system-ui";g.fillText("Tk 52,340.00",70,770);
   setImage(c,"sample-screenshot",720,1280);
@@ -313,7 +320,7 @@ document.querySelectorAll("[data-preset]").forEach(function(b){
 function applyZoom(){if(img)cv.style.width=($("zoom").value)+"%";}
 $("zoom").addEventListener("input",applyZoom);
 function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};}
-cv.addEventListener("pointerdown",function(e){if(!img)return;cv.setPointerCapture(e.pointerId);var p=pos(e);drag={x0:p.x,y0:p.y,x1:p.x,y1:p.y};});
+cv.addEventListener("pointerdown",function(e){if(!img||e.isPrimary===false)return;cv.setPointerCapture(e.pointerId);var p=pos(e);drag={x0:p.x,y0:p.y,x1:p.x,y1:p.y};});
 cv.addEventListener("pointermove",function(e){if(!drag)return;var p=pos(e);drag.x1=p.x;drag.y1=p.y;draw();});
 function endDrag(){
   if(!drag)return;var r=clampBox(normalizeBox(drag),cv.width,cv.height);drag=null;
@@ -325,13 +332,14 @@ $("undo").addEventListener("click",function(){if(boxes.length){redoStack.push(bo
 $("redo").addEventListener("click",function(){if(redoStack.length){boxes.push(redoStack.pop());draw();sync();}});
 $("clear").addEventListener("click",function(){redoStack=boxes.slice().reverse();boxes=[];draw();sync();});
 document.addEventListener("keydown",function(e){
+  var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();if(e.shiftKey)$("redo").click();else $("undo").click();}
 });
 function flattened(){
   var out=makeCanvas(cv.width,cv.height),octx=out.getContext("2d");
   if($("fmt").value==="jpg"){octx.fillStyle="#fff";octx.fillRect(0,0,out.width,out.height);}
   octx.drawImage(img,0,0,out.width,out.height);
-  boxes.forEach(function(b){applyBox(octx,img,b,b.mode,b.strength,makeCanvas);});
+  boxes.forEach(function(b){applyBox(octx,out,b,b.mode,b.strength,makeCanvas);});
   return out;
 }
 function exportBlob(){
@@ -345,7 +353,9 @@ function warnNoBoxes(){
 }
 $("download").addEventListener("click",async function(){
   if(warnNoBoxes())return;
-  var blob=await exportBlob(),a=document.createElement("a");
+  var blob=await exportBlob();
+  if(!blob){$("meta").textContent="Export failed in this browser — try JPG, or a smaller screenshot.";$("meta").className="msg err";return;}
+  var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
   a.download=origName+"-redacted."+($("fmt").value==="jpg"?"jpg":"png");
   document.body.appendChild(a);a.click();a.remove();
@@ -365,6 +375,7 @@ $("copy").addEventListener("click",async function(){
 $("verify").addEventListener("click",async function(){
   if(warnNoBoxes())return;
   var blob=await exportBlob();
+  if(!blob){$("meta").textContent="Export failed in this browser — try JPG, or a smaller screenshot.";$("meta").className="msg err";return;}
   if(previewUrl)URL.revokeObjectURL(previewUrl);
   previewUrl=URL.createObjectURL(blob);
   $("preview").src=previewUrl;$("previewWrap").style.display="block";
