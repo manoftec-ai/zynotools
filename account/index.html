@@ -3,7 +3,7 @@
 <title>Your Account — Zyno</title>
 <meta name="description" content="Your Zyno account: write-only encrypted 2FA vault and favourite tools.">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://ycaoatvojojdqvtsoakz.supabase.co; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://avatars.githubusercontent.com; connect-src https://ycaoatvojojdqvtsoakz.supabase.co; base-uri 'self'; form-action 'self'">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
 .top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
@@ -35,6 +35,12 @@ button{cursor:pointer;font-family:inherit}button:disabled{opacity:.6;cursor:wait
 .acct .name{font-weight:800;word-break:break-word}.acct .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:26px;font-weight:900;letter-spacing:.12em;color:#1d4ed8}
 .fav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.fav button{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:13px;font-weight:750;text-align:left}.fav button.on{border-color:#2563eb;background:#eff6ff}
 .hidden{display:none!important}.muted{color:#64748b;font-size:14px;line-height:1.55}
+.profile{display:flex;align-items:center;gap:16px;margin:4px 0 6px}
+.profile-avatar{flex:0 0 auto;width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 8px 24px rgba(37,99,235,.2);background:#e2e8f0}
+.profile-initial{display:grid;place-items:center;color:#fff;font-size:27px;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.profile-copy{min-width:0}.profile-name{font-size:21px;font-weight:850;line-height:1.25;overflow-wrap:anywhere}
+.profile-copy .sub{margin:4px 0 0;overflow-wrap:anywhere}
+@media(max-width:460px){.profile{gap:13px}.profile-avatar{width:56px;height:56px}.profile-initial{font-size:24px}.profile-name{font-size:19px}}
 
 /* Zyno hamburger menu */
 .top .top-actions{display:flex;align-items:center;gap:10px}
@@ -70,7 +76,14 @@ button{cursor:pointer;font-family:inherit}button:disabled{opacity:.6;cursor:wait
 <header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">Zyno</span><span class="tagline"><b>Free Tools</b> - No Sign Up</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn" type="button" aria-expanded="true" aria-controls="tools-submenu">Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="tools-submenu"><a href="/2fa/">2FA Authenticator</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a></div><a href="/image-compressor/">Image Compressor</a><a href="/password-generator/">Password Generator</a><a href="/json-formatter/">JSON Formatter</a><a href="/form-photo/">Form Photo</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/exif-remover/">EXIF Remover</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/notebook/">Notebook</a><a href="/signup/">Sign Up</a></nav></div></header>
 <main>
 <h1>Your <span class="grad">account</span></h1>
-<p class="sub" id="who">Checking your session…</p>
+<div class="profile">
+<div class="profile-avatar profile-initial" id="profileInitial" aria-hidden="true">Z</div>
+<img class="profile-avatar hidden" id="profileAvatar" alt="" referrerpolicy="no-referrer">
+<div class="profile-copy">
+<div class="profile-name" id="profileName">Checking your session…</div>
+<p class="sub" id="who">Guest tools remain free without signing in.</p>
+</div>
+</div>
 <div class="msg" id="msg" role="status"></div>
 
 <section class="card hidden" id="vaultCard">
@@ -139,6 +152,42 @@ const $=id=>document.getElementById(id);
 let session=null,user=null,records=[],pwRecords=[],vaultPassword=null,decrypted={},decryptedPw={},lockTimer=null;
 const TOOLS=[['2fa','🛡️ 2FA Generator','/2fa/'],['whatsapp','💬 WhatsApp Without Saving','/whatsapp/'],['qr','🔳 QR Generator','/qr/'],['qr-scanner','📷 QR Scanner','/qr-scanner/'],['pdf','📄 PDF Tools','/pdf/'],['word-counter','🔤 Word Counter','/word-counter/'],['image-compressor','🖼️ Image Compressor','/image-compressor/'],['password-generator','🔑 Password Generator','/password-generator/'],['json-formatter','{ } JSON Formatter','/json-formatter/'],['form-photo','🪪 Form Photo','/form-photo/'],['whatsapp-sticker','😀 WhatsApp Sticker Maker','/whatsapp-sticker/'],['exif-remover','📍 EXIF Remover','/exif-remover/'],['screenshot-redactor','⬛ Screenshot Redactor','/screenshot-redactor/'],['notebook','📓 Notebook','/notebook/'],['facebook-post-designer','✍️ Facebook Post Designer','/facebook-post-designer/']];
 function show(kind,text){const el=$('msg');el.className='msg'+(kind?' '+kind:'');el.textContent=text}
+function cleanProfileText(value){return typeof value==='string'?value.replace(/\s+/g,' ').trim().slice(0,120):''}
+function safeAvatarUrl(value){try{const url=new URL(cleanProfileText(value));
+ if(url.protocol!=='https:')return '';
+ if(url.hostname==='avatars.githubusercontent.com'||url.hostname.endsWith('.googleusercontent.com'))return url.href;
+}catch(e){}return ''}
+function profileIdentity(u){
+ const identities=Array.isArray(u&&u.identities)?u.identities:[];
+ const google=identities.find(i=>i&&i.provider==='google');
+ const sources=[google&&google.identity_data,u&&u.user_metadata]
+  .concat(identities.filter(i=>i!==google).map(i=>i&&i.identity_data))
+  .filter(s=>s&&typeof s==='object');
+ const pick=keys=>{for(const source of sources)for(const key of keys){const value=cleanProfileText(source[key]);if(value)return value}return ''};
+ const metadataName=pick(['full_name','name','display_name','preferred_username','user_name']);
+ const email=cleanProfileText(u&&u.email);
+ const name=metadataName||email||'Your account';
+ let avatar='';
+ for(const source of sources){avatar=safeAvatarUrl(source.avatar_url)||safeAvatarUrl(source.picture);if(avatar)break}
+ const initial=(name.match(/[\p{L}\p{N}]/u)||['Z'])[0].toUpperCase();
+ const provider=cleanProfileText((google&&'google')||(u&&u.app_metadata&&u.app_metadata.provider)||(identities[0]&&identities[0].provider));
+ return {name,metadataName,email,avatar,initial,provider};
+}
+function renderProfile(u){
+ const profile=profileIdentity(u),img=$('profileAvatar'),initial=$('profileInitial');
+ $('profileName').textContent=profile.name;
+ const providerLabel={google:'Google',github:'GitHub',email:'email'}[profile.provider]||'';
+ const details=[];
+ if(providerLabel)details.push('Signed in with '+providerLabel);
+ if(profile.email&&profile.email!==profile.name)details.push(profile.email);
+ $('who').textContent=(details.length?details.join(' · ')+'. ':'')+'Guest tools remain free without signing in.';
+ initial.textContent=profile.initial;
+ img.onload=()=>{img.classList.remove('hidden');initial.classList.add('hidden')};
+ img.onerror=()=>{img.classList.add('hidden');initial.classList.remove('hidden');img.removeAttribute('src')};
+ if(profile.avatar){img.alt='';img.src=profile.avatar}
+ else{img.classList.add('hidden');initial.classList.remove('hidden');img.removeAttribute('src')}
+ return profile;
+}
 async function rest(path,opts={}){const s=await validSession();if(!s)throw new Error('Session expired — please log in again.');session=s;
  const headers=Object.assign({'apikey':SUPABASE_KEY,'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json'},opts.headers||{});
  const res=await fetch(SUPABASE_URL+'/rest/v1/'+path,Object.assign({},opts,{headers}));
@@ -309,9 +358,10 @@ $('wipeBtn').onclick=async()=>{if(!confirm('Permanently delete ALL saved vault a
   if(!res.ok||!data||!data.id)throw new Error('expired');
   user=data;
  }catch(e){clearSession();location.replace('/signup/');return}
- $('who').textContent='Signed in as '+(user.email||'your account')+'. Guest tools remain free without signing in.';
+ const profile=renderProfile(user);
  for(const id of ['vaultCard','favCard','histCard','dangerCard'])$(''+id).classList.remove('hidden');
- try{await rest('profiles',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates'},body:JSON.stringify({user_id:user.id})})}catch(e){}
+ try{const profileRow={user_id:user.id};if(profile.metadataName)profileRow.display_name=profile.metadataName;
+  await rest('profiles',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates'},body:JSON.stringify(profileRow)})}catch(e){}
  try{await loadRecords();renderSaved();renderPw();await loadFavs();await loadHistory()}catch(e){show('err',e.message)}
 })();
 </script><script>
