@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Your Account — Zyno</title>
-<meta name="description" content="Your Zyno account: write-only encrypted 2FA vault and favourite tools.">
+<meta name="description" content="Your Zyno account: write-only encrypted 2FA vault, saved passwords and saved history.">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://avatars.githubusercontent.com; connect-src https://ycaoatvojojdqvtsoakz.supabase.co; base-uri 'self'; form-action 'self'">
 <style>
@@ -33,7 +33,6 @@ button{cursor:pointer;font-family:inherit}button:disabled{opacity:.6;cursor:wait
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row .btn{flex:0 1 auto}
 .acct{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;margin-top:12px;background:#fbfdff}
 .acct .name{font-weight:800;word-break:break-word}.acct .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:26px;font-weight:900;letter-spacing:.12em;color:#1d4ed8}
-.fav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.fav button{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:13px;font-weight:750;text-align:left}.fav button.on{border-color:#2563eb;background:#eff6ff}
 .hidden{display:none!important}.muted{color:#64748b;font-size:14px;line-height:1.55}
 .profile{display:flex;align-items:center;gap:16px;margin:4px 0 6px}
 .profile-avatar{flex:0 0 auto;width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 8px 24px rgba(37,99,235,.2);background:#e2e8f0}
@@ -124,12 +123,6 @@ button{cursor:pointer;font-family:inherit}button:disabled{opacity:.6;cursor:wait
 <label for="pwNote">Note (optional)</label><input id="pwNote" type="text" maxlength="200">
 <div class="row" style="margin-top:14px"><button class="btn" id="addPwBtn" type="button">Encrypt &amp; save password</button></div>
 </div>
-</section>
-
-<section class="card hidden" id="favCard">
-<h2 style="margin-top:0">⭐ Favourite tools</h2>
-<p class="muted">Tap to pin or unpin. Saved to your account.</p>
-<div class="fav" id="favBox"></div>
 </section>
 
 <section class="card hidden" id="histCard">
@@ -320,17 +313,6 @@ $('addPwBtn').onclick=async()=>{const name=$('pwName').value.trim(),password=$('
   await loadRecords();if(rows&&rows[0])decryptedPw[rows[0].id]=payload;
   renderPw();armLock();show('ok','Saved password "'+name+'" encrypted. Reveal it here after unlocking.');
  }catch(e){show('err',e.message)}finally{$('addPwBtn').disabled=false}};
-/* ---- favourites ---- */
-async function loadFavs(){const rows=await rest('favorites?select=tool_slug')||[];const on=new Set(rows.map(r=>r.tool_slug));
- const box=$('favBox');box.innerHTML='';
- for(const [slug,label,href] of TOOLS){const b=document.createElement('button');b.type='button';
-  b.className=on.has(slug)?'on':'';b.textContent=(on.has(slug)?'⭐ ':'☆ ')+label;
-  b.onclick=async()=>{b.disabled=true;try{
-    if(on.has(slug))await rest('favorites?user_id=eq.'+user.id+'&tool_slug=eq.'+slug,{method:'DELETE'});
-    else await rest('favorites',{method:'POST',body:JSON.stringify({user_id:user.id,tool_slug:slug})});
-    await loadFavs();
-   }catch(e){show('err',e.message)}finally{b.disabled=false}};
-  box.append(b)}}
 /* ---- saved history (all tools) ---- */
 async function loadHistory(){const rows=await rest('tool_presets?select=id,tool_slug,name,created_at&order=created_at.desc&limit=200')||[];
  const box=$('histBox');box.innerHTML='';
@@ -359,7 +341,7 @@ $('wipeBtn').onclick=async()=>{if(!confirm('Permanently delete ALL saved vault a
  try{await rest('saved_2fa_accounts?user_id=eq.'+user.id,{method:'DELETE'});
  await rest('tool_presets?user_id=eq.'+user.id,{method:'DELETE'});
  await rest('favorites?user_id=eq.'+user.id,{method:'DELETE'});
- decrypted={};decryptedPw={};vaultPassword=null;$('vaultOpen').classList.add('hidden');$('unlockBox').classList.remove('hidden');await loadRecords();renderSaved();renderPw();await loadFavs();await loadHistory();
+ decrypted={};decryptedPw={};vaultPassword=null;$('vaultOpen').classList.add('hidden');$('unlockBox').classList.remove('hidden');await loadRecords();renderSaved();renderPw();await loadHistory();
  show('ok','Saved data deleted. To delete the login itself, email contact@zynotools.com from your account email.');
  }catch(e){show('err',e.message)}};
 (async()=>{session=await validSession();
@@ -369,10 +351,10 @@ $('wipeBtn').onclick=async()=>{if(!confirm('Permanently delete ALL saved vault a
   user=data;
  }catch(e){clearSession();location.replace('/signup/');return}
  const profile=renderProfile(user);
- for(const id of ['vaultCard','favCard','histCard','dangerCard'])$(''+id).classList.remove('hidden');
+ for(const id of ['vaultCard','histCard','dangerCard'])$(''+id).classList.remove('hidden');
  try{const profileRow={user_id:user.id};if(profile.metadataName)profileRow.display_name=profile.metadataName;
   await rest('profiles',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates'},body:JSON.stringify(profileRow)})}catch(e){}
- try{await loadRecords();renderSaved();renderPw();await loadFavs();await loadHistory()}catch(e){show('err',e.message)}
+ try{await loadRecords();renderSaved();renderPw();await loadHistory()}catch(e){show('err',e.message)}
 })();
 </script><script>
 (function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
