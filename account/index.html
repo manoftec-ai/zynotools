@@ -118,7 +118,7 @@ button{cursor:pointer;font-family:inherit}button:disabled{opacity:.6;cursor:wait
 <section class="card hidden" id="dangerCard">
 <h2 style="margin-top:0">Account</h2>
 <div class="row"><button class="btn secondary" id="logoutBtn" type="button">Log out</button></div>
-<p class="muted" style="margin-top:16px"><b>Delete account:</b> first delete your saved data below, then email <a href="mailto:manoftec@gmail.com">manoftec@gmail.com</a> from your account email asking for account deletion — we will remove the login record. Never email secret keys or passwords.</p>
+<p class="muted" style="margin-top:16px"><b>Delete account:</b> first delete your saved data below, then email <a href="mailto:contact@zynotools.com">contact@zynotools.com</a> from your account email asking for account deletion — we will remove the login record. Never email secret keys or passwords.</p>
 <div class="row"><button class="btn danger small" id="wipeBtn" type="button">Delete my saved vault accounts, passwords &amp; favourites</button></div>
 </section>
 </main><footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">Zyno — Free Tools, Zero Waiting</div></footer>
@@ -301,7 +301,7 @@ $('wipeBtn').onclick=async()=>{if(!confirm('Permanently delete ALL saved vault a
  await rest('tool_presets?user_id=eq.'+user.id,{method:'DELETE'});
  await rest('favorites?user_id=eq.'+user.id,{method:'DELETE'});
  decrypted={};decryptedPw={};vaultPassword=null;$('vaultOpen').classList.add('hidden');$('unlockBox').classList.remove('hidden');await loadRecords();renderSaved();renderPw();await loadFavs();await loadHistory();
- show('ok','Saved data deleted. To delete the login itself, email manoftec@gmail.com from your account email.');
+ show('ok','Saved data deleted. To delete the login itself, email contact@zynotools.com from your account email.');
  }catch(e){show('err',e.message)}};
 (async()=>{session=await validSession();
  if(!session){location.replace('/signup/');return}
