@@ -11,6 +11,7 @@
     ['image-compressor', '🖼️ Image Compressor', '/image-compressor/'],
     ['image-resizer', '📐 Image Resizer', '/image-resizer/'],
     ['image-converter', '🔄 JPG/PNG/WebP Converter', '/image-converter/'],
+    ['heic-to-jpg', '📱 HEIC to JPG Converter', '/heic-to-jpg/'],
     ['image-cropper', '✂️ Image Cropper', '/image-cropper/'],
     ['passport-photo', '🛂 Passport / Visa Photo Maker', '/passport-photo/'],
     ['form-photo', '🪪 Form Photo + Signature', '/form-photo/'],

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEIC to JPG Converter — iPhone Photo, No Upload | Zyno</title>
+<meta name="description" content="Convert iPhone HEIC/HEIF photos to JPG or PNG in your browser. Batch, quality control, EXIF/GPS stripped, no upload, no sign-up. Then compress to exact KB for forms.">
+<link rel="canonical" href="https://zynotools.com/heic-to-jpg/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="HEIC to JPG Converter — iPhone Photo, No Upload | Zyno">
+<meta property="og:description" content="Form rejects your iPhone HEIC photo? Convert to JPG on your device, nothing uploaded.">
+<meta property="og:url" content="https://zynotools.com/heic-to-jpg/"><meta property="og:image" content="https://zynotools.com/icons/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Zyno — Free Tools, No Sign Up"><meta name="twitter:image" content="https://zynotools.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src https://ycaoatvojojdqvtsoakz.supabase.co; base-uri 'self'; form-action 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self' blob:">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Zyno HEIC to JPG Converter", "url": "https://zynotools.com/heic-to-jpg/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free browser-based HEIC/HEIF to JPG/PNG converter for iPhone photos. Batch conversion, quality control, EXIF/GPS stripped, no sign-up, files never uploaded."}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my iPhone photos uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Decoding and conversion run in your browser on your device. The HEIC decoder loads only when you add a photo, and the photo itself is never sent to a server."}}, {"@type": "Question", "name": "Why does the form reject my HEIC photo?", "acceptedAnswer": {"@type": "Answer", "text": "Many job, exam, visa and admission portals only accept JPG or PNG. HEIC is Apple's space-saving format, so the portal cannot read it. Converting to JPG fixes the format; then compress to the exact KB limit if the form also has a size limit."}}, {"@type": "Question", "name": "Does converting remove GPS location?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The JPG/PNG is re-encoded from pixels, so EXIF, GPS coordinates and camera data are not carried over."}}, {"@type": "Question", "name": "Can I convert many HEIC photos at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, add a batch. Photos convert one at a time to protect phone memory, and you can download each JPG or all of them as one zip."}}, {"@type": "Question", "name": "Will the JPG be bigger than the HEIC?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes, because HEIC compresses harder. Quality 90% keeps the photo visually near-identical; lower it or use the exact-KB compressor when a form sets a maximum size."}}]}</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zyno", "item": "https://zynotools.com/"}, {"@type": "ListItem", "position": 2, "name": "HEIC to JPG Converter", "item": "https://zynotools.com/heic-to-jpg/"}]}
+</script>
+<style>
+
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;font-size:16px;padding:13px;border:1.5px solid #cbd5e1;border-radius:11px;outline:none;background:#fff;font-family:inherit}input:focus,select:focus,textarea:focus{border-color:#2563eb}
+input[type=color]{padding:4px;height:48px;cursor:pointer}input[type=file]{padding:10px;font-size:14px}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1}.row label{margin-top:0}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}.small{font-size:14px;padding:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{flex:1 1 auto;background:#e8eef7;color:#334155;font-size:14px;padding:11px 8px}.tabs button.on{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+
+.msg{min-height:22px;margin:10px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warn{color:#b45309}
+.hint{font-size:13px;color:#64748b;margin:6px 0 0}
+
+.check{display:flex;align-items:center;gap:9px;font-weight:650;margin-top:14px}.check input{width:auto}
+details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}summary{font-weight:750;cursor:pointer}details p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:22px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{display:grid;gap:10px;margin-top:14px}.rel a{display:block;background:rgba(255,255,255,.92);border:1px solid #dbe4f0;border-radius:13px;padding:14px 16px;color:#0f172a;text-decoration:none;font-weight:700}.rel a span{display:block;font-weight:500;color:#64748b;font-size:14px;margin-top:2px}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}}
+@media(max-width:360px){.logo{font-size:17px}}
+
+.filelist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.filelist li{display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:10px 12px}
+.filelist .fname{flex:1;min-width:0;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filelist .fmeta{display:block;font-weight:500;font-size:12px;color:#64748b}
+.filelist button{flex:0 0 auto;width:38px;height:38px;padding:0;font-size:15px;background:#e8eef7;color:#0f172a;border-radius:9px}
+.filelist button:disabled{opacity:.35}
+.drop{border:2px dashed #cbd5e1;border-radius:13px;padding:18px;text-align:center;color:#64748b;margin-top:14px;background:#fbfdff}
+.drop.over{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.drop input{margin-top:10px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:16px}
+.thumb{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
+.thumb img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:6px;background:#fff}
+.thumb p{margin:8px 0;font-size:13px}
+.thumb button{width:100%}
+progress{width:100%;height:10px;margin-top:12px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{flex:1 1 auto;background:#e8eef7;color:#334155;font-size:14px;padding:10px 8px}.chips button.on{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+.result{display:flex;gap:12px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:10px}
+.result img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;background:#fff}
+.result .info{flex:1;min-width:0;font-size:14px}.result .info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result button{flex:0 0 auto}
+input[type=range]{padding:0}
+
+/* Zyno grouped menu + My Account */
+.site-menu{width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.menu-group-btn{margin-top:4px;color:#475569;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-group-btn .chev{font-size:14px}
+.site-menu a[aria-current="page"]{background:#e0e7ff;color:#1d4ed8}
+.menu-account{margin-top:10px;padding:8px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff}
+.menu-account-title{padding:4px 12px 2px;color:#2563eb;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-account a{font-weight:650}
+@media (max-width:480px){.site-menu a,.submenu-btn{padding-top:12px;padding-bottom:12px}.submenu a{padding-top:11px;padding-bottom:11px}}
+
+
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifests/heic-to-jpg.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="HEIC JPG"><meta name="theme-color" content="#2563eb">
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">ZYNO</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-photo-privacy">Photo & Privacy <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-photo-privacy" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/image-cropper/">Image Cropper</a><a href="/passport-photo/">Passport / Visa Photo Maker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-whatsapp-qr">WhatsApp & QR <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-whatsapp-qr" hidden><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-pdf-text-notes">PDF, Text & Notes <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-pdf-text-notes" hidden><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-security">Security <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-security" hidden><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><div class="menu-account"><div class="menu-account-title">My Account</div><a href="/account/">👤 My Account</a><a href="/signup/">Sign Up / Log In</a><a href="/account/#histCard">🕘 Saved History</a><a href="/account/#vaultCard">🔐 Saved 2FA &amp; Passwords</a></div></nav></div></header>
+<main>
+<h1>HEIC to JPG <span>Converter</span></h1>
+<p>iPhone photo rejected by a form, won't open on Windows, or “only JPG/PNG allowed”? Convert <b>HEIC/HEIF to JPG</b> (or PNG) right here. <b>Free, no sign-up, nothing uploaded</b> — decoding runs on your device and EXIF/GPS is stripped.</p>
+<p class="trust-chip" style="display:inline-block;margin:10px 0 2px;padding:6px 12px;border:1px solid #bbf7d0;background:#f0fdf4;color:#166534;border-radius:99px;font-size:13px;font-weight:700">Runs on your device · No upload · EXIF/GPS stripped</p>
+<div class="card">
+<div class="drop" id="drop">Drop HEIC photos here, or choose them below
+<input type="file" id="files" accept=".heic,.heif,image/heic,image/heif" multiple aria-label="Choose HEIC photos to convert"></div>
+<ul class="filelist" id="fileList"></ul>
+<label>Convert to</label>
+<div class="chips" id="formatChips">
+<button type="button" data-type="image/jpeg" class="on">JPG</button><button type="button" data-type="image/png">PNG</button>
+</div>
+<p class="hint" id="formatHint">JPG: every form accepts it, smallest photo files.</p>
+<label for="quality">Quality <span id="qVal">90%</span> <span class="hint">(JPG; PNG is lossless)</span></label>
+<input type="range" id="quality" min="10" max="100" value="90">
+<div class="row"><button type="button" id="convertBtn" class="green" disabled>Convert to JPG</button><button type="button" id="zipBtn" class="purple" disabled>Download all (.zip)</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div id="results"></div>
+</div>
+<p class="feedback-link" style="margin:18px 0 0;font-size:14px"><a href="mailto:contact@zynotools.com?subject=Zyno%20feedback%3A%20HEIC%20to%20JPG">Report a problem with this tool</a></p>
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save HEIC to JPG as a favourite so the next rejected iPhone photo is a one-tap fix on any device. Converting above stays free with no sign-up, and your photos are never uploaded either way.</p><a href="/signup/">Sign up</a></section>
+<h2>Then fit the form's exact KB limit</h2>
+<p>Converting fixes the format, but many portals also cap the size — “photo must be 20–100 KB”, for example. After downloading your JPG, run it through the <a href="/image-compressor/">Image Compressor</a> to hit an exact KB target, or the <a href="/form-photo/">Form Photo tool</a> for exact pixels plus KB and signature in one step.</p>
+<h2>Private by design</h2>
+<p>Camera-roll photos are personal, so this tool never uploads them. Safari can often decode HEIC itself; other browsers load a decoder onto this page only when you add a photo, then decode locally. Every output is re-encoded from pixels, so GPS coordinates, capture date and camera data are not carried over.</p>
+<h2>Honest limits</h2>
+<p>HEIC packs photos tighter than JPG, so converted files are usually larger — lower the quality or compress to exact KB when size matters. Live Photos and burst sets convert as their main still image. Very large batches convert one photo at a time to protect phone memory; if a photo fails, try it alone. Keep your HEIC originals — conversion makes a copy, it does not replace them.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Are my iPhone photos uploaded?</summary><p>No. Decoding and conversion run in your browser on your device. The decoder loads only when you add a photo, and the photo itself is never sent to a server.</p></details>
+<details><summary>Why does the form reject my HEIC photo?</summary><p>Many job, exam, visa and admission portals only accept JPG or PNG. Converting to JPG fixes the format; then compress to the exact KB limit if the form also has a size limit.</p></details>
+<details><summary>Does converting remove GPS location?</summary><p>Yes. The output is re-encoded from pixels, so EXIF, GPS and camera data are not carried over.</p></details>
+<details><summary>Can I convert many HEIC photos at once?</summary><p>Yes, add a batch. Photos convert one at a time to protect memory; download each or all as one zip.</p></details>
+<details><summary>Will the JPG be bigger than the HEIC?</summary><p>Usually yes. Quality 90% is visually near-identical; lower it or use exact-KB compression for form limits.</p></details>
+<h2>Related tools</h2>
+<div class="rel">
+<a href="/image-compressor/">Image Compressor<span>Exact KB after converting</span></a>
+<a href="/form-photo/">Form Photo + Signature<span>Exact px and KB for forms</span></a>
+<a href="/image-converter/">JPG/PNG/WebP Converter<span>Other format conversions</span></a>
+<a href="/exif-remover/">EXIF Remover<span>Remove GPS and metadata only</span></a>
+</div>
+</main>
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">ZYNO — Free Tools, Zero Waiting</div></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function fmt(b){return b<1024?b+" B":b<1048576?(b/1024).toFixed(1)+" KB":(b/1048576).toFixed(2)+" MB";}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+const CRC_TABLE=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(bytes){let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+async function makeZip(files){
+  const enc=new TextEncoder(),seen={};let offset=0;const chunks=[],central=[];
+  for(const f of files){
+    let fname=f.name;const k=fname.toLowerCase();
+    if(seen[k]){seen[k]++;const d=fname.lastIndexOf(".");fname=d>0?fname.slice(0,d)+" ("+seen[k]+")"+fname.slice(d):fname+" ("+seen[k]+")";}else seen[k]=1;
+    const data=new Uint8Array(await f.blob.arrayBuffer()),name=enc.encode(fname),crc=crc32(data);
+    const head=new DataView(new ArrayBuffer(30));
+    head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(6,0x0800,true);
+    head.setUint32(14,crc,true);head.setUint32(18,data.length,true);head.setUint32(22,data.length,true);head.setUint16(26,name.length,true);
+    chunks.push(new Uint8Array(head.buffer),name,data);
+    const cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);cen.setUint16(8,0x0800,true);
+    cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);
+    cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),name);offset+=30+name.length+data.length;
+  }
+  const cenSize=central.reduce((a,c)=>a+c.length,0);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
+  return new Blob([...chunks,...central,new Uint8Array(end.buffer)],{type:"application/zip"});
+}
+
+const state={files:[],results:[],type:"image/jpeg",busy:false};
+let decoderPromise=null;
+function loadDecoder(){
+  if(window.heic2any)return Promise.resolve(window.heic2any);
+  if(!decoderPromise)decoderPromise=new Promise((res,rej)=>{
+    const s=document.createElement("script");s.src="/heic-to-jpg/vendor/heic2any.min.js";
+    s.onload=()=>window.heic2any?res(window.heic2any):rej(new Error("decoder missing"));
+    s.onerror=()=>rej(new Error("decoder failed to load"));
+    document.head.appendChild(s);
+  });
+  return decoderPromise;
+}
+async function nativeConvert(file,type,quality){
+  const bmp=await createImageBitmap(file,{imageOrientation:"from-image"}).catch(()=>createImageBitmap(file));
+  const c=document.createElement("canvas");c.width=bmp.width;c.height=bmp.height;
+  const ctx=c.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bmp,0,0);
+  if(bmp.close)bmp.close();
+  return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("encode failed")),type,quality));
+}
+async function convertOne(file,type,quality){
+  try{return await nativeConvert(file,type,quality);}catch(e){/* fall through to decoder */}
+  const heic2any=await loadDecoder();
+  const out=await heic2any({blob:file,toType:type,quality:quality});
+  return Array.isArray(out)?out[0]:out;
+}
+function renderList(){
+  $("fileList").innerHTML=state.files.map(f=>"<li>"+escapeHtml(f.name)+" · "+fmt(f.size)+"</li>").join("");
+  $("convertBtn").disabled=!state.files.length||state.busy;
+}
+function addFiles(list){
+  const incoming=[...list].filter(f=>/\.(heic|heif)$/i.test(f.name)||/heic|heif/.test(f.type));
+  const skipped=list.length-incoming.length;
+  state.files.push(...incoming);renderList();
+  $("msg").textContent=incoming.length?incoming.length+" photo(s) ready."+(skipped?" "+skipped+" non-HEIC file(s) skipped.":""):"Please add HEIC or HEIF photos from your iPhone.";
+}
+const drop=$("drop"),input=$("files");
+input.addEventListener("change",e=>{addFiles(e.target.files);e.target.value="";});
+["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
+drop.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
+$("formatChips").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-type]");if(!b)return;
+  state.type=b.dataset.type;
+  [...$("formatChips").children].forEach(x=>x.classList.toggle("on",x===b));
+  $("convertBtn").textContent=state.type==="image/png"?"Convert to PNG":"Convert to JPG";
+  $("formatHint").textContent=state.type==="image/png"?"PNG: lossless, larger files. Use when a form asks for PNG.":"JPG: every form accepts it, smallest photo files.";
+});
+$("quality").addEventListener("input",e=>$("qVal").textContent=e.target.value+"%");
+$("convertBtn").addEventListener("click",async()=>{
+  if(state.busy||!state.files.length)return;
+  state.busy=true;renderList();state.results=[];$("results").innerHTML="";$("zipBtn").disabled=true;
+  const quality=Number($("quality").value)/100,ext=state.type==="image/png"?"png":"jpg";
+  let done=0,failed=0;
+  for(const file of state.files){
+    $("msg").textContent="Converting "+(done+failed+1)+" of "+state.files.length+": "+file.name+" …";
+    try{
+      const blob=await convertOne(file,state.type,quality);
+      const name=file.name.replace(/\.(heic|heif)$/i,"")+"."+ext;
+      state.results.push({blob,name});
+      const url=URL.createObjectURL(blob);
+      const div=document.createElement("div");div.className="result";
+      div.innerHTML='<img alt="" src="'+url+'"><div><b>'+escapeHtml(name)+'</b><br><span class="hint">'+fmt(file.size)+' HEIC → '+fmt(blob.size)+' '+ext.toUpperCase()+'</span></div>';
+      const btn=document.createElement("button");btn.type="button";btn.textContent="Download";
+      btn.addEventListener("click",()=>download(blob,name));div.appendChild(btn);
+      $("results").appendChild(div);done++;
+    }catch(err){failed++;}
+  }
+  state.busy=false;renderList();
+  $("zipBtn").disabled=state.results.length<2;
+  $("msg").textContent=done?("Done: "+done+" converted"+(failed?", "+failed+" failed — try those one at a time.":".")+" Need an exact KB size for a form? Use the Image Compressor next."):"Conversion failed. Try one photo at a time, or a different browser.";
+});
+$("zipBtn").addEventListener("click",async()=>{
+  if(state.results.length<2)return;
+  download(await makeZip(state.results),"zyno-heic-converted.zip");
+});
+</script>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
+function toggle(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){var f=m.querySelector('a');if(f)f.focus();}}
+b.addEventListener('click',function(e){e.stopPropagation();toggle();});
+m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
+})();
+</script>
+<script>(function(){document.querySelectorAll('.submenu-btn').forEach(function(t){var s=document.getElementById(t.getAttribute('aria-controls'));if(!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});});var p=location.pathname;document.querySelectorAll('.site-menu a').forEach(function(a){if(a.getAttribute('href')===p)a.setAttribute('aria-current','page');});})();</script>
+<script src="/save-history.js" defer></script><script src="/favourites.js" defer></script><script src="/search.js" defer></script><script src="/pwa.js?v=4" defer></script><script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

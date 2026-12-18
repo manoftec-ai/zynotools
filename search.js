@@ -11,6 +11,8 @@
       aka: 'resize image photo picture dimension dimensions pixel pixels width height percent scale enlarge shrink bigger smaller 1920 1080 800x600 thumbnail batch' },
     { name: 'JPG/PNG/WebP Converter', url: '/image-converter/', icon: '🔄', desc: 'Convert JPG, PNG and WebP, batch, no upload.',
       aka: 'convert converter jpg to png png to jpg webp to jpg jpg to webp png to webp webp to png jpeg format change image photo' },
+    { name: 'HEIC to JPG Converter', url: '/heic-to-jpg/', icon: '📱', desc: 'Convert iPhone HEIC photos to JPG, no upload.',
+      aka: 'heic heif iphone photo to jpg jpeg png convert converter apple ios form rejected wont open upload portal' },
     { name: 'Image Cropper', url: '/image-cropper/', icon: '✂️', desc: 'Crop photo with drag box and ratio presets.',
       aka: 'crop cropper trim cut image photo square 1:1 16:9 9:16 4:3 aspect ratio frame profile picture banner' },
     { name: 'Passport / Visa Photo Maker', url: '/passport-photo/', icon: '🛂', desc: 'Passport & visa photo size presets + print sheet.',

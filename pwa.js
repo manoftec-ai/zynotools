@@ -41,7 +41,7 @@
     'whatsapp-sticker': 'WhatsApp Sticker', 'exif-remover': 'EXIF Remover',
     'screenshot-redactor': 'Screenshot Redactor', 'facebook-post-designer': 'Fancy Text',
     'notebook': 'Notebook', 'image-resizer': 'Image Resizer',
-    'image-converter': 'Image Converter', 'image-cropper': 'Image Cropper',
+    'image-converter': 'Image Converter', 'heic-to-jpg': 'HEIC to JPG', 'image-cropper': 'Image Cropper',
     'passport-photo': 'Passport Photo'
   };
   var seg = location.pathname.split('/').filter(Boolean);
