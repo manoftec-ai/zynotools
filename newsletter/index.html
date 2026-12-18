@@ -92,8 +92,14 @@ video{width:100%;border-radius:14px;background:#0f172a;display:none;margin-top:1
      MailerLite: subscriber confirms by email before any send.
      ============================================================ -->
 <div class="embed-slot" id="mailerlite-embed">
-  Newsletter sign-up opens here shortly.<br>
-  <span class="small">Form loading placeholder — the live sign-up form will appear in this box.</span>
+<script>
+    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+    ml('account', '2552625');
+</script>
+<div class="ml-embedded" data-form="oT7cWg"></div>
 </div>
 <p class="small" style="color:#dbeafe">We email about once a week. Your address is never sold or shared. Confirm in the email we send you — no confirmation, no newsletter. Unsubscribe in one click in every email, no login needed.</p>
 </div>
