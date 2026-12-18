@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zyno Newsletter — One Useful Tool Tip a Week</title>
+<meta name="description" content="Free weekly Zyno tool tips: exact-KB photos, form-photo fixes, WhatsApp links and sharing safely. Double opt-in, no spam, unsubscribe in one click.">
+<link rel="canonical" href="https://zynotools.com/newsletter/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="Zyno Newsletter — One Useful Tool Tip a Week">
+<meta property="og:description" content="Free weekly tool tips plus the Form Photo Spec Checklist. No spam, unsubscribe in one click.">
+<meta property="og:url" content="https://zynotools.com/newsletter/"><meta property="og:image" content="https://zynotools.com/icons/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Zyno — Free Tools, No Sign Up"><meta name="twitter:image" content="https://zynotools.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:640px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:24px 0 8px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;font-size:16px;padding:13px;border:1.5px solid #cbd5e1;border-radius:11px;outline:none;background:#fff;font-family:inherit}input:focus,select:focus,textarea:focus{border-color:#2563eb}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none}button:active,.btn:active{transform:scale(.98)}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.out{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;word-break:break-all;background:#f1f5f9;border-radius:11px;padding:14px;margin-top:14px;min-height:48px}
+.msg{min-height:22px;margin:10px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}
+details{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}summary{font-weight:750;cursor:pointer}details p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:22px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{margin-top:18px;line-height:1.9}.rel a{color:#2563eb;font-weight:650}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;padding:14px;text-align:center}.stat b{display:block;font-size:24px;color:#1d4ed8}.stat span{font-size:12px;color:#64748b}
+video{width:100%;border-radius:14px;background:#0f172a;display:none;margin-top:14px}canvas.qr{display:block;margin:16px auto;max-width:280px;width:100%;height:auto;background:#fff;border-radius:12px}
+.tabs{display:flex;gap:8px}.tabs button{background:#e8eef7;color:#334155}.tabs button.on{background:#2563eb;color:#fff}
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}}
+@media(max-width:360px){.logo{font-size:17px}}
+
+/* Zyno grouped menu + My Account */
+.site-menu{width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.menu-group-btn{margin-top:4px;color:#475569;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-group-btn .chev{font-size:14px}
+.site-menu a[aria-current="page"]{background:#e0e7ff;color:#1d4ed8}
+.menu-account{margin-top:10px;padding:8px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff}
+.menu-account-title{padding:4px 12px 2px;color:#2563eb;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-account a{font-weight:650}
+@media (max-width:480px){.site-menu a,.submenu-btn{padding-top:12px;padding-bottom:12px}.submenu a{padding-top:11px;padding-bottom:11px}}
+</style>
+<style>.check{list-style:none;padding:0}.check li{padding:7px 0 7px 32px;position:relative}.check li:before{content:"✓";position:absolute;left:4px;color:#16a34a;font-weight:900}.embed-slot{border:2px dashed #93c5fd;background:#eff6ff;border-radius:14px;padding:22px;text-align:center;color:#1d4ed8;font-weight:700}.small{font-size:14px;color:#64748b}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #e2e8f0;color:#475569}th{color:#0f172a}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ZYNO"><meta name="theme-color" content="#2563eb">
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">ZYNO</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-photo-privacy">Photo & Privacy <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-photo-privacy" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/image-cropper/">Image Cropper</a><a href="/passport-photo/">Passport / Visa Photo Maker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-whatsapp-qr">WhatsApp & QR <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-whatsapp-qr" hidden><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-pdf-text-notes">PDF, Text & Notes <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-pdf-text-notes" hidden><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-security">Security <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-security" hidden><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><div class="menu-account"><div class="menu-account-title">My Account</div><a href="/account/">👤 My Account</a><a href="/signup/">Sign Up / Log In</a><a href="/account/#histCard">🕘 Saved History</a><a href="/account/#vaultCard">🔐 Saved 2FA &amp; Passwords</a></div></nav></div></header>
+<main>
+<h1>One useful tool tip <span>a week</span></h1>
+<p>Free, short and practical — the fixes for photos, forms, WhatsApp and sharing things safely online. No spam, ever.</p>
+<div class="cta-card">
+<h2 style="color:#fff;margin-top:0">Get the free Form Photo Spec Checklist</h2>
+<p>The photo + signature sizes portals commonly accept, the 5 rejection reasons and their fixes, and a tick-list to check before you submit. Plus one tool tip a week.</p>
+<!-- ============================================================
+     MAILERLITE EMBED GOES HERE (parent: paste the official
+     MailerLite embedded-form code inside the div below,
+     replacing the placeholder text. Do NOT hand-write a form
+     that posts anywhere else. Double opt-in must stay ON in
+     MailerLite: subscriber confirms by email before any send.
+     ============================================================ -->
+<div class="embed-slot" id="mailerlite-embed">
+  Newsletter sign-up opens here shortly.<br>
+  <span class="small">Form loading placeholder — the live sign-up form will appear in this box.</span>
+</div>
+<p class="small" style="color:#dbeafe">We email about once a week. Your address is never sold or shared. Confirm in the email we send you — no confirmation, no newsletter. Unsubscribe in one click in every email, no login needed.</p>
+</div>
+<h2>What arrives</h2>
+<ul class="check">
+<li><b>Form-photo fixes</b> — exact pixels, KB windows, signature on white.</li>
+<li><b>Exact-KB tricks</b> — hit “under 100 KB” without a blurry photo.</li>
+<li><b>WhatsApp tips</b> — chat links and QR codes for small shops.</li>
+<li><b>Share safely</b> — hide OTPs in screenshots, remove GPS from photos.</li>
+</ul>
+<h2>How sign-up works (double opt-in)</h2>
+<p>1. You enter your email in the form above.<br>
+2. We send one confirmation email — click the link in it.<br>
+3. Only then are you subscribed, and the welcome email brings your checklist.</p>
+<p>No confirmation click means no newsletter and no further emails. Creating a Zyno account does <b>not</b> subscribe you — this list is separate and only for people who ask.</p>
+<h2>Your privacy</h2>
+<p>We store only your email address and which page you signed up from, held by our newsletter provider MailerLite to send the emails. We never sell or share your address. Every email has a one-click unsubscribe link, honoured immediately. Details in our <a href="/privacy/">privacy policy</a>; questions to <a href="mailto:contact@zynotools.com">contact@zynotools.com</a>.</p>
+<p class="rel">Meanwhile, try: <a href="/form-photo/">Form Photo Fixer</a> · <a href="/image-compressor/">Image Compressor</a> · <a href="/whatsapp/">WhatsApp Without Saving</a> · <a href="/faq/">FAQ</a></p>
+</main>
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">ZYNO — Free Tools, Zero Waiting</div></footer>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
+function toggle(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){var f=m.querySelector('a');if(f)f.focus();}}
+b.addEventListener('click',function(e){e.stopPropagation();toggle();});
+m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
+})();
+</script>
+<script>(function(){document.querySelectorAll('.submenu-btn').forEach(function(t){var s=document.getElementById(t.getAttribute('aria-controls'));if(!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});});var p=location.pathname;document.querySelectorAll('.site-menu a').forEach(function(a){if(a.getAttribute('href')===p)a.setAttribute('aria-current','page');});})();</script><script src="/favourites.js" defer></script><script src="/search.js" defer></script><script src="/pwa.js?v=4" defer></script><script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
