@@ -11,7 +11,7 @@
 <meta property="og:description" content="Crop out the extra people, fit the square, frame the banner — drag, lock a ratio, download. Nothing uploaded.">
 <meta property="og:url" content="https://zynotools.com/image-cropper/"><meta property="og:image" content="https://zynotools.com/icons/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Zyno — Free Tools, No Sign Up"><meta name="twitter:image" content="https://zynotools.com/icons/icon-512.png">
 <meta name="twitter:card" content="summary">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src https://ycaoatvojojdqvtsoakz.supabase.co; base-uri 'self'; form-action 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://ycaoatvojojdqvtsoakz.supabase.co; base-uri 'self'; form-action 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self' blob:">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebApplication", "name": "Zyno Image Cropper", "url": "https://zynotools.com/image-cropper/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free browser-based image cropper with drag box, aspect-ratio presets (1:1, 4:3, 3:4, 16:9, 9:16), exact pixel controls and JPG/PNG/WebP output. No sign-up, files never uploaded."}
 </script>
@@ -119,9 +119,9 @@ input[type=range]{padding:0}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifests/image-cropper.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Crop"><meta name="theme-color" content="#2563eb">
 </head>
 <body>
-<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">ZYNO</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-photo-privacy">Photo & Privacy <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-photo-privacy" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/image-cropper/">Image Cropper</a><a href="/passport-photo/">Passport / Visa Photo Maker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-whatsapp-qr">WhatsApp & QR <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-whatsapp-qr" hidden><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-pdf-text-notes">PDF, Text & Notes <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-pdf-text-notes" hidden><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-security">Security <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-security" hidden><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><div class="menu-account"><div class="menu-account-title">My Account</div><a href="/account/">👤 My Account</a><a href="/signup/">Sign Up / Log In</a><a href="/account/#histCard">🕘 Saved History</a><a href="/account/#vaultCard">🔐 Saved 2FA &amp; Passwords</a></div></nav></div></header>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">ZYNO</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-photo-privacy">Photo & Privacy <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-photo-privacy" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/image-cropper/">Image Cropper</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-whatsapp-qr">WhatsApp & QR <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-whatsapp-qr" hidden><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-pdf-text-notes">PDF, Text & Notes <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-pdf-text-notes" hidden><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-security">Security <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-security" hidden><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><div class="menu-account"><div class="menu-account-title">My Account</div><a href="/account/">👤 My Account</a><a href="/signup/">Sign Up / Log In</a><a href="/account/#histCard">🕘 Saved History</a><a href="/account/#vaultCard">🔐 Saved 2FA &amp; Passwords</a></div></nav></div></header>
 <main>
-<h1>Image <span>Cropper</span></h1>
+<h1>Image <span>Cropper</span></h1><p class="trust-chip" style="display:inline-block;margin:10px 0 2px;padding:6px 12px;border:1px solid #bbf7d0;background:#f0fdf4;color:#166534;border-radius:99px;font-size:13px;font-weight:700">Runs on your device · No upload · EXIF/GPS stripped</p>
 <p>Too much background, wrong shape for the profile circle, banner needs <b>16:9</b>? Drag the crop box, lock a ratio if you need one, and download exactly the part you framed. <b>Free, no sign-up, nothing uploaded</b> — cropping runs on your device and EXIF/GPS data is stripped.</p>
 
 <div class="card">
@@ -151,14 +151,14 @@ input[type=range]{padding:0}
 <div id="results"></div>
 </div>
 
-<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save Image Cropper as a favourite so framing the next profile, banner or ID photo is one tap away on any device. Cropping above stays free with no sign-up, and your photos are never uploaded either way.</p><a href="/signup/">Sign up</a></section>
+<p class="feedback-link" style="margin:18px 0 0;font-size:14px"><a href="mailto:contact@zynotools.com?subject=Zyno%20feedback%3A%20Image%20Cropper">Report a problem with this tool</a></p><section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save Image Cropper as a favourite so framing the next profile, banner or ID photo is one tap away on any device. Cropping above stays free with no sign-up, and your photos are never uploaded either way.</p><a href="/signup/">Sign up</a></section>
 
 <h2>Drag, lock a ratio, or type exact pixels</h2>
 <p>The crop box moves with your finger or mouse, and its corner handle resizes it. Pick <b>1:1</b> for profile pictures, <b>16:9</b> for banners and thumbnails, <b>9:16</b> for stories, <b>3:4</b> or <b>35:45</b> for ID-style portraits — the box then keeps that shape while you frame. Prefer precision? Type X, Y, width and height in real image pixels and the box follows exactly.</p>
 <h2>Private by design</h2>
 <p>The cropped output is re-encoded from pixels on a canvas on your device, so EXIF, GPS coordinates and camera data from the original are not carried over, and the photo itself is never sent anywhere. That matters when the part you are cropping out is exactly what you do not want to share. Verify it: load the page, turn on airplane mode, crop — it still works.</p>
 <h2>Good next steps</h2>
-<p>Cropping changes shape, not file size rules. If a form then wants exact pixels, finish in the <a href="/image-resizer/">Image Resizer</a>; if it wants an exact KB limit, the <a href="/image-compressor/">Image Compressor</a> targets it directly; for a passport-size photo with a print sheet, use the <a href="/passport-photo/">Passport / Visa Photo Maker</a>.</p>
+<p>Cropping changes shape, not file size rules. If a form then wants exact pixels, finish in the <a href="/image-resizer/">Image Resizer</a>; if it wants an exact KB limit, the <a href="/image-compressor/">Image Compressor</a> targets it directly; for a passport-size photo with a print sheet, use the <a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a>.</p>
 
 <h2>Frequently asked questions</h2>
 <details><summary>Are my images uploaded to a server?</summary><p>No. Cropping runs in your browser on your device. The photo never leaves your phone or computer, and EXIF/GPS metadata is stripped from the output.</p></details>
@@ -167,7 +167,7 @@ input[type=range]{padding:0}
 <details><summary>Does cropping reduce quality?</summary><p>The kept pixels are not resized, so sharpness stays. JPG/WebP re-encode at the quality you set (92% default); choose PNG for a lossless crop.</p></details>
 <details><summary>What if I crop the wrong part?</summary><p>Nothing is changed until you download, and your original file is never touched. Move the box and crop again as many times as you like.</p></details>
 
-<h2>Related tools</h2>
+<h2>Related tools</h2><p>Guide: <a href="/whatsapp-sticker/sticker-rejected-fix/">WhatsApp sticker rejected? 512×512, under 100 KB, transparent — checklist</a></p><p>Guide: <a href="/image-cropper/profile-picture-cropped-wrong-fix/">Profile picture cropped wrong? Crop square first, keep your face inside the circle</a></p><p>Guide: <a href="/image-resizer/photo-stretched-after-resize-fix/">Photo stretched after resizing? Crop to the shape first, then resize</a></p>
 <div class="rel">
 <a href="/passport-photo/">Passport / Visa Photo Maker<span>ID size presets with print sheet</span></a>
 <a href="/image-resizer/">Image Resizer<span>Exact pixels or percent after cropping</span></a>
@@ -202,11 +202,12 @@ async function makeZip(files){
     if(seen[k]){seen[k]++;const d=fname.lastIndexOf(".");fname=d>0?fname.slice(0,d)+" ("+seen[k]+")"+fname.slice(d):fname+" ("+seen[k]+")";}else seen[k]=1;
     const data=new Uint8Array(await f.blob.arrayBuffer()),name=enc.encode(fname),crc=crc32(data);
     const head=new DataView(new ArrayBuffer(30));
-    head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(6,0x0800,true);
+    const now=new Date(),dosTime=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1),dosDate=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+    head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(6,0x0800,true);head.setUint16(10,dosTime,true);head.setUint16(12,dosDate,true);
     head.setUint32(14,crc,true);head.setUint32(18,data.length,true);head.setUint32(22,data.length,true);head.setUint16(26,name.length,true);
     chunks.push(new Uint8Array(head.buffer),name,data);
     const cen=new DataView(new ArrayBuffer(46));
-    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);cen.setUint16(8,0x0800,true);
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);cen.setUint16(8,0x0800,true);cen.setUint16(12,dosTime,true);cen.setUint16(14,dosDate,true);
     cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);
     cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
     central.push(new Uint8Array(cen.buffer),name);offset+=30+name.length+data.length;
@@ -231,8 +232,9 @@ function resultRow(blob,name,meta,note,noteClass){
 let bmp=null,fileName="image",natW=0,natH=0,crop={x:0,y:0,w:0,h:0},ratio=0,result=null;
 // Pure crop geometry
 function clampCrop(c,W,H){
-  let w=Math.max(1,Math.min(Math.round(c.w),W)),h=Math.max(1,Math.min(Math.round(c.h),H));
-  let x=Math.max(0,Math.min(Math.round(c.x),W-w)),y=Math.max(0,Math.min(Math.round(c.y),H-h));
+  const fin=(v,d)=>Number.isFinite(v)?v:d;
+  let w=Math.max(1,Math.min(Math.round(fin(c.w,1)),W)),h=Math.max(1,Math.min(Math.round(fin(c.h,1)),H));
+  let x=Math.max(0,Math.min(Math.round(fin(c.x,0)),W-w)),y=Math.max(0,Math.min(Math.round(fin(c.y,0)),H-h));
   return{x:x,y:y,w:w,h:h};
 }
 function centerCrop(W,H,r){
@@ -240,12 +242,15 @@ function centerCrop(W,H,r){
   let w=W,h=w/r;if(h>H){h=H;w=h*r;}
   return clampCrop({x:(W-w)/2,y:(H-h)/2,w:w,h:h},W,H);
 }
-function fitRatio(c,W,H,r){
-  if(!r)return clampCrop(c,W,H);
-  let w=c.w,h=w/r;
+function fitRatio(c,W,H,r,prefer){
+  if(!r||!Number.isFinite(r))return clampCrop(c,W,H);
+  let w,h,x=c.x,y=c.y;
+  if(prefer==="h"){h=c.h;w=h*r;}
+  else if(prefer==="fit"){w=Math.min(c.w,c.h*r);h=w/r;x=c.x+(c.w-w)/2;y=c.y+(c.h-h)/2;}
+  else{w=c.w;h=w/r;}
   if(h>H){h=H;w=h*r;}
   if(w>W){w=W;h=w/r;}
-  return clampCrop({x:c.x,y:c.y,w:w,h:h},W,H);
+  return clampCrop({x:x,y:y,w:w,h:h},W,H);
 }
 function render(){
   if(!natW)return;
@@ -255,7 +260,7 @@ function render(){
   $("cx").value=crop.x;$("cy").value=crop.y;$("cw").value=crop.w;$("ch").value=crop.h;
   $("imgInfo").textContent=fileName+" · "+natW+"×"+natH+" px · crop "+crop.w+"×"+crop.h+" px at ("+crop.x+", "+crop.y+")";
 }
-function setCrop(c){crop=ratio?fitRatio(c,natW,natH,ratio):clampCrop(c,natW,natH);render();}
+function setCrop(c,prefer){crop=ratio?fitRatio(c,natW,natH,ratio,prefer):clampCrop(c,natW,natH);render();}
 async function addFiles(list){
   const f=[...list].find(f=>f.type.startsWith("image/"));
   if(!f){$("msg").textContent="Choose an image file — JPG, PNG or WebP.";$("msg").className="msg err";return;}
@@ -275,11 +280,11 @@ wireDrop("drop","files",addFiles);
 $("ratioChips").addEventListener("click",e=>{
   const r=e.target.dataset&&e.target.dataset.ratio;if(r===undefined)return;ratio=parseFloat(r)||0;
   document.querySelectorAll("#ratioChips button").forEach(b=>b.classList.toggle("on",b===e.target));
-  if(natW)setCrop(crop);
+  if(natW)setCrop(crop,"fit");
 });
 ["cx","cy","cw","ch"].forEach(id=>$(id).addEventListener("input",()=>{
   if(!natW)return;
-  setCrop({x:parseInt($("cx").value)||0,y:parseInt($("cy").value)||0,w:parseInt($("cw").value)||1,h:parseInt($("ch").value)||1});
+  setCrop({x:parseInt($("cx").value)||0,y:parseInt($("cy").value)||0,w:parseInt($("cw").value)||1,h:parseInt($("ch").value)||1},id==="ch"?"h":"w");
 }));
 $("centerBtn").addEventListener("click",()=>{if(natW){crop=centerCrop(natW,natH,ratio);render();}});
 $("quality").addEventListener("input",()=>$("qVal").textContent=$("quality").value+"%");
@@ -298,7 +303,7 @@ $("cropBox").addEventListener("pointerdown",e=>{
 $("cropBox").addEventListener("pointermove",e=>{
   if(!drag)return;const p=toImage(e),dx=p.x-drag.startX,dy=p.y-drag.startY,o=drag.orig;
   if(drag.mode==="move")setCrop({x:o.x+dx,y:o.y+dy,w:o.w,h:o.h});
-  else if(ratio)setCrop({x:o.x,y:o.y,w:Math.max(8,o.w+dx),h:Math.max(8,(o.w+dx)/ratio)});
+  else if(ratio){const wx=o.w+dx,wy=(o.h+dy)*ratio,w=Math.max(8,Math.abs(wx-o.w)>=Math.abs(wy-o.w)?wx:wy);setCrop({x:o.x,y:o.y,w:w,h:w/ratio});}
   else setCrop({x:o.x,y:o.y,w:Math.max(8,o.w+dx),h:Math.max(8,o.h+dy)});
 });
 ["pointerup","pointercancel"].forEach(ev=>$("cropBox").addEventListener(ev,()=>drag=null));

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invalid JSON? Find the Exact Line and Fix It | Zyno</title><meta name="description" content="JSON parse error? Find the exact line and column, fix trailing commas, single quotes, comments and unquoted keys — free, private, nothing uploaded.">
+<link rel="canonical" href="https://zynotools.com/json-formatter/invalid-json-fix/"><meta name="theme-color" content="#2563eb">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Zyno"><meta property="og:title" content="Invalid JSON? Find the Exact Line and Fix It | Zyno"><meta property="og:description" content="JSON parse error? Find the exact line and column, fix trailing commas, single quotes, comments and unquoted keys — free, private, nothing uploaded."><meta property="og:url" content="https://zynotools.com/json-formatter/invalid-json-fix/"><meta property="og:image" content="https://zynotools.com/icons/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Zyno — Free Tools, No Sign Up"><meta name="twitter:image" content="https://zynotools.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Invalid JSON? Find the Exact Line and Fix It", "description": "JSON parse error? Find the exact line and column, fix trailing commas, single quotes, comments and unquoted keys \u2014 free, private, nothing uploaded.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "image": "https://zynotools.com/icons/icon-512.png", "mainEntityOfPage": "https://zynotools.com/json-formatter/invalid-json-fix/", "author": {"@type": "Organization", "name": "Zyno"}, "publisher": {"@type": "Organization", "name": "Zyno", "email": "contact@zynotools.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does valid-looking JSON fail to parse?", "acceptedAnswer": {"@type": "Answer", "text": "Because JSON is stricter than JavaScript. Trailing commas, single quotes, unquoted keys, comments and values like undefined or NaN are all legal in JavaScript code but invalid in JSON. The parser stops at the first character it cannot accept."}}, {"@type": "Question", "name": "How do I find where my JSON is broken?", "acceptedAnswer": {"@type": "Answer", "text": "Paste it into the Zyno JSON Formatter and tap Validate or Format. It reports the exact line and column of the first problem in plain English and moves your cursor to that spot, so you fix one error at a time from the top."}}, {"@type": "Question", "name": "Can JSON have trailing commas or comments?", "acceptedAnswer": {"@type": "Answer", "text": "No. Standard JSON (RFC 8259) has no trailing commas and no comment syntax. Files that allow them are JSONC or JSON5, which need their own parsers; strip the extras before sending the data to an API that expects JSON."}}, {"@type": "Question", "name": "My error points at the first character, a less-than sign. What does that mean?", "acceptedAnswer": {"@type": "Answer", "text": "The response is probably not JSON at all \u2014 it is an HTML page, often a login, error or block page, returned where JSON was expected. Check the raw response body and the request URL before editing anything."}}, {"@type": "Question", "name": "Is it safe to paste tokens or config JSON here?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Formatting and validation run in your browser on your device; the JSON is never uploaded. You can verify it by loading the page, switching on airplane mode, and formatting again."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zynotools.com/"}, {"@type": "ListItem", "position": 2, "name": "JSON Formatter", "item": "https://zynotools.com/json-formatter/"}, {"@type": "ListItem", "position": 3, "name": "Invalid JSON Fix", "item": "https://zynotools.com/json-formatter/invalid-json-fix/"}]}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;line-height:1.65;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;gap:14px;align-items:center}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:720px;margin:0 auto;padding:34px 18px 30px}h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:10px 0 12px}h2{margin-top:30px}
+.card{background:rgba(255,255,255,.95);border:1px solid #dbe4f0;border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+.cta-box{background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:#fff;border-radius:16px;padding:22px;margin:26px 0}.cta-box a{display:inline-block;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:12px 18px;border-radius:11px;margin-top:10px}
+.crumb{font-size:13px;color:#64748b}.crumb a{color:#2563eb}
+.foot{max-width:720px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}}
+@media(max-width:360px){.logo{font-size:17px}}
+
+/* Zyno grouped menu + My Account */
+.site-menu{width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.menu-group-btn{margin-top:4px;color:#475569;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-group-btn .chev{font-size:14px}
+.site-menu a[aria-current="page"]{background:#e0e7ff;color:#1d4ed8}
+.menu-account{margin-top:10px;padding:8px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff}
+.menu-account-title{padding:4px 12px 2px;color:#2563eb;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-account a{font-weight:650}
+@media (max-width:480px){.site-menu a,.submenu-btn{padding-top:12px;padding-bottom:12px}.submenu a{padding-top:11px;padding-bottom:11px}}
+</style><body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">ZYNO</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-photo-privacy">Photo & Privacy <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-photo-privacy" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/image-cropper/">Image Cropper</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-whatsapp-qr">WhatsApp & QR <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-whatsapp-qr" hidden><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-pdf-text-notes">PDF, Text & Notes <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-pdf-text-notes" hidden><a href="/pdf/">PDF Tools</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-security">Security <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-security" hidden><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><div class="menu-account"><div class="menu-account-title">My Account</div><a href="/account/">👤 My Account</a><a href="/signup/">Sign Up / Log In</a><a href="/account/#histCard">🕘 Saved History</a><a href="/account/#vaultCard">🔐 Saved 2FA &amp; Passwords</a></div></nav></div></header>
+<main><p><a href="/json-formatter/">← JSON Formatter</a></p>
+<h1>Invalid JSON? Find the exact line, then fix it</h1>
+<p>The JSON looks fine, the API says it is not, and the error message names a character position in a file with ten thousand of them. Almost every case is the same story: <b>JSON is stricter than JavaScript</b>. Things you write in code every day — trailing commas, single quotes, unquoted keys, comments — are syntax errors in JSON, whose whole grammar is objects, arrays, double-quoted strings, numbers, and the three words <code>true</code>, <code>false</code> and <code>null</code> (RFC 8259). The parser stops at the <b>first</b> character it cannot accept, which is why one small mistake can make a whole file "invalid".</p>
+<h2>The 1-minute fix</h2>
+<ol>
+<li>Open the <a href="/json-formatter/">JSON Formatter</a> and paste the JSON. It runs in your browser; nothing is uploaded, so tokens and config files are safe.</li>
+<li>Tap <b>Validate</b> (or Format). You get the <b>exact line and column</b> of the first problem in plain English, and your cursor is moved to that spot.</li>
+<li>Fix that one thing, then validate again. Errors are reported one at a time from the top, so a file with three mistakes takes three quick rounds — each round the reported line moves further down.</li>
+<li>When it validates, Format to read it or Minify to send it. Both produce exactly the same data.</li>
+</ol>
+<h2>The five usual causes</h2>
+<ul>
+<li><b>Trailing comma:</b> <code>{"a": 1,}</code> or <code>[1, 2,]</code>. Legal in modern JavaScript, illegal in JSON — MDN puts it plainly: "trailing commas are not allowed in JSON" (<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Trailing_commas" rel="noopener">MDN: Trailing commas</a>). Delete the comma before every <code>}</code> and <code>]</code>.</li>
+<li><b>Single or curly quotes:</b> <code>{'a': 'x'}</code>. JSON strings and keys use double quotes only. Watch for smart quotes (<code>“ ”</code>) pasted from chat apps and documents — they look like quotes and parse as garbage. If a string itself contains a double quote, escape it as <code>\"</code>.</li>
+<li><b>Unquoted keys:</b> <code>{a: 1}</code> is a JavaScript object, not JSON. Every key is a string, so it needs double quotes: <code>{"a": 1}</code>.</li>
+<li><b>Comments:</b> <code>// note</code> has no place in JSON. A file with comments is JSONC (like VS Code settings) or JSON5 — fine for the tool that reads it, invalid for an API. Remove comments before sending.</li>
+<li><b>JavaScript values:</b> <code>undefined</code>, <code>NaN</code> and <code>Infinity</code> do not exist in JSON; use <code>null</code> or a number. The same goes for Python's <code>True</code>/<code>None</code> if the text came from a printed dictionary instead of <code>json.dumps</code>.</li>
+</ul>
+<h2>When the error is not in your JSON at all</h2>
+<p>If the first character is the problem and it is a <code>&lt;</code>, the server sent an <b>HTML page</b> — a login screen, an error page, a block page — where JSON was expected. No amount of editing fixes that; check the raw response body, the URL and your credentials first. A quieter trap: very large integers (IDs beyond about 16 digits) parse without error in most tools but silently change value, because JSON numbers are usually read as double-precision floats — 9007199254740993 becomes 9007199254740992. Zyno’s formatter preserves the exact digits when formatting or minifying, but the API receiving the value may still round it, so for IDs that large a string is the safe type.</p>
+<h2>Quick checklist</h2>
+<ul>
+<li>Double quotes on every key and string; no smart quotes.</li>
+<li>No trailing comma before <code>}</code> or <code>]</code>; a comma between every pair of items.</li>
+<li>No comments, no <code>undefined</code>/<code>NaN</code>/<code>Infinity</code> — <code>null</code> instead.</li>
+<li>Validate, fix the first reported line, validate again until clean.</li>
+</ul>
+<p>Everything above runs on your device in the <a href="/json-formatter/">JSON Formatter</a>: beautify, minify, sort keys A–Z and a collapsible tree view, with your JSON never leaving the browser. Counting words in the surrounding document instead? That is the <a href="/word-counter/">Word Counter</a>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Why does valid-looking JSON fail to parse?</summary><p>Because JSON is stricter than JavaScript. Trailing commas, single quotes, unquoted keys, comments and values like undefined or NaN are all legal in JavaScript code but invalid in JSON. The parser stops at the first character it cannot accept.</p></details><details><summary>How do I find where my JSON is broken?</summary><p>Paste it into the Zyno JSON Formatter and tap Validate or Format. It reports the exact line and column of the first problem in plain English and moves your cursor to that spot, so you fix one error at a time from the top.</p></details><details><summary>Can JSON have trailing commas or comments?</summary><p>No. Standard JSON (RFC 8259) has no trailing commas and no comment syntax. Files that allow them are JSONC or JSON5, which need their own parsers; strip the extras before sending the data to an API that expects JSON.</p></details><details><summary>My error points at the first character, a less-than sign. What does that mean?</summary><p>The response is probably not JSON at all — it is an HTML page, often a login, error or block page, returned where JSON was expected. Check the raw response body and the request URL before editing anything.</p></details><details><summary>Is it safe to paste tokens or config JSON here?</summary><p>Yes. Formatting and validation run in your browser on your device; the JSON is never uploaded. You can verify it by loading the page, switching on airplane mode, and formatting again.</p></details>
+<h2>Related guides</h2><ul><li><a href="/password-generator/how-long-should-a-password-be/">How long should a password be in 2026?</a></li><li><a href="/2fa/is-online-2fa-generator-safe/">Is an Online 2FA Generator Safe?</a></li><li><a href="/exif-remover/remove-photo-location-before-sharing/">Remove photo location before sharing</a></li></ul>
+</main>
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><div class="foot-brand">ZYNO — Free Tools, Zero Waiting</div></footer><script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
+function toggle(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){var f=m.querySelector('a');if(f)f.focus();}}
+b.addEventListener('click',function(e){e.stopPropagation();toggle();});
+m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
+})();
+</script>
+<script>(function(){document.querySelectorAll('.submenu-btn').forEach(function(t){var s=document.getElementById(t.getAttribute('aria-controls'));if(!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});});var p=location.pathname;document.querySelectorAll('.site-menu a').forEach(function(a){if(a.getAttribute('href')===p)a.setAttribute('aria-current','page');});})();</script><script src="/favourites.js" defer></script><script src="/search.js" defer></script><script src="/pwa.js?v=4" defer></script><script defer src="/_vercel/insights/script.js"></script>
+</body></html>

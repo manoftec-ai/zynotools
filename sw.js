@@ -15,6 +15,7 @@ self.addEventListener('fetch', function (e) {
   var u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   if (/^\/(account|signup)\//.test(u.pathname)) return;
+  if (u.pathname.indexOf('/_vercel/')===0) return; /* analytics: never cache-first */
   if (e.request.mode === 'navigate') {
     e.respondWith(fetch(e.request).then(function (r) {
       var copy = r.clone();
