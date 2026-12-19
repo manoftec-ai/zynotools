@@ -65,6 +65,8 @@
       aka: 'og preview open graph checker meta tags preview og image checker twitter card facebook link preview linkedin whatsapp preview meta tag generator seo snippet' },
     { name: 'HAR Sanitizer', url: '/har-sanitizer/', cats: ['developer', 'privacy', 'office'], icon: '🍪', desc: 'Remove cookies, Authorization headers and tokens from a HAR file before sharing.',
       aka: 'har sanitizer clean har file har file cleaner remove cookies har redact har network recording sanitize devtools support ticket' },
+    { name: 'Grid Splitter', url: '/grid-splitter/', cats: ['image', 'social', 'marketing'], icon: '🧩', desc: 'Split one image into Instagram 3x3 grid, carousel slices or panorama, posting-order ZIP.',
+      aka: 'grid maker instagram grid grid splitter split image carousel splitter carousel slices panorama split 3x3 nine grid profile grid seamless swipe tiles' },
     { name: 'Notebook', url: '/notebook/', cats: ['office', 'student', 'everyday'], icon: '📓', desc: 'Temp notes with autosave and history.',
       aka: 'note notebook temp temporary text write save memo draft scratchpad' }
   ];
