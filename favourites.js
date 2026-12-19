@@ -114,6 +114,8 @@
   /* ---- styles ---- */
   var style = document.createElement('style');
   style.textContent =
+    '.menu-account a[hidden]{display:none!important}' +
+    'body:has(.site-menu:not([hidden])) .fav-float{display:none}' +
     '.fav-float{position:fixed;right:16px;bottom:16px;z-index:60;width:48px;height:48px;min-width:48px;max-width:48px;min-height:48px;max-height:48px;flex:none;padding:0;margin:0;box-sizing:border-box;border:0;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 10px 28px rgba(249,115,22,.45);display:flex;align-items:center;justify-content:center}' +
     '.fav-panel button{min-width:0;flex:none;box-sizing:border-box}' +
     '.menu-auth-btn{display:block;width:100%;min-width:0;flex:none;box-sizing:border-box;margin-top:10px;padding:12px;border:0;border-radius:10px;background:#0f172a;color:#fff;font:inherit;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}' +
