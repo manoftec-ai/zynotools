@@ -31,8 +31,8 @@
       aka: 'qr scan scanner read decode barcode camera image upload' },
     { name: 'QR Checker', url: '/qr-checker/', cats: ['business', 'marketing', 'privacy', 'office'], icon: '🩺', desc: 'Will my printed QR expire? Static vs dynamic check + replacement sticker.',
       aka: 'qr checker expire expired stopped working dynamic static diagnoser check printed menu sticker replacement trial subscription print health quiet zone contrast blur blurry logo scan fail fails size distance inverted sharpness' },
-    { name: 'PDF Tools', url: '/pdf/', cats: ['file', 'office', 'student', 'business'], icon: '📄', desc: 'Merge, split, compress PDF to exact KB, PDF to images.',
-      aka: 'pdf merge join combine split compress exact kb reduce size optimize optimise pages extract images jpg png document' },
+    { name: 'PDF Tools', url: '/pdf/', cats: ['file', 'office', 'student', 'business'], icon: '📄', desc: 'Merge, split, organize pages, scan readability check, compress to exact KB.',
+      aka: 'pdf merge join combine split compress exact kb reduce size optimize optimise pages extract images jpg png document organize organiser reorder rearrange rotate delete pages remove page duplicate page blank page insert page page numbers scan readability blank page blurry scan dark scan check scan quality' },
     { name: 'Packet Checker', url: '/packet-checker/', cats: ['office', 'student', 'business', 'file'], icon: '🗂️', desc: 'Check every application file before upload — per-slot rules + total limit.',
       aka: 'application packet portal upload rejected file checker documents check before upload visa university scholarship job benefits insurance photo signature pdf total size limit invalid file' },
     { name: 'WhatsApp Sticker Maker', url: '/whatsapp-sticker/', cats: ['social', 'business', 'image', 'everyday'], icon: '😀', desc: '512×512 WhatsApp stickers, no watermark.',
@@ -258,7 +258,7 @@
     var actions = header.querySelector('.top-actions');
     if (actions) header.insertBefore(box, actions); else header.appendChild(box);
 
-    /* Homepage: header search + category chips live-filter the tool cards.
+    /* Homepage: header search + category hash (menu/About) filter the tool cards.
        Both filters combine; neither changes any tool URL. */
     var grid = document.getElementById('tools');
     if (grid && location.pathname === '/') {
@@ -292,7 +292,11 @@
         var soon = grid.querySelector('.soon');
         if (soon) soon.style.display = (activeCat === 'all' && !q.trim()) ? '' : 'none';
         var label = activeCat === 'all' ? 'All tools' : CATEGORIES[activeCat];
-        count.textContent = (r && r.confident)
+        /* Clean homepage by default: no count line until a category
+           hash (menu/About link) or a search is active. */
+        var filtering = activeCat !== 'all' || !!q.trim();
+        count.style.display = filtering ? '' : 'none';
+        count.textContent = !filtering ? '' : (r && r.confident)
           ? 'No matching tool below — see suggestions above.'
           : shown + (shown === 1 ? ' tool' : ' tools') + ' · ' + label +
             (q.trim() ? ' matching your search' : '');
