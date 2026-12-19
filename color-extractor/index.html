@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://ycaoatvojojdqvtsoakz.supabase.co; manifest-src 'self'; worker-src 'self' blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Color Extractor + Pixel Picker — Palette, HEX, CSS | Zyno</title>
+<meta name="description" content="Extract a dominant colour palette from any image, pick exact pixels with a magnifier, copy HEX/RGB/HSL, CSS variables, Tailwind and gradients. Free, no upload.">
+<link rel="canonical" href="https://zynotools.com/color-extractor/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="Image Color Extractor + Pixel Picker — Palette, HEX, CSS | Zyno">
+<meta property="og:description" content="Palette with % share, pixel magnifier, CSS/Tailwind/JSON export, WCAG contrast pairs and colour-blindness simulation. On your device.">
+<meta property="og:url" content="https://zynotools.com/color-extractor/"><meta property="og:image" content="https://zynotools.com/icons/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Zyno — Free Tools, No Sign Up"><meta name="twitter:image" content="https://zynotools.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Image Color Extractor + Pixel Picker | Zyno">
+<meta name="twitter:description" content="Dominant palette, exact pixel HEX/RGB/HSL, CSS variables, gradient and contrast checks. No upload, no sign-up.">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Zyno Image Color Extractor + Pixel Picker", "url": "https://zynotools.com/color-extractor/", "applicationCategory": "DesignApplication", "operatingSystem": "Any modern web browser", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": "Dominant colour palette with share, pixel picker with magnifier HEX RGB HSL, CSS variables Tailwind JSON export, gradient CSS, WCAG contrast pairs, colour-blindness simulation, PNG SVG swatch sheet"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my images uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Palette extraction, pixel picking, contrast checks and exports all run in your browser on your device. Presets store palette size and copy format only — never your image. Load the page, switch on airplane mode, and it still works."}}, {"@type": "Question", "name": "How is the dominant palette calculated?", "acceptedAnswer": {"@type": "Answer", "text": "The image is sampled on your device and grouped with median-cut quantization into the number of colours you choose (5–10). Each swatch shows its share of sampled pixels, so a 40% swatch covers about 40% of the picture area. It is an approximation for design work, not a print colour proof."}}, {"@type": "Question", "name": "How do I get the exact colour of one pixel?", "acceptedAnswer": {"@type": "Answer", "text": "Tap or hover on the image. The magnifier zooms the area around your finger or cursor and the readout shows that pixel in HEX, RGB and HSL, ready to copy. JPEG compression means neighbouring pixels can differ slightly — pick the centre of a flat area for a brand colour."}}, {"@type": "Question", "name": "Can I use the palette in CSS or Tailwind?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Copy CSS variables, a Tailwind-style colour object, or JSON, plus a ready linear-gradient built from the palette. Paste straight into your stylesheet or config and rename the colours to your tokens."}}, {"@type": "Question", "name": "What do the contrast pairs mean?", "acceptedAnswer": {"@type": "Answer", "text": "Each pair shows the WCAG contrast ratio between two palette colours. 4.5:1 or higher passes AA for normal text, 3:1 passes for large text. Every swatch also recommends black or white text, whichever contrasts better on it."}}, {"@type": "Question", "name": "What is the colour-blindness simulation?", "acceptedAnswer": {"@type": "Answer", "text": "It previews your palette and image through protanopia, deuteranopia and tritanopia simulation matrices, so you can check that important colours stay distinguishable. It is a design aid, not a medical model — if two colours merge in simulation, add labels, icons or patterns as well as colour."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zynotools.com/"}, {"@type": "ListItem", "position": 2, "name": "Color Extractor", "item": "https://zynotools.com/color-extractor/"}]}]}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifests/color-extractor.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}h3{font-size:16px;margin:16px 0 6px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}
+input[type=file]{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active,.btn:active{transform:scale(.98)}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.danger{background:#dc2626}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.drop{border:2px dashed #93c5fd;border-radius:14px;padding:22px 16px;text-align:center;color:#334155;background:#eff6ff;cursor:pointer}.drop.over{border-color:#2563eb;background:#dbeafe}.drop b{display:block;font-size:17px;margin-bottom:4px}
+.msg{min-height:22px;margin:12px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warnbox{background:#fffbeb;border:1px solid #fcd34d;border-radius:11px;padding:11px 13px;color:#92400e;font-size:14px;line-height:1.55;margin-top:12px}
+video{width:100%;border-radius:14px;background:#0f172a;display:none;margin-top:14px}
+#preview{display:none;max-width:100%;max-height:260px;border-radius:12px;margin:14px auto 0}
+.result{border:1.5px solid #bbf7d0;background:#f0fdf4;border-radius:14px;padding:16px;margin-top:14px}.result h3{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:#15803d}
+.domain{font-size:21px;font-weight:850;word-break:break-all;color:#0f172a}.fullurl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;color:#475569;margin-top:4px}
+.kv{display:grid;grid-template-columns:auto 1fr auto;gap:7px 12px;align-items:center;margin-top:10px}.kv .k{font-weight:700;color:#334155}.kv .v{word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.kv button{padding:7px 12px;font-size:13px}
+.raw{margin-top:12px}.raw summary{font-size:13px;color:#64748b;cursor:pointer;font-weight:650}.raw div{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:#f1f5f9;border-radius:10px;padding:11px;margin-top:8px;white-space:pre-wrap}
+details.faq{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}details.faq summary{font-weight:750;cursor:pointer}details.faq p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:24px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{margin-top:18px;line-height:1.9}.rel a{color:#2563eb;font-weight:650}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.trust span{background:#fff;border:1px solid #dbe4f0;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:650;color:#334155}
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}}
+@media(max-width:360px){.logo{font-size:17px}}
+
+/* Zyno grouped menu + My Account */
+.site-menu{width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.menu-group-btn{margin-top:4px;color:#475569;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-group-btn .chev{font-size:14px}
+.site-menu a[aria-current="page"]{background:#e0e7ff;color:#1d4ed8}
+.menu-account{margin-top:10px;padding:8px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff}
+.menu-account-title{padding:4px 12px 2px;color:#2563eb;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-account a{font-weight:650}
+@media (max-width:480px){.site-menu a,.submenu-btn{padding-top:12px;padding-bottom:12px}.submenu a{padding-top:11px;padding-bottom:11px}}
+
+textarea,input[type=text],input[type=url],select{width:100%;font-size:16px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit;color:#0f172a}
+textarea{min-height:84px;resize:vertical}
+.verdict{border-radius:14px;padding:16px;margin-top:16px;border:1.5px solid}
+.verdict h3{margin:0 0 6px;font-size:19px;text-transform:none;letter-spacing:0}
+.verdict.green{background:#f0fdf4;border-color:#86efac}.verdict.green h3{color:#15803d}
+.verdict.amber{background:#fffbeb;border-color:#fcd34d}.verdict.amber h3{color:#b45309}
+.verdict.red{background:#fef2f2;border-color:#fca5a5}.verdict.red h3{color:#b91c1c}
+.verdict ul{margin:8px 0 0;padding-left:20px}
+.payload{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:rgba(255,255,255,.75);border:1px solid #e2e8f0;border-radius:10px;padding:11px;margin-top:10px;white-space:pre-wrap}
+#replCanvas{display:none;max-width:100%;width:260px;height:260px;margin:14px auto 0;background:#fff;border:1px solid #e2e8f0;border-radius:12px}
+.subcard{border-top:1px solid #e2e8f0;margin-top:22px;padding-top:6px}
+#printArea{display:none}
+@media print{
+@page{size:A4;margin:15mm}
+body{background:#fff}
+body>*:not(#printArea){display:none!important}
+#printArea{display:block;color:#000;font-family:system-ui,Arial,sans-serif}
+#printArea .sticker{display:inline-block;border:1px dashed #666;padding:3mm;text-align:center}
+#printArea .sticker img{display:block}
+#printArea .dest{font-size:9pt;word-break:break-all;margin-top:3mm;max-width:170mm}
+#printArea .ruler{width:50mm;border-top:2px solid #000;margin-top:10mm;padding-top:2mm;font-size:9pt}
+#printArea .note{font-size:10pt;margin-top:6mm;line-height:1.5}
+}
+
+main{max-width:860px}.foot{max-width:860px}
+input[type=text],input[type=number],select,textarea{width:100%;font-size:16px;padding:11px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+.checkline{display:inline-flex;align-items:center;gap:7px;font-weight:650;margin:6px 12px 6px 0}
+.checkline input{width:18px;height:18px}
+.slot{border:1.5px solid #dbe4f0;border-radius:16px;padding:16px;margin:14px 0;background:#fbfdff}
+.slot-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.slot-no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2563eb;color:#fff;font-weight:850;flex:0 0 auto}
+.slot-name{flex:1 1 180px;font-weight:750}
+.slot .drop{margin-top:12px}
+.rules{margin-top:12px;border-top:1px solid #e2e8f0;padding-top:10px}
+.rules summary{font-weight:750;cursor:pointer;color:#334155}
+.fmtrow{display:flex;flex-wrap:wrap}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.grid4 label{margin-top:10px}
+.hint{font-size:13.5px;color:#64748b}
+.issues{list-style:none;padding:0;margin:10px 0}
+.issues li{padding:9px 12px;border-radius:10px;margin:7px 0;font-size:14.5px;line-height:1.55}
+.issues li.pass{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.issues li.warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e}
+.issues li.fail{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.fixlink{font-weight:800;color:#1d4ed8;white-space:nowrap}
+button.small{padding:6px 11px;font-size:13px;display:inline-block}
+.infoline{font-weight:750;color:#0f172a;margin:12px 0 0}
+.prevline{font-size:13.5px;color:#64748b;margin:4px 0 0}
+.checking{color:#64748b}
+.summary{border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:15px 16px;line-height:1.65;color:#1e3a5f}
+.summary .good{color:#15803d;font-weight:800}.summary .mid{color:#b45309;font-weight:800}.summary .bad{color:#b91c1c;font-weight:800}
+
+.finding{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #e2e8f0;border-radius:11px;margin-top:8px;background:#fff}
+.pill{flex:none;font-size:11px;font-weight:850;letter-spacing:.05em;padding:3px 9px;border-radius:99px;margin-top:2px}
+.pill.pass{background:#dcfce7;color:#15803d}.pill.warn{background:#fef3c7;color:#b45309}.pill.fail{background:#fee2e2;color:#b91c1c}
+.finding b{display:block}.finding span{color:#475569;font-size:14px;line-height:1.5;word-break:break-word}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-weight:600;margin:10px 0}.checkline input{width:20px;height:20px;flex:none;margin-top:1px}
+table.ba{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}table.ba th,table.ba td{border:1px solid #e2e8f0;padding:8px;text-align:left}table.ba th{background:#f1f5f9}
+#previewImg{display:none;max-width:100%;max-height:240px;border-radius:12px;margin:14px auto 0}
+
+select{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+#focalWrap{position:relative;display:block;width:fit-content;max-width:100%;margin:0 auto;cursor:crosshair;touch-action:none;line-height:0}
+#focalWrap img{display:block;width:auto;height:auto;max-width:100%;max-height:380px;border-radius:12px}
+#focalDot{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid #f59e0b;border-radius:50%;background:rgba(245,158,11,.25);pointer-events:none;box-shadow:0 0 0 2px #fff}
+.size-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #dbe4f0;border-radius:11px;margin-top:8px;background:#fff;cursor:pointer;font-weight:600}
+.size-row input{width:20px;height:20px;flex:none}
+.out-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid #bbf7d0;border-radius:11px;margin-top:8px;background:#f0fdf4;flex-wrap:wrap}
+.out-row .btn{padding:9px 16px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.4)}
+
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:14px}
+.swatch{border:1px solid #dbe4f0;border-radius:14px;overflow:hidden;background:#fff;text-align:left;padding:0;cursor:pointer;font-family:inherit}
+.swatch .chip{height:64px}
+.swatch .meta{padding:8px 10px;font-size:13px;color:#334155;line-height:1.45}
+.swatch .meta b{display:block;font-size:14px;color:#0f172a;font-family:ui-monospace,Menlo,Consolas,monospace}
+.pickwrap{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-top:14px}
+#imgCanvas{max-width:100%;height:auto;border-radius:14px;border:1px solid #dbe4f0;touch-action:none;cursor:crosshair;background:#f8fafc}
+#magCanvas{width:120px;height:120px;border-radius:14px;border:1px solid #dbe4f0;image-rendering:pixelated;background:#f8fafc}
+.pickread{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.7;color:#0f172a}
+.pickread .dot{display:inline-block;width:22px;height:22px;border-radius:6px;border:1px solid #cbd5e1;vertical-align:-6px;margin-right:8px}
+.gradbar{height:64px;border-radius:14px;border:1px solid #dbe4f0;margin-top:12px}
+table.pairs{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+table.pairs td,table.pairs th{border-bottom:1px solid #e2e8f0;padding:8px 6px;text-align:left;color:#334155}
+.mini{display:inline-block;width:18px;height:18px;border-radius:5px;border:1px solid #cbd5e1;vertical-align:-4px;margin-right:6px}
+.cvdrow{display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.cvdrow .lbl{width:110px;font-weight:700;color:#334155;font-size:14px}
+.cvdrow .c{flex:1 1 40px;height:38px;border-radius:9px;border:1px solid #dbe4f0}
+#cvdCanvas{max-width:100%;height:auto;border-radius:14px;border:1px solid #dbe4f0;margin-top:12px;display:none}
+.outbox{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;white-space:pre-wrap;word-break:break-all;background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:12px;margin-top:10px;min-height:44px}
+</style>
+<style>
+/* Zyno footer */
+.zfoot{max-width:none;margin:38px 0 0;padding:0;background:#0b1b33;color:#e2e8f0;border-radius:26px 26px 0 0;text-align:left;font-size:15px;line-height:1.45}
+.zfoot-in{max-width:1080px;margin:0 auto;padding:26px 22px 0}
+.zfoot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px 28px}
+.zfoot-logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-size:22px;font-weight:850;letter-spacing:.02em;text-decoration:none}
+.zfoot-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.zfoot-tag{margin:8px 0 4px;color:#fff;font-weight:750}
+.zfoot-brand p{margin:0;color:#cbd5e1;max-width:320px}
+.zfoot h2{margin:2px 0 2px;font-size:13px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:#93c5fd}
+.zfoot nav a{display:flex;align-items:center;min-height:36px;padding:1px 0;line-height:1.3;color:#e2e8f0;text-decoration:none;font-weight:600}
+.zfoot nav a:hover{color:#fff;text-decoration:none}
+.zfoot-social{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:12px;max-width:440px}
+.zfoot-social a{display:inline-flex;align-items:center;justify-content:center;grid-column:span 2;min-height:38px;padding:6px 8px;white-space:nowrap;border:1px solid rgba(255,255,255,.35);border-radius:99px;color:#fff;text-decoration:none;font-size:14px;font-weight:650}
+.zfoot-social a:hover{background:rgba(255,255,255,.12)}
+.zfoot-social a:nth-child(4){grid-column:2/span 2}
+.zfoot-social a:nth-child(5){grid-column:4/span 2}
+.zfoot-social svg{width:16px;height:16px;flex:none;margin-right:7px}
+.zfoot-bottom{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;margin-top:18px;padding:12px 84px 112px 0;border-top:1px solid rgba(255,255,255,.18);color:#cbd5e1;font-size:14px}
+.zfoot-bottom a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;text-decoration:none}.zfoot-bottom a:hover{color:#93c5fd;text-decoration:none}
+.zfoot a,.zfoot a:hover,.zfoot a:focus,.zfoot a:active,.zfoot a:visited{text-decoration:none!important}
+.zfoot a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+@media(max-width:720px){.zfoot-grid{grid-template-columns:1fr 1fr;gap:10px 20px}.zfoot-brand{grid-column:1/-1}.zfoot-in{padding:26px 20px 0}.zfoot-social{max-width:none}.zfoot-bottom{justify-content:flex-start}}
+</style>
+<style>.checkline{display:flex;gap:9px;align-items:center;font-weight:650;margin:14px 0}.checkline input{width:20px;height:20px;flex:none}.hint{font-size:13.5px;color:#64748b}button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.4)}</style>
+<style>
+input[type=text],input[type=url],textarea,select{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+textarea{min-height:110px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{width:auto;padding:8px 13px;font-size:13px;border-radius:99px;background:#e8eef7;color:#0f172a;border:1px solid #cbd5e1}
+.chip:hover{background:#dbeafe}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-weight:600;margin-top:14px}
+.checkline input{width:20px;height:20px;flex:none;margin-top:1px}
+.hint{font-size:13px;color:#64748b;line-height:1.55}
+.warnlist{margin:12px 0 0;padding:11px 13px 11px 30px;background:#fffbeb;border:1px solid #fcd34d;border-radius:11px;color:#92400e;font-size:14px;line-height:1.6}
+.okbox{margin:12px 0 0;padding:11px 13px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:11px;color:#166534;font-size:14px;line-height:1.6}
+.paramchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.paramchips span{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:99px;padding:5px 11px;font-size:13px;font-weight:650;font-family:ui-monospace,Menlo,Consolas,monospace}
+#qrCanvas{display:block;width:220px;height:220px;max-width:100%;margin:14px auto 0;border:1px solid #dbe4f0;border-radius:12px;background:#fff}
+table.bulk{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+table.bulk th,table.bulk td{border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top;word-break:break-all}
+table.bulk th{background:#f1f5f9}
+.bulkwrap{overflow-x:auto}
+button:disabled{opacity:.45;cursor:not-allowed}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">ZYNO</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-office">Office &amp; Productivity Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-office" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/notebook/">Notebook</a><a href="/csv-checker/">CSV Import Preflight</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-student">Student &amp; Education Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-student" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/word-counter/">Word Counter</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-business">Business &amp; Small Business Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-business" hidden><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/batch-watermark/">Batch Watermark</a><a href="/utm-builder/">UTM Builder + QR</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-developer">Developer &amp; Webmaster Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-developer" hidden><a href="/qr/">QR Code Generator</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/color-extractor/">Color Extractor</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-image">Image, Video &amp; Media Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-image" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/image-cropper/">Image Cropper</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/social-size-pack/">Social Size Pack</a><a href="/batch-watermark/">Batch Watermark</a><a href="/color-extractor/">Color Extractor</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-privacy">Privacy &amp; Security Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-privacy" hidden><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-social">Social Media &amp; Creator Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-social" hidden><a href="/image-compressor/">Image Compressor</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-cropper/">Image Cropper</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a><a href="/batch-watermark/">Batch Watermark</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/color-extractor/">Color Extractor</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-file">File &amp; Document Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-file" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-marketing">Marketing &amp; SEO Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-marketing" hidden><a href="/image-resizer/">Image Resizer</a><a href="/image-cropper/">Image Cropper</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-checker/">QR Checker</a><a href="/word-counter/">Word Counter</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/batch-watermark/">Batch Watermark</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/color-extractor/">Color Extractor</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-everyday">Everyday Utility Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-everyday" hidden><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/notebook/">Notebook</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><div class="menu-account"><div class="menu-account-title">My Account</div><a href="/account/">👤 My Account</a><a href="/signup/">Sign Up / Log In</a><a href="/account/#histCard">🕘 Saved History</a><a href="/account/#vaultCard">🔐 Saved 2FA &amp; Passwords</a></div></nav></div></header>
+<main>
+<h1>Image Color Extractor <span>+ Pixel Picker</span></h1>
+<p>Drop a photo, screenshot or logo and get its dominant palette with % share, pick any exact pixel with a magnifier, then copy HEX, RGB or HSL — or the whole palette as CSS variables, Tailwind colours, JSON and a gradient. Built for the designer workflow: extract here, design in the <a href="/facebook-post-designer/">Facebook Post Designer</a>, size it in <a href="/social-size-pack/">Social Size Pack</a>, brand it with <a href="/batch-watermark/">Batch Watermark</a>. Everything runs on your device.</p>
+<div class="trust"><span>🎨 Palette + pixel picker</span><span>🔒 No upload</span><span>🆓 No sign-up</span></div>
+
+<section class="card" aria-label="Color extractor tool">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop an image or tap to choose"><b>Drop an image here</b>or tap to choose · paste works too · JPG, PNG, WebP</div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="row">
+<div><label for="palSize">Palette colours</label><select id="palSize"><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option><option>10</option></select></div>
+<div><label for="copyFmt">Tap a swatch copies</label><select id="copyFmt"><option value="hex" selected>HEX</option><option value="rgb">RGB</option><option value="hsl">HSL</option></select></div>
+<div><label>&nbsp;</label><button type="button" class="secondary" id="sampleBtn">Try a sample</button></div>
+</div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="pickwrap">
+<canvas id="imgCanvas" width="640" height="400" aria-label="Your image — tap or hover to pick a pixel"></canvas>
+<div>
+<canvas id="magCanvas" width="120" height="120" aria-label="Pixel magnifier"></canvas>
+<div class="pickread" id="pickRead">Tap the image to pick a pixel.</div>
+<div class="row"><button type="button" class="secondary" id="copyPick">Copy picked colour</button></div>
+</div>
+</div>
+<h2>Dominant palette</h2>
+<div class="palette" id="palette"></div>
+<div class="gradbar" id="gradBar" aria-label="Palette gradient preview"></div>
+<div class="row">
+<button type="button" id="copyCss">Copy CSS variables</button>
+<button type="button" id="copyTail">Copy Tailwind</button>
+<button type="button" id="copyJson">Copy JSON</button>
+<button type="button" id="copyGrad">Copy gradient CSS</button>
+</div>
+<div class="outbox" id="outBox">Your palette export will appear here.</div>
+<div class="row">
+<button type="button" class="green" id="dlPng">Download swatch sheet PNG</button>
+<button type="button" class="secondary" id="dlSvg">Download swatch sheet SVG</button>
+</div>
+<h2>Contrast pairs (WCAG)</h2>
+<p>Best text/background pairs inside your palette. AA normal text needs 4.5:1, large text 3:1.</p>
+<div id="pairs"></div>
+<h2>Colour-blindness simulation</h2>
+<p>How the palette reads under protanopia, deuteranopia and tritanopia simulation. If two key colours merge, do not rely on colour alone.</p>
+<div id="cvd"></div>
+<canvas id="cvdCanvas" width="640" height="400"></canvas>
+<div class="row"><button type="button" class="secondary" id="cvdImgBtn">Simulate image (deuteranopia)</button></div>
+</section>
+
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save this tool as a favourite and keep your palette presets ready on any device. An account stores rules, presets and preferences only — <b>never your images</b>. Extraction stays free with no sign-up, and files are never uploaded either way.</p><a href="/signup/">Sign up</a></section>
+
+<p class="rel">Related tools: <a href="/facebook-post-designer/">Facebook Post Designer</a> · <a href="/social-size-pack/">Social Size Pack</a> · <a href="/batch-watermark/">Batch Watermark</a> · <a href="/image-compressor/">Image Compressor</a> · <a href="/screenshot-redactor/">Screenshot Redactor</a></p>
+<h2>How it works</h2>
+<p>The image is sampled on your device and grouped by <b>median-cut quantization</b> into 5–10 dominant colours, each with its share of the picture. The <b>pixel picker</b> reads the exact pixel under your finger or cursor with a magnifier, in HEX, RGB and HSL. Exports are ready to paste: <b>CSS variables</b> for a stylesheet, a <b>Tailwind-style</b> colour object, <b>JSON</b> for design tokens, and a <b>linear-gradient</b> across the palette. <b>Contrast pairs</b> use the WCAG relative-luminance formula, and every swatch recommends black or white text. The <b>colour-blindness simulation</b> applies standard protanopia, deuteranopia and tritanopia matrices to the palette and, on request, to the whole image. Presets remember palette size and copy format on this device only — your image is never stored or uploaded.</p>
+<h2>Questions</h2>
+<details class="faq"><summary>Are my images uploaded?</summary><p>No. Palette extraction, pixel picking, contrast checks and exports all run in your browser on your device. Presets store palette size and copy format only — never your image. Load the page, switch on airplane mode, and it still works.</p></details>
+<details class="faq"><summary>How is the dominant palette calculated?</summary><p>The image is sampled on your device and grouped with median-cut quantization into the number of colours you choose (5–10). Each swatch shows its share of sampled pixels, so a 40% swatch covers about 40% of the picture area. It is an approximation for design work, not a print colour proof.</p></details>
+<details class="faq"><summary>How do I get the exact colour of one pixel?</summary><p>Tap or hover on the image. The magnifier zooms the area around your finger or cursor and the readout shows that pixel in HEX, RGB and HSL, ready to copy. JPEG compression means neighbouring pixels can differ slightly — pick the centre of a flat area for a brand colour.</p></details>
+<details class="faq"><summary>Can I use the palette in CSS or Tailwind?</summary><p>Yes. Copy CSS variables, a Tailwind-style colour object, or JSON, plus a ready linear-gradient built from the palette. Paste straight into your stylesheet or config and rename the colours to your tokens.</p></details>
+<details class="faq"><summary>What do the contrast pairs mean?</summary><p>Each pair shows the WCAG contrast ratio between two palette colours. 4.5:1 or higher passes AA for normal text, 3:1 passes for large text. Every swatch also recommends black or white text, whichever contrasts better on it.</p></details>
+<details class="faq"><summary>What is the colour-blindness simulation?</summary><p>It previews your palette and image through protanopia, deuteranopia and tritanopia simulation matrices, so you can check that important colours stay distinguishable. It is a design aid, not a medical model — if two colours merge in simulation, add labels, icons or patterns as well as colour.</p></details>
+</main>
+
+
+<footer class="foot zfoot"><div class="zfoot-in"><div class="zfoot-grid">
+<div class="zfoot-brand"><a class="zfoot-logo" href="/"><span class="zfoot-mark" aria-hidden="true">Z</span>ZYNO</a><p class="zfoot-tag">Free Tools, Zero Waiting</p><p>Free, private, no sign-up. Files stay on your device.</p><div class="zfoot-social" aria-label="Zyno social links"><a href="https://www.facebook.com/profile.php?id=61597341884319" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.6 21v-6.9h2.3l.35-2.7h-2.65V9.7c0-.78.22-1.31 1.34-1.31h1.43V5.98c-.25-.03-1.1-.11-2.08-.11-2.06 0-3.47 1.26-3.47 3.57v1.96H8.5v2.7h2.32V21h2.78z"/></svg>Facebook</a><a href="https://www.youtube.com/@zynotools" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42A2.5 2.5 0 0 0 2.42 7.19 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .42 4.81 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.42-4.81zM10 15.27V8.73L15.5 12 10 15.27z"/></svg>YouTube</a><a href="https://www.tiktok.com/@zynotools" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 5.9-5.6v3.1c-1.5-.3-2.9.8-2.9 2.4 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.7-1.2 2.7-2.9V3h3.1z"/></svg>TikTok</a><a href="https://www.pinterest.com/zynotools/" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-3.64 19.32c-.05-.82-.1-2.07.02-2.96l1.17-4.96s.3.6.9.6c.84 0 1.48-.89 1.48-2 0-.93-.67-1.71-1.5-1.71-.93 0-1.66.7-1.66 1.64 0 .65.25 1.08.25 1.08l-.34 1.36c-.11.45-.33.54-.77.33-1.15-.54-1.87-2.22-1.87-3.57 0-2.9 2.11-5.57 6.08-5.57 3.2 0 5.68 2.28 5.68 5.32 0 3.18-2 5.74-4.79 5.74-.94 0-1.81-.48-2.12-1.06l-.57 2.2c-.21.8-.78 1.81-1.16 2.42A10 10 0 1 0 12 2z"/></svg>Pinterest</a><a href="https://www.linkedin.com/company/zynotools/" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98zM3 9h4v12H3zM9 9h3.8v1.7h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.53c0-1.32-.02-3.02-1.84-3.02-1.84 0-2.12 1.44-2.12 2.92V21H9z"/></svg>LinkedIn</a></div></div>
+<nav aria-label="Explore"><h2>Explore</h2><a href="/packet-checker/">Packet Checker</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/safe-to-share/">Safe-to-Share</a><a href="/image-compressor/">Image Compressor</a></nav>
+<nav aria-label="Company"><h2>Company</h2><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/newsletter/">Newsletter</a></nav>
+</div><div class="zfoot-bottom"><span>© 2026 ZYNO</span><span>Powered by <a href="https://manoftechnology.com?utm_source=zynotools&amp;utm_medium=footer" target="_blank" rel="noopener">Man Of Technology</a></span></div></div></footer>
+<script>
+'use strict';
+/*PURE-START*/
+function clamp255(v){return Math.max(0,Math.min(255,Math.round(v)));}
+function toHex(c){return '#'+[c.r,c.g,c.b].map(function(v){return clamp255(v).toString(16).padStart(2,'0');}).join('').toUpperCase();}
+function rgbStr(c){return 'rgb('+clamp255(c.r)+', '+clamp255(c.g)+', '+clamp255(c.b)+')';}
+function hslOf(c){var r=c.r/255,g=c.g/255,b=c.b/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,h=0,s=0;
+ if(d){s=l>0.5?d/(2-mx-mn):d/(mx+mn);
+  if(mx===r)h=((g-b)/d+(g<b?6:0));else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;}
+ return {h:Math.round(h),s:Math.round(s*100),l:Math.round(l*100)};}
+function hslStr(c){var x=hslOf(c);return 'hsl('+x.h+', '+x.s+'%, '+x.l+'%)';}
+function fmtColor(c,f){return f==='rgb'?rgbStr(c):f==='hsl'?hslStr(c):toHex(c);}
+function luminance(c){function f(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}
+ return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b);}
+function contrast(a,b){var x=luminance(a),y=luminance(b);if(x<y){var t=x;x=y;y=t;}return (x+0.05)/(y+0.05);}
+function bestText(c){return contrast(c,{r:0,g:0,b:0})>=contrast(c,{r:255,g:255,b:255})?'#000000':'#FFFFFF';}
+function quantize(pixels,count){
+ /* Histogram first (5 bits/channel) so share % stays truthful, then
+    weighted median-cut over colour buckets. */
+ var map={},entries=[];
+ pixels.forEach(function(px){var k=(px[0]>>3)+','+(px[1]>>3)+','+(px[2]>>3);
+  var e=map[k];if(!e){e=map[k]={r:0,g:0,b:0,w:0};entries.push(e);}
+  e.r+=px[0];e.g+=px[1];e.b+=px[2];e.w++;});
+ entries.forEach(function(e){e.r/=e.w;e.g/=e.w;e.b/=e.w;});
+ var boxes=[entries];
+ function info(box){var mn=[255,255,255],mx=[0,0,0],w=0,keys=['r','g','b'];
+  box.forEach(function(e){w+=e.w;for(var i=0;i<3;i++){var v=e[keys[i]];
+   if(v<mn[i])mn[i]=v;if(v>mx[i])mx[i]=v;}});
+  var d=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]];
+  var ch=d.indexOf(Math.max(d[0],d[1],d[2]));
+  return {ch:ch,span:d[ch],w:w};}
+ while(boxes.length<count){
+  var bi=-1,best=-1;
+  boxes.forEach(function(box,i){if(box.length>1){var inf=info(box);
+   var score=inf.span*Math.sqrt(inf.w);if(score>best){best=score;bi=i;}}});
+  if(bi<0)break;
+  var box=boxes.splice(bi,1)[0],inf=info(box),key=['r','g','b'][inf.ch];
+  box.sort(function(a,b){return a[key]-b[key];});
+  var half=inf.w/2,acc=0,cut=1;
+  for(var i=0;i<box.length-1;i++){acc+=box[i].w;if(acc>=half){cut=i+1;break;}}
+  boxes.push(box.slice(0,cut),box.slice(cut));}
+ var total=pixels.length||1;
+ return boxes.filter(function(b){return b.length;}).map(function(box){
+  var s=[0,0,0],w=0;box.forEach(function(e){s[0]+=e.r*e.w;s[1]+=e.g*e.w;s[2]+=e.b*e.w;w+=e.w;});
+  return {r:s[0]/w,g:s[1]/w,b:s[2]/w,share:w/total};})
+  .sort(function(a,b){return b.share-a.share;});}
+function gradientCss(pal){return 'background: linear-gradient(90deg, '+pal.map(function(c){return toHex(c);}).join(', ')+');';}
+function cssVars(pal){return ':root {\n'+pal.map(function(c,i){return '  --color-'+(i+1)+': '+toHex(c)+';';}).join('\n')+'\n}';}
+function tailwindObj(pal){return 'colors: {\n'+pal.map(function(c,i){return "  brand"+(i+1)+": '"+toHex(c)+"',";}).join('\n')+'\n}';}
+function paletteJson(pal){return JSON.stringify(pal.map(function(c){var h=hslOf(c);
+ return {hex:toHex(c),rgb:[clamp255(c.r),clamp255(c.g),clamp255(c.b)],hsl:[h.h,h.s,h.l],share:Math.round(c.share*1000)/10};}),null,2);}
+var CVD={protanopia:[0.567,0.433,0,0.558,0.442,0,0,0.242,0.758],
+ deuteranopia:[0.625,0.375,0,0.7,0.3,0,0,0.3,0.7],
+ tritanopia:[0.95,0.05,0,0,0.433,0.567,0,0.475,0.525]};
+function simulate(c,type){var m=CVD[type];return {r:clamp255(m[0]*c.r+m[1]*c.g+m[2]*c.b),
+ g:clamp255(m[3]*c.r+m[4]*c.g+m[5]*c.b),b:clamp255(m[6]*c.r+m[7]*c.g+m[8]*c.b)};}
+function contrastPairs(pal){var out=[];
+ for(var i=0;i<pal.length;i++)for(var j=0;j<pal.length;j++){if(i===j)continue;
+  out.push({fg:pal[i],bg:pal[j],ratio:contrast(pal[i],pal[j])});}
+ return out.sort(function(a,b){return b.ratio-a.ratio;}).slice(0,8);}
+/*PURE-END*/
+var $=function(id){return document.getElementById(id);};
+var imgCanvas=$('imgCanvas'),ictx=imgCanvas.getContext('2d',{willReadFrequently:true});
+var srcCanvas=document.createElement('canvas'),sctx=srcCanvas.getContext('2d',{willReadFrequently:true});
+var palette=[],picked=null,hasImage=false;
+try{var ps=localStorage.getItem('zyno.color.size'),pf=localStorage.getItem('zyno.color.fmt');
+ if(ps)$('palSize').value=ps;if(pf)$('copyFmt').value=pf;}catch(e){}
+function savePrefs(){try{localStorage.setItem('zyno.color.size',$('palSize').value);
+ localStorage.setItem('zyno.color.fmt',$('copyFmt').value);}catch(e){}}
+function msg(t,cls){var m=$('msg');m.textContent=t||'';m.className='msg '+(cls||'');}
+function copyText(t,label){function done(){msg((label||'Copied')+': '+String(t).slice(0,80),'ok');}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){fallback();});
+ else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);
+  ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}}
+function samplePixels(){
+ var w=srcCanvas.width,h=srcCanvas.height;
+ var scale=Math.min(1,400/Math.max(w,h));
+ var c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(h*scale));
+ var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(srcCanvas,0,0,c.width,c.height);
+ var d=x.getImageData(0,0,c.width,c.height).data,out=[];
+ for(var i=0;i<d.length;i+=4){if(d[i+3]<125)continue;out.push([d[i],d[i+1],d[i+2]]);}
+ return out;}
+function render(){
+ if(!hasImage)return;
+ palette=quantize(samplePixels(),parseInt($('palSize').value,10));
+ var pal=$('palette');pal.innerHTML='';
+ palette.forEach(function(c){
+  var b=document.createElement('button');b.type='button';b.className='swatch';
+  b.setAttribute('aria-label','Copy '+toHex(c));
+  b.innerHTML='<div class="chip" style="background:'+toHex(c)+'"></div><div class="meta"><b>'+toHex(c)+'</b>'+
+   Math.round(c.share*1000)/10+'% of image<br>'+rgbStr(c)+'<br>'+hslStr(c)+'<br>Text: '+bestText(c)+'</div>';
+  b.addEventListener('click',function(){copyText(fmtColor(c,$('copyFmt').value),'Copied');});
+  pal.appendChild(b);});
+ $('gradBar').style.background='linear-gradient(90deg,'+palette.map(toHex).join(',')+')';
+ var pairs=contrastPairs(palette);
+ $('pairs').innerHTML='<table class="pairs"><tr><th>Text</th><th>On</th><th>Ratio</th><th>WCAG</th></tr>'+
+  pairs.map(function(p){var lvl=p.ratio>=4.5?'AA ✓':p.ratio>=3?'AA large ✓':'Fail';
+   return '<tr><td><span class="mini" style="background:'+toHex(p.fg)+'"></span>'+toHex(p.fg)+'</td>'+
+   '<td><span class="mini" style="background:'+toHex(p.bg)+'"></span>'+toHex(p.bg)+'</td>'+
+   '<td>'+p.ratio.toFixed(2)+':1</td><td>'+lvl+'</td></tr>';}).join('')+'</table>';
+ $('cvd').innerHTML=Object.keys(CVD).map(function(t){
+  return '<div class="cvdrow"><span class="lbl">'+t+'</span>'+palette.map(function(c){
+   return '<span class="c" title="'+toHex(simulate(c,t))+'" style="background:'+toHex(simulate(c,t))+'"></span>';}).join('')+'</div>';}).join('');
+ msg('Palette ready — '+palette.length+' colours. Tap a swatch to copy.','ok');}
+function loadImage(img,name){
+ var maxSide=1600,scale=Math.min(1,maxSide/Math.max(img.naturalWidth||img.width,img.naturalHeight||img.height));
+ srcCanvas.width=Math.max(1,Math.round((img.naturalWidth||img.width)*scale));
+ srcCanvas.height=Math.max(1,Math.round((img.naturalHeight||img.height)*scale));
+ sctx.drawImage(img,0,0,srcCanvas.width,srcCanvas.height);
+ var dw=Math.min(640,srcCanvas.width),dh=Math.round(dw*srcCanvas.height/srcCanvas.width);
+ imgCanvas.width=dw;imgCanvas.height=dh;ictx.drawImage(srcCanvas,0,0,dw,dh);
+ hasImage=true;$('cvdCanvas').style.display='none';
+ msg((name||'Image')+' loaded on your device — '+(img.naturalWidth||img.width)+'×'+(img.naturalHeight||img.height)+'.','ok');
+ render();}
+function handleFile(f){if(!f)return;
+ if(!/^image\//.test(f.type)){msg('That is not an image file. For HEIC, convert first with HEIC to JPG.','err');return;}
+ var url=URL.createObjectURL(f),img=new Image();
+ img.onload=function(){loadImage(img,f.name);URL.revokeObjectURL(url);};
+ img.onerror=function(){msg('Could not read that image. For HEIC, convert first with HEIC to JPG.','err');};
+ img.src=url;}
+var drop=$('drop'),file=$('file');
+drop.addEventListener('click',function(){file.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click();}});
+file.addEventListener('change',function(){handleFile(file.files[0]);file.value='';});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){handleFile(e.dataTransfer.files[0]);});
+document.addEventListener('paste',function(e){var items=(e.clipboardData||{}).items||[];
+ for(var i=0;i<items.length;i++){if(items[i].type.indexOf('image')===0){handleFile(items[i].getAsFile());break;}}});
+$('sampleBtn').addEventListener('click',function(){
+ var c=document.createElement('canvas');c.width=640;c.height=400;var x=c.getContext('2d');
+ var g=x.createLinearGradient(0,0,640,400);g.addColorStop(0,'#0B1B33');g.addColorStop(.45,'#2563EB');
+ g.addColorStop(.75,'#16A34A');g.addColorStop(1,'#F59E0B');x.fillStyle=g;x.fillRect(0,0,640,400);
+ x.fillStyle='#FFFFFF';x.beginPath();x.arc(480,110,70,0,7);x.fill();
+ x.fillStyle='#DB2777';x.fillRect(60,240,220,110);
+ var img=new Image();img.onload=function(){loadImage(img,'Sample');};img.src=c.toDataURL('image/png');});
+function pickAt(clientX,clientY){
+ if(!hasImage)return;
+ var r=imgCanvas.getBoundingClientRect();
+ var fx=(clientX-r.left)/r.width,fy=(clientY-r.top)/r.height;
+ if(fx<0||fy<0||fx>1||fy>1)return;
+ var sx=Math.min(srcCanvas.width-1,Math.floor(fx*srcCanvas.width));
+ var sy=Math.min(srcCanvas.height-1,Math.floor(fy*srcCanvas.height));
+ var d=sctx.getImageData(sx,sy,1,1).data;
+ picked={r:d[0],g:d[1],b:d[2]};
+ $('pickRead').innerHTML='<span class="dot" style="background:'+toHex(picked)+'"></span>'+toHex(picked)+
+  '<br>'+rgbStr(picked)+'<br>'+hslStr(picked)+'<br>at '+sx+', '+sy;
+ var mag=$('magCanvas'),mx=mag.getContext('2d');mx.imageSmoothingEnabled=false;
+ mx.fillStyle='#F8FAFC';mx.fillRect(0,0,120,120);
+ var half=6;mx.drawImage(srcCanvas,sx-half,sy-half,half*2+1,half*2+1,0,0,120,120);
+ mx.strokeStyle='#DC2626';mx.lineWidth=2;mx.strokeRect(54,54,12,12);}
+imgCanvas.addEventListener('pointermove',function(e){pickAt(e.clientX,e.clientY);});
+imgCanvas.addEventListener('pointerdown',function(e){pickAt(e.clientX,e.clientY);});
+$('copyPick').addEventListener('click',function(){
+ if(!picked){msg('Tap the image first to pick a pixel.','err');return;}
+ copyText(fmtColor(picked,$('copyFmt').value),'Copied');});
+$('palSize').addEventListener('change',function(){savePrefs();render();});
+$('copyFmt').addEventListener('change',savePrefs);
+function needPal(){if(!palette.length){msg('Add an image first.','err');return false;}return true;}
+function showOut(t){$('outBox').textContent=t;}
+$('copyCss').addEventListener('click',function(){if(needPal()){var t=cssVars(palette);showOut(t);copyText(t,'CSS variables copied');}});
+$('copyTail').addEventListener('click',function(){if(needPal()){var t=tailwindObj(palette);showOut(t);copyText(t,'Tailwind copied');}});
+$('copyJson').addEventListener('click',function(){if(needPal()){var t=paletteJson(palette);showOut(t);copyText(t,'JSON copied');}});
+$('copyGrad').addEventListener('click',function(){if(needPal()){var t=gradientCss(palette);showOut(t);copyText(t,'Gradient copied');}});
+function download(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+$('dlPng').addEventListener('click',function(){if(!needPal())return;
+ var w=1200,h=300,c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');
+ var sw=w/palette.length;
+ palette.forEach(function(col,i){x.fillStyle=toHex(col);x.fillRect(i*sw,0,sw,h-70);
+  x.fillStyle='#FFFFFF';x.fillRect(i*sw,h-70,sw,70);x.fillStyle='#0F172A';
+  x.font='bold 26px system-ui,Arial';x.textAlign='center';x.fillText(toHex(col),i*sw+sw/2,h-38);
+  x.font='20px system-ui,Arial';x.fillStyle='#475569';
+  x.fillText((Math.round(col.share*1000)/10)+'%',i*sw+sw/2,h-12);});
+ c.toBlob(function(b){download(b,'zyno-palette.png');msg('Swatch sheet PNG downloaded.','ok');},'image/png');});
+$('dlSvg').addEventListener('click',function(){if(!needPal())return;
+ var w=1200,h=300,sw=w/palette.length,parts=['<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'];
+ palette.forEach(function(col,i){parts.push('<rect x="'+(i*sw)+'" y="0" width="'+sw+'" height="'+(h-70)+'" fill="'+toHex(col)+'"/>');
+  parts.push('<rect x="'+(i*sw)+'" y="'+(h-70)+'" width="'+sw+'" height="70" fill="#FFFFFF"/>');
+  parts.push('<text x="'+(i*sw+sw/2)+'" y="'+(h-38)+'" font-family="Arial" font-size="26" font-weight="bold" fill="#0F172A" text-anchor="middle">'+toHex(col)+'</text>');
+  parts.push('<text x="'+(i*sw+sw/2)+'" y="'+(h-12)+'" font-family="Arial" font-size="20" fill="#475569" text-anchor="middle">'+(Math.round(col.share*1000)/10)+'%</text>');});
+ parts.push('</svg>');
+ download(new Blob([parts.join('\n')],{type:'image/svg+xml'}),'zyno-palette.svg');
+ msg('Swatch sheet SVG downloaded.','ok');});
+$('cvdImgBtn').addEventListener('click',function(){if(!hasImage){msg('Add an image first.','err');return;}
+ var c=$('cvdCanvas'),scale=Math.min(1,640/srcCanvas.width);
+ c.width=Math.round(srcCanvas.width*scale);c.height=Math.round(srcCanvas.height*scale);
+ var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(srcCanvas,0,0,c.width,c.height);
+ var img=x.getImageData(0,0,c.width,c.height),d=img.data;
+ for(var i=0;i<d.length;i+=4){var s=simulate({r:d[i],g:d[i+1],b:d[i+2]},'deuteranopia');
+  d[i]=s.r;d[i+1]=s.g;d[i+2]=s.b;}
+ x.putImageData(img,0,0);c.style.display='block';
+ msg('Deuteranopia simulation shown below the palette rows.','ok');});
+</script>
+<script>(function(){document.querySelectorAll('.submenu-btn').forEach(function(t){var s=document.getElementById(t.getAttribute('aria-controls'));if(!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});});var p=location.pathname;document.querySelectorAll('.site-menu a').forEach(function(a){if(a.getAttribute('href')===p)a.setAttribute('aria-current','page');});})();</script>
+<script src="/favourites.js" defer></script><script src="/search.js" defer></script><script src="/pwa.js?v=6" defer></script><script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

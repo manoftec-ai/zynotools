@@ -59,6 +59,8 @@
       aka: 'batch watermark watermarks add logo to photos photo text overlay copyright protect product photos seller catalogue catalog multiple images stamp branding' },
     { name: 'UTM Builder + QR', url: '/utm-builder/', cats: ['marketing', 'business', 'developer', 'social'], icon: '🔗', desc: 'Campaign URL builder with naming rules, bulk CSV and static QR for print.',
       aka: 'utm builder campaign url builder qr utm tracking link google analytics source medium campaign bulk csv naming' },
+    { name: 'Color Extractor', url: '/color-extractor/', cats: ['image', 'social', 'marketing', 'developer'], icon: '🎨', desc: 'Dominant palette, pixel picker HEX RGB HSL, CSS Tailwind gradient export.',
+      aka: 'color picker from image colour picker hex color extractor palette generator dominant colors brand colors css variables tailwind gradient contrast wcag color blindness pixel eyedropper' },
     { name: 'Notebook', url: '/notebook/', cats: ['office', 'student', 'everyday'], icon: '📓', desc: 'Temp notes with autosave and history.',
       aka: 'note notebook temp temporary text write save memo draft scratchpad' }
   ];
