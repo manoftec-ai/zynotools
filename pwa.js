@@ -46,7 +46,7 @@
     'screenshot-redactor': 'Screenshot Redactor', 'facebook-post-designer': 'Fancy Text',
     'notebook': 'Notebook', 'image-resizer': 'Image Resizer',
     'image-converter': 'Image Converter', 'heic-to-jpg': 'HEIC to JPG', 'image-cropper': 'Image Cropper',
-    'passport-photo': 'Passport Photo', 'social-size-pack': 'Social Size Pack', 'csv-checker': 'CSV Checker', 'batch-watermark': 'Batch Watermark'
+    'passport-photo': 'Passport Photo', 'social-size-pack': 'Social Size Pack', 'csv-checker': 'CSV Checker', 'batch-watermark': 'Batch Watermark', 'utm-builder': 'UTM Builder'
   };
   var seg = location.pathname.split('/').filter(Boolean);
   var slug = (seg.length === 1 && TOOLS[seg[0]]) ? seg[0] : null;

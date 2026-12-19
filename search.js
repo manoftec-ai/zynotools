@@ -57,6 +57,8 @@
       aka: 'csv checker check import csv validator validate shopify csv mailchimp import hubspot quickbooks google contacts duplicate email spreadsheet excel semicolon delimiter formula injection clean cleaner' },
     { name: 'Batch Watermark', url: '/batch-watermark/', cats: ['image', 'social', 'business', 'marketing'], icon: '💧', desc: 'Add text or logo watermark to many photos at once, tile mode, presets, ZIP.',
       aka: 'batch watermark watermarks add logo to photos photo text overlay copyright protect product photos seller catalogue catalog multiple images stamp branding' },
+    { name: 'UTM Builder + QR', url: '/utm-builder/', cats: ['marketing', 'business', 'developer', 'social'], icon: '🔗', desc: 'Campaign URL builder with naming rules, bulk CSV and static QR for print.',
+      aka: 'utm builder campaign url builder qr utm tracking link google analytics source medium campaign bulk csv naming' },
     { name: 'Notebook', url: '/notebook/', cats: ['office', 'student', 'everyday'], icon: '📓', desc: 'Temp notes with autosave and history.',
       aka: 'note notebook temp temporary text write save memo draft scratchpad' }
   ];
