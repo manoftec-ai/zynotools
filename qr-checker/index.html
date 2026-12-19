@@ -24,6 +24,8 @@
 {"@type":"Question","name":"How can I tell if my printed QR code is static or dynamic?","acceptedAnswer":{"@type":"Answer","text":"Scan it and read the full result before opening it. Wi-Fi, text, phone, email and contact payloads are static. A link on your own domain is static. A short link on a domain you do not recognise — a shortener or QR platform — is a redirect that someone else controls. This checker reads the payload and explains which kind you have."}},
 {"@type":"Question","name":"Can an expired QR code be restored?","acceptedAnswer":{"@type":"Answer","text":"Only the provider who controls the redirect can switch a dynamic code back on, usually by paying for their subscription. Nobody else can edit what is printed. The practical fix is to print a static replacement sticker over the old code, pointing straight at your real destination."}},
 {"@type":"Question","name":"How big should a printed QR code be, and what is the quiet zone?","acceptedAnswer":{"@type":"Answer","text":"Print at least about 20 mm wide for arm's-length scanning, and roughly 1 mm of width for every 10 mm of scanning distance. Keep a blank white quiet zone of at least 4 modules around the pattern — cropping it off is a common reason codes fail. Print at 100% (Actual size), not Fit to page, and test-scan the proof with a second phone."}},
+{"@type":"Question","name":"What does the QR print health score check?","acceptedAnswer":{"@type":"Answer","text":"From the uploaded image it estimates quiet-zone width in modules, dark/light contrast ratio, inverted colours, blur or sharpness, centre logo obstruction, resolution in pixels per module and a minimum print size for your scanning distance. The estimates are approximate and never guarantee that every phone will scan the printed code — test-scan the proof."}},
+{"@type":"Question","name":"Can a logo in the middle of a QR code stop it scanning?","acceptedAnswer":{"@type":"Answer","text":"Yes. A logo covers data modules, and scanning then depends on error correction repairing the damage. Small logos with high error correction often work, but large or low-contrast logos are a common cause of failure. The safest fix is a clean re-encode with no logo, a full quiet zone and strong contrast."}},
 {"@type":"Question","name":"Is my QR image or link uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Decoding, checking and replacement generation all run in your browser. The image is never uploaded, the link is never opened or fetched by this tool, and the replacement code is generated on your device."}}
 ]}]}
 </script>
@@ -106,12 +108,23 @@ textarea{min-height:84px;resize:vertical}
 #replCanvas{display:none;max-width:100%;width:260px;height:260px;margin:14px auto 0;background:#fff;border:1px solid #e2e8f0;border-radius:12px}
 .subcard{border-top:1px solid #e2e8f0;margin-top:22px;padding-top:6px}
 #printArea{display:none}
+.health{border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:16px;margin-top:14px}
+.health h3{margin:0 0 6px;font-size:19px}.health ul{margin:8px 0 0;padding-left:20px}
+.health .score{font-size:30px;font-weight:900}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800;vertical-align:2px}
+.pill.pass{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}.pill.fail{background:#fee2e2;color:#991b1b}
+.sims{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.sims figure{margin:0;text-align:center;font-size:12px;color:#475569}
+.sims img{width:100%;max-width:150px;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid #e2e8f0;border-radius:10px}
+.sims .sim-small img{width:64px;height:64px}.sims .sim-blur img{filter:blur(1.6px)}.sims .sim-contrast img{filter:contrast(.42) brightness(1.18)}
+@media(max-width:520px){.sims{grid-template-columns:1fr 1fr 1fr;gap:6px}}
+#printArea{display:none}
 @media print{
 @page{size:A4;margin:15mm}
 body{background:#fff}
 body>*:not(#printArea){display:none!important}
 #printArea{display:block;color:#000;font-family:system-ui,Arial,sans-serif}
-#printArea .sticker{display:inline-block;border:1px dashed #666;padding:3mm;text-align:center}
+#printArea .sheet{display:flex;flex-wrap:wrap;gap:6mm}#printArea .sticker{display:inline-block;border:1px dashed #666;padding:3mm;text-align:center;page-break-inside:avoid}
 #printArea .sticker img{display:block}
 #printArea .dest{font-size:9pt;word-break:break-all;margin-top:3mm;max-width:170mm}
 #printArea .ruler{width:50mm;border-top:2px solid #000;margin-top:10mm;padding-top:2mm;font-size:9pt}
@@ -147,6 +160,24 @@ Tap to choose · or copy an image and press <b>Ctrl+V</b> / <b>Cmd+V</b> · deco
 <p class="msg" id="msg" role="status"></p>
 <div id="verdict"></div>
 
+<div class="subcard" id="healthCard">
+<h2 style="margin-top:14px">Print health check</h2>
+<p>Upload the QR image above and we also estimate whether the <b>printed pattern itself</b> is likely to scan: quiet zone, contrast, inversion, blur, centre logo obstruction and resolution. Estimates are approximate — a pass is never a guarantee that every phone will scan it.</p>
+<div class="row">
+<div><label for="scanDistance">Typical scanning distance</label><input id="scanDistance" type="number" min="5" max="1000" step="5" value="30"></div>
+<div><label for="scanDistanceUnit">Unit</label><select id="scanDistanceUnit"><option value="cm" selected>cm</option><option value="m">metres</option></select></div>
+</div>
+<div id="health"><p class="msg">Paste-only check: expiry can be judged from the payload, but print health needs the image. Upload, drop or paste a photo/screenshot of the QR code above.</p></div>
+<div class="sims" id="sims" hidden>
+<figure class="sim-small"><img id="simSmall" alt="Simulation of the QR code at a small print size"><figcaption>Small-size simulation</figcaption></figure>
+<figure class="sim-blur"><img id="simBlur" alt="Simulation of the QR code seen blurred from a distance"><figcaption>Distance / blur simulation</figcaption></figure>
+<figure class="sim-contrast"><img id="simContrast" alt="Simulation of the QR code with low contrast"><figcaption>Low-contrast simulation</figcaption></figure>
+</div>
+<p class="msg" id="simNote" hidden>Simulations only — screens, printers, lighting and phone cameras differ. Always test-scan the printed proof.</p>
+<div class="row"><button id="fixBtn" type="button" class="purple" hidden>Fix this QR — re-encode clean (ECC Q)</button></div>
+<p class="msg" id="fixMsg" role="status"></p>
+</div>
+
 <div class="subcard">
 <h2 style="margin-top:14px">Make a static replacement sticker</h2>
 <p>Point the replacement straight at the final destination — no shortener, no redirect, nothing to expire. Print it over the old code instead of reprinting everything.</p>
@@ -155,6 +186,10 @@ Tap to choose · or copy an image and press <b>Ctrl+V</b> / <b>Cmd+V</b> · deco
 <div class="row">
 <div><label for="ecc">Error correction</label><select id="ecc"><option value="M" selected>M — standard</option><option value="Q">Q — tougher print</option></select></div>
 <div><label for="stickerSize">Sticker size (incl. white quiet zone)</label><select id="stickerSize"><option value="30">30 mm</option><option value="40">40 mm</option><option value="50" selected>50 mm</option><option value="60">60 mm</option><option value="80">80 mm</option><option value="100">100 mm</option></select></div>
+</div>
+<div class="row">
+<div><label for="paperSize">Print sheet paper</label><select id="paperSize"><option value="A4" selected>A4</option><option value="Letter">Letter</option></select></div>
+<div><label for="copies">Copies per sheet</label><select id="copies"><option value="1" selected>1</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="12">12</option></select></div>
 </div>
 <div class="row"><button id="makeBtn" type="button" class="green">Generate static replacement</button></div>
 <canvas id="replCanvas" width="520" height="520" aria-label="Preview of your static replacement QR code"></canvas>
@@ -187,6 +222,7 @@ Tap to choose · or copy an image and press <b>Ctrl+V</b> / <b>Cmd+V</b> · deco
 
 <h2>Print size and the quiet zone</h2>
 <p>Print at least about <b>20 mm</b> wide for arm's-length scanning, and roughly <b>1 mm of width for every 10 mm of scanning distance</b> — a code read from a metre away wants about 100 mm. Keep the blank white <b>quiet zone</b> (at least 4 modules) around the pattern; cropping it off, low contrast, inverted colours and “Fit to page” scaling are the usual reasons a good code fails on paper.</p>
+<p>The <b>print health check</b> above estimates the quiet zone in modules, dark/light contrast ratio, inverted colours, blur, centre logo obstruction and pixels per module from your image, then recommends a minimum print size for your scanning distance and pattern density. Photo angle, background and lighting make these estimates approximate, so treat warnings as prompts to reprint cleaner — and a good score as no substitute for a test scan.</p>
 <p>The sticker sheet above prints at the exact millimetre size you choose, quiet zone included, with a dashed cut guide and a 50 mm calibration ruler. Print at <b>100% / Actual size</b>, measure the ruler with a real ruler, then <b>test-scan the printed proof with a second phone</b> before covering every old code.</p>
 
 <h2>Questions</h2>
@@ -195,6 +231,8 @@ Tap to choose · or copy an image and press <b>Ctrl+V</b> / <b>Cmd+V</b> · deco
 <details class="faq"><summary>How can I tell if my printed QR code is static or dynamic?</summary><p>Scan it and read the full result before opening it. Wi-Fi, text, phone, email and contact payloads are static. A link on your own domain is static. A short link on a domain you do not recognise — a shortener or QR platform — is a redirect that someone else controls. This checker reads the payload and explains which kind you have.</p></details>
 <details class="faq"><summary>Can an expired QR code be restored?</summary><p>Only the provider who controls the redirect can switch a dynamic code back on, usually by paying for their subscription. Nobody else can edit what is printed. The practical fix is to print a static replacement sticker over the old code, pointing straight at your real destination.</p></details>
 <details class="faq"><summary>How big should a printed QR code be, and what is the quiet zone?</summary><p>Print at least about 20 mm wide for arm's-length scanning, and roughly 1 mm of width for every 10 mm of scanning distance. Keep a blank white quiet zone of at least 4 modules around the pattern — cropping it off is a common reason codes fail. Print at 100% (Actual size), not Fit to page, and test-scan the proof with a second phone.</p></details>
+<details class="faq"><summary>What does the QR print health score check?</summary><p>From the uploaded image it estimates quiet-zone width in modules, dark/light contrast ratio, inverted colours, blur or sharpness, centre logo obstruction, resolution in pixels per module and a minimum print size for your scanning distance. The estimates are approximate and never guarantee that every phone will scan the printed code — test-scan the proof.</p></details>
+<details class="faq"><summary>Can a logo in the middle of a QR code stop it scanning?</summary><p>Yes. A logo covers data modules, and scanning then depends on error correction repairing the damage. Small logos with high error correction often work, but large or low-contrast logos are a common cause of failure. The safest fix is a clean re-encode with no logo, a full quiet zone and strong contrast.</p></details>
 <details class="faq"><summary>Is my QR image or link uploaded?</summary><p>No. Decoding, checking and replacement generation all run in your browser. The image is never uploaded, the link is never opened or fetched by this tool, and the replacement code is generated on your device.</p></details>
 
 </main>
@@ -338,7 +376,164 @@ function buildSvg(modules,sizeMm){
   }
   return '<svg xmlns="http://www.w3.org/2000/svg" width="'+sizeMm+'mm" height="'+sizeMm+'mm" viewBox="0 0 '+total+' '+total+'"><rect width="'+total+'" height="'+total+'" fill="#fff"/><path d="'+path+'" fill="#000"/></svg>';
 }
-globalThis.__qrCheckerTest={classifyPayload:classifyPayload,buildSvg:buildSvg,KNOWN_REDIRECTS:KNOWN_REDIRECTS};
+
+/* ---------- QR print-health analysis (pure, unit-tested on synthetic pixels) ----------
+   Input: {data:RGBA array, width, height}. All results are estimates from one
+   image: photo angle/background/lighting affect them, and no score guarantees
+   that a printed code will scan. */
+function qrLuminance(r,g,b){return 0.2126*r+0.7152*g+0.0722*b;}
+function qrRelLum(v){var c=v/255;return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4);}
+function qrContrastRatio(dark,light){
+  var a=qrRelLum(Math.max(0,Math.min(255,dark))),b=qrRelLum(Math.max(0,Math.min(255,light)));
+  return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+}
+function qrOtsu(hist,total){
+  var sum=0;for(var i=0;i<256;i++)sum+=i*hist[i];
+  var sumB=0,wB=0,best=127,bestVar=-1;
+  for(var t=0;t<256;t++){
+    wB+=hist[t];if(!wB)continue;
+    var wF=total-wB;if(!wF)break;
+    sumB+=t*hist[t];
+    var mB=sumB/wB,mF=(sum-sumB)/wF,diff=mB-mF;
+    var between=wB*wF*diff*diff;
+    if(between>bestVar){bestVar=between;best=t;}
+  }
+  return best;
+}
+function qrPercentile(sorted,p){
+  if(!sorted.length)return 0;
+  return sorted[Math.min(sorted.length-1,Math.max(0,Math.floor(p*sorted.length)))];
+}
+function qrMinPrintMm(modules,distanceMm){
+  var density=(modules+8)*0.5;               /* >=0.5mm per module incl. quiet zone */
+  var distance=(distanceMm||300)/10;         /* ~1mm width per 10mm distance */
+  var need=Math.max(20,density,distance);
+  return Math.ceil(need/5)*5;
+}
+function analyzeQrPixels(img,distanceMm){
+  var w=img.width,h=img.height,data=img.data,n=w*h;
+  var lum=new Float32Array(n),sat=new Float32Array(n),hist=new Array(256).fill(0);
+  for(var i=0;i<n;i++){
+    var a=data[i*4+3]/255;
+    var r=data[i*4]*a+255*(1-a),g=data[i*4+1]*a+255*(1-a),b=data[i*4+2]*a+255*(1-a);
+    var L=qrLuminance(r,g,b);lum[i]=L;hist[Math.round(L)]++;
+    sat[i]=Math.max(r,g,b)-Math.min(r,g,b);
+  }
+  var thr=qrOtsu(hist,n);
+  var darkSum=0,darkN=0,lightSum=0,lightN=0;
+  for(i=0;i<n;i++){if(lum[i]<=thr){darkSum+=lum[i];darkN++;}else{lightSum+=lum[i];lightN++;}}
+  var darkMean=darkN?darkSum/darkN:0,lightMean=lightN?lightSum/lightN:255;
+  var contrast=qrContrastRatio(darkMean,lightMean);
+  /* Border polarity: sample the outer 2% frame. Dark frame => inverted code
+     (or a dark photo background — advisory only). */
+  var fx=Math.max(1,Math.round(w*0.02)),fy=Math.max(1,Math.round(h*0.02));
+  var frameSum=0,frameN=0;
+  for(var y=0;y<h;y++)for(var x=0;x<w;x++){
+    if(x<fx||x>=w-fx||y<fy||y>=h-fy){frameSum+=lum[y*w+x];frameN++;}
+  }
+  var frameMean=frameN?frameSum/frameN:255;
+  var inverted=frameMean<=thr;
+  /* Bounding box of module-colour pixels (opposite polarity to the frame),
+     ignoring rows/columns with only noise-level counts. */
+  function isModule(v){return inverted?v>thr:v<=thr;}
+  var rowCount=new Array(h).fill(0),colCount=new Array(w).fill(0);
+  for(y=0;y<h;y++)for(x=0;x<w;x++)if(isModule(lum[y*w+x])){rowCount[y]++;colCount[x]++;}
+  var minRow=Math.max(2,w*0.004),minCol=Math.max(2,h*0.004);
+  var top=-1,bottom=-1,left=-1,right=-1;
+  for(y=0;y<h;y++)if(rowCount[y]>=minRow){if(top<0)top=y;bottom=y;}
+  for(x=0;x<w;x++)if(colCount[x]>=minCol){if(left<0)left=x;right=x;}
+  if(top<0||left<0){
+    return {ok:false,score:0,contrast:contrast,inverted:inverted,checks:[
+      {level:'fail',text:'No QR pattern could be located in this image for print-health analysis. Crop to the code with its white border and try again.'}]};
+  }
+  var bw=right-left+1,bh=bottom-top+1;
+  /* Module size estimate: run lengths along sampled rows/columns inside the
+     box; real runs are whole multiples of one module, so a low percentile
+     approximates one module. */
+  var runs=[];
+  function collectRuns(horizontal,fixed,from,to){
+    var run=1,prev=null;
+    for(var k=from;k<=to;k++){
+      var v=horizontal?lum[fixed*w+k]:lum[k*w+fixed];
+      var m=isModule(v);
+      if(prev===null){prev=m;run=1;}
+      else if(m===prev)run++;
+      else{if(run>=2)runs.push(run);prev=m;run=1;}
+    }
+    if(run>=2)runs.push(run);
+  }
+  for(var s=0;s<24;s++){
+    var yy=top+Math.floor((s+0.5)*bh/24),xx=left+Math.floor((s+0.5)*bw/24);
+    collectRuns(true,yy,left,right);collectRuns(false,xx,top,bottom);
+  }
+  runs.sort(function(a,b){return a-b;});
+  var modulePx=Math.max(1,qrPercentile(runs,0.08)||1);
+  var modulesRaw=Math.max(bw,bh)/modulePx;
+  var modules=Math.max(21,21+4*Math.round((modulesRaw-21)/4));
+  var pxPerModule=Math.max(bw,bh)/modules;
+  var quiet={left:left/modulePx,right:(w-1-right)/modulePx,top:top/modulePx,bottom:(h-1-bottom)/modulePx};
+  var quietMin=Math.min(quiet.left,quiet.right,quiet.top,quiet.bottom);
+  /* Blur: share of in-box pixels at intermediate levels (edge transitions). */
+  var lo=darkMean+(lightMean-darkMean)*0.25,hi=darkMean+(lightMean-darkMean)*0.75;
+  var mid=0,boxN=0,grad=0,gradN=0;
+  for(y=top;y<=bottom;y++)for(x=left;x<=right;x++){
+    var v=lum[y*w+x];boxN++;
+    if(v>lo&&v<hi)mid++;
+    if(x<right){grad+=Math.abs(lum[y*w+x+1]-v);gradN++;}
+    if(y<bottom){grad+=Math.abs(lum[(y+1)*w+x]-v);gradN++;}
+  }
+  var midFrac=boxN?mid/boxN:0;
+  var sharpness=(lightMean-darkMean)>0&&gradN?(grad/gradN)/(lightMean-darkMean)*modulePx:0;
+  /* Centre obstruction: colourful or mid-tone patch in the middle 24%. */
+  var cx0=left+Math.floor(bw*0.38),cx1=left+Math.ceil(bw*0.62);
+  var cy0=top+Math.floor(bh*0.38),cy1=top+Math.ceil(bh*0.62);
+  var cSat=0,cMid=0,cN=0,oSat=0,oN=0;
+  for(y=top;y<=bottom;y++)for(x=left;x<=right;x++){
+    var idx=y*w+x;
+    if(x>=cx0&&x<cx1&&y>=cy0&&y<cy1){cSat+=sat[idx];cN++;if(lum[idx]>lo&&lum[idx]<hi)cMid++;}
+    else{oSat+=sat[idx];oN++;}
+  }
+  var centreSat=cN?cSat/cN:0,outerSat=oN?oSat/oN:0,centreMid=cN?cMid/cN:0;
+  var logoSuspect=(centreSat>45&&centreSat>outerSat+30)||centreMid>0.45;
+  var minPrint=qrMinPrintMm(modules,distanceMm);
+  var checks=[],score=100;
+  function add(level,points,text){checks.push({level:level,text:text});score-=points;}
+  if(quietMin>=3.5)add('pass',0,'Quiet zone ≈ '+quietMin.toFixed(1)+' modules on the tightest side (target ≥ 4).');
+  else if(quietMin>=2)add('warn',15,'Quiet zone ≈ '+quietMin.toFixed(1)+' modules on the tightest side — below the 4-module target; cropping this close can stop scans.');
+  else add('fail',30,'Quiet zone ≈ '+quietMin.toFixed(1)+' modules on the tightest side — far below the 4-module target. Reprint with the full white border.');
+  if(contrast>=7)add('pass',0,'Contrast ratio ≈ '+contrast.toFixed(1)+' : 1 between dark and light modules — strong.');
+  else if(contrast>=4.5)add('warn',12,'Contrast ratio ≈ '+contrast.toFixed(1)+' : 1 — usable, but coloured or grey modules scan worse in poor light. Black on white is safest.');
+  else add('fail',28,'Contrast ratio ≈ '+contrast.toFixed(1)+' : 1 — too low for reliable print scanning. Use near-black modules on white.');
+  if(inverted)add('warn',15,'This looks inverted (light modules on a dark background). Many scanners handle it, some do not — dark-on-white is the safe print form.');
+  else add('pass',0,'Dark modules on a light background — the standard, safest polarity.');
+  if(midFrac<=0.08)add('pass',0,'Edges look sharp (intermediate-tone pixels ≈ '+Math.round(midFrac*100)+'% of the pattern).');
+  else if(midFrac<=0.18)add('warn',12,'Edges look soft/blurry (intermediate-tone pixels ≈ '+Math.round(midFrac*100)+'%). Print from the original file, not a photo or screenshot of a screen.');
+  else add('fail',25,'Edges look very blurry (intermediate-tone pixels ≈ '+Math.round(midFrac*100)+'%). Re-export or re-encode the code instead of printing this image.');
+  if(logoSuspect)add('warn',15,'Centre obstruction suspected (centre colour/mid-tone differs from the rest) — a logo there relies on error correction. If scans fail, re-encode clean with no logo.');
+  else add('pass',0,'No obvious centre logo obstruction detected.');
+  if(pxPerModule>=4)add('pass',0,'Resolution ≈ '+pxPerModule.toFixed(1)+' px per module across ≈ '+modules+' modules — enough detail.');
+  else if(pxPerModule>=2.5)add('warn',10,'Resolution ≈ '+pxPerModule.toFixed(1)+' px per module across ≈ '+modules+' modules — borderline; a larger original will print cleaner.');
+  else add('fail',20,'Resolution ≈ '+pxPerModule.toFixed(1)+' px per module across ≈ '+modules+' modules — too little detail for this density. Use a bigger image or a shorter payload.');
+  add('pass',0,'Recommended minimum print size ≈ '+minPrint+' mm wide (incl. quiet zone) for ≈ '+modules+' modules at your scanning distance. Bigger is safer for dense codes.');
+  return {ok:true,score:Math.max(0,Math.min(100,Math.round(score))),contrast:contrast,
+    inverted:inverted,quietMin:quietMin,quiet:quiet,modulePx:modulePx,modules:modules,
+    pxPerModule:pxPerModule,midFrac:midFrac,sharpness:sharpness,logoSuspect:logoSuspect,
+    centreSat:centreSat,minPrintMm:minPrint,bbox:{left:left,top:top,right:right,bottom:bottom},
+    imageWidth:w,imageHeight:h,checks:checks};
+}
+function analyzeQrModules(modules,distanceMm){
+  var n=modules.length,scale=10,quiet=4,side=(n+quiet*2)*scale;
+  var data=new Uint8ClampedArray(side*side*4);
+  for(var y=0;y<side;y++)for(var x=0;x<side;x++){
+    var mx=Math.floor(x/scale)-quiet,my=Math.floor(y/scale)-quiet;
+    var dark=mx>=0&&my>=0&&mx<n&&my<n&&modules[my][mx];
+    var v=dark?0:255,i=(y*side+x)*4;
+    data[i]=v;data[i+1]=v;data[i+2]=v;data[i+3]=255;
+  }
+  return analyzeQrPixels({data:data,width:side,height:side},distanceMm);
+}
+
+globalThis.__qrCheckerTest={classifyPayload:classifyPayload,buildSvg:buildSvg,KNOWN_REDIRECTS:KNOWN_REDIRECTS,analyzeQrPixels:analyzeQrPixels,analyzeQrModules:analyzeQrModules,qrContrastRatio:qrContrastRatio,qrMinPrintMm:qrMinPrintMm};
 
 if(typeof document!=='undefined'){(function(){
 var $=function(id){return document.getElementById(id);};
@@ -347,6 +542,93 @@ var nativeDetector=null,nativeChecked=false,zxing=null,zxingPromise=null,preview
 function setMsg(t,cls){var m=$('msg');m.textContent=t;m.className='msg '+(cls||'');}
 function setReplMsg(t,cls){var m=$('replMsg');m.textContent=t;m.className='msg '+(cls||'');}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+/* ---------- print health UI ---------- */
+var lastHealth=null,lastHealthPayload='',lastHealthImg=null,healthIsReplacement=false;
+function scanDistanceMm(){
+  var v=parseFloat($('scanDistance').value);
+  if(!isFinite(v)||v<=0)v=30;
+  return $('scanDistanceUnit').value==='m'?v*1000:v*10;
+}
+function setSims(src){
+  if(!src)return;
+  ['simSmall','simBlur','simContrast'].forEach(function(id){$(id).src=src;});
+  $('sims').hidden=false;$('simNote').hidden=false;
+}
+function renderHealth(){
+  var box=$('health');box.textContent='';
+  if(!lastHealth){
+    box.appendChild(el('p','msg','Paste-only check: expiry can be judged from the payload, but print health needs the image. Upload, drop or paste a photo/screenshot of the QR code above.'));
+    $('fixBtn').hidden=true;return;
+  }
+  var h=lastHealth;
+  var card=el('div','health');
+  var verdict=h.score>=85?'Looks print-ready':h.score>=60?'Printable, with warnings':'Risky — fix before printing';
+  var head=el('h3',null,'Print health: ');
+  var sc=el('span','score',h.score+'/100');head.appendChild(sc);
+  head.appendChild(document.createTextNode(' — '+verdict));
+  card.appendChild(head);
+  card.appendChild(el('p',null,(healthIsReplacement?'Analysed from the generated replacement pattern. ':'Analysed from your image on this device. ')+'Estimates are approximate and never guarantee a scan — test-scan the printed proof with a second phone.'));
+  var ul=el('ul');
+  h.checks.forEach(function(c){
+    var li=el('li');
+    li.appendChild(el('span','pill '+c.level,c.level.toUpperCase()));
+    li.appendChild(document.createTextNode(' '+c.text));
+    ul.appendChild(li);
+  });
+  card.appendChild(ul);
+  box.appendChild(card);
+  $('fixBtn').hidden=!lastHealthPayload;
+  if(lastHealthImg)setSims(lastHealthImg);
+}
+function analyzeSourceImage(src,w,h,payload){
+  try{
+    var scale=Math.min(1,1200/Math.max(w,h));
+    var cw=Math.max(1,Math.round(w*scale)),ch=Math.max(1,Math.round(h*scale));
+    var c=document.createElement('canvas');c.width=cw;c.height=ch;
+    var ctx=c.getContext('2d',{willReadFrequently:true});
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,cw,ch);ctx.drawImage(src,0,0,cw,ch);
+    lastHealth=analyzeQrPixels(ctx.getImageData(0,0,cw,ch),scanDistanceMm());
+    lastHealthPayload=payload||'';
+    healthIsReplacement=false;
+    lastHealthImg=c.toDataURL('image/png');
+    renderHealth();
+  }catch(e){/* health is additive: never break decoding */}
+}
+function refreshHealthDistance(){
+  if(!lastHealth)return;
+  if(healthIsReplacement&&curQr){
+    lastHealth=analyzeQrModules(curQr.modules,scanDistanceMm());
+  }else if(lastHealthImg){
+    var img=new Image();
+    img.onload=function(){analyzeSourceImage(img,img.naturalWidth,img.naturalHeight,lastHealthPayload);};
+    img.src=lastHealthImg;return;
+  }
+  renderHealth();
+}
+$('scanDistance').onchange=refreshHealthDistance;
+$('scanDistanceUnit').onchange=refreshHealthDistance;
+$('fixBtn').onclick=function(){
+  var payload=(lastHealthPayload||$('payload').value||'').trim();
+  if(!payload){$('fixMsg').textContent='Upload or paste a QR payload first.';$('fixMsg').className='msg err';return;}
+  try{curQr=encodeText(payload,'Q');}
+  catch(e){$('fixMsg').textContent='That payload is too long to re-encode at ECC Q. Shorten it (drop tracking parameters) and try again.';$('fixMsg').className='msg err';return;}
+  curDest=payload;
+  $('ecc').value='Q';
+  if(/^https?:\/\//i.test(payload)||/^www\./i.test(payload))$('dest').value=payload;
+  var canvas=$('replCanvas');drawQr(canvas,curQr,520);canvas.style.display='block';
+  $('dlRow').style.display='flex';
+  lastHealth=analyzeQrModules(curQr.modules,scanDistanceMm());
+  healthIsReplacement=true;lastHealthPayload=payload;
+  lastHealthImg=canvas.toDataURL('image/png');
+  renderHealth();
+  var known=null;
+  try{known=hostMatches(new URL(/^www\./i.test(payload)?'https://'+payload:payload).hostname.toLowerCase(),KNOWN_REDIRECTS);}catch(e){}
+  $('fixMsg').textContent=known
+    ?'⚠ Clean copy made at ECC Q — but the payload itself is still a redirect ('+known+'), so expiry risk remains. For a permanent code, generate a replacement pointing at your real final page below.'
+    :'✓ Clean copy ready at ECC Q with full quiet zone and black-on-white contrast. Download PNG/SVG or print the sheet below, then test-scan.';
+  $('fixMsg').className='msg '+(known?'err':'ok');
+};
+
 
 function runCheck(){
   var payload=$('payload').value;
@@ -361,6 +643,10 @@ function runCheck(){
   card.appendChild(ul);
   card.appendChild(el('div','payload',payload.trim()));
   box.appendChild(card);
+  if(!lastHealth||lastHealthPayload!==payload.trim()){
+    if(!healthIsReplacement){lastHealth=null;lastHealthPayload='';}
+    renderHealth();
+  }
   if(res.isDirectUrl&&res.prefill){
     $('dest').value=res.prefill;
     setMsg('✓ Checked on your device. Destination prefilled below — generate the static replacement when ready.','ok');
@@ -453,20 +739,21 @@ async function scanFile(file){
   try{
     var src=await loadImageFile(file);
     var w=src.width||src.naturalWidth,h=src.height||src.naturalHeight;
+    analyzeSourceImage(src,w,h,'');
     var texts=await decodeSource(src,w,h);
     if(src.close)src.close();
     if(!texts.length){
       setMsg('No QR code found in that image. Crop closer (keep the white border), use a sharper screenshot, or paste the payload instead.','err');
       return;
     }
-    $('payload').value=texts[0];
+    $('payload').value=texts[0];lastHealthPayload=texts[0];renderHealth();
     if(texts.length>1){
       var box=$('multi');
       box.appendChild(el('p',null,texts.length+' codes found in that image — checking the first. Pick another:'));
       var row=el('div','row');
       texts.forEach(function(t,i){
         var b=el('button','secondary','Code '+(i+1));b.type='button';
-        b.onclick=function(){$('payload').value=t;runCheck();};
+        b.onclick=function(){$('payload').value=t;lastHealthPayload=t;renderHealth();runCheck();};
         row.appendChild(b);
       });
       box.appendChild(row);
@@ -525,6 +812,10 @@ function makeReplacement(){
   drawQr(canvas,curQr,520);
   canvas.style.display='block';
   $('dlRow').style.display='flex';
+  lastHealth=analyzeQrModules(curQr.modules,scanDistanceMm());
+  healthIsReplacement=true;lastHealthPayload=curDest;
+  lastHealthImg=canvas.toDataURL('image/png');
+  renderHealth();
   if(known){
     setReplMsg('⚠ Warning: that destination is itself a redirect ('+known+'). The replacement would have the same expiry problem — use your real final page instead.','err');
   }else{
@@ -550,20 +841,29 @@ $('dlSvg').onclick=function(){
 $('printBtn').onclick=function(){
   if(!curQr){setReplMsg('Generate the replacement first.','err');return;}
   var mm=Number($('stickerSize').value);
+  var paper=$('paperSize').value==='Letter'?'Letter':'A4';
+  var copies=Math.max(1,Math.min(12,Number($('copies').value)||1));
+  var pageStyle=document.getElementById('printPageStyle');
+  if(!pageStyle){pageStyle=document.createElement('style');pageStyle.id='printPageStyle';document.head.appendChild(pageStyle);}
+  pageStyle.textContent='@media print{@page{size:'+paper+';margin:15mm}}';
   var c=document.createElement('canvas');
   drawQr(c,curQr,1024);
   var area=$('printArea');area.textContent='';
-  area.appendChild(el('h2',null,'Static QR replacement sticker — '+mm+' mm'));
-  var sticker=el('div','sticker');
-  var img=document.createElement('img');
-  img.src=c.toDataURL('image/png');
-  img.alt='Static replacement QR code';
-  img.style.width=mm+'mm';img.style.height=mm+'mm';
-  sticker.appendChild(img);
-  area.appendChild(sticker);
+  area.appendChild(el('h2',null,'Static QR replacement sticker — '+mm+' mm × '+copies+' on '+paper));
+  var sheet=el('div','sheet');
+  for(var i=0;i<copies;i++){
+    var sticker=el('div','sticker');
+    var img=document.createElement('img');
+    img.src=c.toDataURL('image/png');
+    img.alt='Static replacement QR code';
+    img.style.width=mm+'mm';img.style.height=mm+'mm';
+    sticker.appendChild(img);
+    sheet.appendChild(sticker);
+  }
+  area.appendChild(sheet);
   area.appendChild(el('div','dest',curDest));
   area.appendChild(el('div','ruler','← this line must measure exactly 50 mm →'));
-  area.appendChild(el('p','note','Print at 100% / Actual size — not Fit to page. Measure the ruler line above with a real ruler; if it is not 50 mm, fix the print scaling and reprint. Cut along the dashed guide (the white quiet zone inside is part of the sticker — do not trim it off), stick it over the old code, then test-scan with a second phone before covering every copy.'));
+  area.appendChild(el('p','note','Print at 100% / Actual size on '+paper+' — not Fit to page. Measure the ruler line above with a real ruler; if it is not 50 mm, fix the print scaling and reprint. Cut along the dashed guides (the white quiet zone inside each sticker is part of the code — do not trim it off), stick one over the old code, then test-scan with a second phone before covering every copy.'));
   window.print();
 };
 })();}

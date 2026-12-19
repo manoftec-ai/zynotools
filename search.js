@@ -30,7 +30,7 @@
     { name: 'QR Scanner', url: '/qr-scanner/', cats: ['everyday', 'business', 'privacy'], icon: '📷', desc: 'Scan QR from image or camera, on device.',
       aka: 'qr scan scanner read decode barcode camera image upload' },
     { name: 'QR Checker', url: '/qr-checker/', cats: ['business', 'marketing', 'privacy', 'office'], icon: '🩺', desc: 'Will my printed QR expire? Static vs dynamic check + replacement sticker.',
-      aka: 'qr checker expire expired stopped working dynamic static diagnoser check printed menu sticker replacement trial subscription' },
+      aka: 'qr checker expire expired stopped working dynamic static diagnoser check printed menu sticker replacement trial subscription print health quiet zone contrast blur blurry logo scan fail fails size distance inverted sharpness' },
     { name: 'PDF Tools', url: '/pdf/', cats: ['file', 'office', 'student', 'business'], icon: '📄', desc: 'Merge, split, compress PDF to exact KB, PDF to images.',
       aka: 'pdf merge join combine split compress exact kb reduce size optimize optimise pages extract images jpg png document' },
     { name: 'Packet Checker', url: '/packet-checker/', cats: ['office', 'student', 'business', 'file'], icon: '🗂️', desc: 'Check every application file before upload — per-slot rules + total limit.',
