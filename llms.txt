@@ -160,6 +160,9 @@ Zyno is a project powered by Man Of Technology (https://manoftechnology.com). Co
 
 ## Guides
 
+- [Packet Checker vs Manual Checklist](https://zynotools.com/packet-checker/packet-checker-vs-manual-checklist/): Why a checklist cannot measure KB, pixels, format or PDF pages.
+- [Exact KB vs Regular Compression](https://zynotools.com/image-compressor/exact-kb-vs-regular-compression/): When a form states a KB limit vs just wanting a smaller file.
+
 - [Job Application Toolkit](https://zynotools.com/job-application-toolkit/): step-by-step workflow for form photo, exact KB, PDF and packet checking.
 - [QR code stopped working](https://zynotools.com/qr/qr-code-stopped-working/): why printed QR codes expire and how to replace them.
 - [Compress image to exact KB](https://zynotools.com/image-compressor/compress-image-to-exact-kb/): hit 20/50/100 KB form limits without uploading.
@@ -167,6 +170,10 @@ Zyno is a project powered by Man Of Technology (https://manoftechnology.com). Co
 - [Form photo rejected fix](https://zynotools.com/form-photo/photo-size-rejected-fix/): pixels, KB and background fixes.
 - [WhatsApp wa.me link not working](https://zynotools.com/whatsapp/wa-me-link-not-working/): country code and message encoding fixes.
 - [Is an online 2FA generator safe?](https://zynotools.com/2fa/is-online-2fa-generator-safe/): 2FA secret safety guidance.
+
+- [Application Files Rejected? Fix the Whole Packet Before Upload](https://zynotools.com/packet-checker/application-files-rejected-fix/): Application upload rejected? Check photo, signature, ID and PDF size, format, pages and total packet limit before you submit — free, no upload.
+- [Dynamic vs Static QR Codes: Will Your Printed QR Expire?](https://zynotools.com/qr-checker/dynamic-vs-static-qr-expiry/): Printed QR stopped working? Dynamic QR codes expire when the plan or redirect dies. Check yours, then replace it with a static QR that never expires.
+- [Shared an API Key in a Log or Screenshot? Rotate First, Scrub Second](https://zynotools.com/secrets-scrubber/shared-api-key-in-log-fix/): Accidentally shared an API key, token or password in a log, config or screenshot? Rotate it first, then scrub the copy before resharing — free, no upload.
 
 ## Company
 
