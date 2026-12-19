@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://ycaoatvojojdqvtsoakz.supabase.co; manifest-src 'self'; worker-src 'self' blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Application Packet Checker — Check Every File Before You Upload | Zyno</title>
+<meta name="description" content="Check your whole application packet before upload: photo, signature, ID, certificate and résumé against per-slot format, KB, pixel, page and total-size rules. Free, no sign-up, nothing uploaded.">
+<link rel="canonical" href="https://zynotools.com/packet-checker/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="Application Packet Checker — Check Every File Before You Upload | Zyno">
+<meta property="og:description" content="Per-slot rules for photo, signature and PDFs, total packet budget, fix queue and safe renamed ZIP — checked on your device, nothing uploaded.">
+<meta property="og:url" content="https://zynotools.com/packet-checker/"><meta property="og:image" content="https://zynotools.com/icons/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Zyno — Free Tools, No Sign Up"><meta name="twitter:image" content="https://zynotools.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Application Packet Checker — Check Every File Before You Upload | Zyno">
+<meta name="twitter:description" content="Check every application file against its own slot rules plus the total limit, fix failures, then download a safe renamed packet ZIP. No upload.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Zyno Application Packet Checker","url":"https://zynotools.com/packet-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern web browser","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Check a whole application packet — photo, signature, ID, certificate and résumé — against per-slot format, minimum and maximum KB, pixel, PDF page, filename and total-size rules, fix failures with linked Zyno tools, and download a safe renamed ZIP. Everything runs on your device."},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Zyno","item":"https://zynotools.com/"},{"@type":"ListItem","position":2,"name":"Application Packet Checker","item":"https://zynotools.com/packet-checker/"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why was my application upload rejected when each file looked fine?","acceptedAnswer":{"@type":"Answer","text":"Portals check more than how a file looks: true format versus extension, minimum and maximum KB, exact pixels, PDF pages, password protection, filename characters and the total size of all files together. One slot can pass while another fails, and fixing one file can break the total budget. This checker tests every slot against its own rules plus the packet total before you upload."}},
+{"@type":"Question","name":"Can a photo be rejected for being too small in KB?","acceptedAnswer":{"@type":"Answer","text":"Yes. Many forms set a minimum as well as a maximum, for example 20 to 100 KB. A file compressed below the minimum can be rejected just like one above the maximum. Enter both limits for the slot and the checker flags files under the minimum, over the maximum, and dangerously close to either edge."}},
+{"@type":"Question","name":"What is the total packet size limit?","acceptedAnswer":{"@type":"Answer","text":"Some portals and email inboxes limit the combined size of all attachments, not only each file. Enter the total limit and the checker adds every slot together. In email mode it also estimates the roughly one-third encoding overhead email adds to attachments, so a packet that fits as files may still be too large as an email."}},
+{"@type":"Question","name":"Why does the filename matter?","acceptedAnswer":{"@type":"Answer","text":"Spaces, special characters, double extensions like photo.jpg.jpg and very long names are rejected by some portals. The checker flags risky names and can rename a copy safely in the page; the packet ZIP always uses safe names like 01-photo.jpg."}},
+{"@type":"Question","name":"Can I upload a password-protected PDF?","acceptedAnswer":{"@type":"Answer","text":"Usually not. Portals often reject encrypted PDFs because their system cannot read them. The checker flags password-protected PDFs so you can remove the password in the app that created the file, then drop it in again to re-verify."}},
+{"@type":"Question","name":"Is 1 KB 1000 or 1024 bytes?","acceptedAnswer":{"@type":"Answer","text":"Both definitions are used. A file shown as 50 KB by one system can be over the limit in another that counts differently. The checker shows exact bytes and warns when a file sits in the ambiguous margin between the 1000-byte and 1024-byte definitions, so you can aim safely inside the limit."}},
+{"@type":"Question","name":"Are my documents uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Files are read and checked in your browser on your device, the ZIP is built locally, and saved rule presets contain rules only, never files, and an account stores rules, presets and preferences only — never user files. Load the page, switch on airplane mode, and checking still works."}},
+{"@type":"Question","name":"Does a pass guarantee the portal will accept my application?","acceptedAnswer":{"@type":"Answer","text":"No. This checker verifies the measurable rules you enter — format, size, pixels, pages, filename and total. It cannot judge background colour, face position, signature style, scan readability or whether you typed the portal rules correctly. Always re-read the portal instructions and preview each file after upload."}}
+]}]}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifests/packet-checker.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}h3{font-size:16px;margin:16px 0 6px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}
+input[type=file]{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active,.btn:active{transform:scale(.98)}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.danger{background:#dc2626}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.drop{border:2px dashed #93c5fd;border-radius:14px;padding:22px 16px;text-align:center;color:#334155;background:#eff6ff;cursor:pointer}.drop.over{border-color:#2563eb;background:#dbeafe}.drop b{display:block;font-size:17px;margin-bottom:4px}
+.msg{min-height:22px;margin:12px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warnbox{background:#fffbeb;border:1px solid #fcd34d;border-radius:11px;padding:11px 13px;color:#92400e;font-size:14px;line-height:1.55;margin-top:12px}
+video{width:100%;border-radius:14px;background:#0f172a;display:none;margin-top:14px}
+#preview{display:none;max-width:100%;max-height:260px;border-radius:12px;margin:14px auto 0}
+.result{border:1.5px solid #bbf7d0;background:#f0fdf4;border-radius:14px;padding:16px;margin-top:14px}.result h3{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:#15803d}
+.domain{font-size:21px;font-weight:850;word-break:break-all;color:#0f172a}.fullurl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;color:#475569;margin-top:4px}
+.kv{display:grid;grid-template-columns:auto 1fr auto;gap:7px 12px;align-items:center;margin-top:10px}.kv .k{font-weight:700;color:#334155}.kv .v{word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.kv button{padding:7px 12px;font-size:13px}
+.raw{margin-top:12px}.raw summary{font-size:13px;color:#64748b;cursor:pointer;font-weight:650}.raw div{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:#f1f5f9;border-radius:10px;padding:11px;margin-top:8px;white-space:pre-wrap}
+details.faq{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}details.faq summary{font-weight:750;cursor:pointer}details.faq p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:24px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{margin-top:18px;line-height:1.9}.rel a{color:#2563eb;font-weight:650}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.trust span{background:#fff;border:1px solid #dbe4f0;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:650;color:#334155}
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}}
+@media(max-width:360px){.logo{font-size:17px}}
+
+/* Zyno grouped menu + My Account */
+.site-menu{width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.menu-group-btn{margin-top:4px;color:#475569;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-group-btn .chev{font-size:14px}
+.site-menu a[aria-current="page"]{background:#e0e7ff;color:#1d4ed8}
+.menu-account{margin-top:10px;padding:8px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff}
+.menu-account-title{padding:4px 12px 2px;color:#2563eb;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-account a{font-weight:650}
+@media (max-width:480px){.site-menu a,.submenu-btn{padding-top:12px;padding-bottom:12px}.submenu a{padding-top:11px;padding-bottom:11px}}
+
+textarea,input[type=text],input[type=url],select{width:100%;font-size:16px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit;color:#0f172a}
+textarea{min-height:84px;resize:vertical}
+.verdict{border-radius:14px;padding:16px;margin-top:16px;border:1.5px solid}
+.verdict h3{margin:0 0 6px;font-size:19px;text-transform:none;letter-spacing:0}
+.verdict.green{background:#f0fdf4;border-color:#86efac}.verdict.green h3{color:#15803d}
+.verdict.amber{background:#fffbeb;border-color:#fcd34d}.verdict.amber h3{color:#b45309}
+.verdict.red{background:#fef2f2;border-color:#fca5a5}.verdict.red h3{color:#b91c1c}
+.verdict ul{margin:8px 0 0;padding-left:20px}
+.payload{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:rgba(255,255,255,.75);border:1px solid #e2e8f0;border-radius:10px;padding:11px;margin-top:10px;white-space:pre-wrap}
+#replCanvas{display:none;max-width:100%;width:260px;height:260px;margin:14px auto 0;background:#fff;border:1px solid #e2e8f0;border-radius:12px}
+.subcard{border-top:1px solid #e2e8f0;margin-top:22px;padding-top:6px}
+#printArea{display:none}
+@media print{
+@page{size:A4;margin:15mm}
+body{background:#fff}
+body>*:not(#printArea){display:none!important}
+#printArea{display:block;color:#000;font-family:system-ui,Arial,sans-serif}
+#printArea .sticker{display:inline-block;border:1px dashed #666;padding:3mm;text-align:center}
+#printArea .sticker img{display:block}
+#printArea .dest{font-size:9pt;word-break:break-all;margin-top:3mm;max-width:170mm}
+#printArea .ruler{width:50mm;border-top:2px solid #000;margin-top:10mm;padding-top:2mm;font-size:9pt}
+#printArea .note{font-size:10pt;margin-top:6mm;line-height:1.5}
+}
+
+main{max-width:860px}.foot{max-width:860px}
+input[type=text],input[type=number],select,textarea{width:100%;font-size:16px;padding:11px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+.checkline{display:inline-flex;align-items:center;gap:7px;font-weight:650;margin:6px 12px 6px 0}
+.checkline input{width:18px;height:18px}
+.slot{border:1.5px solid #dbe4f0;border-radius:16px;padding:16px;margin:14px 0;background:#fbfdff}
+.slot-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.slot-no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2563eb;color:#fff;font-weight:850;flex:0 0 auto}
+.slot-name{flex:1 1 180px;font-weight:750}
+.slot .drop{margin-top:12px}
+.rules{margin-top:12px;border-top:1px solid #e2e8f0;padding-top:10px}
+.rules summary{font-weight:750;cursor:pointer;color:#334155}
+.fmtrow{display:flex;flex-wrap:wrap}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.grid4 label{margin-top:10px}
+.hint{font-size:13.5px;color:#64748b}
+.issues{list-style:none;padding:0;margin:10px 0}
+.issues li{padding:9px 12px;border-radius:10px;margin:7px 0;font-size:14.5px;line-height:1.55}
+.issues li.pass{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.issues li.warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e}
+.issues li.fail{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.fixlink{font-weight:800;color:#1d4ed8;white-space:nowrap}
+button.small{padding:6px 11px;font-size:13px;display:inline-block}
+.infoline{font-weight:750;color:#0f172a;margin:12px 0 0}
+.prevline{font-size:13.5px;color:#64748b;margin:4px 0 0}
+.checking{color:#64748b}
+.summary{border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:15px 16px;line-height:1.65;color:#1e3a5f}
+.summary .good{color:#15803d;font-weight:800}.summary .mid{color:#b45309;font-weight:800}.summary .bad{color:#b91c1c;font-weight:800}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">ZYNO</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-photo-privacy">Photo & Privacy <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-photo-privacy" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/image-cropper/">Image Cropper</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-whatsapp-qr">WhatsApp & QR <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-whatsapp-qr" hidden><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-pdf-text-notes">PDF, Text & Notes <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-pdf-text-notes" hidden><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-security">Security <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-security" hidden><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><div class="menu-account"><div class="menu-account-title">My Account</div><a href="/account/">👤 My Account</a><a href="/signup/">Sign Up / Log In</a><a href="/account/#histCard">🕘 Saved History</a><a href="/account/#vaultCard">🔐 Saved 2FA &amp; Passwords</a></div></nav></div></header>
+<main>
+<h1>Application Packet Checker — <span>Check Every File Before You Upload</span></h1>
+<p class="trust-chip" style="display:inline-block;margin:10px 0 2px;padding:6px 12px;border:1px solid #bbf7d0;background:#f0fdf4;color:#166534;border-radius:99px;font-size:13px;font-weight:700">Runs on your device · No upload</p>
+<p>This is your <b>submission preflight</b> for job applications, university admission, visa files, government forms and any online submission. Your submission is a <b>packet</b>, not one file — photo, signature, ID, certificates and résumé each have different rules, plus a total limit. Set each slot's rules from the portal instructions, drop the files in, fix what fails, then download a safe renamed ZIP. Nothing is uploaded.</p>
+<div class="trust"><span>✓ Submission preflight</span><span>✓ Per-slot rules</span><span>✓ Minimum + maximum KB</span><span>✓ Total packet budget</span><span>✓ Fix queue + re-verify</span></div>
+
+<div class="card" id="tool">
+<h2 style="margin-top:0">1 · Packet rules</h2>
+<p style="margin-top:0">Defaults below are examples only — change every rule to match your portal. Leave a limit blank if the portal does not state one.</p>
+<div class="row">
+<div><label for="totalMax">Total packet limit (KB)</label><input id="totalMax" type="number" min="0" step="1" value="2048" inputmode="numeric"></div>
+<div><label for="emailMode">Sending by email?</label><label class="checkline"><input id="emailMode" type="checkbox"> Add ~33% email encoding overhead</label></div>
+</div>
+<div class="row">
+<div><label for="presetName">Rule preset name</label><input id="presetName" type="text" placeholder="e.g. University portal 2027" autocomplete="off"></div>
+<div><label for="presetList">Saved presets (rules only, this device)</label><select id="presetList"><option value="">— none saved —</option></select></div>
+</div>
+<div class="row">
+<button id="savePreset" type="button" class="secondary">Save rules preset</button>
+<button id="loadPreset" type="button" class="secondary">Load preset</button>
+<button id="deletePreset" type="button" class="secondary">Delete preset</button>
+</div>
+<p class="msg" id="presetMsg" role="status"></p>
+
+<h2>2 · Slots — one file each</h2>
+<div id="slots"></div>
+<div class="row"><button id="addSlot" type="button" class="secondary">＋ Add a slot</button></div>
+
+<h2>3 · Packet result</h2>
+<div id="summary" class="summary" role="status">Add files to the slots above — checking happens automatically on your device.</div>
+<div id="fixQueue"></div>
+<div class="row">
+<button id="checkBtn" type="button">Check whole packet</button>
+<button id="zipBtn" type="button" class="green">⬇ Download packet ZIP + checklist</button>
+</div>
+<p class="msg" id="msg" role="status"></p>
+<p class="hint">ZIP names are safe and ordered — <b>01-photo.jpg</b>, <b>02-signature.jpg</b> … — with a <b>checklist.txt</b> of every slot result. A pass here checks the rules you entered; it never guarantees portal acceptance.</p>
+</div>
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save this tool as a favourite. Rule presets already save on this device as a guest; with an account, saved portal presets are planned to sync so your job, university, visa or government-form rules are ready on any device. An account stores rules, presets and preferences only — <b>never your files</b>. Checking and the ZIP above stay free with no sign-up, and files are never uploaded either way.</p><a href="/signup/">Sign up</a></section>
+<p class="feedback-link" style="margin:18px 0 0;font-size:14px"><a href="mailto:contact@zynotools.com?subject=Zyno%20feedback%3A%20Packet%20Checker">Report a problem with this tool</a></p>
+
+<p class="rel">Related tools: <a href="/form-photo/">Form Photo + Signature</a> · <a href="/image-compressor/">Image Compressor (exact KB)</a> · <a href="/pdf/">PDF Tools</a> · <a href="/exif-remover/">EXIF Remover</a> · <a href="/heic-to-jpg/">HEIC to JPG</a> · <a href="/job-application-toolkit/">Job Application Toolkit</a></p>
+
+<h2>Why whole packets get rejected</h2>
+<p>Single-file checkers miss the real failure: the photo passes, then the signature is under its minimum KB, the certificate PDF is password-protected, the résumé filename has spaces, and together the files break the total limit. Portals rarely say which rule failed — they just say <b>“invalid file”</b>. Checking each slot against its own rules, plus the packet total, finds the failure while you can still fix it.</p>
+<h2>How to use it</h2>
+<ol>
+<li>Read the portal instructions and type each slot's rules: accepted formats, minimum and maximum KB, pixel size for images, maximum PDF pages.</li>
+<li>Drop one file into each slot. True format is read from the file itself, not trusted from its name.</li>
+<li>Follow the fix queue — each failure links to the Zyno tool that fixes it, in a new tab so your packet stays here.</li>
+<li>Drop the fixed file back into its slot. Before/after numbers are kept so you can see the change.</li>
+<li>Download the ZIP with safe ordered names and the checklist, then upload slot by slot.</li>
+</ol>
+<h2>One workflow, end to end</h2>
+<p><b>Form Photo → Compressor → PDF → EXIF → Preflight → ZIP ready packet.</b> Make the photo and signature exact, compress images and PDFs into their KB windows, strip photo location, then run this preflight over the whole packet and download the ordered ZIP. Each step is free, guest-first and on your device — no complex dashboard, no file ever uploaded.</p>
+<h2>Questions</h2>
+<details class="faq"><summary>Why was my upload rejected when each file looked fine?</summary><p>Portals check true format versus extension, minimum and maximum KB, exact pixels, PDF pages, password protection, filename characters and the total size together. One slot can pass while another fails. This checker tests every slot plus the packet total before you upload.</p></details>
+<details class="faq"><summary>Can a photo be rejected for being too small in KB?</summary><p>Yes — many forms set a minimum as well as a maximum, like 20–100 KB. Below the minimum can be rejected just like above the maximum. Enter both limits; files under, over, or dangerously close to an edge are flagged.</p></details>
+<details class="faq"><summary>What is the total packet limit?</summary><p>Some portals and inboxes limit all attachments combined. Enter the total and every slot is added together. Email mode adds the roughly one-third encoding overhead email puts on attachments.</p></details>
+<details class="faq"><summary>Why does the filename matter?</summary><p>Spaces, special characters and double extensions like <b>photo.jpg.jpg</b> are rejected by some portals. Risky names are flagged, a safe rename can be applied in the page, and the ZIP always uses names like <b>01-photo.jpg</b>.</p></details>
+<details class="faq"><summary>Can I upload a password-protected PDF?</summary><p>Usually not — portal systems cannot read encrypted PDFs. They are flagged here so you can remove the password in the app that created the file, then drop it in again to re-verify.</p></details>
+<details class="faq"><summary>Is 1 KB 1000 or 1024 bytes?</summary><p>Both definitions are used, so a file at exactly “50 KB” in one system can be over in another. Exact bytes are shown and the ambiguous margin between the two definitions is warned about — aim safely inside the limit.</p></details>
+<details class="faq"><summary>Are my documents uploaded?</summary><p>No. Checking and ZIP building happen in your browser; presets store rules only, never files. Load the page, switch on airplane mode, and it still works.</p></details>
+<details class="faq"><summary>Does a pass guarantee acceptance?</summary><p>No. Measurable rules you entered are verified — format, size, pixels, pages, filename, total. Background colour, face position, signature style, scan readability and rules you may have mistyped cannot be judged here. Re-read the portal instructions and preview after upload.</p></details>
+</main>
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/newsletter/">Newsletter</a><a href="https://manoftechnology.com" target="_blank" rel="noopener">Man Of Technology</a></nav><div class="foot-brand">ZYNO — Free Tools, Zero Waiting</div></footer>
+<script>
+"use strict";
+/*PURE-START*/
+function magicFormat(b){
+  if(!b||b.length<4)return "unknown";
+  if(b[0]===0xFF&&b[1]===0xD8&&b[2]===0xFF)return "jpg";
+  if(b[0]===0x89&&b[1]===0x50&&b[2]===0x4E&&b[3]===0x47)return "png";
+  if(b.length>=12&&b[0]===0x52&&b[1]===0x49&&b[2]===0x46&&b[3]===0x46&&b[8]===0x57&&b[9]===0x45&&b[10]===0x42&&b[11]===0x50)return "webp";
+  if(b[0]===0x25&&b[1]===0x50&&b[2]===0x44&&b[3]===0x46)return "pdf";
+  if(b[0]===0x47&&b[1]===0x49&&b[2]===0x46)return "gif";
+  if(b.length>=12&&b[4]===0x66&&b[5]===0x74&&b[6]===0x79&&b[7]===0x70){
+    var brand=String.fromCharCode(b[8],b[9],b[10],b[11]).toLowerCase();
+    if(["heic","heix","hevc","heim","heis","hevm","hevs","mif1","mif2","msf1"].indexOf(brand)>=0)return "heic";
+    if(brand==="avif"||brand==="avis")return "avif";
+  }
+  return "unknown";
+}
+function extFormat(name){
+  var m=String(name||"").toLowerCase().match(/\.([a-z0-9]+)$/);
+  if(!m)return "";
+  var e=m[1]; if(e==="jpeg"||e==="jfif")return "jpg"; if(e==="heif")return "heic";
+  return e;
+}
+function filenameIssues(name){
+  var n=String(name||""),issues=[];
+  if(/\s/.test(n))issues.push("contains spaces");
+  if(/[^A-Za-z0-9._-]/.test(n))issues.push("contains special characters");
+  if(/\.[a-z0-9]{2,5}\.[a-z0-9]{2,5}$/i.test(n))issues.push("double extension");
+  if(/^\./.test(n))issues.push("starts with a dot");
+  if(n.length>80)issues.push("very long name ("+n.length+" characters)");
+  if(/[A-Z]/.test(n.split(".").pop()||""))issues.push("uppercase extension");
+  return issues;
+}
+function slugName(name,format){
+  var s=String(name||"file").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"file";
+  var ext=format==="jpg"?"jpg":(format||"bin");
+  return s+"."+ext;
+}
+/* KB window with 1000-vs-1024 ambiguity margin.
+   Returns {level:'pass'|'warn'|'fail', messages:[]} */
+function kbStatus(bytes,minKB,maxKB){
+  var msgs=[],level="pass";
+  function up(l){if(l==="fail")level="fail";else if(l==="warn"&&level!=="fail")level="warn";}
+  if(maxKB>0){
+    if(bytes>maxKB*1024){up("fail");msgs.push("over maximum "+maxKB+" KB");}
+    else if(bytes>maxKB*1000){up("warn");msgs.push("inside the 1000/1024 margin over "+maxKB+" KB — some portals count this as over");}
+    else if(bytes>maxKB*1000*0.98){up("warn");msgs.push("within 2% of maximum "+maxKB+" KB");}
+  }
+  if(minKB>0){
+    if(bytes<minKB*1000){up("fail");msgs.push("under minimum "+minKB+" KB — too small can be rejected too");}
+    else if(bytes<minKB*1024){up("warn");msgs.push("inside the 1000/1024 margin under "+minKB+" KB — some portals count this as too small");}
+    else if(bytes<minKB*1024*1.02){up("warn");msgs.push("within 2% of minimum "+minKB+" KB");}
+  }
+  return {level:level,messages:msgs};
+}
+function emailBytes(total){return Math.ceil(total*4/3);}
+function totalStatus(total,limitKB,email){
+  var eff=email?emailBytes(total):total;
+  var st=kbStatus(eff,0,limitKB);
+  return {level:st.level,messages:st.messages,effective:eff,overBy:limitKB>0?Math.max(0,eff-limitKB*1000):0};
+}
+function fmtBytes(n){
+  if(n<1000)return n+" B";
+  if(n<1000000)return (n/1000).toFixed(1).replace(/\.0$/,"")+" KB ("+n.toLocaleString("en-US")+" bytes)";
+  return (n/1000000).toFixed(2).replace(/0$/,"")+" MB ("+n.toLocaleString("en-US")+" bytes)";
+}
+var CRC_TABLE=null;
+function crc32(bytes){
+  if(!CRC_TABLE){CRC_TABLE=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);CRC_TABLE[n]=c>>>0;}}
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++)crc=CRC_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+/* Store-only ZIP (no compression): files are already compressed formats. */
+function zipStore(files){
+  var enc=new TextEncoder(),chunks=[],central=[],offset=0;
+  function u16(v){return [v&255,(v>>>8)&255];}
+  function u32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
+  files.forEach(function(f){
+    var name=enc.encode(f.name),data=f.data,crc=crc32(data);
+    var local=new Uint8Array([].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0)));
+    chunks.push(local,name,data);
+    var cen=new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset)));
+    central.push(cen,name);
+    offset+=local.length+name.length+data.length;
+  });
+  var centralSize=central.reduce(function(a,c){return a+c.length;},0);
+  var end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(centralSize),u32(offset),u16(0)));
+  var all=chunks.concat(central,[end]);
+  var total=all.reduce(function(a,c){return a+c.length;},0),out=new Uint8Array(total),pos=0;
+  all.forEach(function(c){out.set(c,pos);pos+=c.length;});
+  return out;
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={magicFormat:magicFormat,extFormat:extFormat,filenameIssues:filenameIssues,slugName:slugName,kbStatus:kbStatus,emailBytes:emailBytes,totalStatus:totalStatus,fmtBytes:fmtBytes,crc32:crc32,zipStore:zipStore};}
+/*PURE-END*/
+
+/* ---------- page state ---------- */
+var PRESET_KEY="zyno.packetPresets.v1";
+var slotSeq=0;
+var slots=[];
+function defaultSlots(){
+  return [
+    {name:"Photo",required:true,formats:["jpg","png"],minKB:20,maxKB:100,minW:"",maxW:"",minH:"",maxH:"",maxPages:"",safeName:true},
+    {name:"Signature",required:true,formats:["jpg","png"],minKB:5,maxKB:50,minW:"",maxW:"",minH:"",maxH:"",maxPages:"",safeName:true},
+    {name:"ID / Certificate PDF",required:true,formats:["pdf"],minKB:"",maxKB:500,minW:"",maxW:"",minH:"",maxH:"",maxPages:"",safeName:true},
+    {name:"Résumé PDF",required:false,formats:["pdf"],minKB:"",maxKB:500,minW:"",maxW:"",minH:"",maxH:"",maxPages:"",safeName:true}
+  ];
+}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function num(v){var n=parseFloat(v);return isFinite(n)&&n>0?n:0;}
+
+function renderSlots(){
+  var wrap=document.getElementById("slots");wrap.innerHTML="";
+  slots.forEach(function(s,idx){
+    var div=document.createElement("section");div.className="slot";div.dataset.idx=idx;
+    var fmtBoxes=["jpg","png","webp","pdf"].map(function(f){
+      return '<label class="checkline"><input type="checkbox" data-fmt="'+f+'"'+(s.formats.indexOf(f)>=0?" checked":"")+'> '+f.toUpperCase()+'</label>';
+    }).join("");
+    div.innerHTML=
+    '<div class="slot-head"><span class="slot-no">'+(idx+1)+'</span>'+
+    '<input class="slot-name" type="text" value="'+esc(s.name)+'" aria-label="Slot name">'+
+    '<label class="checkline"><input type="checkbox" data-field="required"'+(s.required?" checked":"")+'> Required</label>'+
+    '<button type="button" class="secondary small" data-act="remove">Remove</button></div>'+
+    '<div class="drop" role="button" tabindex="0" aria-label="Drop or choose file for '+esc(s.name)+'"><b>'+(s.file?esc(s.file.name):"Drop file here or tap to choose")+'</b>'+(s.file?fmtBytes(s.file.size)+" · tap to replace":"One file · checked on your device")+'</div>'+
+    '<input type="file" hidden>'+
+    '<details class="rules"'+(idx===0?" open":"")+'><summary>Slot rules (from your portal)</summary>'+
+    '<label>Accepted formats</label><div class="fmtrow">'+fmtBoxes+'</div>'+
+    '<div class="grid4">'+
+    '<div><label>Min KB</label><input type="number" min="0" data-field="minKB" value="'+esc(s.minKB)+'" inputmode="numeric"></div>'+
+    '<div><label>Max KB</label><input type="number" min="0" data-field="maxKB" value="'+esc(s.maxKB)+'" inputmode="numeric"></div>'+
+    '<div><label>Max PDF pages</label><input type="number" min="0" data-field="maxPages" value="'+esc(s.maxPages)+'" inputmode="numeric"></div>'+
+    '<div><label>Filename</label><label class="checkline"><input type="checkbox" data-field="safeName"'+(s.safeName?" checked":"")+'> Safe name required</label></div>'+
+    '<div><label>Min width px</label><input type="number" min="0" data-field="minW" value="'+esc(s.minW)+'" inputmode="numeric"></div>'+
+    '<div><label>Max width px</label><input type="number" min="0" data-field="maxW" value="'+esc(s.maxW)+'" inputmode="numeric"></div>'+
+    '<div><label>Min height px</label><input type="number" min="0" data-field="minH" value="'+esc(s.minH)+'" inputmode="numeric"></div>'+
+    '<div><label>Max height px</label><input type="number" min="0" data-field="maxH" value="'+esc(s.maxH)+'" inputmode="numeric"></div>'+
+    '</div><p class="hint">Exact pixel size? Put the same number in min and max. Blank = no limit.</p></details>'+
+    '<div class="slot-result" role="status"></div>';
+    wrap.appendChild(div);
+    bindSlot(div,s,idx);
+  });
+}
+function readRules(){
+  document.querySelectorAll(".slot").forEach(function(div){
+    var s=slots[+div.dataset.idx];if(!s)return;
+    s.name=div.querySelector(".slot-name").value.trim()||("Slot "+(+div.dataset.idx+1));
+    s.formats=Array.prototype.map.call(div.querySelectorAll("[data-fmt]:checked"),function(c){return c.dataset.fmt;});
+    div.querySelectorAll("[data-field]").forEach(function(inp){
+      var f=inp.dataset.field;
+      s[f]=inp.type==="checkbox"?inp.checked:inp.value;
+    });
+  });
+}
+function bindSlot(div,s,idx){
+  var drop=div.querySelector(".drop"),input=div.querySelector('input[type=file]');
+  drop.addEventListener("click",function(){input.click();});
+  drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click();}});
+  ["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over");});});
+  ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over");});});
+  drop.addEventListener("drop",function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)assignFile(idx,f);});
+  input.addEventListener("change",function(){if(input.files[0])assignFile(idx,input.files[0]);});
+  div.querySelector('[data-act=remove]').addEventListener("click",function(){
+    readRules();slots.splice(idx,1);renderSlots();checkAll();
+  });
+  div.querySelectorAll("input").forEach(function(inp){
+    inp.addEventListener("change",function(){readRules();checkAll();});
+  });
+}
+
+/* ---------- file analysis ---------- */
+function parseJpegExif(b){
+  var out={exif:false,gps:false,orientation:0};
+  try{
+    var i=2;
+    while(i+4<=b.length){
+      if(b[i]!==0xFF)break;
+      var marker=b[i+1];
+      if(marker===0xDA)break;
+      var len=(b[i+2]<<8)|b[i+3];
+      if(len<2)break;
+      if(marker===0xE1&&i+10<=b.length&&b[i+4]===0x45&&b[i+5]===0x78&&b[i+6]===0x69&&b[i+7]===0x66){
+        out.exif=true;
+        var t=i+10,le=b[t]===0x49&&b[t+1]===0x49;
+        function u16(o){return le?(b[o]|(b[o+1]<<8)):((b[o]<<8)|b[o+1]);}
+        function u32(o){return le?((b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0):(((b[o]<<24)|(b[o+1]<<16)|(b[o+2]<<8)|b[o+3])>>>0);}
+        var ifd=t+u32(t+4);
+        if(ifd+2<=b.length){
+          var count=u16(ifd);
+          for(var k=0;k<count;k++){
+            var e=ifd+2+k*12;if(e+12>b.length)break;
+            var tag=u16(e);
+            if(tag===0x0112)out.orientation=u16(e+8);
+            if(tag===0x8825){var g=t+u32(e+8);if(g+2<=b.length&&u16(g)>0)out.gps=true;}
+          }
+        }
+      }
+      i+=2+len;
+    }
+  }catch(e){}
+  return out;
+}
+function chunkFlag(b,format){
+  try{
+    var s="";
+    if(format==="png"){
+      var i=8;
+      while(i+8<=b.length){var len=((b[i]<<24)|(b[i+1]<<16)|(b[i+2]<<8)|b[i+3])>>>0;
+        s=String.fromCharCode(b[i+4],b[i+5],b[i+6],b[i+7]);
+        if(s==="eXIf")return {exif:true,gps:false,orientation:0};
+        i+=12+len;}
+    }
+    if(format==="webp"){
+      var j=12;
+      while(j+8<=b.length){var l=(b[j+4]|(b[j+5]<<8)|(b[j+6]<<16)|(b[j+7]<<24))>>>0;
+        s=String.fromCharCode(b[j],b[j+1],b[j+2],b[j+3]);
+        if(s==="EXIF")return {exif:true,gps:false,orientation:0};
+        j+=8+l+(l%2);}
+    }
+  }catch(e){}
+  return {exif:false,gps:false,orientation:0};
+}
+var pdfJsPromise=null;
+function loadPdfJs(){
+  if(pdfJsPromise)return pdfJsPromise;
+  pdfJsPromise=new Promise(function(res,rej){
+    var sc=document.createElement("script");sc.src="/pdf/vendor/pdf.min.js";
+    sc.onload=function(){window.pdfjsLib.GlobalWorkerOptions.workerSrc="/pdf/vendor/pdf.worker.min.js";res(window.pdfjsLib);};
+    sc.onerror=function(){pdfJsPromise=null;rej(new Error("PDF reader could not load"));};
+    document.head.appendChild(sc);
+  });
+  return pdfJsPromise;
+}
+async function analyzePdf(bytes){
+  var info={pages:0,pageMm:"",encrypted:false,textChars:0};
+  var head=new TextDecoder("latin1").decode(bytes.subarray(0,Math.min(bytes.length,200000)));
+  if(/\/Encrypt\b/.test(head))info.encrypted=true;
+  try{
+    var pdfjs=await loadPdfJs();
+    var doc=await pdfjs.getDocument({data:bytes.slice(),standardFontDataUrl:"/pdf/vendor/standard_fonts/"}).promise;
+    info.pages=doc.numPages;
+    var page=await doc.getPage(1),vp=page.getViewport({scale:1});
+    info.pageMm=Math.round(vp.width*25.4/72)+"×"+Math.round(vp.height*25.4/72)+" mm";
+    var chars=0;
+    for(var p=1;p<=Math.min(3,doc.numPages);p++){
+      var pg=await doc.getPage(p),tc=await pg.getTextContent();
+      tc.items.forEach(function(it){chars+=(it.str||"").length;});
+    }
+    info.textChars=chars;
+    try{await doc.destroy();}catch(e){}
+  }catch(e){
+    if(/password|encrypt/i.test(String(e&&e.message||e))||(e&&e.name==="PasswordException"))info.encrypted=true;
+    if(!info.pages){
+      var all=new TextDecoder("latin1").decode(bytes);
+      var m=all.match(/\/Type\s*\/Page[^s]/g);
+      info.pages=m?m.length:0;
+      info.approx=true;
+    }
+  }
+  return info;
+}
+async function analyzeFile(file){
+  var buf=await file.arrayBuffer(),bytes=new Uint8Array(buf);
+  var info={name:file.name,size:file.size,format:magicFormat(bytes),ext:extFormat(file.name),bytes:bytes};
+  try{
+    var digest=await crypto.subtle.digest("SHA-256",buf);
+    info.hash=Array.prototype.map.call(new Uint8Array(digest),function(x){return x.toString(16).padStart(2,"0");}).join("");
+  }catch(e){info.hash="";}
+  if(info.format==="jpg")info.meta=parseJpegExif(bytes);
+  else if(info.format==="png"||info.format==="webp")info.meta=chunkFlag(bytes,info.format);
+  if(["jpg","png","webp","gif"].indexOf(info.format)>=0){
+    try{
+      var bmp=await createImageBitmap(file);
+      info.width=bmp.width;info.height=bmp.height;bmp.close&&bmp.close();
+    }catch(e){
+      await new Promise(function(res){
+        var img=new Image(),url=URL.createObjectURL(file);
+        img.onload=function(){info.width=img.naturalWidth;info.height=img.naturalHeight;URL.revokeObjectURL(url);res();};
+        img.onerror=function(){URL.revokeObjectURL(url);res();};
+        img.src=url;
+      });
+    }
+  }
+  if(info.format==="pdf")info.pdf=await analyzePdf(bytes);
+  return info;
+}
+async function assignFile(idx,file){
+  readRules();
+  var s=slots[idx];
+  if(s.info)s.prev={name:s.info.name,size:s.info.size,format:s.info.format,width:s.info.width,height:s.info.height,pages:s.info.pdf?s.info.pdf.pages:0};
+  s.file=file;s.info=null;
+  renderSlots();
+  var el=document.querySelectorAll(".slot-result")[idx];
+  if(el)el.innerHTML='<p class="checking">Checking '+esc(file.name)+" on your device…</p>";
+  try{s.info=await analyzeFile(file);}
+  catch(e){s.info={name:file.name,size:file.size,format:"unknown",ext:extFormat(file.name),error:String(e&&e.message||e)};}
+  renderSlots();checkAll();
+}
+
+/* ---------- checking ---------- */
+function fixLink(href,label){return '<a class="fixlink" href="'+href+'" target="_blank" rel="noopener">'+label+" ↗</a>";}
+function checkSlot(s){
+  var issues=[]; /* {level,text,fix} */
+  function add(level,text,fix){issues.push({level:level,text:text,fix:fix||""});}
+  if(!s.file){
+    if(s.required)add("fail","Required slot is empty.");
+    else add("warn","Optional slot is empty — skipped in ZIP.");
+    return issues;
+  }
+  var info=s.info;
+  if(!info){add("warn","Still checking…");return issues;}
+  if(info.error)add("warn","Could not fully read this file: "+info.error);
+  if(info.format==="unknown")add("fail","True format could not be recognised from the file itself.",fixLink("/image-converter/","Convert image"));
+  else if(s.formats.length&&s.formats.indexOf(info.format)<0){
+    var fix=info.format==="heic"?fixLink("/heic-to-jpg/","Convert HEIC to JPG")
+      :info.format==="pdf"?fixLink("/pdf/","PDF Tools — extract pages as images")
+      :fixLink("/image-converter/","Convert image format");
+    add("fail","True format is "+info.format.toUpperCase()+" but this slot accepts "+s.formats.map(function(f){return f.toUpperCase();}).join(", ")+".",fix);
+  }
+  if(info.ext&&info.format!=="unknown"&&info.ext!==info.format)
+    add("fail","Extension ."+info.ext+" does not match true format "+info.format.toUpperCase()+" — renaming alone does not convert a file.",fixLink("/image-converter/","Convert properly"));
+  var kb=kbStatus(info.size,num(s.minKB),num(s.maxKB));
+  kb.messages.forEach(function(m){
+    var fix="";
+    if(/over maximum/.test(m))fix=info.format==="pdf"?fixLink("/pdf/?from=packet-checker","Compress PDF to exact KB"):fixLink("/image-compressor/?from=packet-checker","Compress image to exact KB");
+    else if(/under minimum/.test(m))fix=fixLink("/form-photo/?from=packet-checker","Re-make at larger size/quality");
+    add(kb.level,"Size "+fmtBytes(info.size)+" is "+m+".",fix);
+  });
+  if(info.width){
+    var dimFix=fixLink("/form-photo/?from=packet-checker","Fix photo/signature size")+" "+fixLink("/image-resizer/?from=packet-checker","Resize pixels");
+    if(num(s.minW)&&info.width<num(s.minW))add("fail","Width "+info.width+" px is under minimum "+s.minW+" px.",dimFix);
+    if(num(s.maxW)&&info.width>num(s.maxW))add("fail","Width "+info.width+" px is over maximum "+s.maxW+" px.",dimFix);
+    if(num(s.minH)&&info.height<num(s.minH))add("fail","Height "+info.height+" px is under minimum "+s.minH+" px.",dimFix);
+    if(num(s.maxH)&&info.height>num(s.maxH))add("fail","Height "+info.height+" px is over maximum "+s.maxH+" px.",dimFix);
+  }
+  if(info.meta&&info.meta.gps)add("warn","GPS location is inside this photo — most portals do not need it.",fixLink("/exif-remover/","Remove EXIF/GPS")+' <button type="button" class="secondary small" data-quick="strip">Strip metadata here</button>');
+  else if(info.meta&&info.meta.exif)add("warn","EXIF metadata is inside this photo (camera/date).",fixLink("/exif-remover/","Remove EXIF")+' <button type="button" class="secondary small" data-quick="strip">Strip metadata here</button>');
+  if(info.meta&&info.meta.orientation&&info.meta.orientation>1)
+    add("warn","Photo carries rotation flag "+info.meta.orientation+" — some portals show it sideways. Re-encoding fixes this.",fixLink("/image-converter/","Re-encode image"));
+  if(info.format==="pdf"&&info.pdf){
+    if(info.pdf.encrypted)add("fail","PDF is password-protected/encrypted — portals usually cannot read it. Remove the password in the app that created it, then drop it in again.");
+    if(num(s.maxPages)&&info.pdf.pages>num(s.maxPages))add("fail","PDF has "+info.pdf.pages+" pages, over maximum "+s.maxPages+".",fixLink("/pdf/?from=packet-checker","Split / remove PDF pages"));
+    if(info.pdf.pages&&info.pdf.textChars===0&&!info.pdf.encrypted)add("warn","No selectable text found in the first pages — this looks like a scan. Check every page is readable and not cut off.");
+  }
+  if(s.safeName){
+    var fi=filenameIssues(info.name);
+    if(fi.length)add("warn","Filename "+fi.join(", ")+".",' <button type="button" class="secondary small" data-quick="rename">Rename safely here</button>');
+  }
+  if(!issues.length)add("pass","Passes every rule entered for this slot.");
+  return issues;
+}
+function slotLevel(issues){
+  if(issues.some(function(i){return i.level==="fail";}))return "fail";
+  if(issues.some(function(i){return i.level==="warn";}))return "warn";
+  return "pass";
+}
+function infoLine(s){
+  var i=s.info;if(!i)return "";
+  var parts=[i.format.toUpperCase(),fmtBytes(i.size)];
+  if(i.width)parts.push(i.width+"×"+i.height+" px");
+  if(i.pdf&&i.pdf.pages)parts.push(i.pdf.pages+" page"+(i.pdf.pages>1?"s":"")+(i.pdf.approx?" (approx.)":"")+(i.pdf.pageMm?", first page "+i.pdf.pageMm:""));
+  if(i.pdf&&i.pdf.textChars)parts.push("selectable text found");
+  return parts.join(" · ");
+}
+var lastResults=[];
+function checkAll(){
+  readRules();
+  /* duplicates */
+  var seen={};
+  slots.forEach(function(s,idx){
+    if(!s.info)return;
+    var key=s.info.hash?("h:"+s.info.hash):("n:"+s.info.name+":"+s.info.size);
+    if(seen[key]!=null){s.dupWith=seen[key];slots[seen[key]].dupWith=idx;}
+    else{s.dupWith=null;seen[key]=idx;}
+  });
+  lastResults=slots.map(function(s,idx){
+    var issues=checkSlot(s);
+    if(s.dupWith!=null&&s.file)issues.push({level:"warn",text:"Same file also used in slot "+(s.dupWith+1)+" (“"+slots[s.dupWith].name+"”) — duplicate upload?",fix:""});
+    return {slot:s,issues:issues,level:slotLevel(issues)};
+  });
+  document.querySelectorAll(".slot").forEach(function(div,idx){
+    var s=slots[idx],r=lastResults[idx],el=div.querySelector(".slot-result");
+    var html="";
+    if(s.info)html+='<p class="infoline">'+esc(infoLine(s))+"</p>";
+    if(s.prev&&s.info)html+='<p class="prevline">Before: '+esc(s.prev.name)+" · "+fmtBytes(s.prev.size)+(s.prev.width?" · "+s.prev.width+"×"+s.prev.height+" px":"")+(s.prev.pages?" · "+s.prev.pages+" pages":"")+" → Now: "+fmtBytes(s.info.size)+"</p>";
+    html+='<ul class="issues">'+r.issues.map(function(i){
+      return '<li class="'+i.level+'"><b>'+(i.level==="pass"?"✓":i.level==="warn"?"⚠":"✕")+"</b> "+esc(i.text)+(i.fix?" "+i.fix:"")+"</li>";
+    }).join("")+"</ul>";
+    el.innerHTML=html;
+    el.querySelectorAll("[data-quick]").forEach(function(btn){
+      btn.addEventListener("click",function(){quickFix(idx,btn.dataset.quick);});
+    });
+  });
+  /* packet summary */
+  var total=slots.reduce(function(a,s){return a+(s.file?s.file.size:0);},0);
+  var limit=num(document.getElementById("totalMax").value);
+  var email=document.getElementById("emailMode").checked;
+  var ts=totalStatus(total,limit,email);
+  var fails=lastResults.filter(function(r){return r.level==="fail";}).length;
+  var warns=lastResults.filter(function(r){return r.level==="warn";}).length;
+  var filled=slots.filter(function(s){return s.file;}).length;
+  var html="<b>Packet:</b> "+filled+" of "+slots.length+" slots filled · total "+fmtBytes(total);
+  if(email&&total)html+=" · as email ≈ "+fmtBytes(ts.effective)+" with encoding overhead";
+  if(limit)html+=" · limit "+limit+" KB";
+  html+="<br>";
+  if(!filled)html+="Add files to the slots above — checking happens automatically on your device.";
+  else if(fails)html+='<span class="bad">✕ '+fails+" slot"+(fails>1?"s":"")+" failing</span>"+(warns?' · <span class="mid">⚠ '+warns+" with warnings</span>":"")+" — fix below, then re-drop the fixed file to re-verify.";
+  else if(warns)html+='<span class="mid">⚠ No failures, '+warns+" slot"+(warns>1?"s":"")+" with warnings</span> — read them before uploading.";
+  else html+='<span class="good">✓ Every filled slot passes the rules entered.</span> This never guarantees portal acceptance.';
+  if(limit&&ts.level!=="pass"&&filled){
+    var largest=slots.filter(function(s){return s.file;}).sort(function(a,b){return b.file.size-a.file.size;})[0];
+    html+='<br><span class="'+(ts.level==="fail"?"bad":"mid")+'">Total budget: '+esc(ts.messages.join("; "))+"</span>";
+    if(ts.overBy>0&&largest)html+=" — shrink about "+fmtBytes(ts.overBy)+" overall; largest slot is “"+esc(largest.name)+"” ("+fmtBytes(largest.file.size)+"), start there. Respect each slot minimum while shrinking.";
+  }
+  document.getElementById("summary").innerHTML=html;
+  /* fix queue */
+  var queue=[];
+  lastResults.forEach(function(r,idx){
+    r.issues.forEach(function(i){if(i.level!=="pass")queue.push({idx:idx,slot:r.slot.name,issue:i});});
+  });
+  document.getElementById("fixQueue").innerHTML=queue.length?
+    "<h3>Fix queue</h3><ol class=\"issues\">"+queue.map(function(q){
+      return '<li class="'+q.issue.level+'"><b>'+(q.issue.level==="warn"?"⚠":"✕")+" Slot "+(q.idx+1)+" "+esc(q.slot)+":</b> "+esc(q.issue.text)+(q.issue.fix?" "+q.issue.fix:"")+"</li>";
+    }).join("")+"</ol><p class=\"hint\">Fix links open in a new tab so this packet stays here. Drop the fixed file back into its slot to re-verify.</p>":"";
+  return {total:total,ts:ts,fails:fails,warns:warns};
+}
+
+/* ---------- quick fixes ---------- */
+async function quickFix(idx,kind){
+  var s=slots[idx];if(!s.file||!s.info)return;
+  var msg=document.getElementById("msg");msg.textContent="";
+  try{
+    if(kind==="rename"){
+      var name=slugName(s.name,s.info.format);
+      var renamed=new File([s.file],name,{type:s.file.type});
+      await assignFile(idx,renamed);
+      msg.textContent="Renamed safely to "+name+" and re-checked.";
+    }else if(kind==="strip"){
+      var bmp=await createImageBitmap(s.file);
+      var canvas=document.createElement("canvas");canvas.width=bmp.width;canvas.height=bmp.height;
+      canvas.getContext("2d").drawImage(bmp,0,0);bmp.close&&bmp.close();
+      var type=s.info.format==="png"?"image/png":s.info.format==="webp"?"image/webp":"image/jpeg";
+      var blob=await new Promise(function(res){canvas.toBlob(res,type,0.92);});
+      if(!blob)throw new Error("Re-encode failed in this browser");
+      var cleaned=new File([blob],slugName(s.name,s.info.format),{type:type});
+      await assignFile(idx,cleaned);
+      msg.textContent="Metadata stripped by re-encoding and re-checked. Note: quality/DPI tag may change — confirm size and pixels still pass.";
+    }
+  }catch(e){msg.textContent="Quick fix failed: "+(e&&e.message||e);}
+}
+
+/* ---------- ZIP + checklist ---------- */
+function checklistText(summary){
+  var lines=["Zyno Application Packet Checklist","Checked on device — no files were uploaded.","A pass checks the rules entered; it never guarantees portal acceptance.",""];
+  lastResults.forEach(function(r,idx){
+    lines.push("Slot "+(idx+1)+": "+r.slot.name+" — "+r.level.toUpperCase());
+    if(r.slot.info)lines.push("  File: "+r.slot.info.name+" · "+infoLine(r.slot));
+    r.issues.forEach(function(i){lines.push("  ["+i.level+"] "+i.text);});
+    lines.push("");
+  });
+  lines.push("Packet total: "+fmtBytes(summary.total));
+  if(document.getElementById("emailMode").checked)lines.push("Email estimate with ~33% encoding overhead: "+fmtBytes(summary.ts.effective));
+  return lines.join("\n");
+}
+async function downloadZip(){
+  readRules();var summary=checkAll();
+  var msg=document.getElementById("msg");
+  var files=[];
+  for(var idx=0;idx<slots.length;idx++){
+    var s=slots[idx];if(!s.file)continue;
+    var buf=new Uint8Array(await s.file.arrayBuffer());
+    var safe=String(idx+1).padStart(2,"0")+"-"+slugName(s.name,s.info?s.info.format:extFormat(s.file.name));
+    files.push({name:safe,data:buf});
+  }
+  if(!files.length){msg.textContent="Add at least one file before downloading the packet ZIP.";return;}
+  files.push({name:"checklist.txt",data:new TextEncoder().encode(checklistText(summary))});
+  var zip=zipStore(files);
+  var blob=new Blob([zip],{type:"application/zip"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="application-packet.zip";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  msg.textContent="Packet ZIP downloaded with "+(files.length-1)+" file(s) + checklist.txt. Upload each file into its portal slot.";
+}
+
+/* ---------- presets (rules only) ---------- */
+function loadPresets(){try{return JSON.parse(localStorage.getItem(PRESET_KEY)||"{}");}catch(e){return {};}}
+function refreshPresetList(){
+  var presets=loadPresets(),sel=document.getElementById("presetList");
+  var names=Object.keys(presets);
+  sel.innerHTML=names.length?names.map(function(n){return '<option value="'+esc(n)+'">'+esc(n)+"</option>";}).join(""):'<option value="">— none saved —</option>';
+}
+function rulesSnapshot(){
+  readRules();
+  return {totalMax:document.getElementById("totalMax").value,emailMode:document.getElementById("emailMode").checked,
+    slots:slots.map(function(s){return {name:s.name,required:!!s.required,formats:s.formats.slice(),minKB:s.minKB,maxKB:s.maxKB,minW:s.minW,maxW:s.maxW,minH:s.minH,maxH:s.maxH,maxPages:s.maxPages,safeName:!!s.safeName};})};
+}
+document.getElementById("savePreset").addEventListener("click",function(){
+  var name=document.getElementById("presetName").value.trim();
+  var msg=document.getElementById("presetMsg");
+  if(!name){msg.textContent="Type a preset name first, e.g. the portal name.";return;}
+  var presets=loadPresets();presets[name]=rulesSnapshot();
+  try{localStorage.setItem(PRESET_KEY,JSON.stringify(presets));}catch(e){msg.textContent="Could not save on this device: "+e.message;return;}
+  refreshPresetList();document.getElementById("presetList").value=name;
+  msg.textContent="Saved rules preset “"+name+"” on this device (rules only, no files).";
+});
+document.getElementById("loadPreset").addEventListener("click",function(){
+  var name=document.getElementById("presetList").value,presets=loadPresets(),msg=document.getElementById("presetMsg");
+  if(!name||!presets[name]){msg.textContent="No saved preset to load yet.";return;}
+  var p=presets[name];
+  document.getElementById("totalMax").value=p.totalMax||"";
+  document.getElementById("emailMode").checked=!!p.emailMode;
+  slots=p.slots.map(function(s){return Object.assign({},s,{file:null,info:null,prev:null});});
+  renderSlots();checkAll();
+  msg.textContent="Loaded preset “"+name+"”. Drop this application's files into the slots.";
+});
+document.getElementById("deletePreset").addEventListener("click",function(){
+  var name=document.getElementById("presetList").value,presets=loadPresets(),msg=document.getElementById("presetMsg");
+  if(!name||!presets[name]){msg.textContent="No saved preset selected.";return;}
+  delete presets[name];
+  try{localStorage.setItem(PRESET_KEY,JSON.stringify(presets));}catch(e){}
+  refreshPresetList();msg.textContent="Deleted preset “"+name+"”.";
+});
+document.getElementById("addSlot").addEventListener("click",function(){
+  readRules();
+  slots.push({name:"Custom document",required:false,formats:["jpg","png","pdf"],minKB:"",maxKB:"",minW:"",maxW:"",minH:"",maxH:"",maxPages:"",safeName:true,file:null,info:null});
+  renderSlots();checkAll();
+});
+document.getElementById("checkBtn").addEventListener("click",function(){checkAll();});
+document.getElementById("zipBtn").addEventListener("click",function(){downloadZip();});
+["totalMax","emailMode"].forEach(function(id){
+  document.getElementById(id).addEventListener("change",function(){checkAll();});
+});
+slots=defaultSlots().map(function(s){return Object.assign({},s,{file:null,info:null,prev:null});});
+renderSlots();refreshPresetList();checkAll();
+</script>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('site-menu');if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
+function toggle(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){var f=m.querySelector('a');if(f)f.focus();}}
+b.addEventListener('click',function(e){e.stopPropagation();toggle();});
+m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();b.focus();}});
+})();
+</script>
+<script>(function(){document.querySelectorAll('.submenu-btn').forEach(function(t){var s=document.getElementById(t.getAttribute('aria-controls'));if(!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});});var p=location.pathname;document.querySelectorAll('.site-menu a').forEach(function(a){if(a.getAttribute('href')===p)a.setAttribute('aria-current','page');});})();</script>
+<script src="/save-history.js" defer></script><script src="/favourites.js" defer></script><script src="/search.js" defer></script><script src="/pwa.js?v=5" defer></script><script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

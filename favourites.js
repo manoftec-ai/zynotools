@@ -23,6 +23,7 @@
     ['qr-scanner', '📷 QR Scanner', '/qr-scanner/'],
     ['qr-checker', '🩺 QR Checker', '/qr-checker/'],
     ['pdf', '📄 PDF Tools', '/pdf/'],
+    ['packet-checker', '🗂️ Packet Checker', '/packet-checker/'],
     ['word-counter', '🔤 Word Counter', '/word-counter/'],
     ['json-formatter', '{ } JSON Formatter', '/json-formatter/'],
     ['facebook-post-designer', '✍️ Facebook Post Designer', '/facebook-post-designer/'],

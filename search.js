@@ -33,6 +33,8 @@
       aka: 'qr checker expire expired stopped working dynamic static diagnoser check printed menu sticker replacement trial subscription' },
     { name: 'PDF Tools', url: '/pdf/', icon: '📄', desc: 'Merge, split, compress PDF to exact KB, PDF to images.',
       aka: 'pdf merge join combine split compress exact kb reduce size optimize optimise pages extract images jpg png document' },
+    { name: 'Packet Checker', url: '/packet-checker/', icon: '🗂️', desc: 'Check every application file before upload — per-slot rules + total limit.',
+      aka: 'application packet portal upload rejected file checker documents check before upload visa university scholarship job benefits insurance photo signature pdf total size limit invalid file' },
     { name: 'WhatsApp Sticker Maker', url: '/whatsapp-sticker/', icon: '😀', desc: '512×512 WhatsApp stickers, no watermark.',
       aka: 'whatsapp sticker make create pack webp 512 caption meme' },
     { name: '2FA Authenticator', url: '/2fa/', icon: '🔐', desc: 'Live 2FA / TOTP codes from your secret key.',
