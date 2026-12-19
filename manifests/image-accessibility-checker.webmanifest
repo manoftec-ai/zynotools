@@ -1,0 +1,31 @@
+{
+ "name": "ZYNO Image Accessibility Checker",
+ "short_name": "A11y Checker",
+ "description": "Alt-text lint, WCAG contrast and colour-vision simulation. Free, private, no sign-up.",
+ "id": "/image-accessibility-checker/",
+ "start_url": "/image-accessibility-checker/?source=pwa",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#eef4ff",
+ "theme_color": "#2563eb",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

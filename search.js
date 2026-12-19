@@ -69,6 +69,8 @@
       aka: 'grid maker instagram grid grid splitter split image carousel splitter carousel slices panorama split 3x3 nine grid profile grid seamless swipe tiles' },
     { name: 'Favicon Generator', url: '/favicon-generator/', cats: ['developer', 'marketing', 'business', 'image'], icon: '⭐', desc: 'Favicon.ico, Apple touch, PWA 192/512 and maskable icon pack with HTML snippet.',
       aka: 'favicon generator favicon maker ico generator pwa icon apple touch icon maskable icon site webmanifest app icon website icon logo to favicon' },
+    { name: 'Image Accessibility Checker', url: '/image-accessibility-checker/', cats: ['image', 'marketing', 'developer', 'social'], icon: '♿', desc: 'Alt-text lint, WCAG contrast check and colour-vision simulation for images.',
+      aka: 'image accessibility alt text checker alt checker accessibility checker wcag contrast checker colour blindness simulator color blindness alt tag decorative image screen reader' },
     { name: 'Notebook', url: '/notebook/', cats: ['office', 'student', 'everyday'], icon: '📓', desc: 'Temp notes with autosave and history.',
       aka: 'note notebook temp temporary text write save memo draft scratchpad' }
   ];
@@ -290,6 +292,19 @@
       var cards = Array.prototype.slice.call(grid.querySelectorAll('a.tool'));
       var chips = Array.prototype.slice.call(document.querySelectorAll('.cat-chip'));
       var activeCat = 'all', lastQuery = '';
+      /* Homepage curation: 12 curated tools by default, rest behind
+         More tools. Category hash / search reveals matching hidden cards. */
+      var expanded = false;
+      var moreBtn = document.getElementById('moreToolsBtn');
+      function paintMoreBtn(filtering) {
+        if (!moreBtn) return;
+        moreBtn.style.display = filtering ? 'none' : '';
+        moreBtn.setAttribute('aria-expanded', String(expanded));
+        moreBtn.textContent = expanded ? 'Show fewer tools' : 'More tools — show all ' + cards.length + ' tools';
+      }
+      if (moreBtn) moreBtn.addEventListener('click', function () {
+        expanded = !expanded; applyFilter();
+      });
       function catFromHash() {
         var m = /#category=([a-z]+)/.exec(location.hash || '');
         return (m && CATEGORIES[m[1]]) ? m[1] : 'all';
@@ -300,14 +315,18 @@
           r = search(q); urls = {};
           r.results.forEach(function (x) { urls[x.tool.url] = true; });
         }
+        var filtering0 = activeCat !== 'all' || !!q.trim();
+        grid.classList.toggle('curated-collapsed', !expanded && !filtering0);
         var shown = 0;
         cards.forEach(function (c) {
           var inCat = activeCat === 'all' ||
             (' ' + (c.getAttribute('data-categories') || '') + ' ').indexOf(' ' + activeCat + ' ') >= 0;
-          var on = inCat && (!urls || !!urls[c.getAttribute('href')]);
+          var match = inCat && (!urls || !!urls[c.getAttribute('href')]);
+          var on = match && (filtering0 || expanded || c.getAttribute('data-curated') === '1');
           c.style.display = on ? '' : 'none';
           if (on) shown++;
         });
+        paintMoreBtn(filtering0);
         chips.forEach(function (ch) {
           ch.setAttribute('aria-pressed', String(ch.getAttribute('data-cat') === activeCat));
         });

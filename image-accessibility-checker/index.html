@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://ycaoatvojojdqvtsoakz.supabase.co; manifest-src 'self'; worker-src 'self' blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Accessibility Checker — Alt Text &amp; Contrast | Zyno</title>
+<meta name="description" content="Check image alt text, WCAG contrast and colour-vision simulation on your device. Alt lint, decorative guidance and a clean img snippet, no upload, no AI alt promises.">
+<link rel="canonical" href="https://zynotools.com/image-accessibility-checker/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="Image Accessibility Checker — Alt Text &amp; Contrast | Zyno">
+<meta property="og:description" content="Alt-text lint, contrast check and colour-vision simulation for your image, on your device, no upload.">
+<meta property="og:url" content="https://zynotools.com/image-accessibility-checker/"><meta property="og:image" content="https://zynotools.com/icons/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Zyno — Free Tools, No Sign Up"><meta name="twitter:image" content="https://zynotools.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Image Accessibility Checker — Alt Text &amp; Contrast | Zyno">
+<meta name="twitter:description" content="Alt-text lint, WCAG contrast and colour-vision simulation, no upload.">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Zyno Image Accessibility Checker", "url": "https://zynotools.com/image-accessibility-checker/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any modern web browser", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": "Alt text lint, WCAG contrast check, colour-vision simulation, text-in-image advisory, img snippet generator"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this write alt text with AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. AI alt text often sounds confident while missing the point of the image, and only you know why the image is on the page. This tool lints the alt text you write, gives you a structure helper, and checks contrast and colour vision. That is the honest, reliable split."}}, {"@type": "Question", "name": "How long should alt text be?", "acceptedAnswer": {"@type": "Answer", "text": "Usually one short sentence, around 125 characters or less. Screen readers may pause or truncate very long alt text, and long keyword lists are treated as stuffing. If an image genuinely needs a long description, put it in the caption or nearby text and keep the alt short."}}, {"@type": "Question", "name": "When should alt be empty?", "acceptedAnswer": {"@type": "Answer", "text": "When the image is purely decorative, or when nearby text already says everything the image conveys. Use alt=\"\" (present but empty) so screen readers skip it. Never leave the alt attribute out entirely, and never use a filename like IMG_2041.jpg as alt text."}}, {"@type": "Question", "name": "What contrast ratio do I need?", "acceptedAnswer": {"@type": "Answer", "text": "WCAG AA asks for 4.5:1 for normal text and 3:1 for large text (about 24px, or 19px bold). AAA asks for 7:1. The checker measures the text and background colours you enter, or samples the image corners as a background guess."}}, {"@type": "Question", "name": "Is my image uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The image, simulations and checks all run in your browser. Presets store only colours and loading choice in this browser, never your image or alt text. An account stores rules, presets and preferences only, never your files."}}, {"@type": "Question", "name": "Can it detect text inside my image?", "acceptedAnswer": {"@type": "Answer", "text": "Only as an advisory. The checker measures edge density, which is high in screenshots, charts and text-heavy graphics. It cannot read the text or judge handwriting. If important words are baked into the image, repeat them in alt text, caption or page text."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zyno", "item": "https://zynotools.com/"}, {"@type": "ListItem", "position": 2, "name": "Image Accessibility Checker", "item": "https://zynotools.com/image-accessibility-checker/"}]}]}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifests/image-accessibility-checker.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}h3{font-size:16px;margin:16px 0 6px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}
+input[type=file]{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active,.btn:active{transform:scale(.98)}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.danger{background:#dc2626}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.drop{border:2px dashed #93c5fd;border-radius:14px;padding:22px 16px;text-align:center;color:#334155;background:#eff6ff;cursor:pointer}.drop.over{border-color:#2563eb;background:#dbeafe}.drop b{display:block;font-size:17px;margin-bottom:4px}
+.msg{min-height:22px;margin:12px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warnbox{background:#fffbeb;border:1px solid #fcd34d;border-radius:11px;padding:11px 13px;color:#92400e;font-size:14px;line-height:1.55;margin-top:12px}
+video{width:100%;border-radius:14px;background:#0f172a;display:none;margin-top:14px}
+#preview{display:none;max-width:100%;max-height:260px;border-radius:12px;margin:14px auto 0}
+.result{border:1.5px solid #bbf7d0;background:#f0fdf4;border-radius:14px;padding:16px;margin-top:14px}.result h3{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:#15803d}
+.domain{font-size:21px;font-weight:850;word-break:break-all;color:#0f172a}.fullurl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;color:#475569;margin-top:4px}
+.kv{display:grid;grid-template-columns:auto 1fr auto;gap:7px 12px;align-items:center;margin-top:10px}.kv .k{font-weight:700;color:#334155}.kv .v{word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.kv button{padding:7px 12px;font-size:13px}
+.raw{margin-top:12px}.raw summary{font-size:13px;color:#64748b;cursor:pointer;font-weight:650}.raw div{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:#f1f5f9;border-radius:10px;padding:11px;margin-top:8px;white-space:pre-wrap}
+details.faq{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}details.faq summary{font-weight:750;cursor:pointer}details.faq p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:24px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{margin-top:18px;line-height:1.9}.rel a{color:#2563eb;font-weight:650}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.trust span{background:#fff;border:1px solid #dbe4f0;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:650;color:#334155}
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}}
+@media(max-width:360px){.logo{font-size:17px}}
+
+/* Zyno grouped menu + My Account */
+.site-menu{width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.menu-group-btn{margin-top:4px;color:#475569;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-group-btn .chev{font-size:14px}
+.site-menu a[aria-current="page"]{background:#e0e7ff;color:#1d4ed8}
+.menu-account{margin-top:10px;padding:8px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff}
+.menu-account-title{padding:4px 12px 2px;color:#2563eb;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-account a{font-weight:650}
+@media (max-width:480px){.site-menu a,.submenu-btn{padding-top:12px;padding-bottom:12px}.submenu a{padding-top:11px;padding-bottom:11px}}
+
+textarea,input[type=text],input[type=url],select{width:100%;font-size:16px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit;color:#0f172a}
+textarea{min-height:84px;resize:vertical}
+.verdict{border-radius:14px;padding:16px;margin-top:16px;border:1.5px solid}
+.verdict h3{margin:0 0 6px;font-size:19px;text-transform:none;letter-spacing:0}
+.verdict.green{background:#f0fdf4;border-color:#86efac}.verdict.green h3{color:#15803d}
+.verdict.amber{background:#fffbeb;border-color:#fcd34d}.verdict.amber h3{color:#b45309}
+.verdict.red{background:#fef2f2;border-color:#fca5a5}.verdict.red h3{color:#b91c1c}
+.verdict ul{margin:8px 0 0;padding-left:20px}
+.payload{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:rgba(255,255,255,.75);border:1px solid #e2e8f0;border-radius:10px;padding:11px;margin-top:10px;white-space:pre-wrap}
+#replCanvas{display:none;max-width:100%;width:260px;height:260px;margin:14px auto 0;background:#fff;border:1px solid #e2e8f0;border-radius:12px}
+.subcard{border-top:1px solid #e2e8f0;margin-top:22px;padding-top:6px}
+#printArea{display:none}
+@media print{
+@page{size:A4;margin:15mm}
+body{background:#fff}
+body>*:not(#printArea){display:none!important}
+#printArea{display:block;color:#000;font-family:system-ui,Arial,sans-serif}
+#printArea .sticker{display:inline-block;border:1px dashed #666;padding:3mm;text-align:center}
+#printArea .sticker img{display:block}
+#printArea .dest{font-size:9pt;word-break:break-all;margin-top:3mm;max-width:170mm}
+#printArea .ruler{width:50mm;border-top:2px solid #000;margin-top:10mm;padding-top:2mm;font-size:9pt}
+#printArea .note{font-size:10pt;margin-top:6mm;line-height:1.5}
+}
+
+main{max-width:860px}.foot{max-width:860px}
+input[type=text],input[type=number],select,textarea{width:100%;font-size:16px;padding:11px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+.checkline{display:inline-flex;align-items:center;gap:7px;font-weight:650;margin:6px 12px 6px 0}
+.checkline input{width:18px;height:18px}
+.slot{border:1.5px solid #dbe4f0;border-radius:16px;padding:16px;margin:14px 0;background:#fbfdff}
+.slot-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.slot-no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2563eb;color:#fff;font-weight:850;flex:0 0 auto}
+.slot-name{flex:1 1 180px;font-weight:750}
+.slot .drop{margin-top:12px}
+.rules{margin-top:12px;border-top:1px solid #e2e8f0;padding-top:10px}
+.rules summary{font-weight:750;cursor:pointer;color:#334155}
+.fmtrow{display:flex;flex-wrap:wrap}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.grid4 label{margin-top:10px}
+.hint{font-size:13.5px;color:#64748b}
+.issues{list-style:none;padding:0;margin:10px 0}
+.issues li{padding:9px 12px;border-radius:10px;margin:7px 0;font-size:14.5px;line-height:1.55}
+.issues li.pass{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.issues li.warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e}
+.issues li.fail{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.fixlink{font-weight:800;color:#1d4ed8;white-space:nowrap}
+button.small{padding:6px 11px;font-size:13px;display:inline-block}
+.infoline{font-weight:750;color:#0f172a;margin:12px 0 0}
+.prevline{font-size:13.5px;color:#64748b;margin:4px 0 0}
+.checking{color:#64748b}
+.summary{border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:15px 16px;line-height:1.65;color:#1e3a5f}
+.summary .good{color:#15803d;font-weight:800}.summary .mid{color:#b45309;font-weight:800}.summary .bad{color:#b91c1c;font-weight:800}
+
+.finding{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #e2e8f0;border-radius:11px;margin-top:8px;background:#fff}
+.pill{flex:none;font-size:11px;font-weight:850;letter-spacing:.05em;padding:3px 9px;border-radius:99px;margin-top:2px}
+.pill.pass{background:#dcfce7;color:#15803d}.pill.warn{background:#fef3c7;color:#b45309}.pill.fail{background:#fee2e2;color:#b91c1c}
+.finding b{display:block}.finding span{color:#475569;font-size:14px;line-height:1.5;word-break:break-word}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-weight:600;margin:10px 0}.checkline input{width:20px;height:20px;flex:none;margin-top:1px}
+table.ba{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}table.ba th,table.ba td{border:1px solid #e2e8f0;padding:8px;text-align:left}table.ba th{background:#f1f5f9}
+#previewImg{display:none;max-width:100%;max-height:240px;border-radius:12px;margin:14px auto 0}
+
+select{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+#focalWrap{position:relative;display:block;width:fit-content;max-width:100%;margin:0 auto;cursor:crosshair;touch-action:none;line-height:0}
+#focalWrap img{display:block;width:auto;height:auto;max-width:100%;max-height:380px;border-radius:12px}
+#focalDot{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid #f59e0b;border-radius:50%;background:rgba(245,158,11,.25);pointer-events:none;box-shadow:0 0 0 2px #fff}
+.size-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #dbe4f0;border-radius:11px;margin-top:8px;background:#fff;cursor:pointer;font-weight:600}
+.size-row input{width:20px;height:20px;flex:none}
+.out-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid #bbf7d0;border-radius:11px;margin-top:8px;background:#f0fdf4;flex-wrap:wrap}
+.out-row .btn{padding:9px 16px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.4)}
+
+select{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+#focalWrap{position:relative;display:block;width:fit-content;max-width:100%;margin:0 auto;cursor:crosshair;touch-action:none;line-height:0}
+#prevCanvas{display:none;max-width:100%;height:auto;border-radius:12px;background:#e2e8f0}
+#focalDot{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid #f59e0b;border-radius:50%;background:rgba(245,158,11,.25);pointer-events:none;box-shadow:0 0 0 2px #fff}
+.out-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid #bbf7d0;border-radius:11px;margin-top:8px;background:#f0fdf4;flex-wrap:wrap}
+.out-row .btn{padding:9px 16px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.4)}
+.prog{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:12px;display:none}
+.prog i{display:block;height:100%;width:0;background:#16a34a;transition:width .15s}
+
+.mode-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.mode-row button{flex:1 1 140px}
+.mode-row button[aria-pressed="true"]{background:#1d4ed8;box-shadow:inset 0 0 0 2px #93c5fd}
+input[type=color]{width:100%;height:48px;padding:4px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff}
+input[type=range]{width:100%}
+.prev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.mock{border:1.5px solid #dbe4f0;border-radius:14px;padding:14px;background:#f8fafc}
+.mock h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#64748b}
+.tabmock{display:flex;align-items:center;gap:8px;background:#e2e8f0;border-radius:10px 10px 0 0;padding:9px 12px;font-size:13.5px;font-weight:650;color:#334155;max-width:260px}
+.tabmock img{width:16px;height:16px}
+.tabbar{background:#fff;border:1px solid #e2e8f0;border-top:0;border-radius:0 0 10px 10px;padding:8px 12px;font-size:13px;color:#64748b;max-width:260px}
+.phonemock{display:flex;flex-direction:column;align-items:center;gap:6px;background:linear-gradient(160deg,#1e293b,#334155);border-radius:18px;padding:20px 10px;color:#fff;font-size:13px;font-weight:650}
+.phonemock img{width:64px;height:64px;border-radius:16px}
+.sizerow{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.sizerow figure{margin:0;text-align:center;font-size:12px;color:#64748b}
+.sizerow img{display:block;margin:0 auto 4px;image-rendering:auto}
+.snippet{width:100%;min-height:150px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+.bigprev{display:block;width:160px;height:160px;margin:14px auto 0;border-radius:24px;border:1px solid #e2e8f0;background:repeating-conic-gradient(#e2e8f0 0 25%,#fff 0 50%) 0 0/20px 20px}
+
+textarea,input[type=text],select{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+input[type=color]{width:100%;height:44px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;padding:4px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.checkline{display:flex;gap:10px;align-items:flex-start;font-weight:650}.checkline input{width:20px;height:20px;flex:none;margin-top:2px}
+.hint{font-size:13.5px;color:#64748b}
+.find-head{font-weight:850;color:#0f172a}
+.finding{border-radius:11px;padding:11px 13px;margin-top:9px;font-size:14.5px;line-height:1.55}
+.finding.pass{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d}
+.finding.warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e}
+.finding.fail{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.sim-grid figure{margin:0}.sim-grid canvas{width:100%;height:auto;border-radius:12px;background:#e2e8f0;border:1px solid #dbe4f0}
+.sim-grid figcaption{font-size:13px;color:#475569;margin-top:6px;font-weight:650}
+.snippet{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+button:disabled{opacity:.45;cursor:not-allowed}
+</style>
+<style>
+/* Zyno footer */
+.zfoot{max-width:none;margin:38px 0 0;padding:0;background:#0b1b33;color:#e2e8f0;border-radius:26px 26px 0 0;text-align:left;font-size:15px;line-height:1.45}
+.zfoot-in{max-width:1080px;margin:0 auto;padding:26px 22px 0}
+.zfoot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px 28px}
+.zfoot-logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-size:22px;font-weight:850;letter-spacing:.02em;text-decoration:none}
+.zfoot-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.zfoot-tag{margin:8px 0 4px;color:#fff;font-weight:750}
+.zfoot-brand p{margin:0;color:#cbd5e1;max-width:320px}
+.zfoot h2{margin:2px 0 4px;font-size:13px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:#93c5fd}
+.zfoot nav a{display:flex;align-items:center;gap:9px;min-height:38px;padding:2px 0;line-height:1.3;color:#e2e8f0;text-decoration:none;font-weight:600}
+.zfoot nav a:hover{color:#fff;text-decoration:none}
+.zfoot nav svg{width:17px;height:17px;flex:none}
+.zfoot-bottom{margin-top:18px;padding:14px 76px 32px 0;border-top:1px solid rgba(255,255,255,.18);color:#cbd5e1;font-size:clamp(11.5px,3.6vw,14px);white-space:nowrap}
+.zfoot-bottom a{color:#fff;font-weight:700;text-decoration:none}.zfoot-bottom a:hover{color:#93c5fd;text-decoration:none}
+.zfoot a,.zfoot a:hover,.zfoot a:focus,.zfoot a:active,.zfoot a:visited{text-decoration:none!important}
+.zfoot a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+@media(max-width:720px){.zfoot-grid{grid-template-columns:1fr 1fr;gap:14px 20px}.zfoot-brand{grid-column:1/-1}.zfoot-in{padding:26px 20px 0}}
+
+textarea,input[type=text],select{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+input[type=color]{width:100%;height:44px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;padding:4px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.checkline{display:flex;gap:10px;align-items:flex-start;font-weight:650}.checkline input{width:20px;height:20px;flex:none;margin-top:2px}
+.hint{font-size:13.5px;color:#64748b}
+.find-head{font-weight:850;color:#0f172a}
+.finding{border-radius:11px;padding:11px 13px;margin-top:9px;font-size:14.5px;line-height:1.55}
+.finding.pass{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d}
+.finding.warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e}
+.finding.fail{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.sim-grid figure{margin:0}.sim-grid canvas{width:100%;height:auto;border-radius:12px;background:#e2e8f0;border:1px solid #dbe4f0}
+.sim-grid figcaption{font-size:13px;color:#475569;margin-top:6px;font-weight:650}
+.snippet{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+button:disabled{opacity:.45;cursor:not-allowed}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">ZYNO</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-office">Office &amp; Productivity Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-office" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/notebook/">Notebook</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/har-sanitizer/">HAR Sanitizer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-student">Student &amp; Education Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-student" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/word-counter/">Word Counter</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-business">Business &amp; Small Business Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-business" hidden><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/batch-watermark/">Batch Watermark</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/og-preview/">OG Preview + Fixer</a><a href="/favicon-generator/">Favicon Generator</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-developer">Developer &amp; Webmaster Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-developer" hidden><a href="/qr/">QR Code Generator</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/color-extractor/">Color Extractor</a><a href="/og-preview/">OG Preview + Fixer</a><a href="/har-sanitizer/">HAR Sanitizer</a><a href="/favicon-generator/">Favicon Generator</a><a href="/image-accessibility-checker/">Image Accessibility Checker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-image">Image, Video &amp; Media Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-image" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/image-cropper/">Image Cropper</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/social-size-pack/">Social Size Pack</a><a href="/batch-watermark/">Batch Watermark</a><a href="/color-extractor/">Color Extractor</a><a href="/grid-splitter/">Grid Splitter</a><a href="/favicon-generator/">Favicon Generator</a><a href="/image-accessibility-checker/">Image Accessibility Checker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-privacy">Privacy &amp; Security Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-privacy" hidden><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a><a href="/har-sanitizer/">HAR Sanitizer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-social">Social Media &amp; Creator Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-social" hidden><a href="/image-compressor/">Image Compressor</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-cropper/">Image Cropper</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a><a href="/batch-watermark/">Batch Watermark</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/color-extractor/">Color Extractor</a><a href="/og-preview/">OG Preview + Fixer</a><a href="/grid-splitter/">Grid Splitter</a><a href="/image-accessibility-checker/">Image Accessibility Checker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-file">File &amp; Document Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-file" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-marketing">Marketing &amp; SEO Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-marketing" hidden><a href="/image-resizer/">Image Resizer</a><a href="/image-cropper/">Image Cropper</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-checker/">QR Checker</a><a href="/word-counter/">Word Counter</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/batch-watermark/">Batch Watermark</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/color-extractor/">Color Extractor</a><a href="/og-preview/">OG Preview + Fixer</a><a href="/grid-splitter/">Grid Splitter</a><a href="/favicon-generator/">Favicon Generator</a><a href="/image-accessibility-checker/">Image Accessibility Checker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-everyday">Everyday Utility Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-everyday" hidden><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/notebook/">Notebook</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><div class="menu-account"><div class="menu-account-title">My Account</div><a href="/account/">👤 My Account</a><a href="/signup/">Sign Up / Log In</a><a href="/account/#histCard">🕘 Saved History</a><a href="/account/#vaultCard">🔐 Saved 2FA &amp; Passwords</a></div></nav></div></header>
+<main>
+<h1>Image Accessibility Checker — <span>Alt Text, Contrast &amp; Colour Vision</span></h1>
+<p>Drop an image and check what a screen-reader user, a low-vision user and a colour-blind user actually get: <b>alt-text lint</b> (missing, filename-like, “image of…”, keyword stuffing), <b>text contrast</b>, <b>colour-vision simulation</b>, a text-in-image warning, and a clean <b>&lt;img&gt; snippet</b>. No AI writes your alt text — you know what the image means; this checks it properly. Everything runs on your device; your image is never uploaded. Pair it with <a href="/color-extractor/">Color Extractor</a> for palette contrast and <a href="/og-preview/">OG Preview + Fixer</a> for share tags.</p>
+<div class="trust"><span>100% Free</span><span>Privacy First</span><span>No Sign Up</span><span>No AI alt promises</span></div>
+
+<section class="card" aria-label="Image accessibility checker tool">
+<h2 style="margin-top:0">1 · Your image</h2>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Add image"><b>Drop image here, or tap to choose</b>Or paste from clipboard. Nothing is uploaded.</div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="row"><button type="button" id="sample" class="secondary">Try a sample image</button></div>
+<img id="preview" alt="Your image preview">
+<p class="hint" id="imgInfo">No image yet — alt-text checks still work without one.</p>
+
+<h2>2 · Alt text &amp; context</h2>
+<label class="checkline"><input type="checkbox" id="decorative"> This image is purely decorative (empty alt is correct)</label>
+<label for="alt">Alt text <span id="altCount" class="hint"></span></label>
+<textarea id="alt" rows="3" placeholder="e.g. Barista pouring latte art into a white cup on a wooden counter"></textarea>
+<label for="caption">Caption shown under the image (optional)</label>
+<input type="text" id="caption" placeholder="Visible caption, if any">
+<label for="context">Surrounding heading / link text (optional)</label>
+<input type="text" id="context" placeholder="e.g. Our new spring menu">
+<label for="srcName">Image file name / URL for the snippet</label>
+<input type="text" id="srcName" value="image.jpg">
+<div class="grid4">
+<div><label for="loading">Loading</label><select id="loading"><option value="lazy">lazy (below fold)</option><option value="eager">eager (hero / LCP)</option></select></div>
+<div><label for="textColor">Text colour on image</label><input type="color" id="textColor" value="#ffffff"></div>
+<div><label for="bgColor">Background behind text</label><input type="color" id="bgColor" value="#2563eb"></div>
+<div><label>&nbsp;</label><button type="button" id="sampleCorners" class="secondary">Sample image corners</button></div>
+</div>
+<p class="hint">Contrast check applies when text sits on the image or a coloured background. “Sample corners” guesses the background from the image corners — check it matches where your text sits.</p>
+
+<h2>3 · Findings</h2>
+<div id="findings" aria-live="polite"></div>
+
+<h2>4 · Colour-vision simulation</h2>
+<p class="hint">How this image may look with common colour-vision deficiencies. If meaning depends only on red vs green, add labels, icons or patterns too.</p>
+<div class="sim-grid">
+<figure><canvas id="simProtan" width="320" height="200"></canvas><figcaption>Protanopia (red-blind)</figcaption></figure>
+<figure><canvas id="simDeutan" width="320" height="200"></canvas><figcaption>Deuteranopia (green-blind)</figcaption></figure>
+<figure><canvas id="simTritan" width="320" height="200"></canvas><figcaption>Tritanopia (blue-blind)</figcaption></figure>
+</div>
+
+<h2>5 · Alt-text structure helper</h2>
+<p class="hint">Not AI — a fill-in structure. Short, specific, purpose first. Skip “image of”, skip repeating the caption.</p>
+<div class="grid4">
+<div><label for="tplSubject">Subject</label><input type="text" id="tplSubject" placeholder="Who / what"></div>
+<div><label for="tplAction">Action / detail</label><input type="text" id="tplAction" placeholder="Doing what, key detail"></div>
+<div><label for="tplSetting">Setting</label><input type="text" id="tplSetting" placeholder="Where / context"></div>
+</div>
+<div class="row"><button type="button" id="useTemplate" class="secondary">Build alt from structure</button></div>
+
+<h2>6 · HTML snippet</h2>
+<label for="snippet">&lt;img&gt; with width, height, loading and decoding</label>
+<textarea class="snippet" id="snippet" readonly></textarea>
+<div class="row"><button type="button" id="copySnippet" class="secondary">Copy snippet</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+</section>
+
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save this tool as a favourite. Colour and loading presets already save on this device as a guest; with an account, presets are planned to sync. An account stores rules, presets and preferences only — <b>never your files</b>. Checking above stays free with no sign-up, and your image is never uploaded either way.</p><a href="/signup/">Sign up</a></section>
+<p class="rel">Related tools: <a href="/color-extractor/">Color Extractor</a> · <a href="/og-preview/">OG Preview + Fixer</a> · <a href="/social-size-pack/">Social Size Pack</a> · <a href="/image-compressor/">Image Compressor</a> · <a href="/screenshot-redactor/">Screenshot Redactor</a></p>
+<h2>How it works</h2>
+<p>Alt text is read aloud instead of the image, so it should carry the image's <b>purpose</b>, not a keyword list. Aim for roughly <b>125 characters or less</b>, start with the important information, and never repeat the caption or heading word for word. Purely decorative images should have <b>empty alt</b> (<b>alt=""</b>) so screen readers skip them — but a missing alt attribute is different from an empty one, and this checker treats them differently. Text baked into an image is invisible to screen readers and search engines, so the checker flags busy, text-like images as an advisory. Contrast follows <b>WCAG</b>: 4.5:1 for normal text, 3:1 for large text. Colour-vision simulations use standard deficiency matrices on your device.</p>
+<h2>FAQ</h2>
+<details class="faq"><summary>Does this write alt text with AI?</summary><p>No. AI alt text often sounds confident while missing the point of the image, and only you know why the image is on the page. This tool lints the alt text you write, gives you a structure helper, and checks contrast and colour vision. That is the honest, reliable split.</p></details>
+<details class="faq"><summary>How long should alt text be?</summary><p>Usually one short sentence, around 125 characters or less. Screen readers may pause or truncate very long alt text, and long keyword lists are treated as stuffing. If an image genuinely needs a long description, put it in the caption or nearby text and keep the alt short.</p></details>
+<details class="faq"><summary>When should alt be empty?</summary><p>When the image is purely decorative, or when nearby text already says everything the image conveys. Use alt="" (present but empty) so screen readers skip it. Never leave the alt attribute out entirely, and never use a filename like IMG_2041.jpg as alt text.</p></details>
+<details class="faq"><summary>What contrast ratio do I need?</summary><p>WCAG AA asks for 4.5:1 for normal text and 3:1 for large text (about 24px, or 19px bold). AAA asks for 7:1. The checker measures the text and background colours you enter, or samples the image corners as a background guess.</p></details>
+<details class="faq"><summary>Is my image uploaded?</summary><p>No. The image, simulations and checks all run in your browser. Presets store only colours and loading choice in this browser, never your image or alt text. An account stores rules, presets and preferences only, never your files.</p></details>
+<details class="faq"><summary>Can it detect text inside my image?</summary><p>Only as an advisory. The checker measures edge density, which is high in screenshots, charts and text-heavy graphics. It cannot read the text or judge handwriting. If important words are baked into the image, repeat them in alt text, caption or page text.</p></details>
+</main>
+
+
+<footer class="foot zfoot"><div class="zfoot-in"><div class="zfoot-grid">
+<div class="zfoot-brand"><a class="zfoot-logo" href="/"><span class="zfoot-mark" aria-hidden="true">Z</span>ZYNO</a><p class="zfoot-tag">Free Tools, Zero Waiting</p><p>Free, private, no sign-up. Files stay on your device.</p></div>
+<nav aria-label="Social Media"><h2>Social Media</h2><a href="https://www.facebook.com/profile.php?id=61597341884319" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.6 21v-6.9h2.3l.35-2.7h-2.65V9.7c0-.78.22-1.31 1.34-1.31h1.43V5.98c-.25-.03-1.1-.11-2.08-.11-2.06 0-3.47 1.26-3.47 3.57v1.96H8.5v2.7h2.32V21h2.78z"/></svg>Facebook</a><a href="https://www.youtube.com/@zynotools" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42A2.5 2.5 0 0 0 2.42 7.19 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .42 4.81 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.42-4.81zM10 15.27V8.73L15.5 12 10 15.27z"/></svg>YouTube</a><a href="https://www.tiktok.com/@zynotools" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 5.9-5.6v3.1c-1.5-.3-2.9.8-2.9 2.4 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.7-1.2 2.7-2.9V3h3.1z"/></svg>TikTok</a><a href="https://www.pinterest.com/zynotools/" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-3.64 19.32c-.05-.82-.1-2.07.02-2.96l1.17-4.96s.3.6.9.6c.84 0 1.48-.89 1.48-2 0-.93-.67-1.71-1.5-1.71-.93 0-1.66.7-1.66 1.64 0 .65.25 1.08.25 1.08l-.34 1.36c-.11.45-.33.54-.77.33-1.15-.54-1.87-2.22-1.87-3.57 0-2.9 2.11-5.57 6.08-5.57 3.2 0 5.68 2.28 5.68 5.32 0 3.18-2 5.74-4.79 5.74-.94 0-1.81-.48-2.12-1.06l-.57 2.2c-.21.8-.78 1.81-1.16 2.42A10 10 0 1 0 12 2z"/></svg>Pinterest</a><a href="https://www.linkedin.com/company/zynotools/" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98zM3 9h4v12H3zM9 9h3.8v1.7h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.53c0-1.32-.02-3.02-1.84-3.02-1.84 0-2.12 1.44-2.12 2.92V21H9z"/></svg>LinkedIn</a><a href="https://x.com/z_manoftech" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.24l-4.89-6.4L6.47 22H3.35l7.24-8.28L2.4 2h6.4l4.42 5.85L18.9 2zm-1.1 18.13h1.73L7.86 3.77H6.01L17.8 20.13z"/></svg>X (Twitter)</a></nav>
+<nav aria-label="Company"><h2>Company</h2><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/newsletter/">Newsletter</a></nav>
+</div><div class="zfoot-bottom">© 2026 ZYNO · Powered by <a href="https://manoftechnology.com?utm_source=zynotools&amp;utm_medium=footer" target="_blank" rel="noopener">Man Of Technology</a></div></div></footer>
+<script>
+/* ===== Image Accessibility Checker — pure helpers (unit-tested) ===== */
+function escAttr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function hexToRgb(h){h=String(h||'').trim().replace(/^#/,'');if(h.length===3)h=h.split('').map(function(c){return c+c;}).join('');if(!/^[0-9a-fA-F]{6}$/.test(h))return null;return{r:parseInt(h.slice(0,2),16),g:parseInt(h.slice(2,4),16),b:parseInt(h.slice(4,6),16)};}
+function relLum(c){function f(v){v=v/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b);}
+function contrastRatio(a,b){var x=hexToRgb(a),y=hexToRgb(b);if(!x||!y)return 0;var l1=relLum(x),l2=relLum(y);if(l1<l2){var t=l1;l1=l2;l2=t;}return (l1+0.05)/(l2+0.05);}
+function normText(s){return String(s||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();}
+function lintAlt(alt,opts){
+  opts=opts||{};var out=[];var a=String(alt==null?'':alt);var t=a.trim();
+  function add(level,text){out.push({level:level,text:text});}
+  if(opts.decorative){
+    if(t)add('warn','Decorative image should have empty alt (alt="") so screen readers skip it — current alt will be read aloud.');
+    else add('pass','Decorative image with empty alt — screen readers will skip it. Correct.');
+    return out;
+  }
+  if(!t){add('fail','Alt text is missing. Add a short description of the image purpose, or mark it decorative for empty alt.');return out;}
+  if(t.length>250)add('fail','Alt text is '+t.length+' characters — far too long. Keep it near 125 characters; move detail into the caption or page text.');
+  else if(t.length>150)add('warn','Alt text is '+t.length+' characters — longer than the ~125 character guidance. Trim to the essential purpose.');
+  else add('pass','Alt length '+t.length+' characters — within guidance.');
+  if(t.length<10)add('warn','Alt text is very short ('+t.length+' characters) — probably too vague to convey the image purpose.');
+  if(/\.(jpe?g|png|gif|webp|svg|heic|bmp|tiff?)$/i.test(t)||/^(img|dsc|pxl|screenshot|image|photo|picture)[-_ ]?\d+/i.test(t))
+    add('fail','Alt text looks like a filename. Describe the image purpose instead, e.g. what a sighted visitor learns from it.');
+  if(/^(an?\s+)?(image|picture|photo|photograph|graphic|illustration|screenshot)\s+(of|showing|depicting)\b/i.test(t))
+    add('warn','Starts with a redundant phrase (“image of…”). Screen readers already announce it as an image — start with the subject.');
+  if(/\b(click here|tap here|link|button)\b/i.test(t))add('warn','Alt mentions clicking/linking. For linked images, describe the destination, not the action.');
+  if(/https?:\/\/|www\./i.test(t))add('warn','Alt contains a URL, which screen readers read character by character. Remove it.');
+  if(t===t.toUpperCase()&&/[A-Z]{4,}/.test(t))add('warn','Alt is ALL CAPS — some screen readers spell it out. Use normal sentence case.');
+  var words=normText(t).split(' ').filter(Boolean);
+  var counts={};words.forEach(function(w){if(w.length>3)counts[w]=(counts[w]||0)+1;});
+  var repeated=Object.keys(counts).filter(function(w){return counts[w]>=3;});
+  if(repeated.length)add('fail','Possible keyword stuffing — repeated word(s): '+repeated.join(', ')+'. Write for people, not search engines.');
+  if((t.match(/,/g)||[]).length>=6)add('warn','Alt reads like a comma-separated keyword list. Use one natural sentence instead.');
+  if(opts.caption&&normText(t)===normText(opts.caption))add('warn','Alt repeats the caption word for word — screen-reader users hear it twice. Shorten one of them.');
+  if(opts.context&&normText(t)===normText(opts.context))add('warn','Alt repeats the surrounding heading/link text word for word. Describe the image itself instead.');
+  if(opts.filename&&normText(t)===normText(String(opts.filename).replace(/\.[a-z0-9]+$/i,'')))
+    add('fail','Alt is just the file name. Describe the image purpose instead.');
+  return out;
+}
+function imgSnippet(o){
+  o=o||{};var alt=o.decorative?'':String(o.alt||'');
+  var s='<img src="'+escAttr(o.src||'image.jpg')+'" alt="'+escAttr(alt)+'"';
+  if(o.width)s+=' width="'+Math.round(o.width)+'"';
+  if(o.height)s+=' height="'+Math.round(o.height)+'"';
+  s+=' loading="'+(o.loading==='eager'?'eager':'lazy')+'" decoding="async">';
+  return s;
+}
+var CVD={
+  protan:[0.567,0.433,0, 0.558,0.442,0, 0,0.242,0.758],
+  deutan:[0.625,0.375,0, 0.7,0.3,0, 0,0.3,0.7],
+  tritan:[0.95,0.05,0, 0,0.433,0.567, 0,0.475,0.525]
+};
+function simulatePixel(r,g,b,type){var m=CVD[type]||CVD.deutan;return[
+  Math.round(m[0]*r+m[1]*g+m[2]*b),
+  Math.round(m[3]*r+m[4]*g+m[5]*b),
+  Math.round(m[6]*r+m[7]*g+m[8]*b)];}
+function edgeDensity(gray,w,h){
+  if(!gray||w<2||h<2)return 0;var sum=0,n=0;
+  for(var y=0;y<h;y++)for(var x=0;x<w;x++){
+    var i=y*w+x;
+    if(x+1<w){sum+=Math.abs(gray[i]-gray[i+1]);n++;}
+    if(y+1<h){sum+=Math.abs(gray[i]-gray[i+w]);n++;}
+  }
+  return n?sum/n:0;
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={escAttr:escAttr,hexToRgb:hexToRgb,contrastRatio:contrastRatio,lintAlt:lintAlt,imgSnippet:imgSnippet,simulatePixel:simulatePixel,edgeDensity:edgeDensity};}
+
+/* ===== UI ===== */
+(function(){
+  if(typeof document==='undefined')return;
+  function $(id){return document.getElementById(id);}
+  var img=null,imgW=0,imgH=0,imgBytes=0,fileName='',edgeVal=null;
+  var PRESET_KEY='zyno-a11y-presets';
+  function savePresets(){try{localStorage.setItem(PRESET_KEY,JSON.stringify({textColor:$('textColor').value,bgColor:$('bgColor').value,loading:$('loading').value}));}catch(e){}}
+  function loadPresets(){try{var p=JSON.parse(localStorage.getItem(PRESET_KEY)||'null');if(!p)return;
+    if(p.textColor)$('textColor').value=p.textColor;if(p.bgColor)$('bgColor').value=p.bgColor;if(p.loading)$('loading').value=p.loading;}catch(e){}}
+  function fmtBytes(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(2)+' MB';}
+  function render(){
+    var alt=$('alt').value,decorative=$('decorative').checked;
+    $('altCount').textContent='— '+alt.trim().length+' characters (aim ≤ ~125)';
+    var findings=lintAlt(alt,{decorative:decorative,caption:$('caption').value,context:$('context').value,filename:fileName});
+    var ratio=contrastRatio($('textColor').value,$('bgColor').value);
+    if(ratio>=7)findings.push({level:'pass',text:'Text contrast '+ratio.toFixed(2)+':1 — passes WCAG AAA (7:1).'});
+    else if(ratio>=4.5)findings.push({level:'pass',text:'Text contrast '+ratio.toFixed(2)+':1 — passes WCAG AA for normal text (4.5:1).'});
+    else if(ratio>=3)findings.push({level:'warn',text:'Text contrast '+ratio.toFixed(2)+':1 — passes AA only for large text (3:1), fails normal text (4.5:1).'});
+    else findings.push({level:'fail',text:'Text contrast '+ratio.toFixed(2)+':1 — fails WCAG AA. Darken the text or lighten the background (or vice versa).'});
+    if(img){
+      findings.push({level:imgBytes>500000?'warn':'pass',text:'Image '+imgW+'×'+imgH+' px, '+fmtBytes(imgBytes)+(imgBytes>500000?' — heavy for web; compress before publishing.':' — reasonable web size.')});
+      if(edgeVal!==null){
+        if(edgeVal>14)findings.push({level:'warn',text:'Busy, text-like image (edge density '+edgeVal.toFixed(1)+'). If words are baked in, repeat them in alt/caption/page text — screen readers cannot read image text. Advisory only.'});
+        else findings.push({level:'pass',text:'No strong text-in-image signal (edge density '+edgeVal.toFixed(1)+'). Advisory only.'});
+      }
+    }
+    var box=$('findings');box.textContent='';
+    var counts={pass:0,warn:0,fail:0};findings.forEach(function(f){counts[f.level]++;});
+    var head=document.createElement('p');head.className='find-head';
+    head.textContent=counts.fail+' fail · '+counts.warn+' warn · '+counts.pass+' pass';
+    box.appendChild(head);
+    findings.forEach(function(f){
+      var d=document.createElement('div');d.className='finding '+f.level;
+      var b=document.createElement('b');b.textContent=f.level.toUpperCase()+' — ';
+      d.appendChild(b);d.appendChild(document.createTextNode(f.text));box.appendChild(d);
+    });
+    $('snippet').value=imgSnippet({src:$('srcName').value.trim()||'image.jpg',alt:alt,decorative:decorative,width:imgW,height:imgH,loading:$('loading').value});
+    savePresets();
+  }
+  function drawSimulations(){
+    if(!img)return;
+    [['simProtan','protan'],['simDeutan','deutan'],['simTritan','tritan']].forEach(function(pair){
+      var cv=$(pair[0]);var scale=Math.min(320/imgW,200/imgH,1);
+      cv.width=Math.max(1,Math.round(imgW*scale));cv.height=Math.max(1,Math.round(imgH*scale));
+      var ctx=cv.getContext('2d');ctx.drawImage(img,0,0,cv.width,cv.height);
+      var data=ctx.getImageData(0,0,cv.width,cv.height);var px=data.data;
+      for(var i=0;i<px.length;i+=4){var s=simulatePixel(px[i],px[i+1],px[i+2],pair[1]);px[i]=s[0];px[i+1]=s[1];px[i+2]=s[2];}
+      ctx.putImageData(data,0,0);
+    });
+    var cv=document.createElement('canvas');var scale=Math.min(200/imgW,200/imgH,1);
+    cv.width=Math.max(2,Math.round(imgW*scale));cv.height=Math.max(2,Math.round(imgH*scale));
+    var ctx=cv.getContext('2d');ctx.drawImage(img,0,0,cv.width,cv.height);
+    var data=ctx.getImageData(0,0,cv.width,cv.height).data;
+    var gray=new Float32Array(cv.width*cv.height);
+    for(var i=0,j=0;i<data.length;i+=4,j++)gray[j]=0.2126*data[i]+0.7152*data[i+1]+0.0722*data[i+2];
+    edgeVal=edgeDensity(gray,cv.width,cv.height);
+  }
+  function setImage(src,bytes,name){
+    var im=new Image();
+    im.onload=function(){
+      img=im;imgW=im.naturalWidth;imgH=im.naturalHeight;imgBytes=bytes||0;fileName=name||'';
+      var prev=$('preview');prev.src=src;prev.style.display='block';
+      $('imgInfo').textContent=(name?name+' · ':'')+imgW+'×'+imgH+' px'+(bytes?' · '+fmtBytes(bytes):'')+' — checked on your device, never uploaded.';
+      if(name)$('srcName').value=name;
+      drawSimulations();render();
+    };
+    im.onerror=function(){$('msg').textContent='That image could not be read. Try JPG, PNG or WebP.';$('msg').className='msg err';};
+    im.src=src;
+  }
+  function handleFile(f){
+    if(!f)return;
+    if(f.type&&f.type.indexOf('image/')!==0){$('msg').textContent='Please choose an image file.';$('msg').className='msg err';return;}
+    var url=URL.createObjectURL(f);setImage(url,f.size,f.name);
+  }
+  var drop=$('drop'),file=$('file');
+  drop.addEventListener('click',function(){file.click();});
+  drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click();}});
+  file.addEventListener('change',function(){handleFile(file.files[0]);});
+  ['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+  drop.addEventListener('drop',function(e){handleFile(e.dataTransfer.files[0]);});
+  document.addEventListener('paste',function(e){
+    var items=(e.clipboardData||{}).items||[];
+    for(var i=0;i<items.length;i++)if(items[i].type.indexOf('image/')===0){handleFile(items[i].getAsFile());break;}
+  });
+  $('sample').addEventListener('click',function(){
+    var cv=document.createElement('canvas');cv.width=800;cv.height=500;var ctx=cv.getContext('2d');
+    var grad=ctx.createLinearGradient(0,0,800,500);grad.addColorStop(0,'#dc2626');grad.addColorStop(0.5,'#f59e0b');grad.addColorStop(1,'#16a34a');
+    ctx.fillStyle=grad;ctx.fillRect(0,0,800,500);
+    ctx.fillStyle='#ffffff';ctx.font='bold 64px system-ui';ctx.fillText('SALE 50% OFF',120,260);
+    setImage(cv.toDataURL('image/png'),0,'sale-banner.png');
+    if(!$('alt').value)$('alt').value='image of a sale banner';
+  });
+  $('sampleCorners').addEventListener('click',function(){
+    if(!img){$('msg').textContent='Add an image first, then sample its corners.';$('msg').className='msg err';return;}
+    var cv=document.createElement('canvas');cv.width=imgW;cv.height=imgH;
+    var ctx=cv.getContext('2d');ctx.drawImage(img,0,0);
+    var pts=[[2,2],[imgW-3,2],[2,imgH-3],[imgW-3,imgH-3]],r=0,g=0,b=0;
+    pts.forEach(function(p){var d=ctx.getImageData(Math.max(0,p[0]),Math.max(0,p[1]),1,1).data;r+=d[0];g+=d[1];b+=d[2];});
+    function hex(v){return ('0'+Math.round(v/4).toString(16)).slice(-2);}
+    $('bgColor').value='#'+hex(r)+hex(g)+hex(b);
+    $('msg').textContent='Background sampled from image corners: '+$('bgColor').value+'. Check it matches where your text sits.';
+    $('msg').className='msg ok';render();
+  });
+  $('useTemplate').addEventListener('click',function(){
+    var parts=[$('tplSubject').value.trim(),$('tplAction').value.trim(),$('tplSetting').value.trim()].filter(Boolean);
+    if(!parts.length){$('msg').textContent='Fill at least the subject, then build.';$('msg').className='msg err';return;}
+    var s=parts.join(', ');s=s.charAt(0).toUpperCase()+s.slice(1);
+    $('alt').value=s;$('decorative').checked=false;render();
+    $('msg').textContent='Structure applied — edit it so it says what this image is for.';$('msg').className='msg ok';
+  });
+  $('copySnippet').addEventListener('click',function(){
+    var ta=$('snippet');ta.select();
+    function done(){$('msg').textContent='Snippet copied.';$('msg').className='msg ok';}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(done,function(){document.execCommand('copy');done();});
+    else{document.execCommand('copy');done();}
+  });
+  ['alt','caption','context','srcName','decorative','loading','textColor','bgColor'].forEach(function(id){
+    $(id).addEventListener('input',render);$(id).addEventListener('change',render);
+  });
+  loadPresets();render();
+})();
+
+</script>
+<script>(function(){document.querySelectorAll('.submenu-btn').forEach(function(t){var s=document.getElementById(t.getAttribute('aria-controls'));if(!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});});var p=location.pathname;document.querySelectorAll('.site-menu a').forEach(function(a){if(a.getAttribute('href')===p)a.setAttribute('aria-current','page');});})();</script>
+<script src="/save-history.js" defer></script><script src="/favourites.js" defer></script><script src="/search.js" defer></script><script src="/pwa.js?v=6" defer></script><script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
