@@ -31,6 +31,7 @@
     ['social-size-pack', '📐 Social Size Pack', '/social-size-pack/'],
     ['facebook-post-designer', '✍️ Facebook Post Designer', '/facebook-post-designer/'],
     ['csv-checker', '🧾 CSV Import Preflight', '/csv-checker/'],
+    ['batch-watermark', '💧 Batch Watermark', '/batch-watermark/'],
     ['notebook', '📓 Notebook', '/notebook/'],
     ['2fa', '🛡️ 2FA Authenticator', '/2fa/'],
     ['password-generator', '🔑 Password Generator', '/password-generator/']

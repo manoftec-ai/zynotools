@@ -55,6 +55,8 @@
       aka: 'social media sizes size pack resize for instagram youtube thumbnail size banner facebook cover tiktok x linkedin pinterest dimensions focal crop safe area' },
     { name: 'CSV Import Preflight', url: '/csv-checker/', cats: ['office', 'business', 'developer', 'marketing'], icon: '🧾', desc: 'Check CSV before Shopify, Mailchimp or HubSpot import — duplicates, invalid, missing.',
       aka: 'csv checker check import csv validator validate shopify csv mailchimp import hubspot quickbooks google contacts duplicate email spreadsheet excel semicolon delimiter formula injection clean cleaner' },
+    { name: 'Batch Watermark', url: '/batch-watermark/', cats: ['image', 'social', 'business', 'marketing'], icon: '💧', desc: 'Add text or logo watermark to many photos at once, tile mode, presets, ZIP.',
+      aka: 'batch watermark watermarks add logo to photos photo text overlay copyright protect product photos seller catalogue catalog multiple images stamp branding' },
     { name: 'Notebook', url: '/notebook/', cats: ['office', 'student', 'everyday'], icon: '📓', desc: 'Temp notes with autosave and history.',
       aka: 'note notebook temp temporary text write save memo draft scratchpad' }
   ];
