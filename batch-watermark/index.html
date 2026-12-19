@@ -414,7 +414,7 @@ function paintThumbs(){
   items.forEach(function(item,i){
     var wrap=document.createElement("div");
     wrap.style.cssText="position:relative;width:76px";
-    var im=document.createElement("img");im.src=item.url;im.alt=item.file.name;
+    var im=document.createElement("img");im.src=item.url;im.alt="Watermark preview of "+item.file.name;
     im.style.cssText="width:76px;height:76px;object-fit:cover;border-radius:10px;cursor:pointer;border:3px solid "+(i===selIdx?"#2563eb":"transparent");
     im.title=item.file.name;
     im.addEventListener("click",function(){selIdx=i;paintThumbs();preview();});

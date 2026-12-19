@@ -246,7 +246,7 @@ async function makeZip(files){
 }
 function resultRow(blob,name,meta,note,noteClass){
   const div=document.createElement("div");div.className="result";
-  div.innerHTML='<img alt=""><div class="info"><b></b><span></span><br><span></span></div><button type="button" class="green small">Download</button>';
+  div.innerHTML='<img alt="Cropped image preview"><div class="info"><b></b><span></span><br><span></span></div><button type="button" class="green small">Download</button>';
   div.querySelector("img").src=URL.createObjectURL(blob);
   div.querySelector("b").textContent=name;
   const spans=div.querySelectorAll("span");spans[0].textContent=meta;spans[1].textContent=note||"";spans[1].className=noteClass||"";

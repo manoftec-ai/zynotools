@@ -308,7 +308,7 @@ $("compressBtn").addEventListener("click",async()=>{
         type==="image/png"?"Lossless PNG — manual quality does not apply":"Manual quality "+$("quality").value+"%";
       const fallback=r.blob.type&&r.blob.type!==type?" (this browser cannot encode "+extFor(type).toUpperCase()+", saved as "+extFor(r.blob.type).toUpperCase()+" instead)":"";
       const div=document.createElement("div");div.className="result";
-      div.innerHTML='<img alt=""><div class="info"><b></b><span></span><br><span class="'+(out.status.startsWith("✓")||note.startsWith("✓")?"ok":note.startsWith("⚠️")?"warn":"")+'"></span></div><button type="button" class="green small">Download</button>';
+      div.innerHTML='<img alt="Compressed image preview"><div class="info"><b></b><span></span><br><span class="'+(out.status.startsWith("✓")||note.startsWith("✓")?"ok":note.startsWith("⚠️")?"warn":"")+'"></span></div><button type="button" class="green small">Download</button>';
       div.querySelector("img").src=URL.createObjectURL(r.blob);
       div.querySelector("b").textContent=name;
       div.querySelectorAll("span")[0].textContent=fmt(it.file.size)+" ("+(it.w||"?")+"×"+(it.h||"?")+") → "+fmt(r.size)+" ("+r.w+"×"+r.h+") · EXIF/GPS stripped";

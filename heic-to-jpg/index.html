@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HEIC to JPG Converter — iPhone Photo, No Upload | Zyno</title>
-<meta name="description" content="Convert iPhone HEIC/HEIF photos to JPG or PNG in your browser. Batch, quality control, EXIF/GPS stripped, no upload, no sign-up. Then compress to exact KB for forms.">
+<meta name="description" content="Convert iPhone HEIC/HEIF photos to JPG or PNG in your browser. Batch, quality control, EXIF/GPS stripped, no upload or sign-up. Then compress to exact KB.">
 <link rel="canonical" href="https://zynotools.com/heic-to-jpg/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
 <meta property="og:title" content="HEIC to JPG Converter — iPhone Photo, No Upload | Zyno">
@@ -274,7 +274,7 @@ $("convertBtn").addEventListener("click",async()=>{
       state.results.push({blob,name});
       const url=URL.createObjectURL(blob);
       const div=document.createElement("div");div.className="result";
-      div.innerHTML='<img alt="" src="'+url+'"><div><b>'+escapeHtml(name)+'</b><br><span class="hint">'+fmt(file.size)+' HEIC → '+fmt(blob.size)+' '+ext.toUpperCase()+'</span></div>';
+      div.innerHTML='<img alt="Converted HEIC photo preview" src="'+url+'"><div><b>'+escapeHtml(name)+'</b><br><span class="hint">'+fmt(file.size)+' HEIC → '+fmt(blob.size)+' '+ext.toUpperCase()+'</span></div>';
       const btn=document.createElement("button");btn.type="button";btn.textContent="Download";
       btn.addEventListener("click",()=>download(blob,name));div.appendChild(btn);
       $("results").appendChild(div);done++;
