@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://ycaoatvojojdqvtsoakz.supabase.co; manifest-src 'self'; worker-src 'self' blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Size Pack — One Image, Every Platform Size | Zyno</title>
+<meta name="description" content="Resize one image to YouTube, Facebook, Instagram, TikTok, X, LinkedIn and Pinterest sizes in one ZIP. Focal-point crop, safe-area guides, exact pixels, no upload.">
+<link rel="canonical" href="https://zynotools.com/social-size-pack/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="Social Size Pack — One Image, Every Platform Size | Zyno">
+<meta property="og:description" content="One image to 11 social sizes with focal crop and safe-area guides, on your device, no upload.">
+<meta property="og:url" content="https://zynotools.com/social-size-pack/"><meta property="og:image" content="https://zynotools.com/icons/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Zyno — Free Tools, No Sign Up"><meta name="twitter:image" content="https://zynotools.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Social Size Pack — One Image, Every Platform Size | Zyno">
+<meta name="twitter:description" content="YouTube, Instagram, TikTok, Facebook sizes from one image, exact pixels, one ZIP, no upload.">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Zyno Social Size Pack", "url": "https://zynotools.com/social-size-pack/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any modern web browser", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Resize one image to YouTube, Facebook, Instagram, TikTok, X, LinkedIn and Pinterest sizes with focal-point crop, safe-area guides and one ZIP. No upload."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zyno", "item": "https://zynotools.com/"}, {"@type": "ListItem", "position": 2, "name": "Social Size Pack", "item": "https://zynotools.com/social-size-pack/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What sizes are included?", "acceptedAnswer": {"@type": "Answer", "text": "YouTube thumbnail 1280×720, YouTube banner 2560×1440, Facebook post 1200×630, Facebook cover 1640×630, Instagram post 1080×1080, Instagram portrait 1080×1350, Instagram story/reel 1080×1920, TikTok 1080×1920, X post 1600×900, LinkedIn post 1200×627 and Pinterest pin 1000×1500. Sizes checked December 2026 — platforms change layouts, so check the platform preview too."}}, {"@type": "Question", "name": "Is my image uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rendering and the ZIP happen entirely in your browser. An account stores rules, presets and preferences only, never your files. Load the page, switch on airplane mode, and it still works."}}, {"@type": "Question", "name": "Crop, blur or solid — which fit should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Crop-fill looks most native when the subject survives cropping around the focal point. Blurred background keeps the whole image and suits photos. Solid colour suits logos and text designs. Preview each size's safe-area guide before generating."}}, {"@type": "Question", "name": "Why does my YouTube banner look cropped?", "acceptedAnswer": {"@type": "Answer", "text": "Only the centre safe area (about 1235×338 of the 2560×1440 banner) shows on every device; TVs show more, phones less. Keep your name, logo and face inside the dashed guide in the preview."}}, {"@type": "Question", "name": "Will quality drop if my image is small?", "acceptedAnswer": {"@type": "Answer", "text": "Outputs are always the exact platform pixels. If your source is smaller than a target size it is scaled up and may look soft — the tool warns you when that happens. Start from the largest original you have."}}, {"@type": "Question", "name": "Can I download one size only?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After generating, each size has its own download button with its exact dimensions and file size, or take everything in one ZIP."}}]}]}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifests/social-size-pack.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}h3{font-size:16px;margin:16px 0 6px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}
+input[type=file]{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active,.btn:active{transform:scale(.98)}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.danger{background:#dc2626}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.drop{border:2px dashed #93c5fd;border-radius:14px;padding:22px 16px;text-align:center;color:#334155;background:#eff6ff;cursor:pointer}.drop.over{border-color:#2563eb;background:#dbeafe}.drop b{display:block;font-size:17px;margin-bottom:4px}
+.msg{min-height:22px;margin:12px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warnbox{background:#fffbeb;border:1px solid #fcd34d;border-radius:11px;padding:11px 13px;color:#92400e;font-size:14px;line-height:1.55;margin-top:12px}
+video{width:100%;border-radius:14px;background:#0f172a;display:none;margin-top:14px}
+#preview{display:none;max-width:100%;max-height:260px;border-radius:12px;margin:14px auto 0}
+.result{border:1.5px solid #bbf7d0;background:#f0fdf4;border-radius:14px;padding:16px;margin-top:14px}.result h3{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:#15803d}
+.domain{font-size:21px;font-weight:850;word-break:break-all;color:#0f172a}.fullurl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;color:#475569;margin-top:4px}
+.kv{display:grid;grid-template-columns:auto 1fr auto;gap:7px 12px;align-items:center;margin-top:10px}.kv .k{font-weight:700;color:#334155}.kv .v{word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.kv button{padding:7px 12px;font-size:13px}
+.raw{margin-top:12px}.raw summary{font-size:13px;color:#64748b;cursor:pointer;font-weight:650}.raw div{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:#f1f5f9;border-radius:10px;padding:11px;margin-top:8px;white-space:pre-wrap}
+details.faq{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}details.faq summary{font-weight:750;cursor:pointer}details.faq p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:24px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{margin-top:18px;line-height:1.9}.rel a{color:#2563eb;font-weight:650}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.trust span{background:#fff;border:1px solid #dbe4f0;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:650;color:#334155}
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}}
+@media(max-width:360px){.logo{font-size:17px}}
+
+/* Zyno grouped menu + My Account */
+.site-menu{width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.menu-group-btn{margin-top:4px;color:#475569;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-group-btn .chev{font-size:14px}
+.site-menu a[aria-current="page"]{background:#e0e7ff;color:#1d4ed8}
+.menu-account{margin-top:10px;padding:8px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff}
+.menu-account-title{padding:4px 12px 2px;color:#2563eb;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-account a{font-weight:650}
+@media (max-width:480px){.site-menu a,.submenu-btn{padding-top:12px;padding-bottom:12px}.submenu a{padding-top:11px;padding-bottom:11px}}
+
+textarea,input[type=text],input[type=url],select{width:100%;font-size:16px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit;color:#0f172a}
+textarea{min-height:84px;resize:vertical}
+.verdict{border-radius:14px;padding:16px;margin-top:16px;border:1.5px solid}
+.verdict h3{margin:0 0 6px;font-size:19px;text-transform:none;letter-spacing:0}
+.verdict.green{background:#f0fdf4;border-color:#86efac}.verdict.green h3{color:#15803d}
+.verdict.amber{background:#fffbeb;border-color:#fcd34d}.verdict.amber h3{color:#b45309}
+.verdict.red{background:#fef2f2;border-color:#fca5a5}.verdict.red h3{color:#b91c1c}
+.verdict ul{margin:8px 0 0;padding-left:20px}
+.payload{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:rgba(255,255,255,.75);border:1px solid #e2e8f0;border-radius:10px;padding:11px;margin-top:10px;white-space:pre-wrap}
+#replCanvas{display:none;max-width:100%;width:260px;height:260px;margin:14px auto 0;background:#fff;border:1px solid #e2e8f0;border-radius:12px}
+.subcard{border-top:1px solid #e2e8f0;margin-top:22px;padding-top:6px}
+#printArea{display:none}
+@media print{
+@page{size:A4;margin:15mm}
+body{background:#fff}
+body>*:not(#printArea){display:none!important}
+#printArea{display:block;color:#000;font-family:system-ui,Arial,sans-serif}
+#printArea .sticker{display:inline-block;border:1px dashed #666;padding:3mm;text-align:center}
+#printArea .sticker img{display:block}
+#printArea .dest{font-size:9pt;word-break:break-all;margin-top:3mm;max-width:170mm}
+#printArea .ruler{width:50mm;border-top:2px solid #000;margin-top:10mm;padding-top:2mm;font-size:9pt}
+#printArea .note{font-size:10pt;margin-top:6mm;line-height:1.5}
+}
+
+main{max-width:860px}.foot{max-width:860px}
+input[type=text],input[type=number],select,textarea{width:100%;font-size:16px;padding:11px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+.checkline{display:inline-flex;align-items:center;gap:7px;font-weight:650;margin:6px 12px 6px 0}
+.checkline input{width:18px;height:18px}
+.slot{border:1.5px solid #dbe4f0;border-radius:16px;padding:16px;margin:14px 0;background:#fbfdff}
+.slot-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.slot-no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2563eb;color:#fff;font-weight:850;flex:0 0 auto}
+.slot-name{flex:1 1 180px;font-weight:750}
+.slot .drop{margin-top:12px}
+.rules{margin-top:12px;border-top:1px solid #e2e8f0;padding-top:10px}
+.rules summary{font-weight:750;cursor:pointer;color:#334155}
+.fmtrow{display:flex;flex-wrap:wrap}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.grid4 label{margin-top:10px}
+.hint{font-size:13.5px;color:#64748b}
+.issues{list-style:none;padding:0;margin:10px 0}
+.issues li{padding:9px 12px;border-radius:10px;margin:7px 0;font-size:14.5px;line-height:1.55}
+.issues li.pass{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.issues li.warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e}
+.issues li.fail{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.fixlink{font-weight:800;color:#1d4ed8;white-space:nowrap}
+button.small{padding:6px 11px;font-size:13px;display:inline-block}
+.infoline{font-weight:750;color:#0f172a;margin:12px 0 0}
+.prevline{font-size:13.5px;color:#64748b;margin:4px 0 0}
+.checking{color:#64748b}
+.summary{border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:15px 16px;line-height:1.65;color:#1e3a5f}
+.summary .good{color:#15803d;font-weight:800}.summary .mid{color:#b45309;font-weight:800}.summary .bad{color:#b91c1c;font-weight:800}
+
+.finding{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #e2e8f0;border-radius:11px;margin-top:8px;background:#fff}
+.pill{flex:none;font-size:11px;font-weight:850;letter-spacing:.05em;padding:3px 9px;border-radius:99px;margin-top:2px}
+.pill.pass{background:#dcfce7;color:#15803d}.pill.warn{background:#fef3c7;color:#b45309}.pill.fail{background:#fee2e2;color:#b91c1c}
+.finding b{display:block}.finding span{color:#475569;font-size:14px;line-height:1.5;word-break:break-word}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-weight:600;margin:10px 0}.checkline input{width:20px;height:20px;flex:none;margin-top:1px}
+table.ba{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}table.ba th,table.ba td{border:1px solid #e2e8f0;padding:8px;text-align:left}table.ba th{background:#f1f5f9}
+#previewImg{display:none;max-width:100%;max-height:240px;border-radius:12px;margin:14px auto 0}
+
+select{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+#focalWrap{position:relative;display:inline-block;max-width:100%;cursor:crosshair;touch-action:none}
+#focalWrap img{display:block;max-width:100%;max-height:380px;border-radius:12px}
+#focalDot{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid #f59e0b;border-radius:50%;background:rgba(245,158,11,.25);pointer-events:none;box-shadow:0 0 0 2px #fff}
+.size-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #dbe4f0;border-radius:11px;margin-top:8px;background:#fff;cursor:pointer;font-weight:600}
+.size-row input{width:20px;height:20px;flex:none}
+.out-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid #bbf7d0;border-radius:11px;margin-top:8px;background:#f0fdf4;flex-wrap:wrap}
+.out-row .btn{padding:9px 16px;font-size:14px}
+</style>
+<style>
+/* Zyno footer */
+.zfoot{max-width:none;margin:38px 0 0;padding:0;background:#0b1b33;color:#e2e8f0;border-radius:26px 26px 0 0;text-align:left;font-size:15px;line-height:1.55}
+.zfoot-in{max-width:1080px;margin:0 auto;padding:36px 22px 0}
+.zfoot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:20px 36px}
+.zfoot-logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-size:22px;font-weight:850;letter-spacing:.02em;text-decoration:none}
+.zfoot-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.zfoot-tag{margin:8px 0 4px;color:#fff;font-weight:750}
+.zfoot-brand p{margin:0;color:#cbd5e1;max-width:320px}
+.zfoot h2{margin:6px 0 8px;font-size:13px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:#93c5fd}
+.zfoot nav a{display:flex;align-items:center;min-height:44px;color:#e2e8f0;text-decoration:none;font-weight:600}
+.zfoot nav a:hover{color:#fff;text-decoration:underline}
+.zfoot-social{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.zfoot-social a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid rgba(255,255,255,.35);border-radius:99px;color:#fff;text-decoration:none;font-size:14px;font-weight:650}
+.zfoot-social a:hover{background:rgba(255,255,255,.12)}
+.zfoot-bottom{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;margin-top:26px;padding:14px 0 96px;border-top:1px solid rgba(255,255,255,.18);color:#cbd5e1;font-size:14px}
+.zfoot-bottom a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;text-decoration:none}.zfoot-bottom a:hover{color:#93c5fd;text-decoration:none}
+.zfoot a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+@media(max-width:720px){.zfoot-grid{grid-template-columns:1fr 1fr}.zfoot-brand{grid-column:1/-1}.zfoot-in{padding:30px 20px 0}.zfoot-bottom{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">ZYNO</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-office">Office &amp; Productivity Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-office" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-student">Student &amp; Education Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-student" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/word-counter/">Word Counter</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-business">Business &amp; Small Business Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-business" hidden><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-developer">Developer &amp; Webmaster Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-developer" hidden><a href="/qr/">QR Code Generator</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-image">Image, Video &amp; Media Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-image" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/image-cropper/">Image Cropper</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/social-size-pack/">Social Size Pack</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-privacy">Privacy &amp; Security Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-privacy" hidden><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-social">Social Media &amp; Creator Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-social" hidden><a href="/image-compressor/">Image Compressor</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-cropper/">Image Cropper</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-file">File &amp; Document Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-file" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-marketing">Marketing &amp; SEO Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-marketing" hidden><a href="/image-resizer/">Image Resizer</a><a href="/image-cropper/">Image Cropper</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-checker/">QR Checker</a><a href="/word-counter/">Word Counter</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-everyday">Everyday Utility Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-everyday" hidden><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/notebook/">Notebook</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><div class="menu-account"><div class="menu-account-title">My Account</div><a href="/account/">👤 My Account</a><a href="/signup/">Sign Up / Log In</a><a href="/account/#histCard">🕘 Saved History</a><a href="/account/#vaultCard">🔐 Saved 2FA &amp; Passwords</a></div></nav></div></header>
+<main>
+<h1>Social Size Pack — <span>One Image, Every Platform Size</span></h1>
+<p class="trust-chip" style="display:inline-block;margin:10px 0 2px;padding:6px 12px;border:1px solid #bbf7d0;background:#f0fdf4;color:#166534;border-radius:99px;font-size:13px;font-weight:700">Runs on your device · No upload · No sign-up</p>
+<p>Drop <b>one photo or design</b> and get it sized for <b>YouTube, Facebook, Instagram, TikTok, X, LinkedIn and Pinterest</b> in one ZIP — exact pixels, focal-point crop or blurred/solid background fill, safe-area guides, JPG/PNG/WebP. Sizes checked <b>December 2026</b>; platforms change layouts, so always check the platform preview before posting. Nothing is uploaded.</p>
+<div class="trust"><span>✓ 11 platform sizes</span><span>✓ Focal point</span><span>✓ Safe-area guides</span><span>✓ One ZIP</span><span>✓ Exact pixels</span></div>
+<div class="card" id="tool">
+<h2 style="margin-top:0">1 · Add your image</h2>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Add an image"><b>Drop image here or tap to choose</b>JPG, PNG or WebP. HEIC? Convert first with the HEIC to JPG tool.</div>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div id="stage" hidden>
+<p style="margin:14px 0 6px"><b>Tap / drag on the image to set the focal point</b> — crops keep this point in frame.</p>
+<div id="focalWrap"><img id="srcImg" alt="Your image preview"><span id="focalDot" aria-hidden="true"></span></div>
+<p class="msg" id="srcInfo"></p>
+<label for="fit">Fit mode</label>
+<select id="fit"><option value="crop">Crop-fill (fill frame, crop edges)</option><option value="blur">Fit + blurred background</option><option value="solid">Fit + solid colour background</option></select>
+<div class="row"><div><label for="zoom">Crop zoom <span id="zoomVal">1.0×</span></label><input type="range" id="zoom" min="1" max="3" step="0.05" value="1" style="width:100%"></div>
+<div><label for="bg">Background colour</label><input type="color" id="bg" value="#0b1b33" style="width:100%;height:48px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff"></div></div>
+</div>
+<h2>2 · Pick sizes</h2>
+<div class="row"><button type="button" class="secondary" id="selAll">Select all</button><button type="button" class="secondary" id="selNone">Select none</button></div>
+<div id="sizes"></div>
+<div class="row"><div><label for="fmt">Output format</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+<div><label for="quality">Quality <span id="qVal">90</span></label><input type="range" id="quality" min="50" max="100" step="1" value="90" style="width:100%"></div></div>
+<h2>3 · Preview &amp; download</h2>
+<p style="margin:0 0 8px">Preview shows the first selected size with its safe-area guide (dashed). Generate renders every selected size at exact pixels.</p>
+<canvas id="preview" style="display:none;max-width:100%;border-radius:12px;border:1px solid #dbe4f0"></canvas>
+<p class="msg" id="prevInfo"></p>
+<div class="row"><button type="button" class="green" id="gen" disabled>Generate selected sizes</button><button type="button" class="purple" id="zipBtn" disabled>⬇ Download ZIP pack</button></div>
+<div id="results"></div>
+</div>
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save this tool as a favourite. Size selections and fit presets already save on this device as a guest; with an account, presets are planned to sync. An account stores rules, presets and preferences only — <b>never your files</b>. Generating and the ZIP above stay free with no sign-up, and your image is never uploaded either way.</p><a href="/signup/">Sign up</a></section>
+<p class="rel">Related tools: <a href="/image-resizer/">Image Resizer</a> · <a href="/image-cropper/">Image Cropper</a> · <a href="/facebook-post-designer/">Facebook Post Designer</a> · <a href="/image-compressor/">Image Compressor</a> · <a href="/heic-to-jpg/">HEIC to JPG</a></p>
+<h2>How it works</h2>
+<p>One source image is rendered separately for each platform size on your device. <b>Crop-fill</b> fills the frame and crops the edges around your focal point; <b>blurred</b> and <b>solid</b> modes fit the whole image inside and fill the leftover space, so nothing is cut off. The dashed safe-area guide in the preview marks where platform UI (profile photos, buttons, captions) or cropping on other screens can cover your design — keep faces and text inside it, especially on the YouTube banner, where only the centre strip shows on every device. Output dimensions are exact; file sizes are shown before you download. Platform sizes were checked in December 2026 and can change — the final check is always the platform's own preview.</p>
+<h2>FAQ</h2>
+<details class="faq"><summary>What sizes are included?</summary><p>YouTube thumbnail 1280×720, YouTube banner 2560×1440, Facebook post 1200×630, Facebook cover 1640×630, Instagram post 1080×1080, Instagram portrait 1080×1350, Instagram story/reel 1080×1920, TikTok 1080×1920, X post 1600×900, LinkedIn post 1200×627 and Pinterest pin 1000×1500. Sizes checked December 2026 — platforms change layouts, so check the platform preview too.</p></details>
+<details class="faq"><summary>Is my image uploaded?</summary><p>No. Rendering and the ZIP happen entirely in your browser. An account stores rules, presets and preferences only, never your files. Load the page, switch on airplane mode, and it still works.</p></details>
+<details class="faq"><summary>Crop, blur or solid — which fit should I use?</summary><p>Crop-fill looks most native when the subject survives cropping around the focal point. Blurred background keeps the whole image and suits photos. Solid colour suits logos and text designs. Preview each size's safe-area guide before generating.</p></details>
+<details class="faq"><summary>Why does my YouTube banner look cropped?</summary><p>Only the centre safe area (about 1235×338 of the 2560×1440 banner) shows on every device; TVs show more, phones less. Keep your name, logo and face inside the dashed guide in the preview.</p></details>
+<details class="faq"><summary>Will quality drop if my image is small?</summary><p>Outputs are always the exact platform pixels. If your source is smaller than a target size it is scaled up and may look soft — the tool warns you when that happens. Start from the largest original you have.</p></details>
+<details class="faq"><summary>Can I download one size only?</summary><p>Yes. After generating, each size has its own download button with its exact dimensions and file size, or take everything in one ZIP.</p></details>
+</main>
+
+<footer class="foot zfoot"><div class="zfoot-in"><div class="zfoot-grid">
+<div class="zfoot-brand"><a class="zfoot-logo" href="/"><span class="zfoot-mark" aria-hidden="true">Z</span>ZYNO</a><p class="zfoot-tag">Free Tools, Zero Waiting</p><p>Free, private, no sign-up. Files stay on your device.</p><div class="zfoot-social" aria-label="Zyno social links"><a href="https://www.facebook.com/profile.php?id=61597341884319" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@zynotools" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@zynotools" target="_blank" rel="noopener">TikTok</a><a href="https://www.pinterest.com/zynotools/" target="_blank" rel="noopener">Pinterest</a><a href="https://www.linkedin.com/company/zynotools/" target="_blank" rel="noopener">LinkedIn</a></div></div>
+<nav aria-label="Explore"><h2>Explore</h2><a href="/packet-checker/">Packet Checker</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/safe-to-share/">Safe-to-Share</a><a href="/image-compressor/">Image Compressor</a></nav>
+<nav aria-label="Company"><h2>Company</h2><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/newsletter/">Newsletter</a></nav>
+</div><div class="zfoot-bottom"><span>© 2026 ZYNO</span><span>Powered by <a href="https://manoftechnology.com?utm_source=zynotools&amp;utm_medium=footer" target="_blank" rel="noopener">Man Of Technology</a></span></div></div></footer>
+<script>
+"use strict";
+/*PURE-START*/
+var SIZES=[
+ {id:"yt-thumb",name:"YouTube thumbnail",w:1280,h:720,safe:[0.04,0.06,0.92,0.82]},
+ {id:"yt-banner",name:"YouTube banner",w:2560,h:1440,safe:[0.258,0.383,0.483,0.235]},
+ {id:"fb-post",name:"Facebook post",w:1200,h:630,safe:[0.04,0.05,0.92,0.9]},
+ {id:"fb-cover",name:"Facebook cover",w:1640,h:630,safe:[0.06,0.08,0.88,0.84]},
+ {id:"ig-post",name:"Instagram post",w:1080,h:1080,safe:[0.05,0.05,0.9,0.9]},
+ {id:"ig-portrait",name:"Instagram portrait",w:1080,h:1350,safe:[0.05,0.05,0.9,0.9]},
+ {id:"ig-story",name:"Instagram story / reel",w:1080,h:1920,safe:[0.06,0.14,0.88,0.68]},
+ {id:"tiktok",name:"TikTok video cover",w:1080,h:1920,safe:[0.06,0.12,0.82,0.7]},
+ {id:"x-post",name:"X post",w:1600,h:900,safe:[0.04,0.06,0.92,0.88]},
+ {id:"linkedin",name:"LinkedIn post",w:1200,h:627,safe:[0.04,0.05,0.92,0.9]},
+ {id:"pinterest",name:"Pinterest pin",w:1000,h:1500,safe:[0.05,0.05,0.9,0.88]}
+];
+function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
+/* Source rect for crop-fill: largest rect of target aspect around focal, zoomed. */
+function cropRect(iw,ih,tw,th,fx,fy,zoom){
+  var aspect=tw/th,sw,sh;
+  if(iw/ih>aspect){sh=ih;sw=ih*aspect;}else{sw=iw;sh=iw/aspect;}
+  zoom=clamp(zoom||1,1,3);sw/=zoom;sh/=zoom;
+  var cx=clamp(fx==null?0.5:fx,0,1)*iw,cy=clamp(fy==null?0.5:fy,0,1)*ih;
+  var x=clamp(cx-sw/2,0,iw-sw),y=clamp(cy-sh/2,0,ih-sh);
+  return{x:x,y:y,w:sw,h:sh};
+}
+/* Destination rect for fit-inside (blur/solid modes). */
+function fitRect(iw,ih,tw,th){
+  var s=Math.min(tw/iw,th/ih),w=iw*s,h=ih*s;
+  return{x:(tw-w)/2,y:(th-h)/2,w:w,h:h,scale:s};
+}
+function fmtBytes(n){if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1)+" KB";return (n/1048576).toFixed(2)+" MB";}
+var CRC_TABLE=null;
+function crc32(bytes){
+  if(!CRC_TABLE){CRC_TABLE=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);CRC_TABLE[n]=c>>>0;}}
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++)crc=CRC_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+/* Store-only ZIP (no compression): images are already compressed. */
+function zipStore(files){
+  var enc=new TextEncoder(),chunks=[],central=[],offset=0;
+  function u16(v){return new Uint8Array([v&255,(v>>8)&255]);}
+  function u32(v){return new Uint8Array([v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255]);}
+  files.forEach(function(f){
+    var name=enc.encode(f.name),data=f.data,crc=crc32(data);
+    var local=[u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),name,data];
+    var localLen=0;local.forEach(function(c){chunks.push(c);localLen+=c.length;});
+    central.push([u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset),name]);
+    offset+=localLen;
+  });
+  var centralLen=0;
+  central.forEach(function(parts){parts.forEach(function(c){chunks.push(c);centralLen+=c.length;});});
+  [u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(centralLen),u32(offset),u16(0)].forEach(function(c){chunks.push(c);});
+  var total=0;chunks.forEach(function(c){total+=c.length;});
+  var out=new Uint8Array(total),pos=0;
+  chunks.forEach(function(c){out.set(c,pos);pos+=c.length;});
+  return out;
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={SIZES:SIZES,cropRect:cropRect,fitRect:fitRect,fmtBytes:fmtBytes,crc32:crc32,zipStore:zipStore};}
+/*PURE-END*/
+if(typeof document!=="undefined"){(function(){
+var $=function(id){return document.getElementById(id);};
+var img=null,srcFile=null,fx=0.5,fy=0.5,outputs=[];
+var preset={selected:SIZES.map(function(s){return s.id;}),fit:"crop",fmt:"image/jpeg",quality:90,bg:"#0b1b33",zoom:1};
+try{var p=JSON.parse(localStorage.getItem("zyno.socialpack.preset")||"null");if(p&&typeof p==="object")preset=Object.assign(preset,p);}catch(e){}
+function savePreset(){try{localStorage.setItem("zyno.socialpack.preset",JSON.stringify(preset));}catch(e){}}
+function msg(t,cls){var m=$("msg");m.textContent=t||"";m.className="msg "+(cls||"");}
+var sizesEl=$("sizes");
+SIZES.forEach(function(s){
+  var row=document.createElement("label");row.className="size-row";
+  row.innerHTML='<input type="checkbox" value="'+s.id+'"><span><b>'+s.name+'</b> · '+s.w+"×"+s.h+'</span>';
+  var cb=row.querySelector("input");cb.checked=preset.selected.indexOf(s.id)>=0;
+  cb.addEventListener("change",function(){preset.selected=selected().map(function(x){return x.id;});savePreset();preview();});
+  sizesEl.appendChild(row);
+});
+function selected(){var ids=[].slice.call(sizesEl.querySelectorAll("input:checked")).map(function(c){return c.value;});
+  return SIZES.filter(function(s){return ids.indexOf(s.id)>=0;});}
+$("selAll").addEventListener("click",function(){sizesEl.querySelectorAll("input").forEach(function(c){c.checked=true;});preset.selected=SIZES.map(function(s){return s.id;});savePreset();preview();});
+$("selNone").addEventListener("click",function(){sizesEl.querySelectorAll("input").forEach(function(c){c.checked=false;});preset.selected=[];savePreset();preview();});
+$("fit").value=preset.fit;$("fmt").value=preset.fmt;$("quality").value=preset.quality;$("bg").value=preset.bg;$("zoom").value=preset.zoom;
+$("qVal").textContent=preset.quality;$("zoomVal").textContent=(+preset.zoom).toFixed(2).replace(/0$/,"")+"×";
+["fit","fmt","bg"].forEach(function(id){$(id).addEventListener("change",function(){preset[id==="fmt"?"fmt":id]=$(id).value;savePreset();preview();});});
+$("quality").addEventListener("input",function(){preset.quality=+$("quality").value;$("qVal").textContent=preset.quality;savePreset();});
+$("zoom").addEventListener("input",function(){preset.zoom=+$("zoom").value;$("zoomVal").textContent=preset.zoom.toFixed(2).replace(/0$/,"")+"×";savePreset();preview();});
+function render(size,guide){
+  var c=document.createElement("canvas");c.width=size.w;c.height=size.h;
+  var x=c.getContext("2d"),iw=img.naturalWidth,ih=img.naturalHeight;
+  if(preset.fit==="crop"){
+    var r=cropRect(iw,ih,size.w,size.h,fx,fy,preset.zoom);
+    x.drawImage(img,r.x,r.y,r.w,r.h,0,0,size.w,size.h);
+  }else{
+    if(preset.fit==="solid"){x.fillStyle=preset.bg;x.fillRect(0,0,size.w,size.h);}
+    else{var br=cropRect(iw,ih,size.w,size.h,fx,fy,1);
+      x.filter="blur("+Math.max(18,Math.round(size.w*0.03))+"px) brightness(0.85)";
+      var pad=size.w*0.08;x.drawImage(img,br.x,br.y,br.w,br.h,-pad,-pad,size.w+2*pad,size.h+2*pad);x.filter="none";}
+    var f=fitRect(iw,ih,size.w,size.h);x.drawImage(img,f.x,f.y,f.w,f.h);
+  }
+  if(guide&&size.safe){x.save();x.strokeStyle="#f59e0b";x.lineWidth=Math.max(3,size.w*0.004);x.setLineDash([size.w*0.02,size.w*0.012]);
+    x.strokeRect(size.safe[0]*size.w,size.safe[1]*size.h,size.safe[2]*size.w,size.safe[3]*size.h);x.restore();}
+  return c;
+}
+function preview(){
+  var pv=$("preview"),sel=selected();
+  $("gen").disabled=!img||!sel.length;
+  if(!img||!sel.length){pv.style.display="none";$("prevInfo").textContent=img?"Select at least one size.":"";return;}
+  var s=sel[0],c=render(s,true);
+  pv.width=s.w;pv.height=s.h;pv.getContext("2d").drawImage(c,0,0);pv.style.display="block";
+  var up=img.naturalWidth<s.w||img.naturalHeight<s.h;
+  $("prevInfo").textContent="Preview: "+s.name+" "+s.w+"×"+s.h+" · dashed = safe area"+(up?" · ⚠ source is smaller than this size, output may look soft":"");
+}
+function setFocal(e){
+  var r=$("focalWrap").getBoundingClientRect();
+  fx=clamp((e.clientX-r.left)/r.width,0,1);fy=clamp((e.clientY-r.top)/r.height,0,1);
+  var d=$("focalDot");d.style.left=(fx*100)+"%";d.style.top=(fy*100)+"%";preview();
+}
+var dragging=false,wrap=$("focalWrap");
+wrap.addEventListener("pointerdown",function(e){dragging=true;wrap.setPointerCapture(e.pointerId);setFocal(e);});
+wrap.addEventListener("pointermove",function(e){if(dragging)setFocal(e);});
+wrap.addEventListener("pointerup",function(){dragging=false;});
+function handleFile(file){
+  if(!file)return;
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)){msg("That file type is not supported here — use JPG, PNG or WebP (HEIC: convert first).","err");return;}
+  var url=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){img=im;srcFile=file;$("srcImg").src=url;$("stage").hidden=false;
+    $("srcInfo").textContent=file.name+" · "+im.naturalWidth+"×"+im.naturalHeight+" · "+fmtBytes(file.size);
+    msg("Image loaded on your device. Set the focal point, pick sizes, generate.","ok");preview();};
+  im.onerror=function(){msg("Could not read that image.","err");};
+  im.src=url;
+}
+var drop=$("drop"),input=$("file");
+drop.addEventListener("click",function(){input.click();});
+drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click();}});
+input.addEventListener("change",function(){handleFile(input.files[0]);input.value="";});
+["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over");});});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over");});});
+drop.addEventListener("drop",function(e){handleFile(e.dataTransfer.files[0]);});
+document.addEventListener("paste",function(e){var f=e.clipboardData&&e.clipboardData.files&&e.clipboardData.files[0];if(f)handleFile(f);});
+function ext(){return preset.fmt==="image/png"?"png":preset.fmt==="image/webp"?"webp":"jpg";}
+$("gen").addEventListener("click",function(){
+  var sel=selected();if(!img||!sel.length)return;
+  $("gen").disabled=true;$("results").innerHTML="";outputs=[];
+  var chain=Promise.resolve();
+  sel.forEach(function(s){chain=chain.then(function(){
+    return new Promise(function(res){
+      render(s,false).toBlob(function(blob){
+        blob.arrayBuffer().then(function(buf){
+          var name=s.id+"-"+s.w+"x"+s.h+"."+ext();
+          outputs.push({name:name,data:new Uint8Array(buf),blob:blob,size:s});
+          var row=document.createElement("div");row.className="out-row";
+          row.innerHTML="<span><b>"+s.name+"</b> "+s.w+"×"+s.h+" · "+fmtBytes(blob.size)+"</span>";
+          var a=document.createElement("a");a.className="btn secondary";a.textContent="Download";
+          a.href=URL.createObjectURL(blob);a.download=name;row.appendChild(a);
+          $("results").appendChild(row);res();
+        });
+      },preset.fmt,preset.quality/100);
+    });
+  });});
+  chain.then(function(){
+    $("gen").disabled=false;$("zipBtn").disabled=!outputs.length;
+    var total=outputs.reduce(function(a,o){return a+o.data.length;},0);
+    msg("Generated "+outputs.length+" size(s), "+fmtBytes(total)+" total (source "+fmtBytes(srcFile.size)+"). Check each platform preview before posting.","ok");
+  });
+});
+$("zipBtn").addEventListener("click",function(){
+  if(!outputs.length)return;
+  var zip=zipStore(outputs.map(function(o){return{name:o.name,data:o.data};}));
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([zip],{type:"application/zip"}));
+  a.download="zyno-social-size-pack.zip";a.click();
+  msg("ZIP downloaded with "+outputs.length+" image(s).","ok");
+});
+preview();
+})();}
+</script>
+
+<script>(function(){document.querySelectorAll('.submenu-btn').forEach(function(t){var s=document.getElementById(t.getAttribute('aria-controls'));if(!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});});var p=location.pathname;document.querySelectorAll('.site-menu a').forEach(function(a){if(a.getAttribute('href')===p)a.setAttribute('aria-current','page');});})();</script>
+<script src="/save-history.js" defer></script><script src="/favourites.js" defer></script><script src="/search.js" defer></script><script src="/pwa.js?v=6" defer></script><script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

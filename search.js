@@ -51,6 +51,8 @@
       aka: 'json format formatter beautify validate minify pretty print parse developer' },
     { name: 'Facebook Post Designer', url: '/facebook-post-designer/', cats: ['social', 'marketing', 'business'], icon: '✍️', desc: 'Fancy English text styles for Facebook.',
       aka: 'facebook post fancy text font style bold italic script copy paste designer caption' },
+    { name: 'Social Size Pack', url: '/social-size-pack/', cats: ['social', 'marketing', 'image', 'business'], icon: '📐', desc: 'One image to YouTube, Instagram, TikTok, Facebook sizes in one ZIP.',
+      aka: 'social media sizes size pack resize for instagram youtube thumbnail size banner facebook cover tiktok x linkedin pinterest dimensions focal crop safe area' },
     { name: 'Notebook', url: '/notebook/', cats: ['office', 'student', 'everyday'], icon: '📓', desc: 'Temp notes with autosave and history.',
       aka: 'note notebook temp temporary text write save memo draft scratchpad' }
   ];

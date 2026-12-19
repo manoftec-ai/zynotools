@@ -14,11 +14,15 @@
    - Every distinct tool page (and home) gets its own arrival banner once
      per session, whether or not earlier pages showed theirs and whether
      or not the visitor cancelled on a different page.
-   - Cancelling (✕, or declining the native prompt) silences ONLY that
-     page for the rest of this session.
-   - A return visit (new session) is eligible again, even if cancelled before.
-   - Using a tool (main action button / file picked) re-offers the prompt
-     once per tool per session, even if cancelled earlier in that session.
+   - Cancelling (✕ "Not now", or declining the native prompt) silences
+     ONLY that page: rest of this session AND a 7-day cooldown stored in
+     localStorage (sessionStorage alone did not survive in-app browsers,
+     so the banner kept reappearing after "Not now").
+   - A return visit after the cooldown is eligible again.
+   - Using a tool re-offers once per tool per session ONLY if the visitor
+     has not cancelled that page (explicit "Not now" is never overridden
+     in the same session/cooldown — that repeat was the irritation).
+   - At most 3 arrival banners per session across pages.
    - Ignoring it auto-hides after 15s; that page is not re-offered on
      arrival again this session, but the next tool still shows.
    - Never on guide/about/privacy/account/signup pages, never when installed
@@ -42,7 +46,7 @@
     'screenshot-redactor': 'Screenshot Redactor', 'facebook-post-designer': 'Fancy Text',
     'notebook': 'Notebook', 'image-resizer': 'Image Resizer',
     'image-converter': 'Image Converter', 'heic-to-jpg': 'HEIC to JPG', 'image-cropper': 'Image Cropper',
-    'passport-photo': 'Passport Photo'
+    'passport-photo': 'Passport Photo', 'social-size-pack': 'Social Size Pack'
   };
   var seg = location.pathname.split('/').filter(Boolean);
   var slug = (seg.length === 1 && TOOLS[seg[0]]) ? seg[0] : null;
@@ -61,7 +65,7 @@
     var c = null;
     try { c = JSON.parse(sessionStorage.getItem('zyno.pwa.session.v2') || 'null'); } catch (e) {}
     if (!c || typeof c !== 'object') c = {};
-    c.shown = c.shown || {}; c.cancelled = c.cancelled || {}; c.useShown = c.useShown || {};
+    c.shown = c.shown || {}; c.cancelled = c.cancelled || {}; c.useShown = c.useShown || {}; c.arrivalCount = c.arrivalCount || 0;
     return c;
   }
   function saveSess(c) { try { sessionStorage.setItem('zyno.pwa.session.v2', JSON.stringify(c)); } catch (e) {} }
@@ -75,22 +79,30 @@
   var deferred = null, timer = null, hideTimer = null;
 
   function removeBox() { var el = document.getElementById('zynoPwa'); if (el) el.remove(); }
+  var COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
+  function cancelledRecently() {
+    var t = parseInt(lsGet('zyno.pwa.cancelled.' + pageId) || '0', 10);
+    return t > 0 && (Date.now() - t) < COOLDOWN_MS;
+  }
   function dismiss() {
-    /* Silence THIS tool/home for this session only; a return visit or using
-       the tool can offer it again (within the session cap). */
+    /* Silence THIS tool/home: this session + 7-day localStorage cooldown.
+       Other tools keep their own chance; this page is not re-offered on
+       scroll, navigation back, or tool use during the cooldown. */
     var c = sess(); c.cancelled[pageId] = 1; saveSess(c);
+    lsSet('zyno.pwa.cancelled.' + pageId, String(Date.now()));
     removeBox();
   }
   function show(reason) {
     if (document.getElementById('zynoPwa')) return;
     var c = sess();
+    if (c.cancelled[pageId] || cancelledRecently()) return; /* "Not now" wins */
     if (reason === 'use') {
       if (c.useShown[pageId]) return; /* one after-use offer per tool per session */
       c.useShown[pageId] = 1;
     } else {
-      /* Arrival offer: once per distinct page per session, not if cancelled
-         on THIS page. Shows on other pages never block this one. */
-      if (c.shown[pageId] || c.cancelled[pageId]) return;
+      /* Arrival: once per distinct page per session, max 3 per session. */
+      if (c.shown[pageId] || c.arrivalCount >= 3) return;
+      c.arrivalCount++;
     }
     c.shown[pageId] = 1; saveSess(c);
     var css = document.createElement('style');
@@ -146,7 +158,7 @@
     e.preventDefault(); deferred = e;
     schedule(1200); /* native prompt ready — Add will trigger it directly */
   });
-  /* After tool use: offer again even if cancelled before, once per tool.
+  /* After tool use: offer once per tool, unless cancelled (see above).
      A main-area action button or a picked file counts as using the tool. */
   if (slug && touchLike) {
     var useTimer = null;

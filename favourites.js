@@ -28,6 +28,7 @@
     ['secrets-scrubber', '🧹 Secrets Scrubber', '/secrets-scrubber/'],
     ['word-counter', '🔤 Word Counter', '/word-counter/'],
     ['json-formatter', '{ } JSON Formatter', '/json-formatter/'],
+    ['social-size-pack', '📐 Social Size Pack', '/social-size-pack/'],
     ['facebook-post-designer', '✍️ Facebook Post Designer', '/facebook-post-designer/'],
     ['notebook', '📓 Notebook', '/notebook/'],
     ['2fa', '🛡️ 2FA Authenticator', '/2fa/'],
