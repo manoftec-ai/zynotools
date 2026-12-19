@@ -52,11 +52,11 @@
   ];
 
   var CATEGORIES = {
-    office: 'Office Productivity Tools', student: 'Student Education Tools',
-    business: 'Business Small Business Tools', developer: 'Developer Webmaster Tools',
-    image: 'Image Video Media Tools', privacy: 'Privacy Security Tools',
-    social: 'Social Media Creator Tools', file: 'File Document Tools',
-    marketing: 'Marketing SEO Tools', everyday: 'Everyday Utility Tools'
+    office: 'Office & Productivity Tools', student: 'Student & Education Tools',
+    business: 'Business & Small Business Tools', developer: 'Developer & Webmaster Tools',
+    image: 'Image, Video & Media Tools', privacy: 'Privacy & Security Tools',
+    social: 'Social Media & Creator Tools', file: 'File & Document Tools',
+    marketing: 'Marketing & SEO Tools', everyday: 'Everyday Utility Tools'
   };
   /* Distinctive category words only for search, so generic words like
      "image" or "file" keep their exact pre-category search behaviour. */
