@@ -35,6 +35,8 @@
       aka: 'pdf merge join combine split compress exact kb reduce size optimize optimise pages extract images jpg png document organize organiser reorder rearrange rotate delete pages remove page duplicate page blank page insert page page numbers scan readability blank page blurry scan dark scan check scan quality' },
     { name: 'Packet Checker', url: '/packet-checker/', cats: ['office', 'student', 'business', 'file'], icon: '🗂️', desc: 'Check every application file before upload — per-slot rules + total limit.',
       aka: 'application packet portal upload rejected file checker documents check before upload visa university scholarship job benefits insurance photo signature pdf total size limit invalid file' },
+    { name: 'Safe-to-Share Sanitizer', url: '/safe-to-share/', cats: ['privacy', 'file', 'office'], icon: '🛡️', desc: 'Check hidden PDF/photo data before sharing — metadata, attachments, GPS, masked patterns.',
+      aka: 'safe to share sanitize sanitizer document privacy metadata pdf author attachments annotations actions gps check before sending share clean hidden data' },
     { name: 'WhatsApp Sticker Maker', url: '/whatsapp-sticker/', cats: ['social', 'business', 'image', 'everyday'], icon: '😀', desc: '512×512 WhatsApp stickers, no watermark.',
       aka: 'whatsapp sticker make create pack webp 512 caption meme' },
     { name: '2FA Authenticator', url: '/2fa/', cats: ['privacy', 'developer', 'everyday'], icon: '🔐', desc: 'Live 2FA / TOTP codes from your secret key.',

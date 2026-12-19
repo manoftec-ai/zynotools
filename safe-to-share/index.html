@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://ycaoatvojojdqvtsoakz.supabase.co; manifest-src 'self'; worker-src 'self' blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safe-to-Share Sanitizer — Check PDF &amp; Photo Hidden Data | Zyno</title>
+<meta name="description" content="Check a PDF or photo before sharing: metadata, attachments, annotations, actions, GPS and masked contact patterns. Remove selected items and re-verify, free, no upload.">
+<link rel="canonical" href="https://zynotools.com/safe-to-share/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="Safe-to-Share Sanitizer — Check PDF &amp; Photo Hidden Data | Zyno">
+<meta property="og:description" content="Findings with exact counts and masked previews, selective removal, before/after re-verify — on your device, nothing uploaded.">
+<meta property="og:url" content="https://zynotools.com/safe-to-share/"><meta property="og:image" content="https://zynotools.com/icons/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Zyno — Free Tools, No Sign Up"><meta name="twitter:image" content="https://zynotools.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Safe-to-Share Sanitizer — Check PDF &amp; Photo Hidden Data | Zyno">
+<meta name="twitter:description" content="Check hidden PDF metadata, attachments, actions and photo GPS before you send. Clean selected items and re-verify. No upload.">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Zyno Safe-to-Share Document Sanitizer", "url": "https://zynotools.com/safe-to-share/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any modern web browser", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Check a PDF or photo for hidden metadata, attachments, annotations, actions, GPS and contact patterns before sharing, remove what you select, and re-verify the cleaned file on your device. Nothing uploaded."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zyno", "item": "https://zynotools.com/"}, {"@type": "ListItem", "position": 2, "name": "Safe-to-Share Sanitizer", "item": "https://zynotools.com/safe-to-share/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does Safe-to-Share check in a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Document metadata (title, author, creator, producer, dates, keywords), encryption, selectable text for email, phone and URL patterns shown masked, embedded attachments, annotations and links, form fields, JavaScript or automatic actions, page count and size, and embedded images. Everything is read on your device."}}, {"@type": "Question", "name": "Does cleaning remove names or numbers printed on the page?", "acceptedAnswer": {"@type": "Answer", "text": "No. Metadata cleaning removes hidden document properties, attachments, annotations and actions you select. Words that are part of the visible page content stay exactly as they are. For visible information, redact it first with the Screenshot Redactor for images, or edit the document in its original app, then check again here."}}, {"@type": "Question", "name": "Are the email addresses and phone numbers in my file shown in full?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pattern findings show counts and masked previews only, such as a***@example.com, so the report itself does not become a copy of the sensitive data. GPS coordinates in photos are reported as present, never printed."}}, {"@type": "Question", "name": "What is removed from a photo?", "acceptedAnswer": {"@type": "Answer", "text": "The cleaned photo is re-encoded from its pixels only, so EXIF, GPS, camera, date and software tags do not survive. The cleaned file is re-checked in the page and a before/after report is shown before you download."}}, {"@type": "Question", "name": "Is my file uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Checking, cleaning and re-verifying all run in your browser. An account stores rules, presets and preferences only, never your files. Load the page, switch on airplane mode, and it still works."}}, {"@type": "Question", "name": "Does a clean report guarantee the file is safe to share?", "acceptedAnswer": {"@type": "Answer", "text": "No. This tool checks measurable hidden data and common patterns. It cannot judge what is visible in the content, handwriting, faces, backgrounds, or data hidden in ways it does not inspect. Always preview the cleaned file yourself before sending."}}]}]}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifests/safe-to-share.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}h3{font-size:16px;margin:16px 0 6px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}
+input[type=file]{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active,.btn:active{transform:scale(.98)}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.danger{background:#dc2626}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.drop{border:2px dashed #93c5fd;border-radius:14px;padding:22px 16px;text-align:center;color:#334155;background:#eff6ff;cursor:pointer}.drop.over{border-color:#2563eb;background:#dbeafe}.drop b{display:block;font-size:17px;margin-bottom:4px}
+.msg{min-height:22px;margin:12px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warnbox{background:#fffbeb;border:1px solid #fcd34d;border-radius:11px;padding:11px 13px;color:#92400e;font-size:14px;line-height:1.55;margin-top:12px}
+video{width:100%;border-radius:14px;background:#0f172a;display:none;margin-top:14px}
+#preview{display:none;max-width:100%;max-height:260px;border-radius:12px;margin:14px auto 0}
+.result{border:1.5px solid #bbf7d0;background:#f0fdf4;border-radius:14px;padding:16px;margin-top:14px}.result h3{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:#15803d}
+.domain{font-size:21px;font-weight:850;word-break:break-all;color:#0f172a}.fullurl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;color:#475569;margin-top:4px}
+.kv{display:grid;grid-template-columns:auto 1fr auto;gap:7px 12px;align-items:center;margin-top:10px}.kv .k{font-weight:700;color:#334155}.kv .v{word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.kv button{padding:7px 12px;font-size:13px}
+.raw{margin-top:12px}.raw summary{font-size:13px;color:#64748b;cursor:pointer;font-weight:650}.raw div{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:#f1f5f9;border-radius:10px;padding:11px;margin-top:8px;white-space:pre-wrap}
+details.faq{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}details.faq summary{font-weight:750;cursor:pointer}details.faq p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:24px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{margin-top:18px;line-height:1.9}.rel a{color:#2563eb;font-weight:650}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.trust span{background:#fff;border:1px solid #dbe4f0;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:650;color:#334155}
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}}
+@media(max-width:360px){.logo{font-size:17px}}
+
+/* Zyno grouped menu + My Account */
+.site-menu{width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.menu-group-btn{margin-top:4px;color:#475569;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-group-btn .chev{font-size:14px}
+.site-menu a[aria-current="page"]{background:#e0e7ff;color:#1d4ed8}
+.menu-account{margin-top:10px;padding:8px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff}
+.menu-account-title{padding:4px 12px 2px;color:#2563eb;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-account a{font-weight:650}
+@media (max-width:480px){.site-menu a,.submenu-btn{padding-top:12px;padding-bottom:12px}.submenu a{padding-top:11px;padding-bottom:11px}}
+
+textarea,input[type=text],input[type=url],select{width:100%;font-size:16px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit;color:#0f172a}
+textarea{min-height:84px;resize:vertical}
+.verdict{border-radius:14px;padding:16px;margin-top:16px;border:1.5px solid}
+.verdict h3{margin:0 0 6px;font-size:19px;text-transform:none;letter-spacing:0}
+.verdict.green{background:#f0fdf4;border-color:#86efac}.verdict.green h3{color:#15803d}
+.verdict.amber{background:#fffbeb;border-color:#fcd34d}.verdict.amber h3{color:#b45309}
+.verdict.red{background:#fef2f2;border-color:#fca5a5}.verdict.red h3{color:#b91c1c}
+.verdict ul{margin:8px 0 0;padding-left:20px}
+.payload{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:rgba(255,255,255,.75);border:1px solid #e2e8f0;border-radius:10px;padding:11px;margin-top:10px;white-space:pre-wrap}
+#replCanvas{display:none;max-width:100%;width:260px;height:260px;margin:14px auto 0;background:#fff;border:1px solid #e2e8f0;border-radius:12px}
+.subcard{border-top:1px solid #e2e8f0;margin-top:22px;padding-top:6px}
+#printArea{display:none}
+@media print{
+@page{size:A4;margin:15mm}
+body{background:#fff}
+body>*:not(#printArea){display:none!important}
+#printArea{display:block;color:#000;font-family:system-ui,Arial,sans-serif}
+#printArea .sticker{display:inline-block;border:1px dashed #666;padding:3mm;text-align:center}
+#printArea .sticker img{display:block}
+#printArea .dest{font-size:9pt;word-break:break-all;margin-top:3mm;max-width:170mm}
+#printArea .ruler{width:50mm;border-top:2px solid #000;margin-top:10mm;padding-top:2mm;font-size:9pt}
+#printArea .note{font-size:10pt;margin-top:6mm;line-height:1.5}
+}
+
+main{max-width:860px}.foot{max-width:860px}
+input[type=text],input[type=number],select,textarea{width:100%;font-size:16px;padding:11px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+.checkline{display:inline-flex;align-items:center;gap:7px;font-weight:650;margin:6px 12px 6px 0}
+.checkline input{width:18px;height:18px}
+.slot{border:1.5px solid #dbe4f0;border-radius:16px;padding:16px;margin:14px 0;background:#fbfdff}
+.slot-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.slot-no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2563eb;color:#fff;font-weight:850;flex:0 0 auto}
+.slot-name{flex:1 1 180px;font-weight:750}
+.slot .drop{margin-top:12px}
+.rules{margin-top:12px;border-top:1px solid #e2e8f0;padding-top:10px}
+.rules summary{font-weight:750;cursor:pointer;color:#334155}
+.fmtrow{display:flex;flex-wrap:wrap}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.grid4 label{margin-top:10px}
+.hint{font-size:13.5px;color:#64748b}
+.issues{list-style:none;padding:0;margin:10px 0}
+.issues li{padding:9px 12px;border-radius:10px;margin:7px 0;font-size:14.5px;line-height:1.55}
+.issues li.pass{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.issues li.warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e}
+.issues li.fail{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.fixlink{font-weight:800;color:#1d4ed8;white-space:nowrap}
+button.small{padding:6px 11px;font-size:13px;display:inline-block}
+.infoline{font-weight:750;color:#0f172a;margin:12px 0 0}
+.prevline{font-size:13.5px;color:#64748b;margin:4px 0 0}
+.checking{color:#64748b}
+.summary{border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:15px 16px;line-height:1.65;color:#1e3a5f}
+.summary .good{color:#15803d;font-weight:800}.summary .mid{color:#b45309;font-weight:800}.summary .bad{color:#b91c1c;font-weight:800}
+
+.finding{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #e2e8f0;border-radius:11px;margin-top:8px;background:#fff}
+.pill{flex:none;font-size:11px;font-weight:850;letter-spacing:.05em;padding:3px 9px;border-radius:99px;margin-top:2px}
+.pill.pass{background:#dcfce7;color:#15803d}.pill.warn{background:#fef3c7;color:#b45309}.pill.fail{background:#fee2e2;color:#b91c1c}
+.finding b{display:block}.finding span{color:#475569;font-size:14px;line-height:1.5;word-break:break-word}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-weight:600;margin:10px 0}.checkline input{width:20px;height:20px;flex:none;margin-top:1px}
+table.ba{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}table.ba th,table.ba td{border:1px solid #e2e8f0;padding:8px;text-align:left}table.ba th{background:#f1f5f9}
+#previewImg{display:none;max-width:100%;max-height:240px;border-radius:12px;margin:14px auto 0}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">ZYNO</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-office">Office &amp; Productivity Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-office" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-student">Student &amp; Education Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-student" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/word-counter/">Word Counter</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-business">Business &amp; Small Business Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-business" hidden><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/facebook-post-designer/">Facebook Post Designer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-developer">Developer &amp; Webmaster Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-developer" hidden><a href="/qr/">QR Code Generator</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-image">Image, Video &amp; Media Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-image" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/image-cropper/">Image Cropper</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-privacy">Privacy &amp; Security Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-privacy" hidden><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-social">Social Media &amp; Creator Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-social" hidden><a href="/image-compressor/">Image Compressor</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-cropper/">Image Cropper</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/facebook-post-designer/">Facebook Post Designer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-file">File &amp; Document Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-file" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-marketing">Marketing &amp; SEO Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-marketing" hidden><a href="/image-resizer/">Image Resizer</a><a href="/image-cropper/">Image Cropper</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-checker/">QR Checker</a><a href="/word-counter/">Word Counter</a><a href="/facebook-post-designer/">Facebook Post Designer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-everyday">Everyday Utility Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-everyday" hidden><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/notebook/">Notebook</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><div class="menu-account"><div class="menu-account-title">My Account</div><a href="/account/">👤 My Account</a><a href="/signup/">Sign Up / Log In</a><a href="/account/#histCard">🕘 Saved History</a><a href="/account/#vaultCard">🔐 Saved 2FA &amp; Passwords</a></div></nav></div></header>
+
+<main>
+<h1>Safe-to-Share Sanitizer — <span>Check Hidden Data Before You Send</span></h1>
+<p class="trust-chip" style="display:inline-block;margin:10px 0 2px;padding:6px 12px;border:1px solid #bbf7d0;background:#f0fdf4;color:#166534;border-radius:99px;font-size:13px;font-weight:700">Runs on your device · No upload · Masked report</p>
+<p>Before you email that PDF or share that photo, see what is hidden inside it: <b>author and software metadata, embedded attachments, annotations, links, form fields, automatic actions, GPS location, camera tags</b> — and contact details sitting in selectable text, shown <b>masked</b>. Remove what you choose, then the cleaned file is <b>re-verified in this page</b> with a before/after report. Free, guest-first, nothing uploaded.</p>
+<div class="trust"><span>✓ PDF + photo</span><span>✓ Masked findings</span><span>✓ Selective removal</span><span>✓ Re-verify cleaned file</span><span>✓ Never promises “safe”</span></div>
+<div class="card" id="tool">
+<h2 style="margin-top:0">1 · Drop the file you are about to share</h2>
+<div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose a PDF or image file"><b>Drop a PDF or photo here</b>or tap to choose — JPG, PNG, WebP or PDF. HEIC is detected and pointed to the converter.</div>
+<input id="file" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,application/pdf,image/*" hidden>
+<img id="previewImg" alt="Preview of the image being checked">
+<p class="msg" id="msg" role="status"></p>
+<h2>2 · Findings</h2>
+<div id="summary" class="summary" role="status">No file yet. Findings appear here with pass / warn / fail and exact counts.</div>
+<div id="findings"></div>
+<div id="fixQueue"></div>
+<h2>3 · Remove what you select</h2>
+<div id="options"><p class="hint">Options appear after a file is checked.</p></div>
+<div class="row"><button id="cleanBtn" type="button" class="green" disabled>Clean selected items + re-verify</button>
+<button id="dlBtn" type="button" disabled>⬇ Download cleaned file</button></div>
+<p class="msg" id="cleanMsg" role="status"></p>
+<div id="beforeAfter"></div>
+<div class="warnbox"><b>Honest limit:</b> cleaning removes hidden metadata and the items you select — it does <b>not</b> remove names, numbers or anything else printed in the visible page content, and a clean report never guarantees a file is safe to share. For visible information use the <a href="/screenshot-redactor/">Screenshot Redactor</a> (images) or edit the document first, then check again.</div>
+<h2>4 · Final privacy checklist</h2>
+<ul id="checklist">
+<li>Preview every page / the whole photo yourself — faces, backgrounds, handwriting, whiteboards.</li>
+<li>Check the filename itself does not reveal a name, ID or case number.</li>
+<li>Re-read the findings: anything warn/fail left is a decision, not an accident.</li>
+<li>Send the cleaned copy, keep the original private.</li>
+</ul>
+</div>
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save this tool as a favourite and keep your sharing checklist preferences ready on any device. An account stores rules, presets and preferences only — <b>never your files</b>. Checking and cleaning above stay free with no sign-up, and files are never uploaded either way.</p><a href="/signup/">Sign up</a></section>
+<p class="feedback-link" style="margin:18px 0 0;font-size:14px"><a href="mailto:contact@zynotools.com?subject=Zyno%20feedback%3A%20Safe-to-Share%20Sanitizer">Report a problem with this tool</a></p>
+<p class="rel">Related tools: <a href="/exif-remover/">EXIF Remover</a> · <a href="/screenshot-redactor/">Screenshot Redactor</a> · <a href="/packet-checker/">Packet Checker</a> · <a href="/pdf/">PDF Tools</a> · <a href="/heic-to-jpg/">HEIC to JPG</a></p>
+<h2>Why “looks fine” is not the same as safe to share</h2>
+<p>A PDF can carry the author's name, the software and computer it was made on, editing dates, reviewer comments, embedded spreadsheet attachments, form fields with typed answers and links or actions that run when opened — none of it visible on the page. A photo can carry GPS coordinates precise enough to find a home. This sanitizer reads those hidden layers on your device, reports them with exact counts and masked previews, removes only what you select, and then re-checks the cleaned file so you can see the before/after instead of trusting a claim.</p>
+<h2>How to use it</h2>
+<ol>
+<li>Drop the exact file you were about to send — not a copy of a copy.</li>
+<li>Read the findings. Fail means hidden data that identifies or acts; warn means review it; pass means that check found nothing.</li>
+<li>Tick what to remove and clean. Visible page content is never changed by metadata cleaning.</li>
+<li>Compare the before/after table, preview the cleaned file, then download and send that copy.</li>
+</ol>
+<h2>One workflow, end to end</h2>
+<p><b>Redactor / EXIF → Safe-to-Share → Packet Checker.</b> Hide what is visible, strip what is hidden, then run the whole submission packet through preflight before upload. Each step is free, guest-first and on-device.</p>
+<h2>Questions</h2>
+<details class="faq"><summary>What does Safe-to-Share check in a PDF?</summary><p>Document metadata (title, author, creator, producer, dates, keywords), encryption, selectable text for email, phone and URL patterns shown masked, embedded attachments, annotations and links, form fields, JavaScript or automatic actions, page count and size, and embedded images. Everything is read on your device.</p></details><details class="faq"><summary>Does cleaning remove names or numbers printed on the page?</summary><p>No. Metadata cleaning removes hidden document properties, attachments, annotations and actions you select. Words that are part of the visible page content stay exactly as they are. For visible information, redact it first with the Screenshot Redactor for images, or edit the document in its original app, then check again here.</p></details><details class="faq"><summary>Are the email addresses and phone numbers in my file shown in full?</summary><p>No. Pattern findings show counts and masked previews only, such as a***@example.com, so the report itself does not become a copy of the sensitive data. GPS coordinates in photos are reported as present, never printed.</p></details><details class="faq"><summary>What is removed from a photo?</summary><p>The cleaned photo is re-encoded from its pixels only, so EXIF, GPS, camera, date and software tags do not survive. The cleaned file is re-checked in the page and a before/after report is shown before you download.</p></details><details class="faq"><summary>Is my file uploaded to a server?</summary><p>No. Checking, cleaning and re-verifying all run in your browser. An account stores rules, presets and preferences only, never your files. Load the page, switch on airplane mode, and it still works.</p></details><details class="faq"><summary>Does a clean report guarantee the file is safe to share?</summary><p>No. This tool checks measurable hidden data and common patterns. It cannot judge what is visible in the content, handwriting, faces, backgrounds, or data hidden in ways it does not inspect. Always preview the cleaned file yourself before sending.</p></details>
+</main>
+
+<footer class="foot"><nav class="foot-menu" aria-label="Footer"><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/newsletter/">Newsletter</a></nav><nav class="foot-menu" aria-label="Zyno social links" style="margin-top:6px"><a href="https://www.facebook.com/profile.php?id=61597341884319" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@zynotools" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@zynotools" target="_blank" rel="noopener">TikTok</a><a href="https://www.pinterest.com/zynotools/" target="_blank" rel="noopener">Pinterest</a><a href="https://www.linkedin.com/company/zynotools/" target="_blank" rel="noopener">LinkedIn</a></nav><div class="foot-brand">ZYNO — Free Tools, Zero Waiting</div><div class="foot-powered" style="margin-top:2px">Powered by <a href="https://manoftechnology.com?utm_source=zynotools&amp;utm_medium=footer" target="_blank" rel="noopener">Man Of Technology</a></div></footer>
+<script>
+"use strict";
+/*PURE-START*/
+function magicFormat(b){
+  if(!b||b.length<4)return "unknown";
+  if(b[0]===0x25&&b[1]===0x50&&b[2]===0x44&&b[3]===0x46)return "pdf";
+  if(b[0]===0xFF&&b[1]===0xD8&&b[2]===0xFF)return "jpg";
+  if(b[0]===0x89&&b[1]===0x50&&b[2]===0x4E&&b[3]===0x47)return "png";
+  if(b.length>=12&&b[0]===0x52&&b[1]===0x49&&b[2]===0x46&&b[3]===0x46&&b[8]===0x57&&b[9]===0x45&&b[10]===0x42&&b[11]===0x50)return "webp";
+  if(b.length>=12&&b[4]===0x66&&b[5]===0x74&&b[6]===0x79&&b[7]===0x70){
+    var brand=String.fromCharCode(b[8],b[9],b[10],b[11]).toLowerCase();
+    if(["heic","heix","hevc","heim","heis","hevm","hevs","mif1","mif2","msf1"].indexOf(brand)>=0)return "heic";
+  }
+  return "unknown";
+}
+function fmtBytes(n){if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1)+" KB ("+n.toLocaleString("en-US")+" bytes)";return (n/1048576).toFixed(2)+" MB ("+n.toLocaleString("en-US")+" bytes)";}
+function maskEmail(e){var p=String(e).split("@");if(p.length!==2)return "***";return (p[0].charAt(0)||"*")+"***@"+p[1];}
+function maskPhone(p){var d=String(p).replace(/\D/g,"");if(d.length<4)return "***";return "***"+d.slice(-2)+" ("+d.length+" digits)";}
+function maskUrl(u){try{var x=new URL(u);return x.protocol+"//"+x.hostname+"/***";}catch(e){return "***";}}
+function scanTextPatterns(text){
+  var t=String(text||"");
+  var emails=t.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)||[];
+  var urls=t.match(/https?:\/\/[^\s<>"')\]]+/gi)||[];
+  var phones=t.match(/(?:\+?\d[\s().-]?){7,}\d/g)||[];
+  phones=phones.filter(function(p){var d=p.replace(/\D/g,"");return d.length>=7&&d.length<=15;});
+  function uniq(a){return Array.from(new Set(a));}
+  emails=uniq(emails);urls=uniq(urls);phones=uniq(phones);
+  return {emails:{count:emails.length,masked:emails.slice(0,3).map(maskEmail)},
+          phones:{count:phones.length,masked:phones.slice(0,3).map(maskPhone)},
+          urls:{count:urls.length,masked:urls.slice(0,3).map(maskUrl)}};
+}
+var SENSITIVE_WORDS=["passport","nid","national id","birth certificate","bank","salary","payslip","medical","prescription","password","secret","private","confidential","invoice","tax","visa","cv","resume","résumé"];
+function sensitiveFilename(name){
+  var n=String(name||"").toLowerCase(),hits=[];
+  SENSITIVE_WORDS.forEach(function(w){if(n.indexOf(w)>=0)hits.push(w);});
+  if(/\d{9,}/.test(n))hits.push("long number");
+  return hits;
+}
+/*PURE-END*/
+if(typeof module!=="undefined"&&module.exports){module.exports={magicFormat:magicFormat,fmtBytes:fmtBytes,maskEmail:maskEmail,maskPhone:maskPhone,maskUrl:maskUrl,scanTextPatterns:scanTextPatterns,sensitiveFilename:sensitiveFilename};}
+if(typeof document!=="undefined"){(function(){
+var $=function(id){return document.getElementById(id);};
+var cur=null; /* {file,bytes,format,report,cleaned:{bytes,name,type}} */
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function setMsg(t,cls){var m=$("msg");m.textContent=t||"";m.className="msg "+(cls||"");}
+function setCleanMsg(t,cls){var m=$("cleanMsg");m.textContent=t||"";m.className="msg "+(cls||"");}
+var loaded={};
+function loadScript(src){
+  if(loaded[src])return loaded[src];
+  loaded[src]=new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=function(){delete loaded[src];rej(new Error("Could not load "+src));};document.head.appendChild(s);});
+  return loaded[src];
+}
+function pdfLib(){return loadScript("/pdf/vendor/pdf-lib.min.js").then(function(){return window.PDFLib;});}
+function pdfJs(){return loadScript("/pdf/vendor/pdf.min.js").then(function(){window.pdfjsLib.GlobalWorkerOptions.workerSrc="/pdf/vendor/pdf.worker.min.js";return window.pdfjsLib;});}
+function finding(level,title,detail){return {level:level,title:title,detail:detail||""};}
+function renderReport(report){
+  var box=$("findings");box.textContent="";
+  var counts={pass:0,warn:0,fail:0};
+  report.findings.forEach(function(f){
+    counts[f.level]++;
+    var row=el("div","finding");
+    row.appendChild(el("span","pill "+f.level,f.level.toUpperCase()));
+    var body=el("div");body.appendChild(el("b",null,f.title));
+    if(f.detail)body.appendChild(el("span",null,f.detail));
+    row.appendChild(body);box.appendChild(row);
+  });
+  var s=$("summary");s.textContent="";
+  var head=el("b",null,report.headline+"  ");
+  s.appendChild(head);
+  s.appendChild(document.createTextNode(counts.fail+" fail · "+counts.warn+" warn · "+counts.pass+" pass. "));
+  s.appendChild(document.createTextNode(counts.fail?"Hidden data below should be removed or consciously accepted before sharing.":counts.warn?"Review the warnings before sharing.":"No hidden-data findings in the checks run — still preview the visible content yourself."));
+  renderFixQueue(report);
+}
+function renderFixQueue(report){
+  var q=$("fixQueue");q.textContent="";
+  var items=[];
+  report.findings.forEach(function(f){
+    if(f.level==="pass")return;
+    if(/GPS|EXIF|camera|metadata/i.test(f.title)&&report.format!=="pdf")items.push(["Strip photo metadata","/exif-remover/"]);
+    if(/email|phone|visible|text pattern/i.test(f.title))items.push(["Redact visible information (images)","/screenshot-redactor/"]);
+    if(/QR code/i.test(f.title))items.push(["Check where this QR points","/qr-checker/"]);
+  });
+  items.push(["Check the whole submission packet","/packet-checker/"]);
+  if(report.format==="pdf")items.push(["Organize / compress this PDF","/pdf/"]);
+  var seen={},uniq=items.filter(function(i){if(seen[i[1]])return false;seen[i[1]]=1;return true;});
+  var h=el("h3",null,"Fix queue");q.appendChild(h);
+  var p=el("p","rel");p.style.marginTop="0";
+  uniq.forEach(function(i,idx){
+    if(idx)p.appendChild(document.createTextNode(" · "));
+    var a=el("a",null,i[0]);a.href=i[1];a.target="_blank";a.rel="noopener";p.appendChild(a);
+  });
+  q.appendChild(p);
+}
+function filenameFinding(name){
+  var hits=sensitiveFilename(name);
+  return hits.length?finding("warn","Filename may reveal sensitive information","Matched: "+hits.join(", ")+". Consider a neutral name like document.pdf before sending.")
+    :finding("pass","Filename looks neutral","No sensitive words or long numbers in the filename.");
+}
+/* ---------- EXIF (adapted from EXIF Remover; GPS reported present, never printed) ---------- */
+function parseExif(buf){
+  var v=new DataView(buf),out={found:false,gps:false,items:[]};
+  if(buf.byteLength<4)return out;
+  if(v.getUint16(0)===0xFFD8){
+    var o=2;
+    while(o+4<=buf.byteLength){
+      if(v.getUint8(o)!==0xFF)break;
+      var marker=v.getUint8(o+1);
+      if(marker===0xDA||marker===0xD9)break;
+      var len=v.getUint16(o+2);
+      if(marker===0xE1&&len>8&&o+8<=buf.byteLength&&v.getUint32(o+4)===0x45786966){out.found=true;readTiff(v,o+10,out);}
+      else if(marker===0xE1)out.items.push("XMP / APP1 metadata block");
+      else if(marker===0xED)out.items.push("IPTC / Photoshop block");
+      else if(marker===0xFE)out.items.push("JPEG comment");
+      o+=2+len;
+    }
+  }else if(buf.byteLength>=4&&v.getUint32(0)===0x89504E47){
+    var o2=8;
+    while(o2+12<=buf.byteLength){
+      var len2=v.getUint32(o2),type=String.fromCharCode(v.getUint8(o2+4),v.getUint8(o2+5),v.getUint8(o2+6),v.getUint8(o2+7));
+      if(type==="eXIf"){out.found=true;out.items.push("EXIF chunk (eXIf)");readTiff(v,o2+8,out);}
+      if(type==="tEXt"||type==="iTXt"||type==="zTXt")out.items.push("Text chunk ("+type+")");
+      if(type==="tIME")out.items.push("Last-modified time chunk");
+      if(type==="IEND")break;
+      o2+=12+len2;
+    }
+  }else if(buf.byteLength>12&&v.getUint32(0)===0x52494646&&v.getUint32(8)===0x57454250){
+    var o3=12;
+    while(o3+8<=buf.byteLength){
+      var type3=String.fromCharCode(v.getUint8(o3),v.getUint8(o3+1),v.getUint8(o3+2),v.getUint8(o3+3)),len3=v.getUint32(o3+4,true);
+      if(type3==="EXIF"){out.found=true;out.items.push("EXIF chunk");readTiff(v,o3+8,out);}
+      if(type3==="XMP ")out.items.push("XMP chunk");
+      o3+=8+len3+(len3%2);
+    }
+  }
+  return out;
+}
+function readTiff(v,base,out){
+  try{
+    var le=v.getUint16(base)===0x4949;
+    var u16=function(o){return v.getUint16(base+o,le);},u32=function(o){return v.getUint32(base+o,le);};
+    var sizes={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8};
+    function val(off,type,count){
+      var total=(sizes[type]||1)*count,at=total<=4?base+off:base+u32(off);
+      if(type===2){var s="";for(var i=0;i<count;i++){var c=v.getUint8(at+i);if(!c)break;s+=String.fromCharCode(c);}return s.trim();}
+      if(type===3)return v.getUint16(at,le);
+      if(type===4)return v.getUint32(at,le);
+      return null;
+    }
+    function ifd(off,depth){
+      if(!off||depth>3)return;
+      var n=u16(off);
+      for(var i=0;i<n;i++){
+        var e=off+2+i*12,tag=u16(e),type=u16(e+2),count=u32(e+4),value=val(e+8,type,count);
+        if(tag===0x010F&&value)out.items.push("Camera make: "+value);
+        else if(tag===0x0110&&value)out.items.push("Camera model: "+value);
+        else if(tag===0x0131&&value)out.items.push("Software: "+value);
+        else if(tag===0x0132&&value)out.items.push("Date/time: "+value);
+        else if(tag===0x9003&&value)out.items.push("Date taken: "+value);
+        else if(tag===0xA431&&value)out.items.push("Camera serial present");
+        else if(tag===0x8769&&typeof value==="number")ifd(value,depth+1);
+        else if(tag===0x8825&&typeof value==="number")out.gps=true;
+      }
+    }
+    ifd(u32(4),0);
+  }catch(e){}
+}
+/* ---------- PDF analysis ---------- */
+function dictGet(PDFLib,dict,key){
+  try{var v=dict.get(PDFLib.PDFName.of(key));return v?dict.context.lookup(v):null;}catch(e){return null;}
+}
+function countNames(PDFLib,doc,key){
+  try{
+    var names=dictGet(PDFLib,doc.catalog,"Names");if(!names)return 0;
+    var sub=dictGet(PDFLib,names,key);if(!sub)return 0;
+    var arr=dictGet(PDFLib,sub,"Names");
+    if(arr&&arr.size)return Math.floor(arr.size()/2);
+    return 1;
+  }catch(e){return 0;}
+}
+async function analyzePdf(bytes,name){
+  var findings=[],stats={};
+  var PDFLib=await pdfLib();
+  var doc=null,encrypted=false;
+  try{doc=await PDFLib.PDFDocument.load(bytes.slice(),{ignoreEncryption:true});encrypted=!!doc.isEncrypted;}
+  catch(e){findings.push(finding("fail","PDF could not be opened","It may be password-protected or damaged: "+String(e&&e.message||e).slice(0,140)));return {format:"pdf",headline:name+" · "+fmtBytes(bytes.length),findings:findings,stats:stats};}
+  stats.pages=doc.getPageCount();
+  var meta=[["Title",doc.getTitle()],["Author",doc.getAuthor()],["Subject",doc.getSubject()],
+    ["Keywords",(doc.getKeywords()||[]).join(", ")||null],["Creator",doc.getCreator()],["Producer",doc.getProducer()],
+    ["Created",doc.getCreationDate()?doc.getCreationDate().toISOString().slice(0,10):null],
+    ["Modified",doc.getModificationDate()?doc.getModificationDate().toISOString().slice(0,10):null]];
+  var present=meta.filter(function(m){return m[1]&&String(m[1]).trim();});
+  stats.metadata=present.length;
+  var identifying=present.filter(function(m){return ["Author","Creator","Title"].indexOf(m[0])>=0;});
+  findings.push(present.length
+    ?finding(identifying.length?"fail":"warn","Document metadata present ("+present.length+" fields)",present.map(function(m){return m[0]+": "+String(m[1]).slice(0,60);}).join(" · "))
+    :finding("pass","No document metadata fields","Title, author, creator, producer, dates and keywords are empty."));
+  findings.push(encrypted?finding("warn","PDF is encrypted","Recipients and portals may not be able to open it; cleaning here does not remove a password.")
+    :finding("pass","PDF is not encrypted","Anyone with the file can open it — which is why the hidden-data checks matter."));
+  stats.attachments=countNames(PDFLib,doc,"EmbeddedFiles");
+  findings.push(stats.attachments?finding("fail","Embedded file attachments: "+stats.attachments,"Attachments travel inside the PDF and are invisible on the page. Remove them unless the recipient needs them.")
+    :finding("pass","No embedded attachments","No files are hidden inside this PDF."));
+  var jsNames=countNames(PDFLib,doc,"JavaScript");
+  var hasOpenAction=!!dictGet(PDFLib,doc.catalog,"OpenAction");
+  var hasAA=!!dictGet(PDFLib,doc.catalog,"AA");
+  stats.actions=jsNames+(hasOpenAction?1:0)+(hasAA?1:0);
+  findings.push(stats.actions?finding("fail","JavaScript / automatic actions present","Named JavaScript: "+jsNames+" · OpenAction: "+(hasOpenAction?"yes":"no")+" · document actions: "+(hasAA?"yes":"no")+". Actions can run when the file is opened.")
+    :finding("pass","No JavaScript or automatic actions","Nothing runs automatically when this PDF is opened."));
+  var annots=0,links=0;
+  doc.getPages().forEach(function(page){
+    try{
+      var arr=page.node.Annots();if(!arr)return;
+      for(var i=0;i<arr.size();i++){
+        var a=doc.context.lookup(arr.get(i));annots++;
+        var sub=a&&a.get?doc.context.lookup(a.get(PDFLib.PDFName.of("Subtype"))):null;
+        if(sub&&sub.toString()==="/Link")links++;
+      }
+    }catch(e){}
+  });
+  stats.annotations=annots;stats.links=links;
+  findings.push(annots?finding("warn","Annotations: "+annots+" ("+links+" links)","Comments, highlights, stamps and links can reveal reviewers, internal addresses or tracked destinations.")
+    :finding("pass","No annotations or links","No comments, highlights or clickable links found."));
+  var fields=0;
+  try{fields=doc.getForm().getFields().length;}catch(e){}
+  stats.formFields=fields;
+  findings.push(fields?finding("warn","Form fields: "+fields,"Typed answers in form fields are data, not just page appearance. Check what is filled in before sharing.")
+    :finding("pass","No form fields","This is not a fillable form."));
+  var images=0;
+  try{doc.context.enumerateIndirectObjects().forEach(function(pair){
+    var obj=pair[1];
+    if(obj instanceof PDFLib.PDFRawStream){var sub=obj.dict.get(PDFLib.PDFName.of("Subtype"));if(sub&&sub.toString()==="/Image")images++;}
+  });}catch(e){}
+  stats.images=images;
+  findings.push(finding("pass","Pages and embedded images",stats.pages+" page(s) · "+images+" embedded image(s) · "+fmtBytes(bytes.length)+". Images inside a PDF can themselves carry metadata — this check counts them but does not inspect inside each one."));
+  /* selectable text patterns via pdf.js */
+  try{
+    var lib=await pdfJs();
+    var pdf=await lib.getDocument({data:bytes.slice()}).promise;
+    var page1=await pdf.getPage(1);var vp=page1.getViewport({scale:1});
+    stats.pageSizeMm=Math.round(vp.width*25.4/72)+"×"+Math.round(vp.height*25.4/72)+" mm";
+    var text="",cap=Math.min(pdf.numPages,50);
+    for(var p=1;p<=cap;p++){var pg=await pdf.getPage(p);var tc=await pg.getTextContent();text+=tc.items.map(function(i){return i.str;}).join(" ")+" ";}
+    var pat=scanTextPatterns(text);
+    stats.emails=pat.emails.count;stats.phones=pat.phones.count;stats.urls=pat.urls.count;
+    var total=pat.emails.count+pat.phones.count+pat.urls.count;
+    findings.push(total?finding("warn","Contact patterns in selectable text: "+total,
+      "Emails "+pat.emails.count+(pat.emails.masked.length?" ("+pat.emails.masked.join(", ")+")":"")+
+      " · phones "+pat.phones.count+(pat.phones.masked.length?" ("+pat.phones.masked.join(", ")+")":"")+
+      " · URLs "+pat.urls.count+(pat.urls.masked.length?" ("+pat.urls.masked.join(", ")+")":"")+
+      ". Masked here; metadata cleaning does not remove visible text."+(pdf.numPages>cap?" First "+cap+" of "+pdf.numPages+" pages scanned.":""))
+      :finding("pass","No email / phone / URL patterns in selectable text","Scanned "+cap+" page(s) of selectable text. Scanned-image pages have no selectable text to scan."));
+    findings.push(finding("pass","Page size (first page)",stats.pageSizeMm+" · "+pdf.numPages+" page(s) total."));
+    if(pdf.destroy)pdf.destroy();
+  }catch(e){
+    findings.push(finding("warn","Selectable-text scan could not run",/password|encrypt/i.test(String(e&&e.message||e))?"The PDF is password-protected, so its text cannot be scanned here.":"Text layer could not be read; visible content still needs your own preview."));
+  }
+  findings.push(filenameFinding(name));
+  return {format:"pdf",headline:name+" · PDF · "+stats.pages+" page(s) · "+fmtBytes(bytes.length),findings:findings,stats:stats};
+}
+async function cleanPdf(bytes,opts){
+  var PDFLib=await pdfLib();
+  var doc;
+  if(opts.attachments||opts.actions){
+    /* Rebuild from copied pages: deleting Names entries in place leaves
+       orphan attachment/action objects in the file bytes. A rebuild drops
+       attachments, JavaScript/actions and form structure for real. */
+    var src=await PDFLib.PDFDocument.load(bytes.slice(),{ignoreEncryption:true});
+    doc=await PDFLib.PDFDocument.create();
+    var copied=await doc.copyPages(src,src.getPageIndices());
+    copied.forEach(function(pg){doc.addPage(pg);});
+  }else{
+    doc=await PDFLib.PDFDocument.load(bytes.slice(),{ignoreEncryption:true});
+  }
+  if(opts.metadata){
+    try{var info=typeof doc.getInfoDict==="function"?doc.getInfoDict():null;
+      if(info&&info.delete){["Title","Author","Subject","Keywords","Creator","Producer","CreationDate","ModDate"].forEach(function(k){try{info.delete(PDFLib.PDFName.of(k));}catch(e){}});}
+    }catch(e){}
+    try{doc.setTitle("");doc.setAuthor("");doc.setSubject("");doc.setKeywords([]);doc.setCreator("");doc.setProducer("");}catch(e){}
+    try{doc.catalog.delete(PDFLib.PDFName.of("Metadata"));}catch(e){}
+  }
+  if(opts.attachments||opts.actions){
+    try{
+      var names=dictGet(PDFLib,doc.catalog,"Names");
+      if(names&&names.delete){
+        if(opts.attachments)names.delete(PDFLib.PDFName.of("EmbeddedFiles"));
+        if(opts.actions)names.delete(PDFLib.PDFName.of("JavaScript"));
+      }
+    }catch(e){}
+  }
+  if(opts.actions){
+    try{doc.catalog.delete(PDFLib.PDFName.of("OpenAction"));}catch(e){}
+    try{doc.catalog.delete(PDFLib.PDFName.of("AA"));}catch(e){}
+  }
+  if(opts.annotations||opts.actions){
+    doc.getPages().forEach(function(page){
+      if(opts.annotations){try{page.node.delete(PDFLib.PDFName.of("Annots"));}catch(e){}}
+      if(opts.actions){try{page.node.delete(PDFLib.PDFName.of("AA"));}catch(e){}}
+    });
+    if(opts.annotations){try{doc.catalog.delete(PDFLib.PDFName.of("AcroForm"));}catch(e){}}
+  }
+  return await doc.save({useObjectStreams:false});
+}
+/* ---------- Image analysis ---------- */
+function imageSize(bytes,type){
+  return new Promise(function(res){
+    var url=URL.createObjectURL(new Blob([bytes],{type:type}));
+    var img=new Image();
+    img.onload=function(){res({w:img.naturalWidth,h:img.naturalHeight,url:url,img:img});};
+    img.onerror=function(){URL.revokeObjectURL(url);res(null);};
+    img.src=url;
+  });
+}
+async function detectQr(img){
+  try{
+    if("BarcodeDetector" in window){
+      var formats=await BarcodeDetector.getSupportedFormats();
+      if(formats.indexOf("qr_code")>=0){
+        var det=new BarcodeDetector({formats:["qr_code"]});
+        var codes=await det.detect(img);
+        if(codes&&codes.length)return codes[0].rawValue||"present";
+        return null;
+      }
+    }
+  }catch(e){}
+  try{
+    var mod=await import("/qr-scanner/vendor/zxing-reader.js");
+    mod.prepareZXingModule({overrides:{locateFile:function(p){return "/qr-scanner/vendor/"+p;}}});
+    var canvas=document.createElement("canvas");
+    var scale=Math.min(1,1200/Math.max(img.naturalWidth,img.naturalHeight));
+    canvas.width=Math.round(img.naturalWidth*scale);canvas.height=Math.round(img.naturalHeight*scale);
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    var blob=await new Promise(function(r){canvas.toBlob(r,"image/png");});
+    var result=await mod.readBarcodesFromImageFile(blob,{tryHarder:true,formats:["QRCode"]});
+    if(result&&result.length&&result[0].text)return result[0].text;
+  }catch(e){}
+  return null;
+}
+async function analyzeImage(bytes,name,format){
+  var findings=[],stats={};
+  var type=format==="jpg"?"image/jpeg":format==="png"?"image/png":"image/webp";
+  var info=parseExif(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength));
+  stats.metadataItems=info.items.length+(info.gps?1:0);stats.gps=info.gps?1:0;
+  findings.push(info.gps?finding("fail","GPS location present in photo metadata","Exact coordinates are deliberately not printed here. Anyone receiving the original file could read where this photo was taken. Strip metadata before sharing.")
+    :finding("pass","No GPS location in metadata","No GPS block found in this image."));
+  var other=info.items.filter(function(i){return i.indexOf("GPS")!==0;});
+  findings.push(other.length?finding("warn","Photo metadata present ("+other.length+" items)",other.slice(0,8).join(" · "))
+    :finding("pass","No camera / date / software metadata","No EXIF, XMP, IPTC or text-chunk items found."));
+  var sized=await imageSize(bytes,type);
+  if(sized){
+    stats.width=sized.w;stats.height=sized.h;
+    findings.push(finding("pass","Image size",sized.w+"×"+sized.h+" px · "+fmtBytes(bytes.length)+"."));
+    var preview=$("previewImg");preview.src=sized.url;preview.style.display="block";
+    var qr=await detectQr(sized.img);
+    stats.qr=qr?1:0;
+    findings.push(qr?finding("warn","QR code present in this image","It points to "+(/https?:\/\//i.test(qr)?maskUrl(qr):"non-URL content (masked)")+". Check the destination before sharing — a QR can carry a private link.")
+      :finding("pass","No QR code detected","Native/zxing decode found no QR code. Small or damaged codes can be missed."));
+  }else{
+    findings.push(finding("warn","Image could not be decoded for preview","Metadata was still checked from the file bytes."));
+  }
+  findings.push(filenameFinding(name));
+  return {format:format,headline:name+" · "+format.toUpperCase()+" · "+fmtBytes(bytes.length),findings:findings,stats:stats};
+}
+async function cleanImage(bytes,format){
+  var type=format==="jpg"?"image/jpeg":format==="png"?"image/png":"image/webp";
+  var sized=await imageSize(bytes,type);
+  if(!sized)throw new Error("Image could not be decoded in this browser.");
+  var canvas=document.createElement("canvas");canvas.width=sized.w;canvas.height=sized.h;
+  canvas.getContext("2d").drawImage(sized.img,0,0);
+  var blob=await new Promise(function(r){canvas.toBlob(r,type,0.92);});
+  if(!blob)throw new Error("Re-encode failed in this browser.");
+  return new Uint8Array(await blob.arrayBuffer());
+}
+/* ---------- UI flow ---------- */
+function optionRow(id,label,checked){
+  var wrap=el("label","checkline");
+  var input=document.createElement("input");input.type="checkbox";input.id=id;input.checked=!!checked;
+  wrap.appendChild(input);wrap.appendChild(document.createTextNode(label));
+  return wrap;
+}
+function renderOptions(report){
+  var box=$("options");box.textContent="";
+  if(report.format==="pdf"){
+    box.appendChild(optionRow("optMeta","Clear document metadata (title, author, creator, producer, dates, keywords, XMP)",true));
+    box.appendChild(optionRow("optAttach","Remove embedded attachments (rebuilds the PDF — also drops actions/form structure)",true));
+    box.appendChild(optionRow("optAnnot","Remove annotations, links and form structure",true));
+    box.appendChild(optionRow("optActions","Remove JavaScript and automatic actions (rebuilds the PDF — also drops attachments/form structure)",true));
+    box.appendChild(el("p","hint","Visible page content is never changed. Encryption/password is not removed."));
+  }else{
+    box.appendChild(optionRow("optStrip","Strip all metadata by re-encoding from pixels only (EXIF/GPS/camera/date/software)",true));
+    box.appendChild(el("p","hint","JPG/WebP re-encode at 92% quality; PNG stays lossless. Visible content, including any QR code, remains."));
+  }
+  $("cleanBtn").disabled=false;
+}
+function statRows(before,after,format){
+  var defs=format==="pdf"
+    ?[["metadata","Metadata fields"],["attachments","Attachments"],["actions","JS / actions"],["annotations","Annotations"],["links","Links"],["formFields","Form fields"],["emails","Emails in text (masked)"],["phones","Phones in text (masked)"],["urls","URLs in text (masked)"],["pages","Pages"],["images","Embedded images"]]
+    :[["gps","GPS present"],["metadataItems","Metadata items"],["qr","QR code present"],["width","Width px"],["height","Height px"]];
+  return defs.filter(function(d){return before[d[0]]!=null||after[d[0]]!=null;})
+    .map(function(d){return [d[1],before[d[0]]==null?"—":before[d[0]],after[d[0]]==null?"—":after[d[0]]];});
+}
+function renderBeforeAfter(before,after,format){
+  var box=$("beforeAfter");box.textContent="";
+  box.appendChild(el("h3",null,"Before / after — cleaned file re-verified"));
+  var table=el("table","ba");
+  var head=el("tr");["Check","Before","After"].forEach(function(t){head.appendChild(el("th",null,t));});table.appendChild(head);
+  statRows(before,after,format).forEach(function(r){
+    var tr=el("tr");r.forEach(function(c){tr.appendChild(el("td",null,String(c)));});table.appendChild(tr);
+  });
+  box.appendChild(table);
+  box.appendChild(el("p","hint","Text-pattern counts stay the same when contact details are part of the visible content — metadata cleaning does not remove printed words."));
+}
+async function handleFile(file){
+  if(!file)return;
+  setMsg("Checking on your device…");setCleanMsg("");
+  $("beforeAfter").textContent="";$("dlBtn").disabled=true;$("cleanBtn").disabled=true;
+  var preview=$("previewImg");preview.style.display="none";preview.removeAttribute("src");
+  try{
+    var bytes=new Uint8Array(await file.arrayBuffer());
+    var format=magicFormat(bytes);
+    if(format==="heic"){
+      cur=null;
+      renderReport({format:"heic",headline:file.name+" · HEIC detected",findings:[
+        finding("warn","HEIC photo — convert first","Most browsers cannot decode HEIC pixels, so metadata and QR checks cannot run here. Convert it with the HEIC to JPG tool, then drop the JPG here before sharing."),
+        filenameFinding(file.name)],stats:{}});
+      $("options").textContent="";$("options").appendChild(el("p","hint","Convert HEIC first, then re-check the JPG here."));
+      setMsg("HEIC detected — see fix queue.","err");return;
+    }
+    if(format==="unknown"){
+      cur=null;
+      renderReport({format:"unknown",headline:file.name,findings:[finding("fail","Unsupported file type","True format from file bytes is not PDF, JPG, PNG, WebP or HEIC. Extension alone is not trusted.")],stats:{}});
+      setMsg("Unsupported file.","err");return;
+    }
+    var report=format==="pdf"?await analyzePdf(bytes,file.name):await analyzeImage(bytes,file.name,format);
+    cur={file:file,bytes:bytes,format:format,report:report,cleaned:null};
+    renderReport(report);renderOptions(report);
+    setMsg("Checked locally. Nothing was uploaded.","ok");
+  }catch(e){
+    setMsg("Check failed: "+String(e&&e.message||e),"err");
+  }
+}
+$("cleanBtn").addEventListener("click",async function(){
+  if(!cur)return;
+  setCleanMsg("Cleaning and re-verifying on your device…");
+  try{
+    var cleaned,name,type;
+    var base=cur.file.name.replace(/\.[^.]+$/,"").replace(/[^\w\- ]+/g,"").trim()||"document";
+    if(cur.format==="pdf"){
+      cleaned=await cleanPdf(cur.bytes,{
+        metadata:$("optMeta").checked,attachments:$("optAttach").checked,
+        annotations:$("optAnnot").checked,actions:$("optActions").checked});
+      name=base+"-cleaned.pdf";type="application/pdf";
+    }else{
+      if(!$("optStrip").checked){setCleanMsg("Tick the strip option, or there is nothing to clean.","err");return;}
+      cleaned=await cleanImage(cur.bytes,cur.format);
+      name=base+"-cleaned."+(cur.format==="jpg"?"jpg":cur.format);
+      type=cur.format==="jpg"?"image/jpeg":cur.format==="png"?"image/png":"image/webp";
+    }
+    var after=cur.format==="pdf"?await analyzePdf(cleaned,name):await analyzeImage(cleaned,name,cur.format);
+    cur.cleaned={bytes:cleaned,name:name,type:type};
+    renderBeforeAfter(cur.report.stats,after.stats,cur.format);
+    $("dlBtn").disabled=false;
+    setCleanMsg("Cleaned copy re-verified: "+fmtBytes(cleaned.length)+". Preview it yourself before sending — visible content is unchanged.","ok");
+  }catch(e){setCleanMsg("Cleaning failed: "+String(e&&e.message||e),"err");}
+});
+$("dlBtn").addEventListener("click",function(){
+  if(!cur||!cur.cleaned)return;
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([cur.cleaned.bytes],{type:cur.cleaned.type}));
+  a.download=cur.cleaned.name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+});
+var drop=$("drop"),input=$("file");
+drop.addEventListener("click",function(){input.click();});
+drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click();}});
+input.addEventListener("change",function(){handleFile(input.files[0]);input.value="";});
+["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over");});});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over");});});
+drop.addEventListener("drop",function(e){handleFile(e.dataTransfer.files[0]);});
+document.addEventListener("paste",function(e){
+  var f=e.clipboardData&&e.clipboardData.files&&e.clipboardData.files[0];
+  if(f)handleFile(f);
+});
+})();}
+
+</script>
+<script>(function(){document.querySelectorAll('.submenu-btn').forEach(function(t){var s=document.getElementById(t.getAttribute('aria-controls'));if(!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});});var p=location.pathname;document.querySelectorAll('.site-menu a').forEach(function(a){if(a.getAttribute('href')===p)a.setAttribute('aria-current','page');});})();</script>
+<script src="/save-history.js" defer></script><script src="/favourites.js" defer></script><script src="/search.js" defer></script><script src="/pwa.js?v=5" defer></script><script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
