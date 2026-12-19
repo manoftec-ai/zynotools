@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://ycaoatvojojdqvtsoakz.supabase.co; manifest-src 'self'; worker-src 'self' blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Document &amp; Text Difference Checker — Compare PDFs &amp; Text | Zyno</title>
+<meta name="description" content="Compare two documents, PDFs or text files on your device. Line and word diff plus a summary of changed money, dates, numbers, emails and URLs. No upload.">
+<link rel="canonical" href="https://zynotools.com/diff-checker/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="Document &amp; Text Difference Checker | Zyno">
+<meta property="og:description" content="Compare two PDFs or text files: line/word diff and changed money, dates and numbers, on your device.">
+<meta property="og:url" content="https://zynotools.com/diff-checker/"><meta property="og:image" content="https://zynotools.com/icons/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Zyno — Free Tools, No Sign Up"><meta name="twitter:image" content="https://zynotools.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Document &amp; Text Difference Checker | Zyno">
+<meta name="twitter:description" content="Document diff with changed money, dates and numbers highlighted. No upload.">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Zyno Document & Text Difference Checker", "url": "https://zynotools.com/diff-checker/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Compare two documents, PDFs or text files on your device with line/word diff and changed money, dates and numbers highlighted."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is this different from a plain text diff?", "acceptedAnswer": {"@type": "Answer", "text": "A plain diff shows every changed line equally. This checker is document-first: after the line and word diff it extracts the values that usually matter in contracts, invoices and letters \u2014 money amounts, dates, numbers, emails and URLs \u2014 and lists exactly which ones were removed and which were added, so a changed price or deadline cannot hide inside a reworded paragraph."}}, {"@type": "Question", "name": "Can I compare two PDFs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drop a PDF on either side and its selectable text is extracted on your device with the same PDF engine Zyno's PDF tools use. Scanned image-only PDFs have no selectable text, so run those through OCR first or paste the text. Page layout, fonts and images are not compared \u2014 only the text."}}, {"@type": "Question", "name": "Are my documents uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pasting, file reading, PDF text extraction and the diff all run in your browser. Presets store only your view and ignore options in this browser, never your documents or text."}}, {"@type": "Question", "name": "What are the size limits?", "acceptedAnswer": {"@type": "Answer", "text": "Each side accepts up to about 500,000 characters or 5,000 lines, and text files up to 5 MB. Very large middles after trimming identical starts and ends are diffed in chunks so the page stays responsive; the summary says when that happens."}}, {"@type": "Question", "name": "What does ignore whitespace or case do?", "acceptedAnswer": {"@type": "Answer", "text": "Ignore whitespace treats lines that differ only in spacing or indentation as unchanged. Ignore case treats capitalisation-only changes as unchanged. The original text is still shown; only the comparison is relaxed."}}, {"@type": "Question", "name": "Can I download the diff?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Copy or download a plain-text report with the summary counts, the changed money/date/number table and a unified diff with - and + lines, ready to attach to an email or ticket."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zynotools.com/"}, {"@type": "ListItem", "position": 2, "name": "Diff Checker", "item": "https://zynotools.com/diff-checker/"}]}]}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifests/diff-checker.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}h3{font-size:16px;margin:16px 0 6px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}
+input[type=file]{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active,.btn:active{transform:scale(.98)}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.danger{background:#dc2626}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.drop{border:2px dashed #93c5fd;border-radius:14px;padding:22px 16px;text-align:center;color:#334155;background:#eff6ff;cursor:pointer}.drop.over{border-color:#2563eb;background:#dbeafe}.drop b{display:block;font-size:17px;margin-bottom:4px}
+.msg{min-height:22px;margin:12px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warnbox{background:#fffbeb;border:1px solid #fcd34d;border-radius:11px;padding:11px 13px;color:#92400e;font-size:14px;line-height:1.55;margin-top:12px}
+video{width:100%;border-radius:14px;background:#0f172a;display:none;margin-top:14px}
+#preview{display:none;max-width:100%;max-height:260px;border-radius:12px;margin:14px auto 0}
+.result{border:1.5px solid #bbf7d0;background:#f0fdf4;border-radius:14px;padding:16px;margin-top:14px}.result h3{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:#15803d}
+.domain{font-size:21px;font-weight:850;word-break:break-all;color:#0f172a}.fullurl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;color:#475569;margin-top:4px}
+.kv{display:grid;grid-template-columns:auto 1fr auto;gap:7px 12px;align-items:center;margin-top:10px}.kv .k{font-weight:700;color:#334155}.kv .v{word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.kv button{padding:7px 12px;font-size:13px}
+.raw{margin-top:12px}.raw summary{font-size:13px;color:#64748b;cursor:pointer;font-weight:650}.raw div{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:#f1f5f9;border-radius:10px;padding:11px;margin-top:8px;white-space:pre-wrap}
+details.faq{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}details.faq summary{font-weight:750;cursor:pointer}details.faq p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:24px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{margin-top:18px;line-height:1.9}.rel a{color:#2563eb;font-weight:650}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.trust span{background:#fff;border:1px solid #dbe4f0;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:650;color:#334155}
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}}
+@media(max-width:360px){.logo{font-size:17px}}
+
+/* Zyno grouped menu + My Account */
+.site-menu{width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.menu-group-btn{margin-top:4px;color:#475569;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-group-btn .chev{font-size:14px}
+.site-menu a[aria-current="page"]{background:#e0e7ff;color:#1d4ed8}
+.menu-account{margin-top:10px;padding:8px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff}
+.menu-account-title{padding:4px 12px 2px;color:#2563eb;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-account a{font-weight:650}
+@media (max-width:480px){.site-menu a,.submenu-btn{padding-top:12px;padding-bottom:12px}.submenu a{padding-top:11px;padding-bottom:11px}}
+
+textarea,input[type=text],input[type=url],select{width:100%;font-size:16px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit;color:#0f172a}
+textarea{min-height:84px;resize:vertical}
+.verdict{border-radius:14px;padding:16px;margin-top:16px;border:1.5px solid}
+.verdict h3{margin:0 0 6px;font-size:19px;text-transform:none;letter-spacing:0}
+.verdict.green{background:#f0fdf4;border-color:#86efac}.verdict.green h3{color:#15803d}
+.verdict.amber{background:#fffbeb;border-color:#fcd34d}.verdict.amber h3{color:#b45309}
+.verdict.red{background:#fef2f2;border-color:#fca5a5}.verdict.red h3{color:#b91c1c}
+.verdict ul{margin:8px 0 0;padding-left:20px}
+.payload{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:rgba(255,255,255,.75);border:1px solid #e2e8f0;border-radius:10px;padding:11px;margin-top:10px;white-space:pre-wrap}
+#replCanvas{display:none;max-width:100%;width:260px;height:260px;margin:14px auto 0;background:#fff;border:1px solid #e2e8f0;border-radius:12px}
+.subcard{border-top:1px solid #e2e8f0;margin-top:22px;padding-top:6px}
+#printArea{display:none}
+@media print{
+@page{size:A4;margin:15mm}
+body{background:#fff}
+body>*:not(#printArea){display:none!important}
+#printArea{display:block;color:#000;font-family:system-ui,Arial,sans-serif}
+#printArea .sticker{display:inline-block;border:1px dashed #666;padding:3mm;text-align:center}
+#printArea .sticker img{display:block}
+#printArea .dest{font-size:9pt;word-break:break-all;margin-top:3mm;max-width:170mm}
+#printArea .ruler{width:50mm;border-top:2px solid #000;margin-top:10mm;padding-top:2mm;font-size:9pt}
+#printArea .note{font-size:10pt;margin-top:6mm;line-height:1.5}
+}
+
+main{max-width:860px}.foot{max-width:860px}
+input[type=text],input[type=number],select,textarea{width:100%;font-size:16px;padding:11px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+.checkline{display:inline-flex;align-items:center;gap:7px;font-weight:650;margin:6px 12px 6px 0}
+.checkline input{width:18px;height:18px}
+.slot{border:1.5px solid #dbe4f0;border-radius:16px;padding:16px;margin:14px 0;background:#fbfdff}
+.slot-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.slot-no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2563eb;color:#fff;font-weight:850;flex:0 0 auto}
+.slot-name{flex:1 1 180px;font-weight:750}
+.slot .drop{margin-top:12px}
+.rules{margin-top:12px;border-top:1px solid #e2e8f0;padding-top:10px}
+.rules summary{font-weight:750;cursor:pointer;color:#334155}
+.fmtrow{display:flex;flex-wrap:wrap}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.grid4 label{margin-top:10px}
+.hint{font-size:13.5px;color:#64748b}
+.issues{list-style:none;padding:0;margin:10px 0}
+.issues li{padding:9px 12px;border-radius:10px;margin:7px 0;font-size:14.5px;line-height:1.55}
+.issues li.pass{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.issues li.warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e}
+.issues li.fail{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.fixlink{font-weight:800;color:#1d4ed8;white-space:nowrap}
+button.small{padding:6px 11px;font-size:13px;display:inline-block}
+.infoline{font-weight:750;color:#0f172a;margin:12px 0 0}
+.prevline{font-size:13.5px;color:#64748b;margin:4px 0 0}
+.checking{color:#64748b}
+.summary{border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:15px 16px;line-height:1.65;color:#1e3a5f}
+.summary .good{color:#15803d;font-weight:800}.summary .mid{color:#b45309;font-weight:800}.summary .bad{color:#b91c1c;font-weight:800}
+
+.finding{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #e2e8f0;border-radius:11px;margin-top:8px;background:#fff}
+.pill{flex:none;font-size:11px;font-weight:850;letter-spacing:.05em;padding:3px 9px;border-radius:99px;margin-top:2px}
+.pill.pass{background:#dcfce7;color:#15803d}.pill.warn{background:#fef3c7;color:#b45309}.pill.fail{background:#fee2e2;color:#b91c1c}
+.finding b{display:block}.finding span{color:#475569;font-size:14px;line-height:1.5;word-break:break-word}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-weight:600;margin:10px 0}.checkline input{width:20px;height:20px;flex:none;margin-top:1px}
+table.ba{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}table.ba th,table.ba td{border:1px solid #e2e8f0;padding:8px;text-align:left}table.ba th{background:#f1f5f9}
+#previewImg{display:none;max-width:100%;max-height:240px;border-radius:12px;margin:14px auto 0}
+
+select{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+#focalWrap{position:relative;display:block;width:fit-content;max-width:100%;margin:0 auto;cursor:crosshair;touch-action:none;line-height:0}
+#focalWrap img{display:block;width:auto;height:auto;max-width:100%;max-height:380px;border-radius:12px}
+#focalDot{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid #f59e0b;border-radius:50%;background:rgba(245,158,11,.25);pointer-events:none;box-shadow:0 0 0 2px #fff}
+.size-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #dbe4f0;border-radius:11px;margin-top:8px;background:#fff;cursor:pointer;font-weight:600}
+.size-row input{width:20px;height:20px;flex:none}
+.out-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid #bbf7d0;border-radius:11px;margin-top:8px;background:#f0fdf4;flex-wrap:wrap}
+.out-row .btn{padding:9px 16px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.4)}
+
+select{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+#focalWrap{position:relative;display:block;width:fit-content;max-width:100%;margin:0 auto;cursor:crosshair;touch-action:none;line-height:0}
+#prevCanvas{display:none;max-width:100%;height:auto;border-radius:12px;background:#e2e8f0}
+#focalDot{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid #f59e0b;border-radius:50%;background:rgba(245,158,11,.25);pointer-events:none;box-shadow:0 0 0 2px #fff}
+.out-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid #bbf7d0;border-radius:11px;margin-top:8px;background:#f0fdf4;flex-wrap:wrap}
+.out-row .btn{padding:9px 16px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.4)}
+.prog{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:12px;display:none}
+.prog i{display:block;height:100%;width:0;background:#16a34a;transition:width .15s}
+
+.mode-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.mode-row button{flex:1 1 140px}
+.mode-row button[aria-pressed="true"]{background:#1d4ed8;box-shadow:inset 0 0 0 2px #93c5fd}
+input[type=color]{width:100%;height:48px;padding:4px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff}
+input[type=range]{width:100%}
+.prev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.mock{border:1.5px solid #dbe4f0;border-radius:14px;padding:14px;background:#f8fafc}
+.mock h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#64748b}
+.tabmock{display:flex;align-items:center;gap:8px;background:#e2e8f0;border-radius:10px 10px 0 0;padding:9px 12px;font-size:13.5px;font-weight:650;color:#334155;max-width:260px}
+.tabmock img{width:16px;height:16px}
+.tabbar{background:#fff;border:1px solid #e2e8f0;border-top:0;border-radius:0 0 10px 10px;padding:8px 12px;font-size:13px;color:#64748b;max-width:260px}
+.phonemock{display:flex;flex-direction:column;align-items:center;gap:6px;background:linear-gradient(160deg,#1e293b,#334155);border-radius:18px;padding:20px 10px;color:#fff;font-size:13px;font-weight:650}
+.phonemock img{width:64px;height:64px;border-radius:16px}
+.sizerow{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.sizerow figure{margin:0;text-align:center;font-size:12px;color:#64748b}
+.sizerow img{display:block;margin:0 auto 4px;image-rendering:auto}
+.snippet{width:100%;min-height:150px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+.bigprev{display:block;width:160px;height:160px;margin:14px auto 0;border-radius:24px;border:1px solid #e2e8f0;background:repeating-conic-gradient(#e2e8f0 0 25%,#fff 0 50%) 0 0/20px 20px}
+
+textarea,input[type=text],select{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+input[type=color]{width:100%;height:44px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;padding:4px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.checkline{display:flex;gap:10px;align-items:flex-start;font-weight:650}.checkline input{width:20px;height:20px;flex:none;margin-top:2px}
+.hint{font-size:13.5px;color:#64748b}
+.find-head{font-weight:850;color:#0f172a}
+.finding{border-radius:11px;padding:11px 13px;margin-top:9px;font-size:14.5px;line-height:1.55}
+.finding.pass{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d}
+.finding.warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e}
+.finding.fail{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.sim-grid figure{margin:0}.sim-grid canvas{width:100%;height:auto;border-radius:12px;background:#e2e8f0;border:1px solid #dbe4f0}
+.sim-grid figcaption{font-size:13px;color:#475569;margin-top:6px;font-weight:650}
+.snippet{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+button:disabled{opacity:.45;cursor:not-allowed}
+</style>
+<style>
+/* Zyno footer */
+.zfoot{max-width:none;margin:38px 0 0;padding:0;background:#0b1b33;color:#e2e8f0;border-radius:26px 26px 0 0;text-align:left;font-size:15px;line-height:1.45}
+.zfoot-in{max-width:1080px;margin:0 auto;padding:26px 22px 0}
+.zfoot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px 28px}
+.zfoot-logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-size:22px;font-weight:850;letter-spacing:.02em;text-decoration:none}
+.zfoot-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.zfoot-tag{margin:8px 0 4px;color:#fff;font-weight:750}
+.zfoot-brand p{margin:0;color:#cbd5e1;max-width:320px}
+.zfoot h2{margin:2px 0 4px;font-size:13px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:#93c5fd}
+.zfoot nav a{display:flex;align-items:center;gap:9px;min-height:38px;padding:2px 0;line-height:1.3;color:#e2e8f0;text-decoration:none;font-weight:600}
+.zfoot nav a:hover{color:#fff;text-decoration:none}
+.zfoot nav svg{width:17px;height:17px;flex:none}
+.zfoot-bottom{margin-top:18px;padding:14px 76px 32px 0;border-top:1px solid rgba(255,255,255,.18);color:#cbd5e1;font-size:clamp(11.5px,3.6vw,14px);white-space:nowrap}
+.zfoot-bottom a{color:#fff;font-weight:700;text-decoration:none}.zfoot-bottom a:hover{color:#93c5fd;text-decoration:none}
+.zfoot a,.zfoot a:hover,.zfoot a:focus,.zfoot a:active,.zfoot a:visited{text-decoration:none!important}
+.zfoot a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+@media(max-width:720px){.zfoot-grid{grid-template-columns:1fr 1fr;gap:14px 20px}.zfoot-brand{grid-column:1/-1}.zfoot-in{padding:26px 20px 0}}
+
+textarea,input[type=text],select{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+input[type=color]{width:100%;height:44px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;padding:4px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.checkline{display:flex;gap:10px;align-items:flex-start;font-weight:650}.checkline input{width:20px;height:20px;flex:none;margin-top:2px}
+.hint{font-size:13.5px;color:#64748b}
+.find-head{font-weight:850;color:#0f172a}
+.finding{border-radius:11px;padding:11px 13px;margin-top:9px;font-size:14.5px;line-height:1.55}
+.finding.pass{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d}
+.finding.warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e}
+.finding.fail{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.sim-grid figure{margin:0}.sim-grid canvas{width:100%;height:auto;border-radius:12px;background:#e2e8f0;border:1px solid #dbe4f0}
+.sim-grid figcaption{font-size:13px;color:#475569;margin-top:6px;font-weight:650}
+.snippet{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+button:disabled{opacity:.45;cursor:not-allowed}
+</style>
+<style>
+main{max-width:980px}
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.diff-grid{grid-template-columns:1fr}}
+.diff-grid textarea{width:100%;min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;box-sizing:border-box;resize:vertical}
+.diff-grid .drop{padding:14px}
+.opts{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}.opts label{display:flex;gap:7px;align-items:center;margin:0;font-weight:650}
+.seg{display:flex;gap:8px}.seg button{flex:1;background:#e8eef7;color:#334155}.seg button.on{background:#2563eb;color:#fff}
+table.ent{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}table.ent th,table.ent td{border:1px solid #dbe4f0;padding:8px;text-align:left;vertical-align:top;word-break:break-word}table.ent th{background:#eff6ff}
+.del{background:#fee2e2}.add{background:#dcfce7}.del td,.add td{background:transparent}
+.diffview{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;border:1px solid #dbe4f0;border-radius:12px;overflow:auto;max-height:640px;background:#fff}
+.diffview table{border-collapse:collapse;width:100%}.diffview td{padding:3px 10px;vertical-align:top;white-space:pre-wrap;word-break:break-word}
+.diffview td.no{width:44px;text-align:right;color:#94a3b8;user-select:none;background:#f8fafc}
+tr.d-del td{background:#fef2f2}tr.d-add td{background:#f0fdf4}tr.d-chg td{background:#fffbeb}
+.diffview .w-del{background:#fecaca;border-radius:3px}.diffview .w-add{background:#bbf7d0;border-radius:3px}
+.pill{display:inline-block;border-radius:99px;padding:4px 12px;font-weight:800;font-size:13px;margin:0 6px 6px 0}
+.pill.g{background:#dcfce7;color:#166534}.pill.r{background:#fee2e2;color:#991b1b}.pill.y{background:#fef9c3;color:#854d0e}.pill.b{background:#dbeafe;color:#1e40af}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">ZYNO</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-office">Office &amp; Productivity Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-office" hidden><a href="/diff-checker/">Diff Checker</a><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/notebook/">Notebook</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/har-sanitizer/">HAR Sanitizer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-student">Student &amp; Education Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-student" hidden><a href="/diff-checker/">Diff Checker</a><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/word-counter/">Word Counter</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-business">Business &amp; Small Business Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-business" hidden><a href="/diff-checker/">Diff Checker</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/batch-watermark/">Batch Watermark</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/og-preview/">OG Preview + Fixer</a><a href="/favicon-generator/">Favicon Generator</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-developer">Developer &amp; Webmaster Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-developer" hidden><a href="/diff-checker/">Diff Checker</a><a href="/qr/">QR Code Generator</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/color-extractor/">Color Extractor</a><a href="/og-preview/">OG Preview + Fixer</a><a href="/har-sanitizer/">HAR Sanitizer</a><a href="/favicon-generator/">Favicon Generator</a><a href="/image-accessibility-checker/">Image Accessibility Checker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-image">Image, Video &amp; Media Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-image" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/image-cropper/">Image Cropper</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/social-size-pack/">Social Size Pack</a><a href="/batch-watermark/">Batch Watermark</a><a href="/color-extractor/">Color Extractor</a><a href="/grid-splitter/">Grid Splitter</a><a href="/favicon-generator/">Favicon Generator</a><a href="/image-accessibility-checker/">Image Accessibility Checker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-privacy">Privacy &amp; Security Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-privacy" hidden><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a><a href="/har-sanitizer/">HAR Sanitizer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-social">Social Media &amp; Creator Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-social" hidden><a href="/image-compressor/">Image Compressor</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-cropper/">Image Cropper</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a><a href="/batch-watermark/">Batch Watermark</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/color-extractor/">Color Extractor</a><a href="/og-preview/">OG Preview + Fixer</a><a href="/grid-splitter/">Grid Splitter</a><a href="/image-accessibility-checker/">Image Accessibility Checker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-file">File &amp; Document Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-file" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-marketing">Marketing &amp; SEO Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-marketing" hidden><a href="/image-resizer/">Image Resizer</a><a href="/image-cropper/">Image Cropper</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-checker/">QR Checker</a><a href="/word-counter/">Word Counter</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/batch-watermark/">Batch Watermark</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/color-extractor/">Color Extractor</a><a href="/og-preview/">OG Preview + Fixer</a><a href="/grid-splitter/">Grid Splitter</a><a href="/favicon-generator/">Favicon Generator</a><a href="/image-accessibility-checker/">Image Accessibility Checker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-everyday">Everyday Utility Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-everyday" hidden><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/notebook/">Notebook</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><div class="menu-account"><div class="menu-account-title">My Account</div><a href="/account/">👤 My Account</a><a href="/signup/">Sign Up / Log In</a><a href="/account/#histCard">🕘 Saved History</a><a href="/account/#vaultCard">🔐 Saved 2FA &amp; Passwords</a></div></nav></div></header>
+<main>
+<h1>Document &amp; Text Difference Checker — <span>What Actually Changed?</span></h1>
+<p>Compare two versions of a contract, invoice, letter or text file. You get a line and word diff <b>plus the part plain diff tools bury</b>: a table of changed <b>money, dates, numbers, emails and URLs</b>. Paste text or drop <b>.txt / .md / .csv / .pdf</b> files — everything runs on your device, nothing is uploaded.</p>
+<section class="card" aria-label="Diff checker tool">
+<div class="diff-grid">
+<div><label for="textA">Original (before)</label><div class="drop" id="dropA" tabindex="0"><b>Drop original file</b>Text or PDF, up to 5 MB</div><input type="file" id="fileA" accept=".txt,.md,.csv,.log,.json,.pdf,text/plain,application/pdf" hidden><p class="msg" id="infoA"></p><textarea id="textA" placeholder="Paste the original document text here…" aria-label="Original text"></textarea></div>
+<div><label for="textB">Revised (after)</label><div class="drop" id="dropB" tabindex="0"><b>Drop revised file</b>Text or PDF, up to 5 MB</div><input type="file" id="fileB" accept=".txt,.md,.csv,.log,.json,.pdf,text/plain,application/pdf" hidden><p class="msg" id="infoB"></p><textarea id="textB" placeholder="Paste the revised document text here…" aria-label="Revised text"></textarea></div>
+</div>
+<div class="opts">
+<label><input type="checkbox" id="optWs"> Ignore whitespace</label>
+<label><input type="checkbox" id="optCase"> Ignore case</label>
+<label><input type="checkbox" id="optBlank"> Ignore blank lines</label>
+</div>
+<div class="row"><button type="button" id="compareBtn">Compare documents</button><button type="button" class="secondary" id="sampleBtn">Try a sample contract</button><button type="button" class="secondary" id="clearBtn">Clear both</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div id="summary" hidden>
+<h2 style="margin-top:18px">Change summary</h2><p id="pills"></p>
+<h3>Changed values that matter</h3><div id="entities"></div>
+<div class="row" style="margin-top:16px"><div class="seg" role="group" aria-label="Diff view"><button type="button" id="viewSide" class="on">Side by side</button><button type="button" id="viewUnified">Unified</button></div></div>
+<h3>Diff</h3><div class="diffview" id="diffView"></div>
+<div class="row"><button type="button" class="green" id="copyBtn">Copy report</button><button type="button" class="purple" id="dlBtn">Download report (.txt)</button></div>
+</div>
+</section>
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save this tool as a favourite. View and ignore-option presets already save on this device as a guest; with an account, presets are planned to sync. An account stores rules, presets and preferences only — <b>never your documents or text</b>. Comparing above stays free with no sign-up, and nothing is uploaded either way.</p><a href="/signup/">Sign up</a></section>
+<p class="rel">Related tools: <a href="/word-counter/">Word Counter</a> · <a href="/json-formatter/">JSON Formatter</a> · <a href="/pdf/">PDF Tools</a> · <a href="/packet-checker/">Packet Checker</a> · <a href="/safe-to-share/">Safe-to-Share</a></p>
+<h2>How it works</h2>
+<p>Identical beginnings and endings are trimmed first, then the changed middle is compared line by line; changed line pairs are compared again word by word so you see the exact words that moved. Separately, money amounts, dates, numbers, emails and URLs are pulled out of the removed and added text and matched as multisets — anything left over is a value that genuinely appeared or disappeared, listed in the table above the diff. PDF sides use selectable text only; scanned pages need OCR first. Caps: about 500,000 characters or 5,000 lines per side.</p>
+<h2>FAQ</h2>
+<details class="faq"><summary>How is this different from a plain text diff?</summary><p>A plain diff shows every changed line equally. This checker is document-first: after the line and word diff it extracts the values that usually matter in contracts, invoices and letters — money amounts, dates, numbers, emails and URLs — and lists exactly which ones were removed and which were added, so a changed price or deadline cannot hide inside a reworded paragraph.</p></details>
+<details class="faq"><summary>Can I compare two PDFs?</summary><p>Yes. Drop a PDF on either side and its selectable text is extracted on your device with the same PDF engine Zyno's PDF tools use. Scanned image-only PDFs have no selectable text, so run those through OCR first or paste the text. Page layout, fonts and images are not compared — only the text.</p></details>
+<details class="faq"><summary>Are my documents uploaded?</summary><p>No. Pasting, file reading, PDF text extraction and the diff all run in your browser. Presets store only your view and ignore options in this browser, never your documents or text.</p></details>
+<details class="faq"><summary>What are the size limits?</summary><p>Each side accepts up to about 500,000 characters or 5,000 lines, and text files up to 5 MB. Very large middles after trimming identical starts and ends are diffed in chunks so the page stays responsive; the summary says when that happens.</p></details>
+<details class="faq"><summary>What does ignore whitespace or case do?</summary><p>Ignore whitespace treats lines that differ only in spacing or indentation as unchanged. Ignore case treats capitalisation-only changes as unchanged. The original text is still shown; only the comparison is relaxed.</p></details>
+<details class="faq"><summary>Can I download the diff?</summary><p>Yes. Copy or download a plain-text report with the summary counts, the changed money/date/number table and a unified diff with - and + lines, ready to attach to an email or ticket.</p></details>
+</main>
+
+
+
+<footer class="foot zfoot"><div class="zfoot-in"><div class="zfoot-grid">
+<div class="zfoot-brand"><a class="zfoot-logo" href="/"><span class="zfoot-mark" aria-hidden="true">Z</span>ZYNO</a><p class="zfoot-tag">Free Tools, Zero Waiting</p><p>Free, private, no sign-up. Files stay on your device.</p></div>
+<nav aria-label="Social Media"><h2>Social Media</h2><a href="https://www.facebook.com/profile.php?id=61597341884319" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.6 21v-6.9h2.3l.35-2.7h-2.65V9.7c0-.78.22-1.31 1.34-1.31h1.43V5.98c-.25-.03-1.1-.11-2.08-.11-2.06 0-3.47 1.26-3.47 3.57v1.96H8.5v2.7h2.32V21h2.78z"/></svg>Facebook</a><a href="https://www.youtube.com/@zynotools" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42A2.5 2.5 0 0 0 2.42 7.19 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .42 4.81 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.42-4.81zM10 15.27V8.73L15.5 12 10 15.27z"/></svg>YouTube</a><a href="https://www.tiktok.com/@zynotools" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 5.9-5.6v3.1c-1.5-.3-2.9.8-2.9 2.4 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.7-1.2 2.7-2.9V3h3.1z"/></svg>TikTok</a><a href="https://www.pinterest.com/zynotools/" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-3.64 19.32c-.05-.82-.1-2.07.02-2.96l1.17-4.96s.3.6.9.6c.84 0 1.48-.89 1.48-2 0-.93-.67-1.71-1.5-1.71-.93 0-1.66.7-1.66 1.64 0 .65.25 1.08.25 1.08l-.34 1.36c-.11.45-.33.54-.77.33-1.15-.54-1.87-2.22-1.87-3.57 0-2.9 2.11-5.57 6.08-5.57 3.2 0 5.68 2.28 5.68 5.32 0 3.18-2 5.74-4.79 5.74-.94 0-1.81-.48-2.12-1.06l-.57 2.2c-.21.8-.78 1.81-1.16 2.42A10 10 0 1 0 12 2z"/></svg>Pinterest</a><a href="https://www.linkedin.com/company/zynotools/" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98zM3 9h4v12H3zM9 9h3.8v1.7h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.53c0-1.32-.02-3.02-1.84-3.02-1.84 0-2.12 1.44-2.12 2.92V21H9z"/></svg>LinkedIn</a><a href="https://x.com/z_manoftech" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.24l-4.89-6.4L6.47 22H3.35l7.24-8.28L2.4 2h6.4l4.42 5.85L18.9 2zm-1.1 18.13h1.73L7.86 3.77H6.01L17.8 20.13z"/></svg>X (Twitter)</a></nav>
+<nav aria-label="Company"><h2>Company</h2><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/newsletter/">Newsletter</a></nav>
+</div><div class="zfoot-bottom">© 2026 ZYNO · Powered by <a href="https://manoftechnology.com?utm_source=zynotools&amp;utm_medium=footer" target="_blank" rel="noopener">Man Of Technology</a></div></div></footer>
+
+<script>
+/* ===== Diff Checker pure helpers (unit-tested) ===== */
+var DiffCore=(function(){
+var MAX_CHARS=500000,MAX_LINES=5000,DP_CAP=2600;
+function norm(s,opts){var t=String(s==null?'':s);if(opts&&opts.ws)t=t.replace(/\s+/g,' ').trim();if(opts&&opts.case)t=t.toLowerCase();return t;}
+function splitLines(text,opts){if(!String(text||'').trim()&&!(opts&&opts.blank))return String(text||'')===''?[]:[''];var lines=String(text||'').replace(/\r\n?/g,'\n').split('\n');if(opts&&opts.blank)lines=lines.filter(function(l){return l.trim()!=='';});return lines;}
+/* LCS diff via DP on the trimmed middle; returns ops [{t:'eq'|'del'|'add',a,b}] */
+function diffSeq(A,B,eq){
+  var start=0;while(start<A.length&&start<B.length&&eq(A[start],B[start]))start++;
+  var ea=A.length,eb=B.length;while(ea>start&&eb>start&&eq(A[ea-1],B[eb-1])){ea--;eb--;}
+  var ops=[],i;
+  for(i=0;i<start;i++)ops.push({t:'eq',a:A[i],b:B[i]});
+  var ma=A.slice(start,ea),mb=B.slice(start,eb);
+  if(ma.length&&mb.length&&ma.length<=DP_CAP&&mb.length<=DP_CAP){
+    var n=ma.length,m=mb.length,dp=new Uint32Array((n+1)*(m+1));
+    for(i=n-1;i>=0;i--)for(var j=m-1;j>=0;j--)dp[i*(m+1)+j]=eq(ma[i],mb[j])?dp[(i+1)*(m+1)+j+1]+1:Math.max(dp[(i+1)*(m+1)+j],dp[i*(m+1)+j+1]);
+    i=0;var k=0;
+    while(i<n&&k<m){if(eq(ma[i],mb[k])){ops.push({t:'eq',a:ma[i],b:mb[k]});i++;k++;}
+      else if(dp[(i+1)*(m+1)+k]>=dp[i*(m+1)+k+1]){ops.push({t:'del',a:ma[i]});i++;}
+      else{ops.push({t:'add',b:mb[k]});k++;}}
+    while(i<n)ops.push({t:'del',a:ma[i++]});
+    while(k<m)ops.push({t:'add',b:mb[k++]});
+  }else{
+    /* huge middle: chunk by matching anchors of exact lines */
+    var pos={};mb.forEach(function(l,idx){(pos[l]=pos[l]||[]).push(idx);});
+    var used={},lastB=-1,chunked=ma.length>DP_CAP||mb.length>DP_CAP;
+    ma.forEach(function(l){
+      var cands=pos[l]||[],found=-1;
+      for(var c=0;c<cands.length;c++)if(cands[c]>lastB&&!used[cands[c]]){found=cands[c];break;}
+      if(found>=0){for(var x=lastB+1;x<found;x++)if(!used[x]){ops.push({t:'add',b:mb[x]});used[x]=1;}
+        ops.push({t:'eq',a:l,b:mb[found]});used[found]=1;lastB=found;}
+      else ops.push({t:'del',a:l});
+    });
+    mb.forEach(function(l,idx){if(!used[idx]&&idx>lastB)ops.push({t:'add',b:l});});
+    ops.chunked=chunked;
+  }
+  for(i=ea;i<A.length;i++)ops.push({t:'eq',a:A[i],b:B[B.length-(A.length-i)]});
+  return ops;
+}
+function tokenize(s){return String(s).split(/(\s+)/).filter(function(x){return x!=='';});}
+function wordDiff(a,b,opts){
+  var A=tokenize(a),B=tokenize(b);
+  if(A.length>800||B.length>800)return null;
+  return diffSeq(A,B,function(x,y){return norm(x,opts)===norm(y,opts);});
+}
+var ENTITY_DEFS=[
+ ['Money',/(?:[$€£¥₹]|USD|EUR|GBP|BDT|Tk\.?)\s?\d[\d,]*(?:\.\d{1,2})?|\d[\d,]*(?:\.\d{1,2})?\s?(?:USD|EUR|GBP|BDT|dollars?|taka)\b/gi],
+ ['Date',/\b\d{4}-\d{1,2}-\d{1,2}\b|\b\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4}\b|\b\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?,?\s+\d{4}\b/gi],
+ ['Email',/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g],
+ ['URL',/https?:\/\/[^\s<>"')]+|www\.[^\s<>"')]+/gi],
+ ['Number',/\b\d[\d,]*(?:\.\d+)?%?\b/g]
+];
+function extractEntities(text){
+  var out={},masked=String(text||'');
+  ENTITY_DEFS.forEach(function(def){
+    var found=[],re=new RegExp(def[1].source,def[1].flags);
+    masked=masked.replace(re,function(m){found.push(m.trim());return ' ';});
+    out[def[0]]=found;
+  });
+  return out;
+}
+function multisetDiff(before,after){
+  var counts={},removed=[],added=[];
+  before.forEach(function(v){counts[v]=(counts[v]||0)+1;});
+  after.forEach(function(v){if(counts[v])counts[v]--;else added.push(v);});
+  Object.keys(counts).forEach(function(v){for(var i=0;i<counts[v];i++)removed.push(v);});
+  return{removed:removed,added:added};
+}
+function compare(textA,textB,opts){
+  opts=opts||{};
+  var linesA=splitLines(textA,opts),linesB=splitLines(textB,opts);
+  var ops=diffSeq(linesA,linesB,function(x,y){return norm(x,opts)===norm(y,opts);});
+  /* pair consecutive del/add runs into changed rows */
+  var rows=[],i=0,counts={added:0,removed:0,changed:0,unchanged:0};
+  while(i<ops.length){
+    if(ops[i].t==='eq'){rows.push({t:'eq',a:ops[i].a,b:ops[i].b});counts.unchanged++;i++;continue;}
+    var dels=[],adds=[];
+    while(i<ops.length&&ops[i].t==='del')dels.push(ops[i++].a);
+    while(i<ops.length&&ops[i].t==='add')adds.push(ops[i++].b);
+    var pairs=Math.min(dels.length,adds.length);
+    for(var p=0;p<pairs;p++){rows.push({t:'chg',a:dels[p],b:adds[p],words:wordDiff(dels[p],adds[p],opts)});counts.changed++;}
+    for(var d=pairs;d<dels.length;d++){rows.push({t:'del',a:dels[d]});counts.removed++;}
+    for(var a=pairs;a<adds.length;a++){rows.push({t:'add',b:adds[a]});counts.added++;}
+  }
+  var removedText=rows.filter(function(r){return r.t==='del'||r.t==='chg';}).map(function(r){return r.a;}).join('\n');
+  var addedText=rows.filter(function(r){return r.t==='add'||r.t==='chg';}).map(function(r){return r.b;}).join('\n');
+  var eb=extractEntities(removedText),ea=extractEntities(addedText),entities={};
+  ENTITY_DEFS.forEach(function(def){entities[def[0]]=multisetDiff(eb[def[0]],ea[def[0]]);});
+  return{rows:rows,counts:counts,entities:entities,linesA:linesA.length,linesB:linesB.length,chunked:!!ops.chunked};
+}
+return{MAX_CHARS:MAX_CHARS,MAX_LINES:MAX_LINES,splitLines:splitLines,diffSeq:diffSeq,wordDiff:wordDiff,extractEntities:extractEntities,multisetDiff:multisetDiff,compare:compare};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=DiffCore;
+
+/* ===== UI ===== */
+(function(){
+if(typeof document==='undefined')return;
+function $(id){return document.getElementById(id);}
+var view='side',lastResult=null,lastReport='';
+var SAMPLE_A="Service Agreement\nClient: Rahim Traders\nMonthly fee: $1,200 payable by 5 January 2026.\nSupport hours: 20 hours per month.\nContact: billing@rahimtraders.example\nRenewal notice: 30 days.\nWebsite: https://rahimtraders.example/terms";
+var SAMPLE_B="Service Agreement\nClient: Rahim Traders Ltd\nMonthly fee: $1,450 payable by 10 January 2026.\nSupport hours: 25 hours per month.\nContact: accounts@rahimtraders.example\nRenewal notice: 45 days.\nWebsite: https://rahimtraders.example/terms-v2";
+try{var p=JSON.parse(localStorage.getItem('zyno-diff-presets')||'{}');
+  if(p.ws)$('optWs').checked=true;if(p.case)$('optCase').checked=true;if(p.blank)$('optBlank').checked=true;
+  if(p.view==='unified')view='unified';}catch(e){}
+function savePresets(){try{localStorage.setItem('zyno-diff-presets',JSON.stringify({ws:$('optWs').checked,case:$('optCase').checked,blank:$('optBlank').checked,view:view}));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function msg(t,cls){var m=$('msg');m.textContent=t||'';m.className='msg '+(cls||'');}
+var pdfPromise=null;
+function loadPdfJs(){if(pdfPromise)return pdfPromise;pdfPromise=new Promise(function(res,rej){
+  var sc=document.createElement('script');sc.src='/pdf/vendor/pdf.min.js';
+  sc.onload=function(){window.pdfjsLib.GlobalWorkerOptions.workerSrc='/pdf/vendor/pdf.worker.min.js';res(window.pdfjsLib);};
+  sc.onerror=function(){rej(new Error('PDF engine failed to load'));};document.head.appendChild(sc);});return pdfPromise;}
+async function pdfText(file){
+  var pdfjs=await loadPdfJs();
+  var bytes=new Uint8Array(await file.arrayBuffer());
+  var doc=await pdfjs.getDocument({data:bytes,standardFontDataUrl:'/pdf/vendor/standard_fonts/'}).promise;
+  var pages=[];
+  for(var i=1;i<=doc.numPages;i++){var page=await doc.getPage(i);var tc=await page.getTextContent();var line='';
+    tc.items.forEach(function(it){line+=it.str+(it.hasEOL?'\n':' ');});pages.push(line.trim());}
+  return{ text:pages.join('\n\n'),pages:doc.numPages };
+}
+async function loadFile(file,side){
+  var info=$(side==='A'?'infoA':'infoB'),ta=$(side==='A'?'textA':'textB');
+  if(!file)return;
+  if(file.size>5*1024*1024){info.textContent='File is over 5 MB — split it or paste the relevant part.';info.className='msg err';return;}
+  try{
+    if(/\.pdf$/i.test(file.name)||file.type==='application/pdf'){
+      info.textContent='Extracting PDF text on your device…';
+      var r=await pdfText(file);ta.value=r.text;
+      info.textContent=file.name+' · '+r.pages+' page(s) · '+r.text.length.toLocaleString()+' characters extracted'+(r.text.trim()?'':' — no selectable text found (scanned PDF needs OCR first)');
+    }else{
+      ta.value=await file.text();
+      info.textContent=file.name+' · '+ta.value.length.toLocaleString()+' characters';
+    }
+    info.className='msg ok';
+  }catch(e){info.textContent='Could not read that file: '+e.message;info.className='msg err';}
+}
+['A','B'].forEach(function(side){
+  var drop=$('drop'+side),input=$('file'+side);
+  drop.addEventListener('click',function(){input.click();});
+  drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();}});
+  input.addEventListener('change',function(){loadFile(input.files[0],side);input.value='';});
+  ['dragover','dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.toggle('over',ev==='dragover');if(ev==='drop')loadFile(e.dataTransfer.files[0],side);});});
+});
+function wordHtml(words,side){
+  if(!words)return null;
+  return words.map(function(w){
+    if(w.t==='eq')return esc(w.a);
+    if(side==='a'&&w.t==='del')return '<span class="w-del">'+esc(w.a)+'</span>';
+    if(side==='b'&&w.t==='add')return '<span class="w-add">'+esc(w.b)+'</span>';
+    return '';
+  }).join('');
+}
+function render(){
+  if(!lastResult)return;
+  var r=lastResult,c=r.counts;
+  $('pills').innerHTML='<span class="pill y">'+c.changed+' changed</span><span class="pill g">+'+c.added+' added</span><span class="pill r">−'+c.removed+' removed</span><span class="pill b">'+c.unchanged+' unchanged</span>';
+  var rows=Object.keys(r.entities).filter(function(k){return r.entities[k].removed.length||r.entities[k].added.length;});
+  $('entities').innerHTML=rows.length?'<table class="ent"><tr><th>Type</th><th>Before (removed)</th><th>After (added)</th></tr>'+rows.map(function(k){
+    return '<tr><td><b>'+k+'</b></td><td class="del">'+(r.entities[k].removed.map(esc).join('<br>')||'—')+'</td><td class="add">'+(r.entities[k].added.map(esc).join('<br>')||'—')+'</td></tr>';}).join('')+'</table>'
+    :'<p>No money, date, number, email or URL values changed.</p>';
+  var html='',na=0,nb=0;
+  if(view==='side'){
+    html='<table>'+r.rows.map(function(row){
+      if(row.t==='eq'){na++;nb++;return '<tr><td class="no">'+na+'</td><td>'+esc(row.a)+'</td><td class="no">'+nb+'</td><td>'+esc(row.b)+'</td></tr>';}
+      if(row.t==='chg'){na++;nb++;return '<tr class="d-chg"><td class="no">'+na+'</td><td>'+(wordHtml(row.words,'a')||esc(row.a))+'</td><td class="no">'+nb+'</td><td>'+(wordHtml(row.words,'b')||esc(row.b))+'</td></tr>';}
+      if(row.t==='del'){na++;return '<tr class="d-del"><td class="no">'+na+'</td><td>'+esc(row.a)+'</td><td class="no"></td><td></td></tr>';}
+      nb++;return '<tr class="d-add"><td class="no"></td><td></td><td class="no">'+nb+'</td><td>'+esc(row.b)+'</td></tr>';
+    }).join('')+'</table>';
+  }else{
+    html='<table>'+r.rows.map(function(row){
+      if(row.t==='eq'){na++;nb++;return '<tr><td class="no">'+na+'</td><td class="no">'+nb+'</td><td>  '+esc(row.a)+'</td></tr>';}
+      if(row.t==='chg'){na++;nb++;return '<tr class="d-del"><td class="no">'+na+'</td><td class="no"></td><td>- '+(wordHtml(row.words,'a')||esc(row.a))+'</td></tr><tr class="d-add"><td class="no"></td><td class="no">'+nb+'</td><td>+ '+(wordHtml(row.words,'b')||esc(row.b))+'</td></tr>';}
+      if(row.t==='del'){na++;return '<tr class="d-del"><td class="no">'+na+'</td><td class="no"></td><td>- '+esc(row.a)+'</td></tr>';}
+      nb++;return '<tr class="d-add"><td class="no"></td><td class="no">'+nb+'</td><td>+ '+esc(row.b)+'</td></tr>';
+    }).join('')+'</table>';
+  }
+  $('diffView').innerHTML=html;
+  $('viewSide').className=view==='side'?'on':'';$('viewUnified').className=view==='unified'?'on':'';
+}
+function buildReport(r){
+  var lines=['Zyno Document Difference Report','Compared on device — nothing was uploaded.','',
+   'Lines: '+r.linesA+' -> '+r.linesB+' · Changed '+r.counts.changed+' · Added '+r.counts.added+' · Removed '+r.counts.removed+' · Unchanged '+r.counts.unchanged,'',
+   'Changed values:'];
+  var any=false;
+  Object.keys(r.entities).forEach(function(k){var e=r.entities[k];if(e.removed.length||e.added.length){any=true;
+    lines.push('- '+k+': '+(e.removed.join(', ')||'—')+'  ->  '+(e.added.join(', ')||'—'));}});
+  if(!any)lines.push('- none');
+  lines.push('','Unified diff:');
+  r.rows.forEach(function(row){
+    if(row.t==='eq')lines.push('  '+row.a);
+    else if(row.t==='chg'){lines.push('- '+row.a);lines.push('+ '+row.b);}
+    else if(row.t==='del')lines.push('- '+row.a);
+    else lines.push('+ '+row.b);
+  });
+  return lines.join('\n');
+}
+function compare(){
+  var a=$('textA').value,b=$('textB').value;
+  if(!a.trim()&&!b.trim()){msg('Paste or drop both documents first.','err');return;}
+  if(a.length>DiffCore.MAX_CHARS||b.length>DiffCore.MAX_CHARS){msg('One side is over 500,000 characters — compare a smaller section.','err');return;}
+  var opts={ws:$('optWs').checked,case:$('optCase').checked,blank:$('optBlank').checked};
+  if(DiffCore.splitLines(a,opts).length>DiffCore.MAX_LINES||DiffCore.splitLines(b,opts).length>DiffCore.MAX_LINES){msg('One side is over 5,000 lines — compare a smaller section.','err');return;}
+  lastResult=DiffCore.compare(a,b,opts);lastReport=buildReport(lastResult);
+  $('summary').hidden=false;render();savePresets();
+  msg(lastResult.counts.changed+lastResult.counts.added+lastResult.counts.removed===0?'No differences found with these options.':'Done — changed values are listed above the diff.'+(lastResult.chunked?' Large middle diffed in chunks.':''),'ok');
+}
+$('compareBtn').addEventListener('click',compare);
+$('sampleBtn').addEventListener('click',function(){$('textA').value=SAMPLE_A;$('textB').value=SAMPLE_B;compare();});
+$('clearBtn').addEventListener('click',function(){$('textA').value='';$('textB').value='';$('infoA').textContent='';$('infoB').textContent='';$('summary').hidden=true;lastResult=null;msg('');});
+$('viewSide').addEventListener('click',function(){view='side';render();savePresets();});
+$('viewUnified').addEventListener('click',function(){view='unified';render();savePresets();});
+['optWs','optCase','optBlank'].forEach(function(id){$(id).addEventListener('change',savePresets);});
+$('copyBtn').addEventListener('click',async function(){try{await navigator.clipboard.writeText(lastReport);msg('Report copied.','ok');}catch(e){msg('Copy blocked by the browser — use Download instead.','err');}});
+$('dlBtn').addEventListener('click',function(){
+  var blob=new Blob([lastReport],{type:'text/plain'});var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='zyno-diff-report.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);});
+})();
+</script>
+
+<script src="/favourites.js" defer></script><script src="/search.js" defer></script><script src="/pwa.js?v=6" defer></script><script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

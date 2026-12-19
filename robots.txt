@@ -2,4 +2,29 @@ User-agent: *
 Allow: /
 Disallow: /account/
 
+# AI search / answer crawlers — same rules as everyone else
+User-agent: GPTBot
+Allow: /
+Disallow: /account/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /account/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /account/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /account/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /account/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /account/
+
 Sitemap: https://zynotools.com/sitemap.xml

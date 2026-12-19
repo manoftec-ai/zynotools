@@ -71,6 +71,8 @@
       aka: 'favicon generator favicon maker ico generator pwa icon apple touch icon maskable icon site webmanifest app icon website icon logo to favicon' },
     { name: 'Image Accessibility Checker', url: '/image-accessibility-checker/', cats: ['image', 'marketing', 'developer', 'social'], icon: '♿', desc: 'Alt-text lint, WCAG contrast check and colour-vision simulation for images.',
       aka: 'image accessibility alt text checker alt checker accessibility checker wcag contrast checker colour blindness simulator color blindness alt tag decorative image screen reader' },
+    { name: 'Diff Checker', url: '/diff-checker/', cats: ['office', 'student', 'developer', 'business'], icon: '🔀', desc: 'Compare documents, PDFs or text: line/word diff plus changed money, dates and numbers.',
+      aka: 'diff checker compare documents text difference document diff compare pdf compare text files what changed contract comparison redline' },
     { name: 'Notebook', url: '/notebook/', cats: ['office', 'student', 'everyday'], icon: '📓', desc: 'Temp notes with autosave and history.',
       aka: 'note notebook temp temporary text write save memo draft scratchpad' }
   ];
