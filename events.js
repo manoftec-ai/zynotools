@@ -1,7 +1,8 @@
-/* Zyno privacy-safe tool events (Vercel Web Analytics custom events).
+/* Zyno privacy-safe tool events (Vercel Web Analytics + Umami).
    Sends ONLY: event name (tool_success | tool_download) + tool slug.
    Never filenames, file contents/sizes, input text, emails or numbers.
-   Loaded only on the 36 tool pages, before /_vercel/insights/script.js. */
+   Loaded only on the 36 tool pages, before /_vercel/insights/script.js.
+   The cookieless Umami tag is in each page head. */
 (function () {
   'use strict';
   var TOOLS = ['image-compressor','image-resizer','image-converter','heic-to-jpg','image-cropper','passport-photo','form-photo','whatsapp','screenshot-redactor','exif-remover','qr','qr-scanner','qr-checker','pdf','packet-checker','safe-to-share','secrets-scrubber','whatsapp-sticker','2fa','password-generator','word-counter','json-formatter','facebook-post-designer','social-size-pack','csv-checker','batch-watermark','utm-builder','color-extractor','og-preview','har-sanitizer','grid-splitter','favicon-generator','image-accessibility-checker','diff-checker','screenshot-beautifier','notebook'];
@@ -14,6 +15,11 @@
     if (last[name] && now - last[name] < 5000) return; /* throttle repeats */
     last[name] = now;
     try { window.va('event', { name: name, data: { tool: slug } }); } catch (e) {}
+    try {
+      if (window.umami && typeof window.umami.track === 'function') {
+        window.umami.track(name, { tool: slug });
+      }
+    } catch (e) {}
   }
   function isDownloadAnchor(a) {
     if (!a || a.tagName !== 'A') return false;
