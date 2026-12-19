@@ -813,7 +813,11 @@ function analyzePagePixels(data,w,h){
     for(let v=0;v<256;v++){acc+=hist[v];if(acc>=target)return v;}
     return 255;
   }
-  const p5=pct(0.05),p95=pct(0.95);
+  /* Dark point = mean of darkest 0.05% pixels: sparse-text pages
+     (a certificate line on A4) have p5 = white and would false-fail. */
+  let darkSum=0,darkN=0;const darkTarget=Math.max(1,n*0.0005);
+  for(let v=0;v<256&&darkN<darkTarget;v++){const take=Math.min(hist[v],darkTarget-darkN);darkSum+=v*take;darkN+=take;}
+  const p5=darkN?Math.round(darkSum/darkN):255,p95=pct(0.95);
   const gw=Math.ceil(w/step);
   let edge=0,edgeN=0;
   for(let i=0;i<gi;i++){
