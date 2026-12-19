@@ -67,6 +67,8 @@
       aka: 'har sanitizer clean har file har file cleaner remove cookies har redact har network recording sanitize devtools support ticket' },
     { name: 'Grid Splitter', url: '/grid-splitter/', cats: ['image', 'social', 'marketing'], icon: '🧩', desc: 'Split one image into Instagram 3x3 grid, carousel slices or panorama, posting-order ZIP.',
       aka: 'grid maker instagram grid grid splitter split image carousel splitter carousel slices panorama split 3x3 nine grid profile grid seamless swipe tiles' },
+    { name: 'Favicon Generator', url: '/favicon-generator/', cats: ['developer', 'marketing', 'business', 'image'], icon: '⭐', desc: 'Favicon.ico, Apple touch, PWA 192/512 and maskable icon pack with HTML snippet.',
+      aka: 'favicon generator favicon maker ico generator pwa icon apple touch icon maskable icon site webmanifest app icon website icon logo to favicon' },
     { name: 'Notebook', url: '/notebook/', cats: ['office', 'student', 'everyday'], icon: '📓', desc: 'Temp notes with autosave and history.',
       aka: 'note notebook temp temporary text write save memo draft scratchpad' }
   ];
