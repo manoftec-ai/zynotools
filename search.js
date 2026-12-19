@@ -29,6 +29,8 @@
       aka: 'qr code generate make create wifi whatsapp vcard link barcode print tent card static' },
     { name: 'QR Scanner', url: '/qr-scanner/', icon: '📷', desc: 'Scan QR from image or camera, on device.',
       aka: 'qr scan scanner read decode barcode camera image upload' },
+    { name: 'QR Checker', url: '/qr-checker/', icon: '🩺', desc: 'Will my printed QR expire? Static vs dynamic check + replacement sticker.',
+      aka: 'qr checker expire expired stopped working dynamic static diagnoser check printed menu sticker replacement trial subscription' },
     { name: 'PDF Tools', url: '/pdf/', icon: '📄', desc: 'Merge, split, compress PDF to exact KB, PDF to images.',
       aka: 'pdf merge join combine split compress exact kb reduce size optimize optimise pages extract images jpg png document' },
     { name: 'WhatsApp Sticker Maker', url: '/whatsapp-sticker/', icon: '😀', desc: '512×512 WhatsApp stickers, no watermark.',

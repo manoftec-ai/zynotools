@@ -21,6 +21,7 @@
     ['whatsapp-sticker', '😀 WhatsApp Sticker Maker', '/whatsapp-sticker/'],
     ['qr', '🔳 QR Code Generator', '/qr/'],
     ['qr-scanner', '📷 QR Scanner', '/qr-scanner/'],
+    ['qr-checker', '🩺 QR Checker', '/qr-checker/'],
     ['pdf', '📄 PDF Tools', '/pdf/'],
     ['word-counter', '🔤 Word Counter', '/word-counter/'],
     ['json-formatter', '{ } JSON Formatter', '/json-formatter/'],
