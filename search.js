@@ -61,6 +61,8 @@
       aka: 'utm builder campaign url builder qr utm tracking link google analytics source medium campaign bulk csv naming' },
     { name: 'Color Extractor', url: '/color-extractor/', cats: ['image', 'social', 'marketing', 'developer'], icon: '🎨', desc: 'Dominant palette, pixel picker HEX RGB HSL, CSS Tailwind gradient export.',
       aka: 'color picker from image colour picker hex color extractor palette generator dominant colors brand colors css variables tailwind gradient contrast wcag color blindness pixel eyedropper' },
+    { name: 'OG Preview + Fixer', url: '/og-preview/', cats: ['marketing', 'developer', 'business', 'social'], icon: '🃏', desc: 'Preview Facebook, X, LinkedIn, WhatsApp and Google share cards, fix meta tags.',
+      aka: 'og preview open graph checker meta tags preview og image checker twitter card facebook link preview linkedin whatsapp preview meta tag generator seo snippet' },
     { name: 'Notebook', url: '/notebook/', cats: ['office', 'student', 'everyday'], icon: '📓', desc: 'Temp notes with autosave and history.',
       aka: 'note notebook temp temporary text write save memo draft scratchpad' }
   ];

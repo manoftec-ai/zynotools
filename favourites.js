@@ -34,6 +34,7 @@
     ['batch-watermark', '💧 Batch Watermark', '/batch-watermark/'],
     ['utm-builder', '🔗 UTM Builder + QR', '/utm-builder/'],
     ['color-extractor', '🎨 Color Extractor', '/color-extractor/'],
+    ['og-preview', '🃏 OG Preview + Fixer', '/og-preview/'],
     ['notebook', '📓 Notebook', '/notebook/'],
     ['2fa', '🛡️ 2FA Authenticator', '/2fa/'],
     ['password-generator', '🔑 Password Generator', '/password-generator/']

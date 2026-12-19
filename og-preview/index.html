@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://ycaoatvojojdqvtsoakz.supabase.co; manifest-src 'self'; worker-src 'self' blob:">
+<title>OG Preview + Meta Tag Fixer — Facebook, X, LinkedIn | Zyno</title>
+<meta name="description" content="Paste your HTML head, preview Facebook, X, LinkedIn, WhatsApp and Google cards, fix missing or duplicate meta tags, copy a corrected snippet. No crawler, no upload.">
+<link rel="canonical" href="https://zynotools.com/og-preview/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="OG Preview + Meta Tag Fixer — Facebook, X, LinkedIn | Zyno">
+<meta property="og:description" content="Check Open Graph and Twitter tags, preview every share card, generate a corrected meta snippet. Paste HTML — no URL fetching, no upload.">
+<meta property="og:url" content="https://zynotools.com/og-preview/"><meta property="og:image" content="https://zynotools.com/icons/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Zyno — Free Tools, No Sign Up"><meta name="twitter:image" content="https://zynotools.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OG Preview + Meta Tag Fixer | Zyno">
+<meta name="twitter:description" content="Preview Facebook, X, LinkedIn, WhatsApp and Google cards from pasted HTML. Fix meta tags, copy the snippet.">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Zyno OG / Meta Preview + Fixer", "url": "https://zynotools.com/og-preview/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any modern web browser", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": "Paste HTML head parser, Open Graph and Twitter card findings, Facebook X LinkedIn WhatsApp Google preview mocks, live edit with character counters, og image dimension check, corrected meta snippet generator"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this tool fetch my URL?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no crawler here. Paste your page HTML head, or type the title, description and image URL yourself, and everything is parsed and previewed in your browser. That avoids CORS blocks, bot walls and sending your staging or private URLs to a server. The one thing it cannot do is discover tags you did not paste."}}, {"@type": "Question", "name": "What size should an Open Graph image be?", "acceptedAnswer": {"@type": "Answer", "text": "1200 by 630 pixels (about 1.91:1) is the safe standard for Facebook, LinkedIn, X summary_large_image and WhatsApp. Smaller than 600 by 315 often renders as a small thumbnail or gets rejected, and very tall or square images get centre-cropped. Drop your image here to check its real dimensions and file size, then crop it in Social Size Pack."}}, {"@type": "Question", "name": "Why does Facebook show the old image after I fix my tags?", "acceptedAnswer": {"@type": "Answer", "text": "Platforms cache link previews. Facebook and LinkedIn keep the first scrape for days, and WhatsApp caches per chat. After deploying corrected tags, re-scrape with each platform debugger, or share a URL with a changed query string for a fresh preview. This tool fixes the tags; it cannot clear another platform cache."}}, {"@type": "Question", "name": "How long should title and description be?", "acceptedAnswer": {"@type": "Answer", "text": "Aim for a title around 50 to 60 characters and a description around 140 to 160 characters. Longer text is not an error, but previews truncate it, often mid-word on mobile. The counters and findings here flag likely truncation so the important words survive."}}, {"@type": "Question", "name": "What is the difference between og tags and twitter tags?", "acceptedAnswer": {"@type": "Answer", "text": "Open Graph tags (og:title, og:description, og:image) drive Facebook, LinkedIn, WhatsApp and most chat apps. X reads twitter:card plus twitter:title, twitter:description and twitter:image, and falls back to the og values when twitter tags are missing. The corrected snippet includes both sets so every preview matches."}}, {"@type": "Question", "name": "Are my HTML or images uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Parsing, previews, image dimension checks and snippet generation run on your device. Presets store only your site name and X handle in this browser, never your HTML, URLs or images. Load the page, switch on airplane mode, and it still works."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zynotools.com/"}, {"@type": "ListItem", "position": 2, "name": "OG Preview", "item": "https://zynotools.com/og-preview/"}]}]}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifests/og-preview.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}h3{font-size:16px;margin:16px 0 6px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}
+input[type=file]{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active,.btn:active{transform:scale(.98)}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.danger{background:#dc2626}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.drop{border:2px dashed #93c5fd;border-radius:14px;padding:22px 16px;text-align:center;color:#334155;background:#eff6ff;cursor:pointer}.drop.over{border-color:#2563eb;background:#dbeafe}.drop b{display:block;font-size:17px;margin-bottom:4px}
+.msg{min-height:22px;margin:12px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warnbox{background:#fffbeb;border:1px solid #fcd34d;border-radius:11px;padding:11px 13px;color:#92400e;font-size:14px;line-height:1.55;margin-top:12px}
+video{width:100%;border-radius:14px;background:#0f172a;display:none;margin-top:14px}
+#preview{display:none;max-width:100%;max-height:260px;border-radius:12px;margin:14px auto 0}
+.result{border:1.5px solid #bbf7d0;background:#f0fdf4;border-radius:14px;padding:16px;margin-top:14px}.result h3{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:#15803d}
+.domain{font-size:21px;font-weight:850;word-break:break-all;color:#0f172a}.fullurl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;color:#475569;margin-top:4px}
+.kv{display:grid;grid-template-columns:auto 1fr auto;gap:7px 12px;align-items:center;margin-top:10px}.kv .k{font-weight:700;color:#334155}.kv .v{word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.kv button{padding:7px 12px;font-size:13px}
+.raw{margin-top:12px}.raw summary{font-size:13px;color:#64748b;cursor:pointer;font-weight:650}.raw div{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:#f1f5f9;border-radius:10px;padding:11px;margin-top:8px;white-space:pre-wrap}
+details.faq{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}details.faq summary{font-weight:750;cursor:pointer}details.faq p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:24px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{margin-top:18px;line-height:1.9}.rel a{color:#2563eb;font-weight:650}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.trust span{background:#fff;border:1px solid #dbe4f0;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:650;color:#334155}
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}}
+@media(max-width:360px){.logo{font-size:17px}}
+
+/* Zyno grouped menu + My Account */
+.site-menu{width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.menu-group-btn{margin-top:4px;color:#475569;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-group-btn .chev{font-size:14px}
+.site-menu a[aria-current="page"]{background:#e0e7ff;color:#1d4ed8}
+.menu-account{margin-top:10px;padding:8px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff}
+.menu-account-title{padding:4px 12px 2px;color:#2563eb;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-account a{font-weight:650}
+@media (max-width:480px){.site-menu a,.submenu-btn{padding-top:12px;padding-bottom:12px}.submenu a{padding-top:11px;padding-bottom:11px}}
+
+textarea,input[type=text],input[type=url],select{width:100%;font-size:16px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit;color:#0f172a}
+textarea{min-height:84px;resize:vertical}
+.verdict{border-radius:14px;padding:16px;margin-top:16px;border:1.5px solid}
+.verdict h3{margin:0 0 6px;font-size:19px;text-transform:none;letter-spacing:0}
+.verdict.green{background:#f0fdf4;border-color:#86efac}.verdict.green h3{color:#15803d}
+.verdict.amber{background:#fffbeb;border-color:#fcd34d}.verdict.amber h3{color:#b45309}
+.verdict.red{background:#fef2f2;border-color:#fca5a5}.verdict.red h3{color:#b91c1c}
+.verdict ul{margin:8px 0 0;padding-left:20px}
+.payload{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:rgba(255,255,255,.75);border:1px solid #e2e8f0;border-radius:10px;padding:11px;margin-top:10px;white-space:pre-wrap}
+#replCanvas{display:none;max-width:100%;width:260px;height:260px;margin:14px auto 0;background:#fff;border:1px solid #e2e8f0;border-radius:12px}
+.subcard{border-top:1px solid #e2e8f0;margin-top:22px;padding-top:6px}
+#printArea{display:none}
+@media print{
+@page{size:A4;margin:15mm}
+body{background:#fff}
+body>*:not(#printArea){display:none!important}
+#printArea{display:block;color:#000;font-family:system-ui,Arial,sans-serif}
+#printArea .sticker{display:inline-block;border:1px dashed #666;padding:3mm;text-align:center}
+#printArea .sticker img{display:block}
+#printArea .dest{font-size:9pt;word-break:break-all;margin-top:3mm;max-width:170mm}
+#printArea .ruler{width:50mm;border-top:2px solid #000;margin-top:10mm;padding-top:2mm;font-size:9pt}
+#printArea .note{font-size:10pt;margin-top:6mm;line-height:1.5}
+}
+
+main{max-width:860px}.foot{max-width:860px}
+input[type=text],input[type=number],select,textarea{width:100%;font-size:16px;padding:11px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+.checkline{display:inline-flex;align-items:center;gap:7px;font-weight:650;margin:6px 12px 6px 0}
+.checkline input{width:18px;height:18px}
+.slot{border:1.5px solid #dbe4f0;border-radius:16px;padding:16px;margin:14px 0;background:#fbfdff}
+.slot-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.slot-no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2563eb;color:#fff;font-weight:850;flex:0 0 auto}
+.slot-name{flex:1 1 180px;font-weight:750}
+.slot .drop{margin-top:12px}
+.rules{margin-top:12px;border-top:1px solid #e2e8f0;padding-top:10px}
+.rules summary{font-weight:750;cursor:pointer;color:#334155}
+.fmtrow{display:flex;flex-wrap:wrap}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.grid4 label{margin-top:10px}
+.hint{font-size:13.5px;color:#64748b}
+.issues{list-style:none;padding:0;margin:10px 0}
+.issues li{padding:9px 12px;border-radius:10px;margin:7px 0;font-size:14.5px;line-height:1.55}
+.issues li.pass{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.issues li.warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e}
+.issues li.fail{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.fixlink{font-weight:800;color:#1d4ed8;white-space:nowrap}
+button.small{padding:6px 11px;font-size:13px;display:inline-block}
+.infoline{font-weight:750;color:#0f172a;margin:12px 0 0}
+.prevline{font-size:13.5px;color:#64748b;margin:4px 0 0}
+.checking{color:#64748b}
+.summary{border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:15px 16px;line-height:1.65;color:#1e3a5f}
+.summary .good{color:#15803d;font-weight:800}.summary .mid{color:#b45309;font-weight:800}.summary .bad{color:#b91c1c;font-weight:800}
+
+.finding{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #e2e8f0;border-radius:11px;margin-top:8px;background:#fff}
+.pill{flex:none;font-size:11px;font-weight:850;letter-spacing:.05em;padding:3px 9px;border-radius:99px;margin-top:2px}
+.pill.pass{background:#dcfce7;color:#15803d}.pill.warn{background:#fef3c7;color:#b45309}.pill.fail{background:#fee2e2;color:#b91c1c}
+.finding b{display:block}.finding span{color:#475569;font-size:14px;line-height:1.5;word-break:break-word}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-weight:600;margin:10px 0}.checkline input{width:20px;height:20px;flex:none;margin-top:1px}
+table.ba{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}table.ba th,table.ba td{border:1px solid #e2e8f0;padding:8px;text-align:left}table.ba th{background:#f1f5f9}
+#previewImg{display:none;max-width:100%;max-height:240px;border-radius:12px;margin:14px auto 0}
+
+select{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+#focalWrap{position:relative;display:block;width:fit-content;max-width:100%;margin:0 auto;cursor:crosshair;touch-action:none;line-height:0}
+#focalWrap img{display:block;width:auto;height:auto;max-width:100%;max-height:380px;border-radius:12px}
+#focalDot{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid #f59e0b;border-radius:50%;background:rgba(245,158,11,.25);pointer-events:none;box-shadow:0 0 0 2px #fff}
+.size-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #dbe4f0;border-radius:11px;margin-top:8px;background:#fff;cursor:pointer;font-weight:600}
+.size-row input{width:20px;height:20px;flex:none}
+.out-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid #bbf7d0;border-radius:11px;margin-top:8px;background:#f0fdf4;flex-wrap:wrap}
+.out-row .btn{padding:9px 16px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.4)}
+
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:14px}
+.swatch{border:1px solid #dbe4f0;border-radius:14px;overflow:hidden;background:#fff;text-align:left;padding:0;cursor:pointer;font-family:inherit}
+.swatch .chip{height:64px}
+.swatch .meta{padding:8px 10px;font-size:13px;color:#334155;line-height:1.45}
+.swatch .meta b{display:block;font-size:14px;color:#0f172a;font-family:ui-monospace,Menlo,Consolas,monospace}
+.pickwrap{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-top:14px}
+#imgCanvas{max-width:100%;height:auto;border-radius:14px;border:1px solid #dbe4f0;touch-action:none;cursor:crosshair;background:#f8fafc}
+#magCanvas{width:120px;height:120px;border-radius:14px;border:1px solid #dbe4f0;image-rendering:pixelated;background:#f8fafc}
+.pickread{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.7;color:#0f172a}
+.pickread .dot{display:inline-block;width:22px;height:22px;border-radius:6px;border:1px solid #cbd5e1;vertical-align:-6px;margin-right:8px}
+.gradbar{height:64px;border-radius:14px;border:1px solid #dbe4f0;margin-top:12px}
+table.pairs{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+table.pairs td,table.pairs th{border-bottom:1px solid #e2e8f0;padding:8px 6px;text-align:left;color:#334155}
+.mini{display:inline-block;width:18px;height:18px;border-radius:5px;border:1px solid #cbd5e1;vertical-align:-4px;margin-right:6px}
+.cvdrow{display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.cvdrow .lbl{width:110px;font-weight:700;color:#334155;font-size:14px}
+.cvdrow .c{flex:1 1 40px;height:38px;border-radius:9px;border:1px solid #dbe4f0}
+#cvdCanvas{max-width:100%;height:auto;border-radius:14px;border:1px solid #dbe4f0;margin-top:12px;display:none}
+.outbox{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;white-space:pre-wrap;word-break:break-all;background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:12px;margin-top:10px;min-height:44px}
+
+.og-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.mock{border:1.5px solid #dbe4f0;border-radius:14px;overflow:hidden;background:#fff}
+.mock .mh{font-size:12px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:#64748b;padding:9px 12px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+.mock .mimg{aspect-ratio:1.91;background:linear-gradient(135deg,#dbeafe,#dcfce7);display:grid;place-items:center;color:#475569;font-size:13px;font-weight:700;text-align:center;padding:10px;background-size:cover;background-position:center}
+.mock .mb{padding:11px 12px}.mock .md{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:.03em;word-break:break-all}
+.mock .mt{font-weight:800;color:#0f172a;line-height:1.3;margin:3px 0}.mock .mdesc{font-size:13.5px;color:#475569;line-height:1.45}
+.mock.wa{max-width:340px}.mock.wa .mimg{aspect-ratio:1.91}
+.mock.goog .mt{color:#1a0dab;font-size:18px;font-weight:550}.mock.goog .md{text-transform:none;color:#006621;font-size:13px}
+.count{font-size:12.5px;color:#64748b;font-weight:650}.count.over{color:#b45309}
+.issues{list-style:none;padding:0;margin:10px 0}.issues li{padding:9px 12px;border-radius:10px;margin:7px 0;font-size:14.5px;line-height:1.55}
+.issues li.fail{background:#fef2f2;border:1px solid #fca5a5}.issues li.warn{background:#fffbeb;border:1px solid #fcd34d}.issues li.pass{background:#f0fdf4;border:1px solid #86efac}
+.outbox{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;white-space:pre-wrap;word-break:break-all;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px;margin-top:12px;max-height:340px;overflow:auto}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">ZYNO</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-office">Office &amp; Productivity Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-office" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/notebook/">Notebook</a><a href="/csv-checker/">CSV Import Preflight</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-student">Student &amp; Education Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-student" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/word-counter/">Word Counter</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-business">Business &amp; Small Business Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-business" hidden><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/batch-watermark/">Batch Watermark</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/og-preview/">OG Preview + Fixer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-developer">Developer &amp; Webmaster Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-developer" hidden><a href="/qr/">QR Code Generator</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/color-extractor/">Color Extractor</a><a href="/og-preview/">OG Preview + Fixer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-image">Image, Video &amp; Media Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-image" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/image-cropper/">Image Cropper</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/social-size-pack/">Social Size Pack</a><a href="/batch-watermark/">Batch Watermark</a><a href="/color-extractor/">Color Extractor</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-privacy">Privacy &amp; Security Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-privacy" hidden><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-social">Social Media &amp; Creator Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-social" hidden><a href="/image-compressor/">Image Compressor</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-cropper/">Image Cropper</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a><a href="/batch-watermark/">Batch Watermark</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/color-extractor/">Color Extractor</a><a href="/og-preview/">OG Preview + Fixer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-file">File &amp; Document Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-file" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-marketing">Marketing &amp; SEO Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-marketing" hidden><a href="/image-resizer/">Image Resizer</a><a href="/image-cropper/">Image Cropper</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-checker/">QR Checker</a><a href="/word-counter/">Word Counter</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/batch-watermark/">Batch Watermark</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/color-extractor/">Color Extractor</a><a href="/og-preview/">OG Preview + Fixer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-everyday">Everyday Utility Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-everyday" hidden><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/notebook/">Notebook</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><div class="menu-account"><div class="menu-account-title">My Account</div><a href="/account/">👤 My Account</a><a href="/signup/">Sign Up / Log In</a><a href="/account/#histCard">🕘 Saved History</a><a href="/account/#vaultCard">🔐 Saved 2FA &amp; Passwords</a></div></nav></div></header>
+<main>
+<h1>OG Preview <span>+ Meta Tag Fixer</span></h1>
+<p>Your link looks broken when shared? Paste your page <b>HTML head</b> — or type the title, description and image URL — and preview the <b>Facebook, X, LinkedIn, WhatsApp and Google</b> cards, find missing, duplicate or over-long meta tags, then copy a corrected snippet. <b>No crawler fetches your URL</b> (no CORS or bot-wall failures, staging URLs stay private) and nothing is uploaded. Pair it with <a href="/utm-builder/">UTM Builder + QR</a> for campaign links and <a href="/social-size-pack/">Social Size Pack</a> to crop the share image to 1200×630.</p>
+<div class="trust"><span>🔍 Paste HTML, no fetching</span><span>🃏 5 preview cards</span><span>🔒 No upload</span><span>🆓 No sign-up</span></div>
+
+<section class="card" aria-label="OG preview tool">
+<label for="htmlIn">Paste HTML head (or full page source)</label>
+<textarea id="htmlIn" rows="6" placeholder="&lt;title&gt;…&lt;/title&gt; &lt;meta property=&quot;og:title&quot; content=&quot;…&quot;&gt;" spellcheck="false"></textarea>
+<div class="row">
+<button type="button" id="parseBtn">Parse + check tags</button>
+<button type="button" class="secondary" id="sampleBtn">Try a messy sample</button>
+<button type="button" class="secondary" id="clearBtn">Clear</button>
+</div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<h2>Findings</h2>
+<ul class="issues" id="issues"><li class="warn">Paste HTML or fill the fields below — findings appear here.</li></ul>
+
+<h2>Edit fields (previews update live)</h2>
+<div class="grid4">
+<div><label for="fTitle">Title <span class="count" id="cTitle"></span></label><input type="text" id="fTitle" placeholder="Page title"></div>
+<div><label for="fSite">Site name</label><input type="text" id="fSite" placeholder="My Site"></div>
+</div>
+<label for="fDesc">Description <span class="count" id="cDesc"></span></label>
+<textarea id="fDesc" rows="3" placeholder="One or two sentences that sell the click"></textarea>
+<div class="grid4">
+<div><label for="fUrl">Page URL (canonical)</label><input type="url" id="fUrl" placeholder="https://example.com/page"></div>
+<div><label for="fImage">OG image URL</label><input type="url" id="fImage" placeholder="https://example.com/og.jpg"></div>
+<div><label for="fAlt">Image alt text</label><input type="text" id="fAlt" placeholder="Describe the share image"></div>
+<div><label for="fType">og:type</label><select id="fType"><option>website</option><option>article</option><option>product</option><option>profile</option></select></div>
+<div><label for="fCard">twitter:card</label><select id="fCard"><option>summary_large_image</option><option>summary</option><option>app</option><option>player</option></select></div>
+<div><label for="fHandle">X handle</label><input type="text" id="fHandle" placeholder="@mysite"></div>
+<div><label for="fW">Image width px</label><input type="number" id="fW" min="0" placeholder="1200"></div>
+<div><label for="fH">Image height px</label><input type="number" id="fH" min="0" placeholder="630"></div>
+</div>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop OG image to check dimensions" style="margin-top:14px"><b>Drop your OG image to check it</b>real dimensions + file size, on your device · JPG, PNG, WebP</div>
+<input type="file" id="file" accept="image/*" hidden>
+<p class="hint" id="imgInfo">Recommended 1200×630 (1.91:1). External image URLs are not fetched here, so previews show a placeholder unless you drop the image.</p>
+
+<h2>Share previews</h2>
+<div class="og-grid" id="previews"></div>
+<p class="hint">Mock cards approximate each platform layout and truncation (December 2026). Real rendering varies by app version and cache.</p>
+
+<h2>Corrected meta snippet</h2>
+<div class="outbox" id="snippet">Fill the fields above — your snippet appears here.</div>
+<div class="row">
+<button type="button" class="green" id="copyBtn">Copy snippet</button>
+<button type="button" class="secondary" id="dlBtn">Download .html snippet</button>
+</div>
+</section>
+
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save this tool as a favourite and keep your site name and X handle preset ready on any device. An account stores rules, presets and preferences only — <b>never your HTML, URLs or images</b>. Checking stays free with no sign-up, and nothing is fetched or uploaded either way.</p><a href="/signup/">Sign up</a></section>
+
+<p class="rel">Related tools: <a href="/utm-builder/">UTM Builder + QR</a> · <a href="/social-size-pack/">Social Size Pack</a> · <a href="/image-compressor/">Image Compressor</a> · <a href="/qr-checker/">QR Checker</a> · <a href="/facebook-post-designer/">Facebook Post Designer</a></p>
+<h2>How it works</h2>
+<p>Paste the <b>head</b> of your page (View Source, copy the top part) and the parser reads title, meta description, canonical, Open Graph and Twitter tags exactly as written — including <b>duplicates</b>, which crawlers resolve unpredictably. Findings flag missing tags, relative image URLs (the classic broken-preview cause), titles and descriptions likely to truncate, invalid twitter:card values, and share images that are too small or the wrong aspect. Edit any field and all five mock cards plus the corrected snippet update live. Because nothing is fetched, it works for localhost, staging and pages behind a login — the cases hosted checkers cannot reach. After deploying the snippet, re-scrape in each platform debugger to clear cached previews.</p>
+<h2>Questions</h2>
+<details class="faq"><summary>Does this tool fetch my URL?</summary><p>No. There is no crawler here. Paste your page HTML head, or type the title, description and image URL yourself, and everything is parsed and previewed in your browser. That avoids CORS blocks, bot walls and sending your staging or private URLs to a server. The one thing it cannot do is discover tags you did not paste.</p></details>
+<details class="faq"><summary>What size should an Open Graph image be?</summary><p>1200 by 630 pixels (about 1.91:1) is the safe standard for Facebook, LinkedIn, X summary_large_image and WhatsApp. Smaller than 600 by 315 often renders as a small thumbnail or gets rejected, and very tall or square images get centre-cropped. Drop your image here to check its real dimensions and file size, then crop it in Social Size Pack.</p></details>
+<details class="faq"><summary>Why does Facebook show the old image after I fix my tags?</summary><p>Platforms cache link previews. Facebook and LinkedIn keep the first scrape for days, and WhatsApp caches per chat. After deploying corrected tags, re-scrape with each platform debugger, or share a URL with a changed query string for a fresh preview. This tool fixes the tags; it cannot clear another platform cache.</p></details>
+<details class="faq"><summary>How long should title and description be?</summary><p>Aim for a title around 50 to 60 characters and a description around 140 to 160 characters. Longer text is not an error, but previews truncate it, often mid-word on mobile. The counters and findings here flag likely truncation so the important words survive.</p></details>
+<details class="faq"><summary>What is the difference between og tags and twitter tags?</summary><p>Open Graph tags (og:title, og:description, og:image) drive Facebook, LinkedIn, WhatsApp and most chat apps. X reads twitter:card plus twitter:title, twitter:description and twitter:image, and falls back to the og values when twitter tags are missing. The corrected snippet includes both sets so every preview matches.</p></details>
+<details class="faq"><summary>Are my HTML or images uploaded?</summary><p>No. Parsing, previews, image dimension checks and snippet generation run on your device. Presets store only your site name and X handle in this browser, never your HTML, URLs or images. Load the page, switch on airplane mode, and it still works.</p></details>
+</main>
+
+<footer class="foot zfoot"><div class="zfoot-in"><div class="zfoot-grid">
+<div class="zfoot-brand"><a class="zfoot-logo" href="/"><span class="zfoot-mark" aria-hidden="true">Z</span>ZYNO</a><p class="zfoot-tag">Free Tools, Zero Waiting</p><p>Free, private, no sign-up. Files stay on your device.</p><div class="zfoot-social" aria-label="Zyno social links"><a href="https://www.facebook.com/profile.php?id=61597341884319" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.6 21v-6.9h2.3l.35-2.7h-2.65V9.7c0-.78.22-1.31 1.34-1.31h1.43V5.98c-.25-.03-1.1-.11-2.08-.11-2.06 0-3.47 1.26-3.47 3.57v1.96H8.5v2.7h2.32V21h2.78z"/></svg>Facebook</a><a href="https://www.youtube.com/@zynotools" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42A2.5 2.5 0 0 0 2.42 7.19 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .42 4.81 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.42-4.81zM10 15.27V8.73L15.5 12 10 15.27z"/></svg>YouTube</a><a href="https://www.tiktok.com/@zynotools" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 5.9-5.6v3.1c-1.5-.3-2.9.8-2.9 2.4 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.7-1.2 2.7-2.9V3h3.1z"/></svg>TikTok</a><a href="https://www.pinterest.com/zynotools/" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-3.64 19.32c-.05-.82-.1-2.07.02-2.96l1.17-4.96s.3.6.9.6c.84 0 1.48-.89 1.48-2 0-.93-.67-1.71-1.5-1.71-.93 0-1.66.7-1.66 1.64 0 .65.25 1.08.25 1.08l-.34 1.36c-.11.45-.33.54-.77.33-1.15-.54-1.87-2.22-1.87-3.57 0-2.9 2.11-5.57 6.08-5.57 3.2 0 5.68 2.28 5.68 5.32 0 3.18-2 5.74-4.79 5.74-.94 0-1.81-.48-2.12-1.06l-.57 2.2c-.21.8-.78 1.81-1.16 2.42A10 10 0 1 0 12 2z"/></svg>Pinterest</a><a href="https://www.linkedin.com/company/zynotools/" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98zM3 9h4v12H3zM9 9h3.8v1.7h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.53c0-1.32-.02-3.02-1.84-3.02-1.84 0-2.12 1.44-2.12 2.92V21H9z"/></svg>LinkedIn</a></div></div>
+<nav aria-label="Explore"><h2>Explore</h2><a href="/packet-checker/">Packet Checker</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/safe-to-share/">Safe-to-Share</a><a href="/image-compressor/">Image Compressor</a></nav>
+<nav aria-label="Company"><h2>Company</h2><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/newsletter/">Newsletter</a></nav>
+</div><div class="zfoot-bottom"><span>© 2026 ZYNO</span><span>Powered by <a href="https://manoftechnology.com?utm_source=zynotools&amp;utm_medium=footer" target="_blank" rel="noopener">Man Of Technology</a></span></div></div></footer>
+
+<script>
+'use strict';
+function escAttr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function decodeEnt(s){return String(s||'').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');}
+function parseAttrs(tag){var out={},re=/([a-zA-Z:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g,m;while((m=re.exec(tag)))out[m[1].toLowerCase()]=decodeEnt(m[2]!=null?m[2]:(m[3]!=null?m[3]:m[4]));return out;}
+function parseMeta(html){
+  var tags=[],dups=[],seen={};
+  var tm=/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html||'');
+  var title=tm?decodeEnt(tm[1].replace(/\s+/g,' ').trim()):'';
+  if(title)tags.push({key:'title',value:title});
+  var re=/<meta\b[^>]*>/gi,m;
+  while((m=re.exec(html||''))){var a=parseAttrs(m[0]);var key=(a.property||a.name||'').toLowerCase();if(!key)continue;
+    if(seen[key])dups.push(key);seen[key]=1;tags.push({key:key,value:a.content||''});}
+  var lm=/<link\b[^>]*rel\s*=\s*["']canonical["'][^>]*>/i.exec(html||'')||/<link\b[^>]*>/gi;
+  var canonical='';
+  var lre=/<link\b[^>]*>/gi;while((m=lre.exec(html||''))){var la=parseAttrs(m[0]);if((la.rel||'').toLowerCase()==='canonical'){if(canonical)dups.push('canonical');canonical=la.href||'';}}
+  if(canonical)tags.push({key:'canonical',value:canonical});
+  function get(k){for(var i=0;i<tags.length;i++)if(tags[i].key===k)return tags[i].value;return '';}
+  return {tags:tags,duplicates:dups,fields:{
+    title:get('og:title')||title,pageTitle:title,description:get('og:description')||get('description'),
+    metaDescription:get('description'),url:get('og:url')||canonical,canonical:canonical,
+    siteName:get('og:site_name'),type:get('og:type')||'website',image:get('og:image')||get('twitter:image'),
+    imageAlt:get('og:image:alt'),imageW:parseInt(get('og:image:width'),10)||0,imageH:parseInt(get('og:image:height'),10)||0,
+    card:get('twitter:card'),handle:get('twitter:site'),
+    twTitle:get('twitter:title'),twDesc:get('twitter:description')}};
+}
+function isAbs(u){return /^https?:\/\//i.test(u||'');}
+function analyze(f,img){
+  var out=[];function add(level,text){out.push({level:level,text:text});}
+  if(!f.title)add('fail','Missing title / og:title — previews fall back to the URL.');
+  else if(f.title.length>70)add('warn','Title is '+f.title.length+' chars — likely truncated in previews (aim 50–60).');
+  else add('pass','Title '+f.title.length+' chars.');
+  if(!f.description)add('fail','Missing description / og:description — platforms scrape random page text.');
+  else if(f.description.length>160)add('warn','Description is '+f.description.length+' chars — likely truncated (aim 140–160).');
+  else if(f.description.length<50)add('warn','Description only '+f.description.length+' chars — thin preview, add a benefit.');
+  else add('pass','Description '+f.description.length+' chars.');
+  if(!f.url)add('warn','Missing og:url / canonical — shares may split across URL variants.');
+  else if(!isAbs(f.url))add('fail','Page URL is relative ("'+f.url+'") — og:url and canonical must be absolute https URLs.');
+  else if(/^http:\/\//i.test(f.url))add('warn','Page URL uses http — use the https canonical.');
+  else add('pass','Canonical / og:url absolute.');
+  if(!f.image)add('fail','Missing og:image — link previews will be text-only or pick a random page image.');
+  else if(!isAbs(f.image))add('fail','og:image is relative ("'+f.image+'") — the #1 broken-preview cause. Use a full https URL.');
+  else add('pass','og:image absolute URL.');
+  if(f.image&&!f.imageAlt)add('warn','Missing og:image:alt — add alt text for accessibility.');
+  var w=(img&&img.w)||f.imageW||0,h=(img&&img.h)||f.imageH||0;
+  if(w&&h){var ar=w/h;
+    if(w<600||h<315)add('fail','Image '+w+'×'+h+' is below 600×315 — small thumbnail or rejected. Use 1200×630.');
+    else if(Math.abs(ar-1.91)>0.25)add('warn','Image '+w+'×'+h+' aspect '+ar.toFixed(2)+':1 — previews crop to ~1.91:1, keep key content centred.');
+    else add('pass','Image '+w+'×'+h+' ('+ar.toFixed(2)+':1) fits share cards.');
+    if(img&&img.bytes>5*1024*1024)add('warn','Image file '+(img.bytes/1048576).toFixed(1)+' MB — over 5 MB can time out on WhatsApp. Compress it.');
+  } else if(f.image)add('warn','Image dimensions unknown — drop the image or enter width/height to verify 1200×630.');
+  var cards=['summary','summary_large_image','app','player'];
+  if(!f.card)add('warn','Missing twitter:card — X defaults to a small summary card. Use summary_large_image with a 1200×630 image.');
+  else if(cards.indexOf(f.card)<0)add('fail','twitter:card "'+f.card+'" is not valid (summary, summary_large_image, app, player).');
+  else add('pass','twitter:card = '+f.card+'.');
+  if(!f.siteName)add('warn','Missing og:site_name — previews show the bare domain.');
+  (f.duplicates||[]).forEach(function(d){add('fail','Duplicate tag: '+d+' appears more than once — crawlers pick unpredictably, keep one.');});
+  return out;
+}
+function buildSnippet(f){
+  var L=[];
+  if(f.title)L.push('<title>'+escAttr(f.title)+'</title>');
+  if(f.description)L.push('<meta name="description" content="'+escAttr(f.description)+'">');
+  if(f.url)L.push('<link rel="canonical" href="'+escAttr(f.url)+'">');
+  L.push('<meta property="og:type" content="'+escAttr(f.type||'website')+'">');
+  if(f.siteName)L.push('<meta property="og:site_name" content="'+escAttr(f.siteName)+'">');
+  if(f.title)L.push('<meta property="og:title" content="'+escAttr(f.title)+'">');
+  if(f.description)L.push('<meta property="og:description" content="'+escAttr(f.description)+'">');
+  if(f.url)L.push('<meta property="og:url" content="'+escAttr(f.url)+'">');
+  if(f.image)L.push('<meta property="og:image" content="'+escAttr(f.image)+'">');
+  if(f.imageW)L.push('<meta property="og:image:width" content="'+f.imageW+'">');
+  if(f.imageH)L.push('<meta property="og:image:height" content="'+f.imageH+'">');
+  if(f.imageAlt)L.push('<meta property="og:image:alt" content="'+escAttr(f.imageAlt)+'">');
+  L.push('<meta name="twitter:card" content="'+escAttr(f.card||'summary_large_image')+'">');
+  if(f.handle)L.push('<meta name="twitter:site" content="'+escAttr(f.handle.charAt(0)==='@'?f.handle:'@'+f.handle)+'">');
+  if(f.title)L.push('<meta name="twitter:title" content="'+escAttr(f.title)+'">');
+  if(f.description)L.push('<meta name="twitter:description" content="'+escAttr(f.description)+'">');
+  if(f.image)L.push('<meta name="twitter:image" content="'+escAttr(f.image)+'">');
+  if(f.imageAlt)L.push('<meta name="twitter:image:alt" content="'+escAttr(f.imageAlt)+'">');
+  return L.join('\n');
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={parseMeta:parseMeta,analyze:analyze,buildSnippet:buildSnippet,escAttr:escAttr};}
+if(typeof document!=='undefined'){
+var $=function(id){return document.getElementById(id);};
+var imgState=null,imgUrl='';
+var F={title:'fTitle',description:'fDesc',url:'fUrl',image:'fImage',imageAlt:'fAlt',siteName:'fSite',type:'fType',card:'fCard',handle:'fHandle'};
+function fields(){var f={duplicates:window.__ogDups||[]};for(var k in F)f[k]=$(F[k]).value.trim();
+  f.imageW=parseInt($('fW').value,10)||0;f.imageH=parseInt($('fH').value,10)||0;return f;}
+function domain(u){try{return new URL(u).hostname;}catch(e){return (u||'example.com').replace(/^https?:\/\//,'').split('/')[0]||'example.com';}}
+function trunc(s,n){s=s||'';return s.length>n?s.slice(0,n-1).trimEnd()+'…':s;}
+function mock(name,cls,f,tn,dn){
+  var d=document.createElement('div');d.className='mock '+cls;
+  var h=document.createElement('div');h.className='mh';h.textContent=name;d.appendChild(h);
+  if(cls!=='goog'){var im=document.createElement('div');im.className='mimg';
+    if(imgUrl){im.style.backgroundImage='url('+imgUrl+')';im.textContent='';}
+    else im.textContent=f.image?('Image: '+domain(f.image)+(f.imageW?' · '+f.imageW+'×'+f.imageH:'')):'No og:image';
+    d.appendChild(im);}
+  var b=document.createElement('div');b.className='mb';
+  var md=document.createElement('div');md.className='md';md.textContent=cls==='goog'?(f.url||'https://example.com/'):domain(f.url);
+  var mt=document.createElement('div');mt.className='mt';mt.textContent=trunc(f.title||'Untitled page',tn);
+  var mdesc=document.createElement('div');mdesc.className='mdesc';mdesc.textContent=trunc(f.description||'No description — platforms will scrape page text.',dn);
+  if(cls==='goog'){b.appendChild(mt);b.appendChild(md);}else{b.appendChild(md);b.appendChild(mt);}
+  b.appendChild(mdesc);d.appendChild(b);return d;
+}
+function render(){
+  var f=fields();
+  $('cTitle').textContent=f.title.length+' / 60';$('cTitle').className='count'+(f.title.length>60?' over':'');
+  $('cDesc').textContent=f.description.length+' / 160';$('cDesc').className='count'+(f.description.length>160?' over':'');
+  var iss=analyze(f,imgState),ul=$('issues');ul.innerHTML='';
+  iss.forEach(function(i){var li=document.createElement('li');li.className=i.level;
+    li.textContent=(i.level==='fail'?'✕ ':i.level==='warn'?'⚠ ':'✓ ')+i.text;ul.appendChild(li);});
+  var pv=$('previews');pv.innerHTML='';
+  pv.appendChild(mock('Facebook','fb',f,90,120));
+  pv.appendChild(mock('X (Twitter)','x',f,70,0));
+  pv.appendChild(mock('LinkedIn','li',f,80,0));
+  pv.appendChild(mock('WhatsApp','wa',f,80,90));
+  pv.appendChild(mock('Google result','goog',f,60,155));
+  $('snippet').textContent=buildSnippet(f)||'Fill the fields above — your snippet appears here.';
+  try{localStorage.setItem('zyno.og.preset',JSON.stringify({siteName:f.siteName,handle:f.handle}));}catch(e){}
+}
+Object.keys(F).concat(['fW','fH']).forEach(function(k){$(F[k]||k).addEventListener('input',render);});
+$('parseBtn').addEventListener('click',function(){
+  var r=parseMeta($('htmlIn').value);window.__ogDups=r.duplicates;
+  if(!r.tags.length){$('msg').textContent='No meta tags found — paste the page head HTML.';$('msg').className='msg err';return;}
+  for(var k in F)if(r.fields[k])$(F[k]).value=r.fields[k];
+  if(r.fields.imageW)$('fW').value=r.fields.imageW;
+  if(r.fields.imageH)$('fH').value=r.fields.imageH;
+  if(!r.fields.card)$('fCard').value='summary_large_image';
+  $('msg').textContent='Parsed '+r.tags.length+' tag(s)'+(r.duplicates.length?', '+r.duplicates.length+' duplicate(s) found.':'.');
+  $('msg').className='msg ok';render();
+});
+$('sampleBtn').addEventListener('click',function(){
+  $('htmlIn').value='<title>My Shop — Best Shoes Online Store For Everyone In The Whole Wide World Today</title>\n<meta name="description" content="Shoes.">\n<meta property="og:title" content="My Shop — Shoes">\n<meta property="og:title" content="Duplicate Title">\n<meta property="og:image" content="/images/og.jpg">\n<meta name="twitter:card" content="large">';
+  $('parseBtn').click();
+});
+$('clearBtn').addEventListener('click',function(){$('htmlIn').value='';window.__ogDups=[];imgState=null;imgUrl='';
+  Object.keys(F).forEach(function(k){$(F[k]).value='';});$('fW').value='';$('fH').value='';$('msg').textContent='';render();});
+function handleFile(file){
+  if(!file)return;
+  var url=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){imgState={w:im.naturalWidth,h:im.naturalHeight,bytes:file.size};imgUrl=url;
+    $('fW').value=im.naturalWidth;$('fH').value=im.naturalHeight;
+    $('imgInfo').textContent=file.name+' · '+im.naturalWidth+'×'+im.naturalHeight+' · '+(file.size/1024).toFixed(0)+' KB. '+(im.naturalWidth===1200&&im.naturalHeight===630?'Perfect 1200×630.':'Recommended 1200×630 — crop in Social Size Pack.');
+    render();};
+  im.onerror=function(){$('imgInfo').textContent='Could not read that image.';};
+  im.src=url;
+}
+var drop=$('drop'),fileIn=$('file');
+drop.addEventListener('click',function(){fileIn.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileIn.click();}});
+['dragover','dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();
+  drop.classList.toggle('over',ev==='dragover');if(ev==='drop')handleFile(e.dataTransfer.files[0]);});});
+fileIn.addEventListener('change',function(){handleFile(fileIn.files[0]);});
+document.addEventListener('paste',function(e){var f=e.clipboardData&&e.clipboardData.files&&e.clipboardData.files[0];if(f)handleFile(f);});
+$('copyBtn').addEventListener('click',function(){var t=$('snippet').textContent;
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$('msg').textContent='Snippet copied.';$('msg').className='msg ok';});});
+$('dlBtn').addEventListener('click',function(){var b=new Blob([$('snippet').textContent],{type:'text/html'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='meta-snippet.html';a.click();});
+try{var p=JSON.parse(localStorage.getItem('zyno.og.preset')||'{}');
+  if(p.siteName)$('fSite').value=p.siteName;if(p.handle)$('fHandle').value=p.handle;}catch(e){}
+render();
+}
+</script>
+<script>(function(){document.querySelectorAll('.submenu-btn').forEach(function(t){var s=document.getElementById(t.getAttribute('aria-controls'));if(!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});});var p=location.pathname;document.querySelectorAll('.site-menu a').forEach(function(a){if(a.getAttribute('href')===p)a.setAttribute('aria-current','page');});})();</script>
+<script src="/favourites.js" defer></script><script src="/search.js" defer></script><script src="/pwa.js?v=6" defer></script><script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
