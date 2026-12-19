@@ -1,6 +1,6 @@
 /* ZYNO service worker — tiny: network-first pages, cache-first static shell.
    Never caches account/signup or cross-origin (Supabase) requests. */
-var V = 'zyno-v4';
+var V = 'zyno-v5';
 var SHELL = ['/', '/search.js', '/favourites.js', '/pwa.js?v=5', '/favicon.svg',
   '/icons/icon-192.png', '/icons/icon-512.png', '/site.webmanifest'];
 self.addEventListener('install', function (e) {
