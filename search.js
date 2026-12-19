@@ -63,6 +63,8 @@
       aka: 'color picker from image colour picker hex color extractor palette generator dominant colors brand colors css variables tailwind gradient contrast wcag color blindness pixel eyedropper' },
     { name: 'OG Preview + Fixer', url: '/og-preview/', cats: ['marketing', 'developer', 'business', 'social'], icon: '🃏', desc: 'Preview Facebook, X, LinkedIn, WhatsApp and Google share cards, fix meta tags.',
       aka: 'og preview open graph checker meta tags preview og image checker twitter card facebook link preview linkedin whatsapp preview meta tag generator seo snippet' },
+    { name: 'HAR Sanitizer', url: '/har-sanitizer/', cats: ['developer', 'privacy', 'office'], icon: '🍪', desc: 'Remove cookies, Authorization headers and tokens from a HAR file before sharing.',
+      aka: 'har sanitizer clean har file har file cleaner remove cookies har redact har network recording sanitize devtools support ticket' },
     { name: 'Notebook', url: '/notebook/', cats: ['office', 'student', 'everyday'], icon: '📓', desc: 'Temp notes with autosave and history.',
       aka: 'note notebook temp temporary text write save memo draft scratchpad' }
   ];
