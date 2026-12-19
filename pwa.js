@@ -35,7 +35,7 @@
   if (standalone) return;
   var TOOLS = {
     '2fa': '2FA Authenticator', 'whatsapp': 'WhatsApp Link', 'qr': 'QR Generator',
-    'qr-scanner': 'QR Scanner', 'qr-checker': 'QR Checker', 'pdf': 'PDF Tools', 'packet-checker': 'Packet Checker', 'safe-to-share': 'Safe-to-Share', 'word-counter': 'Word Counter',
+    'qr-scanner': 'QR Scanner', 'qr-checker': 'QR Checker', 'pdf': 'PDF Tools', 'packet-checker': 'Packet Checker', 'safe-to-share': 'Safe-to-Share', 'secrets-scrubber': 'Secrets Scrubber', 'word-counter': 'Word Counter',
     'image-compressor': 'Image Compressor', 'password-generator': 'Password Generator',
     'json-formatter': 'JSON Formatter', 'form-photo': 'Form Photo',
     'whatsapp-sticker': 'WhatsApp Sticker', 'exif-remover': 'EXIF Remover',

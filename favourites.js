@@ -25,6 +25,7 @@
     ['pdf', '📄 PDF Tools', '/pdf/'],
     ['packet-checker', '🗂️ Packet Checker', '/packet-checker/'],
     ['safe-to-share', '🛡️ Safe-to-Share Sanitizer', '/safe-to-share/'],
+    ['secrets-scrubber', '🧹 Secrets Scrubber', '/secrets-scrubber/'],
     ['word-counter', '🔤 Word Counter', '/word-counter/'],
     ['json-formatter', '{ } JSON Formatter', '/json-formatter/'],
     ['facebook-post-designer', '✍️ Facebook Post Designer', '/facebook-post-designer/'],

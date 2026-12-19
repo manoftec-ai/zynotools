@@ -37,6 +37,8 @@
       aka: 'application packet portal upload rejected file checker documents check before upload visa university scholarship job benefits insurance photo signature pdf total size limit invalid file' },
     { name: 'Safe-to-Share Sanitizer', url: '/safe-to-share/', cats: ['privacy', 'file', 'office'], icon: '🛡️', desc: 'Check hidden PDF/photo data before sharing — metadata, attachments, GPS, masked patterns.',
       aka: 'safe to share sanitize sanitizer document privacy metadata pdf author attachments annotations actions gps check before sending share clean hidden data' },
+    { name: 'Secrets Scrubber', url: '/secrets-scrubber/', cats: ['privacy', 'developer', 'office'], icon: '🧹', desc: 'Redact API keys, tokens and passwords in logs/configs before sharing — masked findings.',
+      aka: 'secret secrets scrubber redact api key token password log logs cleaner clean env config har json leak leaked credential bearer jwt private key otp share safely' },
     { name: 'WhatsApp Sticker Maker', url: '/whatsapp-sticker/', cats: ['social', 'business', 'image', 'everyday'], icon: '😀', desc: '512×512 WhatsApp stickers, no watermark.',
       aka: 'whatsapp sticker make create pack webp 512 caption meme' },
     { name: '2FA Authenticator', url: '/2fa/', cats: ['privacy', 'developer', 'everyday'], icon: '🔐', desc: 'Live 2FA / TOTP codes from your secret key.',
