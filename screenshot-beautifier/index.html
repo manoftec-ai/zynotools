@@ -328,7 +328,7 @@ function planLayout(srcW,srcH,o){
  if(preset.w===0){ /* free: no crop, no upscale */
   pad=Math.round(Math.max(srcW,srcH)*pct/100);
   if(frame==='browser')barH=Math.round(clampNum(srcW*0.045,28,90));
-  if(frame==='phone')bezel=Math.round(clampNum(Math.min(srcW,srcH)*0.03,10,40));
+  if(frame==='phone')bezel=Math.round(clampNum(Math.min(srcW,srcH)*0.02,8,24));
   outW=srcW+2*pad+2*bezel; outH=srcH+2*pad+barH+2*bezel;
   shot={x:pad+bezel,y:pad+barH+bezel,w:srcW,h:srcH};
   frameRect={x:pad,y:pad,w:srcW+2*bezel,h:srcH+barH+2*bezel};
@@ -337,7 +337,7 @@ function planLayout(srcW,srcH,o){
   pad=Math.round(Math.min(outW,outH)*pct/100);
   var innerW=outW-2*pad, innerH=outH-2*pad;
   if(frame==='browser')barH=Math.round(clampNum(innerW*0.04,24,72));
-  if(frame==='phone')bezel=Math.round(clampNum(Math.min(innerW,innerH)*0.025,10,36));
+  if(frame==='phone')bezel=Math.round(clampNum(Math.min(innerW,innerH)*0.02,8,24));
   var fit=fitRect(srcW,srcH,innerW-2*bezel,innerH-barH-2*bezel);
   var fw=fit.w+2*bezel, fh=fit.h+barH+2*bezel;
   var fx=Math.round((outW-fw)/2), fy=Math.round((outH-fh)/2);
@@ -465,8 +465,16 @@ if(typeof module!=='undefined'&&module.exports){module.exports={SIZE_PRESETS:SIZ
    ctx.restore();
   }
   if(plan.frame==='phone'){
-   var nw=Math.min(120,f.w*0.32),nh=Math.max(8,plan.bezel*0.55);
-   ctx.fillStyle='#111827';rr(ctx,f.x+(f.w-nw)/2,f.y+Math.max(3,(plan.bezel-nh)/2),nw,nh,nh/2);ctx.fill();
+   ctx.fillStyle='#111827';
+   if(f.w>f.h){ /* landscape phone: camera pill on left edge, home bar on right */
+    var ph=Math.min(120,f.h*0.32),pw=Math.max(8,plan.bezel*0.55);
+    rr(ctx,f.x+Math.max(3,(plan.bezel-pw)/2),f.y+(f.h-ph)/2,pw,ph,pw/2);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.55)';
+    rr(ctx,f.x+f.w-plan.bezel+Math.max(3,(plan.bezel-pw)/2),f.y+(f.h-ph)/2,pw,ph,pw/2);ctx.fill();
+   }else{
+    var nw=Math.min(120,f.w*0.32),nh=Math.max(8,plan.bezel*0.55);
+    rr(ctx,f.x+(f.w-nw)/2,f.y+Math.max(3,(plan.bezel-nh)/2),nw,nh,nh/2);ctx.fill();
+   }
   }
  }
  function currentPlan(){
@@ -483,7 +491,7 @@ if(typeof module!=='undefined'&&module.exports){module.exports={SIZE_PRESETS:SIZ
   ctx.save();ctx.scale(scale,scale);draw(ctx,plan,cp.s);ctx.restore();
   var before=state.img?('Original '+state.srcW+' × '+state.srcH+(state.srcBytes?' · '+fmtBytes(state.srcBytes):'')):'Sample frame (no screenshot loaded)';
   var after='Output '+plan.outW+' × '+plan.outH+' px'+(state.lastBlobSize?' · last export '+fmtBytes(state.lastBlobSize):'');
-  $('sizeLine').textContent=before+'  →  '+after+(plan.upscaled&&state.img?'  ·  ⚠ screenshot is smaller than the frame, it will look soft — try Free size or a smaller preset':'');
+  $('sizeLine').textContent=before+'  →  '+after+(cp.s.frame==='phone'&&state.img&&state.srcW>state.srcH?'  ·  Phone frame is landscape for this screenshot — pick Story size or a portrait screenshot for a portrait phone':'')+(plan.upscaled&&state.img?'  ·  ⚠ screenshot is smaller than the frame, it will look soft — try Free size or a smaller preset':'');
  }
  function setSource(img,w,h,bytes,name){
   state.img=img;state.srcW=w;state.srcH=h;state.srcBytes=bytes;state.srcName=name||'';state.lastBlobSize=null;
@@ -545,15 +553,22 @@ if(typeof module!=='undefined'&&module.exports){module.exports={SIZE_PRESETS:SIZ
   });
  });
  $('copyImg').addEventListener('click',function(){
-  if(!navigator.clipboard||typeof ClipboardItem==='undefined'){$('dlMsg').className='msg err';$('dlMsg').textContent='Copy is not supported in this browser — use Download.';return;}
-  if(!state.img){$('dlMsg').className='msg err';$('dlMsg').textContent='Add a screenshot first.';return;}
+  var btn=$('copyImg');
+  function fail(t){$('dlMsg').className='msg err';$('dlMsg').textContent=t;btn.textContent='Copy PNG';}
+  if(!navigator.clipboard||typeof ClipboardItem==='undefined'){fail('Copy is not supported in this browser — use Download.');return;}
+  if(!state.img){fail('Add a screenshot first.');return;}
+  $('dlMsg').className='msg';$('dlMsg').textContent='Copying PNG…';btn.textContent='Copying…';
   var prev=$('format').value;$('format').value='image/png';
-  exportBlob(function(blob,plan){
-   $('format').value=prev;
-   navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){
-    $('dlMsg').className='msg ok';$('dlMsg').textContent='Copied '+plan.outW+' × '+plan.outH+' PNG — paste it anywhere.';
-   },function(){$('dlMsg').className='msg err';$('dlMsg').textContent='Copy was blocked — use Download.';});
+  var planRef=null;
+  var blobPromise=new Promise(function(resolve,reject){
+   exportBlob(function(blob,plan){planRef=plan;resolve(blob);});
   });
+  blobPromise.then(function(){$('format').value=prev;},function(){$('format').value=prev;});
+  navigator.clipboard.write([new ClipboardItem({'image/png':blobPromise})]).then(function(){
+   $('dlMsg').className='msg ok';
+   $('dlMsg').textContent='Copied'+(planRef?' '+planRef.outW+' × '+planRef.outH:'')+' PNG — paste it anywhere.';
+   btn.textContent='Copied ✓';setTimeout(function(){btn.textContent='Copy PNG';},2500);
+  },function(){fail('Copy was blocked by the browser — use Download instead.');});
  });
 
  /* presets: settings only */

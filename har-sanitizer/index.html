@@ -615,7 +615,7 @@ function analyzeHar(har){
   var h=hostOf(e.request&&e.request.url||"");
   if(h&&mainDomain&&registrable(h)!==mainDomain)c.thirdParty++;
  });
- return{counts:c,samples:samples,domains:domainList,mainDomain:mainDomain,entries:entries.length};
+ return{counts:c,samples:samples,domains:domainList,mainDomain:mainDomain,mainHost:domainList.length?domainList[0].name:"",entries:entries.length};
 }
 function walkStrings(obj,fn,depth){
  if(depth>14||obj===null||typeof obj!=="object")return;
@@ -699,7 +699,7 @@ function showFindings(a){
   li.textContent=(n?"✕ ":"✓ ")+o[2]+": "+n+(a.samples[o[0]]&&a.samples[o[0]].length?" — e.g. "+a.samples[o[0]].join(", "):"");
   ul.appendChild(li);
  });
- $("domains").textContent=a.domains.length?("Domains ("+a.domains.length+", main: "+a.mainDomain+"): "+a.domains.slice(0,12).map(function(d){return d.name+" ×"+d.count;}).join(" · ")):"";
+ $("domains").textContent=a.domains.length?("Domains ("+a.domains.length+", main host: "+a.mainHost+(a.mainDomain&&a.mainDomain!==a.mainHost?", registrable domain: "+a.mainDomain:"")+"): "+a.domains.slice(0,12).map(function(d){return d.name+" ×"+d.count;}).join(" · ")):"";
 }
 function loadHar(text,name){
  if(text.length>MAX_BYTES){$("msg").textContent="File is over the 50 MB cap — split it or use a computer.";return;}

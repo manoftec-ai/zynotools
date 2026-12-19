@@ -29,7 +29,7 @@ main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line
 .card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
 label{display:block;font-weight:700;margin:14px 0 7px}
 input[type=file]{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
-.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.row[hidden],[hidden]{display:none!important}.row>*{flex:1 1 140px}
 button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active,.btn:active{transform:scale(.98)}
 .green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.danger{background:#dc2626}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}
 .drop{border:2px dashed #93c5fd;border-radius:14px;padding:22px 16px;text-align:center;color:#334155;background:#eff6ff;cursor:pointer}.drop.over{border-color:#2563eb;background:#dbeafe}.drop b{display:block;font-size:17px;margin-bottom:4px}
@@ -199,6 +199,7 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.4)}
 <h2 style="margin-top:0">1 · Add your image</h2>
 <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add image"><b>Drop image here, or tap to choose</b>JPG, PNG or WebP — or paste from clipboard. Nothing is uploaded.</div>
 <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+<div class="row"><button type="button" id="sampleBtn" class="secondary">Try a sample image</button></div>
 <p class="infoline" id="imgInfo"></p>
 
 <h2>2 · Pick the layout</h2>
@@ -219,7 +220,7 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.4)}
 <div><label for="cols">Columns (1–10)</label><input type="number" id="cols" min="1" max="10" step="1" value="3"></div>
 </div>
 <div class="row">
-<div><label for="aspect">Tile shape</label>
+<div id="aspectWrap"><label for="aspect">Tile shape</label>
 <select id="aspect">
 <option value="1">Square 1:1</option>
 <option value="0.8">Portrait 4:5</option>
@@ -370,7 +371,7 @@ function syncUI(){
   $("naming").value=preset.naming;
   $("sliceRow").hidden=!(preset.layout==="carousel"||preset.layout==="panorama");
   $("customRow").hidden=preset.layout!=="custom";
-  $("aspect").disabled=!(preset.layout==="carousel"||preset.layout==="custom");
+  $("aspectWrap").hidden=!(preset.layout==="carousel"||preset.layout==="custom");
 }
 function drawComposite(ctx,W,H){
   var iw=img.naturalWidth,ih=img.naturalHeight;
@@ -427,6 +428,24 @@ function setFocal(e){var r=$("prevCanvas").getBoundingClientRect();if(!r.width)r
 wrap.addEventListener("pointerdown",function(e){if(!img)return;dragging=true;wrap.setPointerCapture(e.pointerId);setFocal(e);});
 wrap.addEventListener("pointermove",function(e){if(dragging)setFocal(e);});
 wrap.addEventListener("pointerup",function(){dragging=false;});
+function makeSample(){
+  var c=document.createElement("canvas");c.width=3240;c.height=2400;var x=c.getContext("2d");
+  var grad=x.createLinearGradient(0,0,3240,2400);grad.addColorStop(0,"#2563eb");grad.addColorStop(.55,"#7c3aed");grad.addColorStop(1,"#db2777");
+  x.fillStyle=grad;x.fillRect(0,0,3240,2400);
+  x.fillStyle="#fde68a";x.beginPath();x.arc(2580,520,300,0,7);x.fill();
+  x.fillStyle="rgba(15,23,42,.85)";
+  x.beginPath();x.moveTo(0,2400);x.lineTo(900,1050);x.lineTo(1650,2400);x.closePath();x.fill();
+  x.fillStyle="rgba(30,41,59,.9)";
+  x.beginPath();x.moveTo(1100,2400);x.lineTo(2150,850);x.lineTo(3240,2400);x.closePath();x.fill();
+  x.fillStyle="#fff";x.textAlign="center";x.font="800 240px system-ui";x.fillText("ZYNO",1620,760);
+  x.font="700 110px system-ui";x.fillText("Sample image — split me",1620,940);
+  var im=new Image();
+  im.onload=function(){img=im;imgName="zyno-sample.jpg";fx=0.5;fy=0.5;outputs=[];$("outputs").innerHTML="";$("zipBtn").disabled=true;
+    $("imgInfo").textContent="Sample image · "+im.naturalWidth+"×"+im.naturalHeight+" · generated on your device";
+    preview();msg("Sample loaded — pick a layout, then Generate tiles.","ok");};
+  im.src=c.toDataURL("image/jpeg",0.92);
+}
+$("sampleBtn").addEventListener("click",makeSample);
 function handleFile(file){
   if(!file)return;
   if(!/^image\/(jpeg|png|webp)$/.test(file.type)){msg("Please choose a JPG, PNG or WebP image. HEIC? Convert it first with the HEIC to JPG tool.","err");return;}
