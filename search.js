@@ -5,52 +5,68 @@
 (function () {
   'use strict';
   var TOOLS = [
-    { name: 'Image Compressor', url: '/image-compressor/', icon: '🖼️', desc: 'Compress image to exact KB size, no upload.',
+    { name: 'Image Compressor', url: '/image-compressor/', cats: ['image', 'office', 'student', 'file', 'social'], icon: '🖼️', desc: 'Compress image to exact KB size, no upload.',
       aka: 'photo picture image compress resize reduce shrink smaller kb size jpg jpeg png webp file size exact kb 20kb 50kb 100kb 200kb passport upload rejected too large optimize optimise' },
-    { name: 'Image Resizer', url: '/image-resizer/', icon: '📐', desc: 'Resize image to exact pixels or percent, batch.',
+    { name: 'Image Resizer', url: '/image-resizer/', cats: ['image', 'social', 'marketing', 'office'], icon: '📐', desc: 'Resize image to exact pixels or percent, batch.',
       aka: 'resize image photo picture dimension dimensions pixel pixels width height percent scale enlarge shrink bigger smaller 1920 1080 800x600 thumbnail batch' },
-    { name: 'JPG/PNG/WebP Converter', url: '/image-converter/', icon: '🔄', desc: 'Convert JPG, PNG and WebP, batch, no upload.',
+    { name: 'JPG/PNG/WebP Converter', url: '/image-converter/', cats: ['image', 'file', 'office'], icon: '🔄', desc: 'Convert JPG, PNG and WebP, batch, no upload.',
       aka: 'convert converter jpg to png png to jpg webp to jpg jpg to webp png to webp webp to png jpeg format change image photo' },
-    { name: 'HEIC to JPG Converter', url: '/heic-to-jpg/', icon: '📱', desc: 'Convert iPhone HEIC photos to JPG, no upload.',
+    { name: 'HEIC to JPG Converter', url: '/heic-to-jpg/', cats: ['image', 'file', 'everyday', 'student'], icon: '📱', desc: 'Convert iPhone HEIC photos to JPG, no upload.',
       aka: 'heic heif iphone photo to jpg jpeg png convert converter apple ios form rejected wont open upload portal' },
-    { name: 'Image Cropper', url: '/image-cropper/', icon: '✂️', desc: 'Crop photo with drag box and ratio presets.',
+    { name: 'Image Cropper', url: '/image-cropper/', cats: ['image', 'social', 'marketing'], icon: '✂️', desc: 'Crop photo with drag box and ratio presets.',
       aka: 'crop cropper trim cut image photo square 1:1 16:9 9:16 4:3 aspect ratio frame profile picture banner' },
-    { name: 'Passport / Visa Photo Maker', url: '/passport-photo/', icon: '🛂', desc: 'Passport & visa photo size presets + print sheet.',
+    { name: 'Passport / Visa Photo Maker', url: '/passport-photo/', cats: ['student', 'image', 'everyday', 'office'], icon: '🛂', desc: 'Passport & visa photo size presets + print sheet.',
       aka: 'passport photo visa photo id photo 2x2 35x45 45x55 print sheet country size maker studio' },
-    { name: 'Form Photo + Signature', url: '/form-photo/', icon: '🪪', desc: 'Exact px and KB photo & signature for forms.',
+    { name: 'Form Photo + Signature', url: '/form-photo/', cats: ['student', 'office', 'image', 'file'], icon: '🪪', desc: 'Exact px and KB photo & signature for forms.',
       aka: 'passport photo signature sign form exam job application id photo 413x531 600x600 dimension pixel resize crop white background whiten signature size rejected' },
-    { name: 'WhatsApp Without Saving', url: '/whatsapp/', icon: '💬', desc: 'Message on WhatsApp without saving the number.',
+    { name: 'WhatsApp Without Saving', url: '/whatsapp/', cats: ['business', 'everyday', 'social', 'marketing'], icon: '💬', desc: 'Message on WhatsApp without saving the number.',
       aka: 'whatsapp wa message chat number without save saving contact link wa.me copy link send direct open chat unknown number' },
-    { name: 'Screenshot Redactor', url: '/screenshot-redactor/', icon: '⬛', desc: 'Hide OTP, number, email in screenshots.',
+    { name: 'Screenshot Redactor', url: '/screenshot-redactor/', cats: ['privacy', 'image', 'office', 'social'], icon: '⬛', desc: 'Hide OTP, number, email in screenshots.',
       aka: 'screenshot hide blur black pixelate redact censor mask otp code password bank balance email phone number privacy cover secret' },
-    { name: 'EXIF Remover', url: '/exif-remover/', icon: '📍', desc: 'Remove GPS location and photo metadata.',
+    { name: 'EXIF Remover', url: '/exif-remover/', cats: ['privacy', 'image', 'social'], icon: '📍', desc: 'Remove GPS location and photo metadata.',
       aka: 'exif metadata gps location remove strip photo privacy camera model date taken geotag clean' },
-    { name: 'QR Code Generator', url: '/qr/', icon: '🔳', desc: 'Create static QR codes that never expire.',
+    { name: 'QR Code Generator', url: '/qr/', cats: ['business', 'marketing', 'everyday', 'developer'], icon: '🔳', desc: 'Create static QR codes that never expire.',
       aka: 'qr code generate make create wifi whatsapp vcard link barcode print tent card static' },
-    { name: 'QR Scanner', url: '/qr-scanner/', icon: '📷', desc: 'Scan QR from image or camera, on device.',
+    { name: 'QR Scanner', url: '/qr-scanner/', cats: ['everyday', 'business', 'privacy'], icon: '📷', desc: 'Scan QR from image or camera, on device.',
       aka: 'qr scan scanner read decode barcode camera image upload' },
-    { name: 'QR Checker', url: '/qr-checker/', icon: '🩺', desc: 'Will my printed QR expire? Static vs dynamic check + replacement sticker.',
+    { name: 'QR Checker', url: '/qr-checker/', cats: ['business', 'marketing', 'privacy', 'office'], icon: '🩺', desc: 'Will my printed QR expire? Static vs dynamic check + replacement sticker.',
       aka: 'qr checker expire expired stopped working dynamic static diagnoser check printed menu sticker replacement trial subscription' },
-    { name: 'PDF Tools', url: '/pdf/', icon: '📄', desc: 'Merge, split, compress PDF to exact KB, PDF to images.',
+    { name: 'PDF Tools', url: '/pdf/', cats: ['file', 'office', 'student', 'business'], icon: '📄', desc: 'Merge, split, compress PDF to exact KB, PDF to images.',
       aka: 'pdf merge join combine split compress exact kb reduce size optimize optimise pages extract images jpg png document' },
-    { name: 'Packet Checker', url: '/packet-checker/', icon: '🗂️', desc: 'Check every application file before upload — per-slot rules + total limit.',
+    { name: 'Packet Checker', url: '/packet-checker/', cats: ['office', 'student', 'business', 'file'], icon: '🗂️', desc: 'Check every application file before upload — per-slot rules + total limit.',
       aka: 'application packet portal upload rejected file checker documents check before upload visa university scholarship job benefits insurance photo signature pdf total size limit invalid file' },
-    { name: 'WhatsApp Sticker Maker', url: '/whatsapp-sticker/', icon: '😀', desc: '512×512 WhatsApp stickers, no watermark.',
+    { name: 'WhatsApp Sticker Maker', url: '/whatsapp-sticker/', cats: ['social', 'business', 'image', 'everyday'], icon: '😀', desc: '512×512 WhatsApp stickers, no watermark.',
       aka: 'whatsapp sticker make create pack webp 512 caption meme' },
-    { name: '2FA Authenticator', url: '/2fa/', icon: '🔐', desc: 'Live 2FA / TOTP codes from your secret key.',
+    { name: '2FA Authenticator', url: '/2fa/', cats: ['privacy', 'developer', 'everyday'], icon: '🔐', desc: 'Live 2FA / TOTP codes from your secret key.',
       aka: '2fa totp authenticator two factor otp code secret key google authenticator login verification' },
-    { name: 'Password Generator', url: '/password-generator/', icon: '🔑', desc: 'Strong passwords & passphrases on your device.',
+    { name: 'Password Generator', url: '/password-generator/', cats: ['privacy', 'developer', 'everyday'], icon: '🔑', desc: 'Strong passwords & passphrases on your device.',
       aka: 'password generate strong random passphrase secure create' },
-    { name: 'Word Counter', url: '/word-counter/', icon: '🔤', desc: 'Words, characters, sentences, reading time.',
+    { name: 'Word Counter', url: '/word-counter/', cats: ['office', 'student', 'marketing', 'developer'], icon: '🔤', desc: 'Words, characters, sentences, reading time.',
       aka: 'word count counter character letter sentence paragraph reading speaking time essay length' },
-    { name: 'JSON Formatter', url: '/json-formatter/', icon: '🧩', desc: 'Format, validate and minify JSON, no upload.',
+    { name: 'JSON Formatter', url: '/json-formatter/', cats: ['developer', 'office'], icon: '🧩', desc: 'Format, validate and minify JSON, no upload.',
       aka: 'json format formatter beautify validate minify pretty print parse developer' },
-    { name: 'Facebook Post Designer', url: '/facebook-post-designer/', icon: '✍️', desc: 'Fancy English text styles for Facebook.',
+    { name: 'Facebook Post Designer', url: '/facebook-post-designer/', cats: ['social', 'marketing', 'business'], icon: '✍️', desc: 'Fancy English text styles for Facebook.',
       aka: 'facebook post fancy text font style bold italic script copy paste designer caption' },
-    { name: 'Notebook', url: '/notebook/', icon: '📓', desc: 'Temp notes with autosave and history.',
+    { name: 'Notebook', url: '/notebook/', cats: ['office', 'student', 'everyday'], icon: '📓', desc: 'Temp notes with autosave and history.',
       aka: 'note notebook temp temporary text write save memo draft scratchpad' }
   ];
 
+  var CATEGORIES = {
+    office: 'Office Productivity Tools', student: 'Student Education Tools',
+    business: 'Business Small Business Tools', developer: 'Developer Webmaster Tools',
+    image: 'Image Video Media Tools', privacy: 'Privacy Security Tools',
+    social: 'Social Media Creator Tools', file: 'File Document Tools',
+    marketing: 'Marketing SEO Tools', everyday: 'Everyday Utility Tools'
+  };
+  /* Distinctive category words only for search, so generic words like
+     "image" or "file" keep their exact pre-category search behaviour. */
+  var CATEGORY_SEARCH_WORDS = {
+    office: 'office productivity', student: 'student education',
+    business: 'business small business', developer: 'developer webmaster',
+    image: 'video media', privacy: 'privacy security',
+    social: 'creator', file: 'document',
+    marketing: 'marketing seo', everyday: 'everyday utility'
+  };
   function norm(s) {
     return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .replace(/[^a-z0-9]+/g, ' ').trim();
@@ -89,7 +105,8 @@
     var out = [];
     TOOLS.forEach(function (tool) {
       var nameN = norm(tool.name), descN = norm(tool.desc), akaN = norm(tool.aka);
-      var nameW = nameN.split(' '), allW = (nameN + ' ' + descN + ' ' + akaN).split(' ');
+      var catN = norm((tool.cats || []).map(function (c) { return CATEGORY_SEARCH_WORDS[c] || c; }).join(' '));
+      var nameW = nameN.split(' '), allW = (nameN + ' ' + descN + ' ' + akaN + ' ' + catN).split(' ');
       var score = 0;
       if (nameN === q) score += 500;
       else if (nameN.indexOf(q) === 0) score += 260;
@@ -120,7 +137,7 @@
     return { results: out.slice(0, 6), confident: confident };
   }
 
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { search: search, TOOLS: TOOLS }; }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { search: search, TOOLS: TOOLS, CATEGORIES: CATEGORIES }; }
   if (typeof document === 'undefined') return;
 
   var CSS = [
@@ -241,31 +258,62 @@
     var actions = header.querySelector('.top-actions');
     if (actions) header.insertBefore(box, actions); else header.appendChild(box);
 
-    /* Homepage: header search also live-filters the tool cards */
+    /* Homepage: header search + category chips live-filter the tool cards.
+       Both filters combine; neither changes any tool URL. */
     var grid = document.getElementById('tools');
     if (grid && location.pathname === '/') {
       var count = document.createElement('p');
-      count.className = 'zy-count'; count.setAttribute('aria-live', 'polite'); count.hidden = true;
+      count.className = 'zy-count'; count.setAttribute('aria-live', 'polite');
       grid.parentNode.insertBefore(count, grid);
       var cards = Array.prototype.slice.call(grid.querySelectorAll('a.tool'));
-      wire(box, function (q) {
-        if (!q.trim()) {
-          cards.forEach(function (c) { c.style.display = ''; });
-          count.hidden = true; return;
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.cat-chip'));
+      var activeCat = 'all', lastQuery = '';
+      function catFromHash() {
+        var m = /#category=([a-z]+)/.exec(location.hash || '');
+        return (m && CATEGORIES[m[1]]) ? m[1] : 'all';
+      }
+      function applyFilter() {
+        var q = lastQuery, urls = null, r = null;
+        if (q.trim()) {
+          r = search(q); urls = {};
+          r.results.forEach(function (x) { urls[x.tool.url] = true; });
         }
-        var r = search(q), urls = {};
-        r.results.forEach(function (x) { urls[x.tool.url] = true; });
         var shown = 0;
         cards.forEach(function (c) {
-          var on = !!urls[c.getAttribute('href')];
+          var inCat = activeCat === 'all' ||
+            (' ' + (c.getAttribute('data-categories') || '') + ' ').indexOf(' ' + activeCat + ' ') >= 0;
+          var on = inCat && (!urls || !!urls[c.getAttribute('href')]);
           c.style.display = on ? '' : 'none';
           if (on) shown++;
         });
-        count.hidden = false;
-        count.textContent = r.confident
+        chips.forEach(function (ch) {
+          ch.setAttribute('aria-pressed', String(ch.getAttribute('data-cat') === activeCat));
+        });
+        var soon = grid.querySelector('.soon');
+        if (soon) soon.style.display = (activeCat === 'all' && !q.trim()) ? '' : 'none';
+        var label = activeCat === 'all' ? 'All tools' : CATEGORIES[activeCat];
+        count.textContent = (r && r.confident)
           ? 'No matching tool below — see suggestions above.'
-          : shown + (shown === 1 ? ' tool matches' : ' tools match') + ' — tap a suggestion or a card.';
+          : shown + (shown === 1 ? ' tool' : ' tools') + ' · ' + label +
+            (q.trim() ? ' matching your search' : '');
+        return shown;
+      }
+      chips.forEach(function (ch) {
+        ch.addEventListener('click', function () {
+          activeCat = ch.getAttribute('data-cat') || 'all';
+          var hash = activeCat === 'all' ? '#tools' : '#category=' + activeCat;
+          if (history.replaceState) history.replaceState(null, '', hash);
+          else location.hash = hash;
+          applyFilter();
+        });
       });
+      window.addEventListener('hashchange', function () {
+        var next = catFromHash();
+        if (next !== activeCat) { activeCat = next; applyFilter(); }
+      });
+      activeCat = catFromHash();
+      applyFilter();
+      wire(box, function (q) { lastQuery = q; applyFilter(); });
     } else {
       wire(box);
     }

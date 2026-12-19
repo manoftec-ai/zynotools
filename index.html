@@ -31,6 +31,7 @@ h1 .grad{background:linear-gradient(90deg,#2563eb,#7c3aed 55%,#16a34a);-webkit-b
 .sub a{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.sub a:hover,.sub a:active,.sub a:focus{text-decoration:none}.sub a:focus-visible{outline:2px solid #93c5fd;outline-offset:3px;border-radius:6px}.sub{color:#475569;font-size:17px;line-height:1.55;margin:0 auto;max-width:540px;min-height:3.1em;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease}.sub.fade{opacity:0}@media(prefers-reduced-motion:reduce){.sub{transition:none}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 4px}
 .chips span{background:rgba(255,255,255,.85);border:1px solid #e2e8f0;border-radius:99px;padding:7px 12px;font-size:13px;font-weight:650;color:#334155}
+.cat-filter{display:flex;gap:8px;overflow-x:auto;padding:18px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.cat-filter::-webkit-scrollbar{display:none}.cat-chip{flex:none;min-height:44px;padding:10px 14px;border:1px solid #cbd5e1;border-radius:99px;background:rgba(255,255,255,.9);color:#334155;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.cat-chip:hover{border-color:#2563eb;color:#1d4ed8}.cat-chip[aria-pressed="true"]{background:#2563eb;border-color:#2563eb;color:#fff}.cat-chip:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.tools .wide{grid-column:auto}.tools .soon{grid-column:1/-1}
 
 a.tool{display:block;padding:16px;background:rgba(255,255,255,.94);border:1px solid #dbe4f0;border-radius:18px;text-decoration:none;color:#0f172a;box-shadow:0 10px 30px rgba(37,99,235,.08);transition:transform .15s,box-shadow .15s}
@@ -93,7 +94,7 @@ a.tool:active{transform:scale(.99)}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Zyno","url":"https://zynotools.com/","email":"contact@zynotools.com","logo":"https://zynotools.com/icons/icon-512.png","sameAs":["https://www.facebook.com/profile.php?id=61597341884319","https://www.youtube.com/@zynotools","https://www.tiktok.com/@zynotools","https://www.pinterest.com/zynotools/","https://www.linkedin.com/company/zynotools/"],"parentOrganization":{"@type":"Organization","name":"Man Of Technology","url":"https://manoftechnology.com/"}},{"@type":"WebSite","name":"Zyno","url":"https://zynotools.com/"}]}</script>
 </head>
 <body>
-<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">ZYNO</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-photo-privacy">Photo & Privacy <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-photo-privacy" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/image-cropper/">Image Cropper</a><a href="/passport-photo/">Passport / Visa Photo Maker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-whatsapp-qr">WhatsApp & QR <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-whatsapp-qr" hidden><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-pdf-text-notes">PDF, Text & Notes <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-pdf-text-notes" hidden><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-security">Security <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-security" hidden><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><div class="menu-account"><div class="menu-account-title">My Account</div><a href="/account/">👤 My Account</a><a href="/signup/">Sign Up / Log In</a><a href="/account/#histCard">🕘 Saved History</a><a href="/account/#vaultCard">🔐 Saved 2FA &amp; Passwords</a></div></nav></div></header>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">ZYNO</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-office">Office &amp; Productivity Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-office" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-student">Student &amp; Education Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-student" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/word-counter/">Word Counter</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-business">Business &amp; Small Business Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-business" hidden><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/facebook-post-designer/">Facebook Post Designer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-developer">Developer &amp; Webmaster Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-developer" hidden><a href="/qr/">QR Code Generator</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-image">Image, Video &amp; Media Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-image" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/image-cropper/">Image Cropper</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-privacy">Privacy &amp; Security Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-privacy" hidden><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-social">Social Media &amp; Creator Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-social" hidden><a href="/image-compressor/">Image Compressor</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-cropper/">Image Cropper</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/facebook-post-designer/">Facebook Post Designer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-file">File &amp; Document Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-file" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-marketing">Marketing &amp; SEO Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-marketing" hidden><a href="/image-resizer/">Image Resizer</a><a href="/image-cropper/">Image Cropper</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-checker/">QR Checker</a><a href="/word-counter/">Word Counter</a><a href="/facebook-post-designer/">Facebook Post Designer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-everyday">Everyday Utility Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-everyday" hidden><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/notebook/">Notebook</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><div class="menu-account"><div class="menu-account-title">My Account</div><a href="/account/">👤 My Account</a><a href="/signup/">Sign Up / Log In</a><a href="/account/#histCard">🕘 Saved History</a><a href="/account/#vaultCard">🔐 Saved 2FA &amp; Passwords</a></div></nav></div></header>
 <main>
 <section class="hero">
 <span class="pill">⚡ Instant · 🔒 Private · 🆓 Free</span>
@@ -104,144 +105,145 @@ a.tool:active{transform:scale(.99)}
 <div class="chips"><span style="background:#dcfce7;color:#15803d;border-color:#bbf7d0">100% Free</span><span>Privacy First</span><span>No Signup</span></div>
 </section>
 
+<nav class="cat-filter" aria-label="Filter tools by category"><button class="cat-chip" type="button" data-cat="all" aria-pressed="true">All tools</button><button class="cat-chip" type="button" data-cat="office" aria-pressed="false" aria-label="Show Office &amp; Productivity Tools">Office &amp; Productivity</button><button class="cat-chip" type="button" data-cat="student" aria-pressed="false" aria-label="Show Student &amp; Education Tools">Student &amp; Education</button><button class="cat-chip" type="button" data-cat="business" aria-pressed="false" aria-label="Show Business &amp; Small Business Tools">Business &amp; Small Business</button><button class="cat-chip" type="button" data-cat="developer" aria-pressed="false" aria-label="Show Developer &amp; Webmaster Tools">Developer &amp; Webmaster</button><button class="cat-chip" type="button" data-cat="image" aria-pressed="false" aria-label="Show Image, Video &amp; Media Tools">Image, Video &amp; Media</button><button class="cat-chip" type="button" data-cat="privacy" aria-pressed="false" aria-label="Show Privacy &amp; Security Tools">Privacy &amp; Security</button><button class="cat-chip" type="button" data-cat="social" aria-pressed="false" aria-label="Show Social Media &amp; Creator Tools">Social Media &amp; Creator</button><button class="cat-chip" type="button" data-cat="file" aria-pressed="false" aria-label="Show File &amp; Document Tools">File &amp; Document</button><button class="cat-chip" type="button" data-cat="marketing" aria-pressed="false" aria-label="Show Marketing &amp; SEO Tools">Marketing &amp; SEO</button><button class="cat-chip" type="button" data-cat="everyday" aria-pressed="false" aria-label="Show Everyday Utility Tools">Everyday Utility</button></nav>
 <div class="tools" id="tools">
-<a class="tool" href="/image-compressor/">
+<a class="tool" href="/image-compressor/" data-categories="image office student file social">
 <span class="icon i-blue">🖼️</span>
 <span class="badge">POPULAR</span>
 <h2>Image Compressor</h2>
 <p>Exact KB size, no upload.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/image-resizer/">
+<a class="tool" href="/image-resizer/" data-categories="image social marketing office">
 <span class="icon i-blue">📐</span>
 <span class="badge">NEW</span>
 <h2>Image Resizer</h2>
 <p>Exact pixels or percent, batch.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/image-converter/">
+<a class="tool" href="/image-converter/" data-categories="image file office">
 <span class="icon i-purple">🔄</span>
 <span class="badge">NEW</span>
 <h2>JPG/PNG/WebP Converter</h2>
 <p>Convert format, batch, no upload.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/heic-to-jpg/">
+<a class="tool" href="/heic-to-jpg/" data-categories="image file everyday student">
 <span class="icon i-purple">📱</span>
 <span class="badge">NEW</span>
 <h2>HEIC to JPG</h2>
 <p>iPhone photo to JPG, no upload.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/image-cropper/">
+<a class="tool" href="/image-cropper/" data-categories="image social marketing">
 <span class="icon i-green">✂️</span>
 <span class="badge">NEW</span>
 <h2>Image Cropper</h2>
 <p>Drag crop, ratio presets.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/passport-photo/">
+<a class="tool" href="/passport-photo/" data-categories="student image everyday office">
 <span class="icon i-blue">🛂</span>
 <span class="badge">NEW</span>
 <h2>Passport Photo Maker</h2>
 <p>Visa size presets + print sheet.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/form-photo/">
+<a class="tool" href="/form-photo/" data-categories="student office image file">
 <span class="icon i-green">🪪</span>
 <span class="badge">POPULAR</span>
 <h2>Form Photo</h2>
 <p>Exact px and KB for forms.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/whatsapp/">
+<a class="tool" href="/whatsapp/" data-categories="business everyday social marketing">
 <span class="icon i-green">💬</span>
 <span class="badge">POPULAR</span>
 <h2>WhatsApp Link</h2>
 <p>Message without saving the number.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/screenshot-redactor/">
+<a class="tool" href="/screenshot-redactor/" data-categories="privacy image office social">
 <span class="icon i-green">⬛</span>
 <span class="badge">POPULAR</span>
 <h2>Screenshot Redactor</h2>
 <p>Hide OTP, number, email.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/exif-remover/">
+<a class="tool" href="/exif-remover/" data-categories="privacy image social">
 <span class="icon i-green">📍</span>
 <span class="badge">POPULAR</span>
 <h2>EXIF Remover</h2>
 <p>Remove GPS and photo metadata.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool wide" href="/2fa/">
+<a class="tool wide" href="/2fa/" data-categories="privacy developer everyday">
 <span class="icon i-blue">🛡️</span>
 <h2>2FA Generator</h2>
 <p>Private authenticator codes with a true 30-second countdown.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/qr/">
+<a class="tool" href="/qr/" data-categories="business marketing everyday developer">
 <span class="icon i-blue">🔳</span>
 <h2>QR Generator</h2>
 <p>Create static QR codes that never expire.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/qr-scanner/">
+<a class="tool" href="/qr-scanner/" data-categories="everyday business privacy">
 <span class="icon i-purple">📷</span>
 <h2>QR Scanner</h2>
 <p>Scan images and camera, on your device.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/qr-checker/">
+<a class="tool" href="/qr-checker/" data-categories="business marketing privacy office">
 <span class="icon i-purple">🩺</span>
 <h2>QR Checker</h2>
 <p>Will my printed QR expire? Check + replacement sticker.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/pdf/">
+<a class="tool" href="/pdf/" data-categories="file office student business">
 <span class="icon i-purple">📄</span>
 <h2>PDF Tools</h2>
 <p>Merge, split, optimize, PDF to images.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/packet-checker/">
+<a class="tool" href="/packet-checker/" data-categories="office student business file">
 <span class="icon i-green">🗂️</span>
 <h2>Packet Checker</h2>
 <p>Check every application file before upload.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/whatsapp-sticker/">
+<a class="tool" href="/whatsapp-sticker/" data-categories="social business image everyday">
 <span class="icon i-green">😀</span>
 <h2>WhatsApp Sticker Maker</h2>
 <p>512×512 stickers, no watermark.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/password-generator/">
+<a class="tool" href="/password-generator/" data-categories="privacy developer everyday">
 <span class="icon i-blue">🔑</span>
 <h2>Password Generator</h2>
 <p>Strong passwords on your device.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/word-counter/">
+<a class="tool" href="/word-counter/" data-categories="office student marketing developer">
 <span class="icon i-green">🔤</span>
 <h2>Word Counter</h2>
 <p>Words, characters and reading time.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/json-formatter/">
+<a class="tool" href="/json-formatter/" data-categories="developer office">
 <span class="icon i-blue">{ }</span>
 <h2>JSON Formatter</h2>
 <p>Format and validate, no upload.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/facebook-post-designer/">
+<a class="tool" href="/facebook-post-designer/" data-categories="social marketing business">
 <span class="icon i-blue">✍️</span>
 <h2>Facebook Post Designer</h2>
 <p>Fancy English text for Facebook.</p>
 <div class="go">Open tool →</div>
 </a>
-<a class="tool" href="/notebook/">
+<a class="tool" href="/notebook/" data-categories="office student everyday">
 <span class="icon i-green">📓</span>
 <h2>Notebook</h2>
 <p>Temp notes, saved history.</p>
