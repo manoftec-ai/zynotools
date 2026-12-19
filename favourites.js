@@ -40,6 +40,7 @@
     ['favicon-generator', '⭐ Favicon Generator', '/favicon-generator/'],
     ['image-accessibility-checker', '♿ Image Accessibility Checker', '/image-accessibility-checker/'],
     ['diff-checker', '🔀 Diff Checker', '/diff-checker/'],
+    ['screenshot-beautifier', '🖼️ Screenshot Beautifier', '/screenshot-beautifier/'],
     ['notebook', '📓 Notebook', '/notebook/'],
     ['2fa', '🛡️ 2FA Authenticator', '/2fa/'],
     ['password-generator', '🔑 Password Generator', '/password-generator/']

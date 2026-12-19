@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://ycaoatvojojdqvtsoakz.supabase.co; manifest-src 'self'; worker-src 'self' blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screenshot Beautifier — Exact Social Sizes, No Upload | Zyno</title>
+<meta name="description" content="Beautify screenshots at exact X, LinkedIn, Instagram and OG sizes: gradient, solid or blurred background, browser or phone frame, shadow. Free, no upload.">
+<link rel="canonical" href="https://zynotools.com/screenshot-beautifier/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zyno">
+<meta property="og:title" content="Screenshot Beautifier — Exact Social Sizes, No Upload | Zyno">
+<meta property="og:description" content="Screenshot on a gradient, solid or blurred background at exact social sizes, with browser/phone frame. On your device, no upload.">
+<meta property="og:url" content="https://zynotools.com/screenshot-beautifier/"><meta property="og:image" content="https://zynotools.com/icons/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Zyno — Free Tools, No Sign Up"><meta name="twitter:image" content="https://zynotools.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Screenshot Beautifier — Exact Social Sizes, No Upload | Zyno">
+<meta name="twitter:description" content="Exact X, LinkedIn, Instagram and OG sizes with frame and shadow. Free, no upload, no watermark.">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Zyno Screenshot Beautifier", "url": "https://zynotools.com/screenshot-beautifier/", "applicationCategory": "DesignApplication", "operatingSystem": "Any modern web browser", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": "Exact X, LinkedIn, Instagram and OG export sizes, gradient/solid/blurred background, browser and phone frames, rounded corners, shadow, PNG/JPG/WebP, settings presets"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What exact sizes can I export?", "acceptedAnswer": {"@type": "Answer", "text": "OG/share card 1200 × 630, X post 1600 × 900, LinkedIn post 1200 × 627, Instagram square 1080 × 1080, Instagram portrait 1080 × 1350, story/reel cover 1080 × 1920, or Free mode which keeps your screenshot at its original pixels and adds padding around it. The downloaded file is exactly those pixels — check the size line under the preview before you download."}}, {"@type": "Question", "name": "Will my screenshot be cropped or stretched?", "acceptedAnswer": {"@type": "Answer", "text": "No. The screenshot is scaled to fit inside your padding while keeping its aspect ratio, so nothing is cropped or distorted. If your screenshot is much taller or wider than the chosen size, the background fills the remaining space. Free mode never rescales the screenshot at all."}}, {"@type": "Question", "name": "What is the blurred background made from?", "acceptedAnswer": {"@type": "Answer", "text": "A tiny downscaled copy of your own screenshot, stretched to cover the canvas — so the colours always match your image and it stays fast even on a phone. It is a soft colour wash, not a readable copy of your screenshot."}}, {"@type": "Question", "name": "Should I redact before or after beautifying?", "acceptedAnswer": {"@type": "Answer", "text": "Before. Beautifying does not hide anything — every notification, email, balance or token in the screenshot stays visible inside the frame. Black out secrets with Screenshot Redactor and check hidden photo data with Safe-to-Share first, then beautify the clean version."}}, {"@type": "Question", "name": "Is my screenshot uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Drawing, framing and export happen entirely in your browser. Presets store only size, background and frame settings in this browser, never your screenshot. An account stores rules, presets and preferences only, never your files."}}, {"@type": "Question", "name": "Why does my export look soft?", "acceptedAnswer": {"@type": "Answer", "text": "If the screenshot is smaller than the frame it has to be scaled up, and the size line warns you when that happens. Use a larger screenshot, pick a smaller preset, or use Free mode which keeps the original pixels. PNG keeps text sharpest; JPG and WebP make smaller files."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zyno", "item": "https://zynotools.com/"}, {"@type": "ListItem", "position": 2, "name": "Screenshot Beautifier", "item": "https://zynotools.com/screenshot-beautifier/"}]}]}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifests/screenshot-beautifier.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;min-height:100vh;background:radial-gradient(640px 320px at 12% -5%,#dbeafe,transparent 60%),radial-gradient(640px 340px at 92% 0,#dcfce7,transparent 60%),radial-gradient(560px 320px at 50% 112%,#fae8ff,transparent 60%),linear-gradient(160deg,#eef4ff,#f3fbf7)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.logo{flex:1;display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#0f172a;text-decoration:none}.logo b{background:linear-gradient(90deg,#2563eb,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#16a34a)}
+.top nav{display:flex;align-items:center;gap:14px}.top nav a{color:#334155;text-decoration:none;font-weight:650}.top .cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:9px 15px;border-radius:99px}
+main{max-width:680px;margin:0 auto;padding:32px 18px 26px}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1 span{color:#2563eb}h2{font-size:21px;margin:26px 0 8px}h3{font-size:16px;margin:16px 0 6px}p,li{color:#475569;line-height:1.6}
+.card{background:rgba(255,255,255,.96);border:1px solid #dbe4f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+label{display:block;font-weight:700;margin:14px 0 7px}
+input[type=file]{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+button,.btn{display:block;text-align:center;font-size:16px;padding:13px;border:0;border-radius:11px;background:#2563eb;color:#fff;cursor:pointer;font-weight:750;text-decoration:none;font-family:inherit}button:active,.btn:active{transform:scale(.98)}
+.green{background:#16a34a}.secondary{background:#e8eef7;color:#0f172a}.danger{background:#dc2626}.purple{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.drop{border:2px dashed #93c5fd;border-radius:14px;padding:22px 16px;text-align:center;color:#334155;background:#eff6ff;cursor:pointer}.drop.over{border-color:#2563eb;background:#dbeafe}.drop b{display:block;font-size:17px;margin-bottom:4px}
+.msg{min-height:22px;margin:12px 0 0;font-size:14px}.err{color:#b91c1c}.ok{color:#15803d}.warnbox{background:#fffbeb;border:1px solid #fcd34d;border-radius:11px;padding:11px 13px;color:#92400e;font-size:14px;line-height:1.55;margin-top:12px}
+video{width:100%;border-radius:14px;background:#0f172a;display:none;margin-top:14px}
+#preview{display:none;max-width:100%;max-height:260px;border-radius:12px;margin:14px auto 0}
+.result{border:1.5px solid #bbf7d0;background:#f0fdf4;border-radius:14px;padding:16px;margin-top:14px}.result h3{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:#15803d}
+.domain{font-size:21px;font-weight:850;word-break:break-all;color:#0f172a}.fullurl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;color:#475569;margin-top:4px}
+.kv{display:grid;grid-template-columns:auto 1fr auto;gap:7px 12px;align-items:center;margin-top:10px}.kv .k{font-weight:700;color:#334155}.kv .v{word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.kv button{padding:7px 12px;font-size:13px}
+.raw{margin-top:12px}.raw summary{font-size:13px;color:#64748b;cursor:pointer;font-weight:650}.raw div{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:#f1f5f9;border-radius:10px;padding:11px;margin-top:8px;white-space:pre-wrap}
+details.faq{background:rgba(255,255,255,.9);border:1px solid #e2e8f0;border-radius:13px;padding:14px 16px;margin-top:10px}details.faq summary{font-weight:750;cursor:pointer}details.faq p{margin:8px 0 0}
+.cta-card{background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#0e7490);color:#fff;border-radius:18px;padding:22px;margin-top:24px}.cta-card p{color:#e0e7ff}.cta-card a{display:block;text-align:center;background:#fff;color:#1d4ed8;font-weight:850;text-decoration:none;padding:13px;border-radius:11px}
+.rel{margin-top:18px;line-height:1.9}.rel a{color:#2563eb;font-weight:650}
+.foot{max-width:680px;margin:0 auto;padding:8px 18px 34px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.8}.foot a{color:#64748b}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.trust span{background:#fff;border:1px solid #dbe4f0;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:650;color:#334155}
+
+/* Zyno hamburger menu */
+.top .top-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;padding:0;border:1px solid #cbd5e1;border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#0f172a}
+.menu-btn:hover{border-color:#94a3b8}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.site-menu{position:absolute;top:calc(100% + 8px);right:14px;z-index:50;width:min(280px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 45px rgba(15,23,42,.18)}
+.site-menu[hidden]{display:none}
+.site-menu nav{display:block}
+.site-menu a{display:block;padding:10px 12px;border-radius:10px;color:#0f172a;text-decoration:none;font-weight:650}
+.site-menu a:hover{background:#f1f5f9}
+
+.menu-btn{width:44px;height:44px;gap:3.5px;border:0;border-radius:10px;background:transparent}
+.menu-btn span{width:14px;height:1.8px}
+.menu-btn:hover{background:#f1f5f9}
+.submenu-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:#0f172a;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.submenu-btn:hover,.site-menu a:hover{background:#f1f5f9}
+.submenu-btn .chev{font-size:12px;color:#64748b;transition:transform .15s}
+.submenu-btn[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.submenu{margin:2px 0 4px 12px;padding-left:8px;border-left:2px solid #e2e8f0}
+.submenu a{padding:8px 10px;font-weight:550;font-size:15px}
+.foot-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+.foot-menu a{color:#64748b;text-decoration:none}
+.foot-menu a:hover{color:#0f172a;text-decoration:underline}
+.foot-brand{margin-top:8px;font-size:12px;color:#94a3b8}
+
+.brand{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.05}
+@media(max-width:460px){.top{padding:10px 12px;gap:8px}.logo{gap:7px;font-size:18px}.mark{width:30px;height:30px}.brand{gap:7px}}
+@media(max-width:360px){.logo{font-size:17px}}
+
+/* Zyno grouped menu + My Account */
+.site-menu{width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.menu-group-btn{margin-top:4px;color:#475569;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-group-btn .chev{font-size:14px}
+.site-menu a[aria-current="page"]{background:#e0e7ff;color:#1d4ed8}
+.menu-account{margin-top:10px;padding:8px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff}
+.menu-account-title{padding:4px 12px 2px;color:#2563eb;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.menu-account a{font-weight:650}
+@media (max-width:480px){.site-menu a,.submenu-btn{padding-top:12px;padding-bottom:12px}.submenu a{padding-top:11px;padding-bottom:11px}}
+
+textarea,input[type=text],input[type=url],select{width:100%;font-size:16px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit;color:#0f172a}
+textarea{min-height:84px;resize:vertical}
+.verdict{border-radius:14px;padding:16px;margin-top:16px;border:1.5px solid}
+.verdict h3{margin:0 0 6px;font-size:19px;text-transform:none;letter-spacing:0}
+.verdict.green{background:#f0fdf4;border-color:#86efac}.verdict.green h3{color:#15803d}
+.verdict.amber{background:#fffbeb;border-color:#fcd34d}.verdict.amber h3{color:#b45309}
+.verdict.red{background:#fef2f2;border-color:#fca5a5}.verdict.red h3{color:#b91c1c}
+.verdict ul{margin:8px 0 0;padding-left:20px}
+.payload{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;background:rgba(255,255,255,.75);border:1px solid #e2e8f0;border-radius:10px;padding:11px;margin-top:10px;white-space:pre-wrap}
+#replCanvas{display:none;max-width:100%;width:260px;height:260px;margin:14px auto 0;background:#fff;border:1px solid #e2e8f0;border-radius:12px}
+.subcard{border-top:1px solid #e2e8f0;margin-top:22px;padding-top:6px}
+#printArea{display:none}
+@media print{
+@page{size:A4;margin:15mm}
+body{background:#fff}
+body>*:not(#printArea){display:none!important}
+#printArea{display:block;color:#000;font-family:system-ui,Arial,sans-serif}
+#printArea .sticker{display:inline-block;border:1px dashed #666;padding:3mm;text-align:center}
+#printArea .sticker img{display:block}
+#printArea .dest{font-size:9pt;word-break:break-all;margin-top:3mm;max-width:170mm}
+#printArea .ruler{width:50mm;border-top:2px solid #000;margin-top:10mm;padding-top:2mm;font-size:9pt}
+#printArea .note{font-size:10pt;margin-top:6mm;line-height:1.5}
+}
+
+main{max-width:860px}.foot{max-width:860px}
+input[type=text],input[type=number],select,textarea{width:100%;font-size:16px;padding:11px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+.checkline{display:inline-flex;align-items:center;gap:7px;font-weight:650;margin:6px 12px 6px 0}
+.checkline input{width:18px;height:18px}
+.slot{border:1.5px solid #dbe4f0;border-radius:16px;padding:16px;margin:14px 0;background:#fbfdff}
+.slot-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.slot-no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2563eb;color:#fff;font-weight:850;flex:0 0 auto}
+.slot-name{flex:1 1 180px;font-weight:750}
+.slot .drop{margin-top:12px}
+.rules{margin-top:12px;border-top:1px solid #e2e8f0;padding-top:10px}
+.rules summary{font-weight:750;cursor:pointer;color:#334155}
+.fmtrow{display:flex;flex-wrap:wrap}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.grid4 label{margin-top:10px}
+.hint{font-size:13.5px;color:#64748b}
+.issues{list-style:none;padding:0;margin:10px 0}
+.issues li{padding:9px 12px;border-radius:10px;margin:7px 0;font-size:14.5px;line-height:1.55}
+.issues li.pass{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.issues li.warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e}
+.issues li.fail{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.fixlink{font-weight:800;color:#1d4ed8;white-space:nowrap}
+button.small{padding:6px 11px;font-size:13px;display:inline-block}
+.infoline{font-weight:750;color:#0f172a;margin:12px 0 0}
+.prevline{font-size:13.5px;color:#64748b;margin:4px 0 0}
+.checking{color:#64748b}
+.summary{border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:15px 16px;line-height:1.65;color:#1e3a5f}
+.summary .good{color:#15803d;font-weight:800}.summary .mid{color:#b45309;font-weight:800}.summary .bad{color:#b91c1c;font-weight:800}
+
+.finding{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #e2e8f0;border-radius:11px;margin-top:8px;background:#fff}
+.pill{flex:none;font-size:11px;font-weight:850;letter-spacing:.05em;padding:3px 9px;border-radius:99px;margin-top:2px}
+.pill.pass{background:#dcfce7;color:#15803d}.pill.warn{background:#fef3c7;color:#b45309}.pill.fail{background:#fee2e2;color:#b91c1c}
+.finding b{display:block}.finding span{color:#475569;font-size:14px;line-height:1.5;word-break:break-word}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-weight:600;margin:10px 0}.checkline input{width:20px;height:20px;flex:none;margin-top:1px}
+table.ba{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}table.ba th,table.ba td{border:1px solid #e2e8f0;padding:8px;text-align:left}table.ba th{background:#f1f5f9}
+#previewImg{display:none;max-width:100%;max-height:240px;border-radius:12px;margin:14px auto 0}
+
+select{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+#focalWrap{position:relative;display:block;width:fit-content;max-width:100%;margin:0 auto;cursor:crosshair;touch-action:none;line-height:0}
+#focalWrap img{display:block;width:auto;height:auto;max-width:100%;max-height:380px;border-radius:12px}
+#focalDot{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid #f59e0b;border-radius:50%;background:rgba(245,158,11,.25);pointer-events:none;box-shadow:0 0 0 2px #fff}
+.size-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #dbe4f0;border-radius:11px;margin-top:8px;background:#fff;cursor:pointer;font-weight:600}
+.size-row input{width:20px;height:20px;flex:none}
+.out-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid #bbf7d0;border-radius:11px;margin-top:8px;background:#f0fdf4;flex-wrap:wrap}
+.out-row .btn{padding:9px 16px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.4)}
+
+select{width:100%;font-size:15px;padding:12px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+#focalWrap{position:relative;display:block;width:fit-content;max-width:100%;margin:0 auto;cursor:crosshair;touch-action:none;line-height:0}
+#prevCanvas{display:none;max-width:100%;height:auto;border-radius:12px;background:#e2e8f0}
+#focalDot{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid #f59e0b;border-radius:50%;background:rgba(245,158,11,.25);pointer-events:none;box-shadow:0 0 0 2px #fff}
+.out-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid #bbf7d0;border-radius:11px;margin-top:8px;background:#f0fdf4;flex-wrap:wrap}
+.out-row .btn{padding:9px 16px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.4)}
+.prog{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:12px;display:none}
+.prog i{display:block;height:100%;width:0;background:#16a34a;transition:width .15s}
+
+.mode-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.mode-row button{flex:1 1 140px}
+.mode-row button[aria-pressed="true"]{background:#1d4ed8;box-shadow:inset 0 0 0 2px #93c5fd}
+input[type=color]{width:100%;height:48px;padding:4px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff}
+input[type=range]{width:100%}
+.prev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.mock{border:1.5px solid #dbe4f0;border-radius:14px;padding:14px;background:#f8fafc}
+.mock h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#64748b}
+.tabmock{display:flex;align-items:center;gap:8px;background:#e2e8f0;border-radius:10px 10px 0 0;padding:9px 12px;font-size:13.5px;font-weight:650;color:#334155;max-width:260px}
+.tabmock img{width:16px;height:16px}
+.tabbar{background:#fff;border:1px solid #e2e8f0;border-top:0;border-radius:0 0 10px 10px;padding:8px 12px;font-size:13px;color:#64748b;max-width:260px}
+.phonemock{display:flex;flex-direction:column;align-items:center;gap:6px;background:linear-gradient(160deg,#1e293b,#334155);border-radius:18px;padding:20px 10px;color:#fff;font-size:13px;font-weight:650}
+.phonemock img{width:64px;height:64px;border-radius:16px}
+.sizerow{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.sizerow figure{margin:0;text-align:center;font-size:12px;color:#64748b}
+.sizerow img{display:block;margin:0 auto 4px;image-rendering:auto}
+.snippet{width:100%;min-height:150px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+.bigprev{display:block;width:160px;height:160px;margin:14px auto 0;border-radius:24px;border:1px solid #e2e8f0;background:repeating-conic-gradient(#e2e8f0 0 25%,#fff 0 50%) 0 0/20px 20px}
+</style>
+<style>
+.ctl-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+@media(max-width:560px){.ctl-grid{grid-template-columns:1fr}}
+select,input[type=text]{width:100%;font-size:15px;padding:11px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;font-family:inherit}
+input[type=range]{width:100%;accent-color:#2563eb}
+input[type=color]{width:100%;height:44px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;padding:4px}
+.check{display:flex;align-items:center;gap:9px;font-weight:700;margin:16px 0 0;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:#2563eb}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.swatches button{flex:0 0 auto;width:46px;height:34px;padding:0;border-radius:9px;border:2px solid #e2e8f0}
+.swatches button[aria-pressed=true]{border-color:#2563eb;outline:2px solid #93c5fd}
+#stage{width:100%;height:auto;display:block;border-radius:14px;border:1px solid #dbe4f0;background:#f1f5f9;margin-top:14px}
+.size-line{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;color:#334155;margin-top:10px;line-height:1.7;word-break:break-word}
+.handoff{background:#fffbeb;border:1.5px solid #fcd34d;border-radius:14px;padding:14px 16px;margin-top:16px;color:#92400e;line-height:1.6}
+.handoff a{color:#b45309;font-weight:800}
+.val{font-weight:800;color:#2563eb}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">Z</span><span class="brand"><span class="brand-name">ZYNO</span></span></a><nav class="top-actions" aria-label="Primary"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></nav><div class="site-menu" id="site-menu" hidden><nav aria-label="Site menu"><a href="/">Home</a><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-office">Office &amp; Productivity Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-office" hidden><a href="/diff-checker/">Diff Checker</a><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/notebook/">Notebook</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/har-sanitizer/">HAR Sanitizer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-student">Student &amp; Education Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-student" hidden><a href="/diff-checker/">Diff Checker</a><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/word-counter/">Word Counter</a><a href="/notebook/">Notebook</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-business">Business &amp; Small Business Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-business" hidden><a href="/diff-checker/">Diff Checker</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/batch-watermark/">Batch Watermark</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/og-preview/">OG Preview + Fixer</a><a href="/favicon-generator/">Favicon Generator</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-developer">Developer &amp; Webmaster Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-developer" hidden><a href="/diff-checker/">Diff Checker</a><a href="/qr/">QR Code Generator</a><a href="/word-counter/">Word Counter</a><a href="/json-formatter/">JSON Formatter</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/color-extractor/">Color Extractor</a><a href="/og-preview/">OG Preview + Fixer</a><a href="/har-sanitizer/">HAR Sanitizer</a><a href="/favicon-generator/">Favicon Generator</a><a href="/image-accessibility-checker/">Image Accessibility Checker</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-image">Image, Video &amp; Media Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-image" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/image-cropper/">Image Cropper</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/social-size-pack/">Social Size Pack</a><a href="/batch-watermark/">Batch Watermark</a><a href="/color-extractor/">Color Extractor</a><a href="/grid-splitter/">Grid Splitter</a><a href="/favicon-generator/">Favicon Generator</a><a href="/image-accessibility-checker/">Image Accessibility Checker</a><a href="/screenshot-beautifier/">Screenshot Beautifier</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-privacy">Privacy &amp; Security Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-privacy" hidden><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a><a href="/secrets-scrubber/">Secrets Scrubber</a><a href="/qr-scanner/">QR Scanner</a><a href="/qr-checker/">QR Checker</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a><a href="/har-sanitizer/">HAR Sanitizer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-social">Social Media &amp; Creator Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-social" hidden><a href="/image-compressor/">Image Compressor</a><a href="/screenshot-redactor/">Screenshot Redactor</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-resizer/">Image Resizer</a><a href="/image-cropper/">Image Cropper</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a><a href="/batch-watermark/">Batch Watermark</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/color-extractor/">Color Extractor</a><a href="/og-preview/">OG Preview + Fixer</a><a href="/grid-splitter/">Grid Splitter</a><a href="/image-accessibility-checker/">Image Accessibility Checker</a><a href="/screenshot-beautifier/">Screenshot Beautifier</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-file">File &amp; Document Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-file" hidden><a href="/image-compressor/">Image Compressor</a><a href="/form-photo/">Form Photo + Signature</a><a href="/image-converter/">JPG/PNG/WebP Converter</a><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/pdf/">PDF Tools</a><a href="/packet-checker/">Packet Checker</a><a href="/safe-to-share/">Safe-to-Share Sanitizer</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-marketing">Marketing &amp; SEO Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-marketing" hidden><a href="/image-resizer/">Image Resizer</a><a href="/image-cropper/">Image Cropper</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/qr/">QR Code Generator</a><a href="/qr-checker/">QR Checker</a><a href="/word-counter/">Word Counter</a><a href="/facebook-post-designer/">Facebook Post Designer</a><a href="/social-size-pack/">Social Size Pack</a><a href="/csv-checker/">CSV Import Preflight</a><a href="/batch-watermark/">Batch Watermark</a><a href="/utm-builder/">UTM Builder + QR</a><a href="/color-extractor/">Color Extractor</a><a href="/og-preview/">OG Preview + Fixer</a><a href="/grid-splitter/">Grid Splitter</a><a href="/favicon-generator/">Favicon Generator</a><a href="/image-accessibility-checker/">Image Accessibility Checker</a><a href="/screenshot-beautifier/">Screenshot Beautifier</a></div><button class="submenu-btn menu-group-btn" type="button" aria-expanded="false" aria-controls="menu-cat-everyday">Everyday Utility Tools <span class="chev" aria-hidden="true">▾</span></button><div class="submenu" id="menu-cat-everyday" hidden><a href="/heic-to-jpg/">HEIC to JPG Converter</a><a href="/passport-photo/">Passport / Visa Photo Maker</a><a href="/whatsapp/">WhatsApp Without Saving</a><a href="/whatsapp-sticker/">WhatsApp Sticker Maker</a><a href="/qr/">QR Code Generator</a><a href="/qr-scanner/">QR Scanner</a><a href="/notebook/">Notebook</a><a href="/2fa/">2FA Authenticator</a><a href="/password-generator/">Password Generator</a></div><div class="menu-account"><div class="menu-account-title">My Account</div><a href="/account/">👤 My Account</a><a href="/signup/">Sign Up / Log In</a><a href="/account/#histCard">🕘 Saved History</a><a href="/account/#vaultCard">🔐 Saved 2FA &amp; Passwords</a></div></nav></div></header>
+<main>
+<h1>Screenshot Beautifier — <span>Exact Social Sizes</span></h1>
+<p>Drop a screenshot and put it on a <b>gradient, solid or blurred background</b> with rounded corners, shadow and an optional <b>browser or phone frame</b> — exported at the <b>exact pixel size</b> for X, LinkedIn, Instagram or OG share cards, not an approximate crop. Before you post, hand off to <a href="/safe-to-share/">Safe-to-Share</a> and <a href="/screenshot-redactor/">Screenshot Redactor</a> so a token, email or notification never ships inside the pretty frame. Everything runs on your device; your screenshot is never uploaded.</p>
+<div class="trust"><span>100% Free</span><span>Privacy First</span><span>No Sign Up</span><span>Exact px export</span></div>
+
+<section class="card" aria-label="Screenshot beautifier tool">
+<h2 style="margin-top:0">1 · Add your screenshot</h2>
+<div class="drop" id="drop" role="button" tabindex="0" aria-label="Drop a screenshot image, or tap to choose a file"><b>Drop screenshot here</b>or tap to choose · paste (Ctrl/⌘+V) works too · PNG, JPG, WebP</div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="row"><button type="button" id="sample" class="secondary">Try a sample screenshot</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<canvas id="stage" width="1200" height="630" role="img" aria-label="Preview of your beautified screenshot"></canvas>
+<p class="size-line" id="sizeLine">No screenshot yet — the preview shows the sample frame. Output size updates as you change settings.</p>
+
+<h2>2 · Size &amp; background</h2>
+<div class="ctl-grid">
+<div><label for="preset">Output size (exact)</label>
+<select id="preset">
+<option value="og">OG / share card — 1200 × 630</option>
+<option value="x">X (Twitter) post — 1600 × 900</option>
+<option value="linkedin">LinkedIn post — 1200 × 627</option>
+<option value="ig-square">Instagram square — 1080 × 1080</option>
+<option value="ig-portrait">Instagram portrait — 1080 × 1350</option>
+<option value="story">Story / Reel cover — 1080 × 1920</option>
+<option value="free">Free — screenshot + padding, no crop</option>
+</select></div>
+<div><label for="bgType">Background</label>
+<select id="bgType">
+<option value="gradient">Gradient</option>
+<option value="solid">Solid colour</option>
+<option value="blur">Blurred screenshot</option>
+</select></div>
+</div>
+<label>Gradient</label>
+<div class="swatches" id="swatches" role="group" aria-label="Gradient choices"></div>
+<div class="ctl-grid">
+<div><label for="solidColor">Solid colour</label><input type="color" id="solidColor" value="#2563eb"></div>
+<div><label for="padding">Padding <span class="val" id="paddingVal">8%</span></label><input type="range" id="padding" min="0" max="25" step="1" value="8"></div>
+</div>
+
+<h2>3 · Frame &amp; finish</h2>
+<div class="ctl-grid">
+<div><label for="frame">Frame</label>
+<select id="frame">
+<option value="browser">Browser window</option>
+<option value="phone">Phone</option>
+<option value="none">None — screenshot only</option>
+</select></div>
+<div><label for="radius">Corner radius <span class="val" id="radiusVal">18px</span></label><input type="range" id="radius" min="0" max="48" step="2" value="18"></div>
+<div><label for="format">Export format</label>
+<select id="format">
+<option value="image/png">PNG — sharpest text</option>
+<option value="image/jpeg">JPG — smaller file</option>
+<option value="image/webp">WebP — smallest, modern</option>
+</select></div>
+<div><label for="quality">JPG/WebP quality <span class="val" id="qualityVal">92</span></label><input type="range" id="quality" min="50" max="100" step="1" value="92"></div>
+</div>
+<label class="check"><input type="checkbox" id="shadow" checked> Drop shadow</label>
+
+<div class="handoff"><b>Before you post:</b> a beautified screenshot still shows everything in it. Check hidden photo data with <a href="/safe-to-share/">Safe-to-Share Sanitizer</a> and black out OTPs, emails or balances with <a href="/screenshot-redactor/">Screenshot Redactor</a> — then beautify the clean version.</div>
+
+<h2>4 · Download</h2>
+<div class="row"><button type="button" id="download" class="green">Download exact-size image</button><button type="button" id="copyImg" class="secondary">Copy PNG</button></div>
+<p class="msg" id="dlMsg" aria-live="polite"></p>
+
+<h2>Presets (settings only)</h2>
+<p style="margin:0">Your settings auto-save in this browser. Named presets store size, background and frame settings only — <b>never your screenshot</b>.</p>
+<div class="ctl-grid">
+<div><label for="presetName">Preset name</label><input type="text" id="presetName" placeholder="e.g. LinkedIn launch" maxlength="40"></div>
+<div><label for="presetList">Saved presets</label><select id="presetList"><option value="">— none saved —</option></select></div>
+</div>
+<div class="row"><button type="button" id="savePreset" class="secondary">Save preset</button><button type="button" id="deletePreset" class="secondary">Delete preset</button><button type="button" id="reset" class="secondary">Reset settings</button></div>
+</section>
+
+<section class="cta-card"><h2 style="margin-top:0">Create your free Zyno account</h2><p>Save this tool as a favourite. Background, frame and size presets already save on this device as a guest; with an account, presets are planned to sync. An account stores rules, presets and preferences only — <b>never your files</b>. Beautifying and downloading above stay free with no sign-up, and your screenshot is never uploaded either way.</p><a href="/signup/">Sign up</a></section>
+<p class="rel">Related tools: <a href="/screenshot-redactor/">Screenshot Redactor</a> · <a href="/safe-to-share/">Safe-to-Share Sanitizer</a> · <a href="/social-size-pack/">Social Size Pack</a> · <a href="/grid-splitter/">Grid Splitter</a> · <a href="/og-preview/">OG Preview + Fixer</a> · <a href="/image-compressor/">Image Compressor</a></p>
+<h2>How it works</h2>
+<p>Your screenshot is drawn onto a canvas at the exact output size you picked — 1600 × 900 for X, 1200 × 627 for LinkedIn, 1080 × 1080 or 1080 × 1350 for Instagram, 1200 × 630 for OG share cards — scaled to fit inside your padding without cropping or stretching. The blurred background is made from a tiny downscaled copy of your own screenshot, so it matches your colours and stays fast. Export is a real PNG, JPG or WebP at those exact pixels, ready to upload. Need every platform size at once? <a href="/social-size-pack/">Social Size Pack</a> makes the whole ZIP.</p>
+<h2>FAQ</h2>
+<details class="faq"><summary>What exact sizes can I export?</summary><p>OG/share card 1200 × 630, X post 1600 × 900, LinkedIn post 1200 × 627, Instagram square 1080 × 1080, Instagram portrait 1080 × 1350, story/reel cover 1080 × 1920, or Free mode which keeps your screenshot at its original pixels and adds padding around it. The downloaded file is exactly those pixels — check the size line under the preview before you download.</p></details>
+<details class="faq"><summary>Will my screenshot be cropped or stretched?</summary><p>No. The screenshot is scaled to fit inside your padding while keeping its aspect ratio, so nothing is cropped or distorted. If your screenshot is much taller or wider than the chosen size, the background fills the remaining space. Free mode never rescales the screenshot at all.</p></details>
+<details class="faq"><summary>What is the blurred background made from?</summary><p>A tiny downscaled copy of your own screenshot, stretched to cover the canvas — so the colours always match your image and it stays fast even on a phone. It is a soft colour wash, not a readable copy of your screenshot.</p></details>
+<details class="faq"><summary>Should I redact before or after beautifying?</summary><p>Before. Beautifying does not hide anything — every notification, email, balance or token in the screenshot stays visible inside the frame. Black out secrets with Screenshot Redactor and check hidden photo data with Safe-to-Share first, then beautify the clean version.</p></details>
+<details class="faq"><summary>Is my screenshot uploaded?</summary><p>No. Drawing, framing and export happen entirely in your browser. Presets store only size, background and frame settings in this browser, never your screenshot. An account stores rules, presets and preferences only, never your files.</p></details>
+<details class="faq"><summary>Why does my export look soft?</summary><p>If the screenshot is smaller than the frame it has to be scaled up, and the size line warns you when that happens. Use a larger screenshot, pick a smaller preset, or use Free mode which keeps the original pixels. PNG keeps text sharpest; JPG and WebP make smaller files.</p></details>
+</main>
+
+<footer class="foot zfoot"><div class="zfoot-in"><div class="zfoot-grid">
+<div class="zfoot-brand"><a class="zfoot-logo" href="/"><span class="zfoot-mark" aria-hidden="true">Z</span>ZYNO</a><p class="zfoot-tag">Free Tools, Zero Waiting</p><p>Free, private, no sign-up. Files stay on your device.</p></div>
+<nav aria-label="Social Media"><h2>Social Media</h2><a href="https://www.facebook.com/profile.php?id=61597341884319" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.6 21v-6.9h2.3l.35-2.7h-2.65V9.7c0-.78.22-1.31 1.34-1.31h1.43V5.98c-.25-.03-1.1-.11-2.08-.11-2.06 0-3.47 1.26-3.47 3.57v1.96H8.5v2.7h2.32V21h2.78z"/></svg>Facebook</a><a href="https://www.youtube.com/@zynotools" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42A2.5 2.5 0 0 0 2.42 7.19 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .42 4.81 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.42-4.81zM10 15.27V8.73L15.5 12 10 15.27z"/></svg>YouTube</a><a href="https://www.tiktok.com/@zynotools" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 5.9-5.6v3.1c-1.5-.3-2.9.8-2.9 2.4 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.7-1.2 2.7-2.9V3h3.1z"/></svg>TikTok</a><a href="https://www.pinterest.com/zynotools/" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-3.64 19.32c-.05-.82-.1-2.07.02-2.96l1.17-4.96s.3.6.9.6c.84 0 1.48-.89 1.48-2 0-.93-.67-1.71-1.5-1.71-.93 0-1.66.7-1.66 1.64 0 .65.25 1.08.25 1.08l-.34 1.36c-.11.45-.33.54-.77.33-1.15-.54-1.87-2.22-1.87-3.57 0-2.9 2.11-5.57 6.08-5.57 3.2 0 5.68 2.28 5.68 5.32 0 3.18-2 5.74-4.79 5.74-.94 0-1.81-.48-2.12-1.06l-.57 2.2c-.21.8-.78 1.81-1.16 2.42A10 10 0 1 0 12 2z"/></svg>Pinterest</a><a href="https://www.linkedin.com/company/zynotools/" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98zM3 9h4v12H3zM9 9h3.8v1.7h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.53c0-1.32-.02-3.02-1.84-3.02-1.84 0-2.12 1.44-2.12 2.92V21H9z"/></svg>LinkedIn</a><a href="https://x.com/z_manoftech" target="_blank" rel="noopener"><svg class="zfoot-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.24l-4.89-6.4L6.47 22H3.35l7.24-8.28L2.4 2h6.4l4.42 5.85L18.9 2zm-1.1 18.13h1.73L7.86 3.77H6.01L17.8 20.13z"/></svg>X (Twitter)</a></nav>
+<nav aria-label="Company"><h2>Company</h2><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/newsletter/">Newsletter</a></nav>
+</div><div class="zfoot-bottom">© 2026 ZYNO · Powered by <a href="https://manoftechnology.com?utm_source=zynotools&amp;utm_medium=footer" target="_blank" rel="noopener">Man Of Technology</a></div></div></footer>
+<script>
+/* ===== Screenshot Beautifier — pure helpers (unit-tested) ===== */
+var SIZE_PRESETS={
+ 'og':{w:1200,h:630,label:'OG 1200x630'},
+ 'x':{w:1600,h:900,label:'X 1600x900'},
+ 'linkedin':{w:1200,h:627,label:'LinkedIn 1200x627'},
+ 'ig-square':{w:1080,h:1080,label:'Instagram 1080x1080'},
+ 'ig-portrait':{w:1080,h:1350,label:'Instagram 1080x1350'},
+ 'story':{w:1080,h:1920,label:'Story 1080x1920'},
+ 'free':{w:0,h:0,label:'Free'}
+};
+var GRADIENTS=[
+ ['#2563eb','#7c3aed'],['#0ea5e9','#22c55e'],['#f59e0b','#ef4444'],
+ ['#111827','#374151'],['#db2777','#7c3aed'],['#0f766e','#164e63'],
+ ['#f8fafc','#cbd5e1'],['#1e3a8a','#0ea5e9']
+];
+function clampNum(v,lo,hi){v=Number(v);if(!isFinite(v))v=lo;return Math.min(hi,Math.max(lo,v));}
+function fitRect(srcW,srcH,boxW,boxH){
+ var s=Math.min(boxW/srcW,boxH/srcH);
+ return {w:Math.max(1,Math.round(srcW*s)),h:Math.max(1,Math.round(srcH*s)),scale:s};
+}
+/* Layout: exact output px, screenshot contain-fit inside padding, frame extras inside the padding box (fixed) or added around (free). */
+function planLayout(srcW,srcH,o){
+ o=o||{};
+ var preset=SIZE_PRESETS[o.preset]||SIZE_PRESETS.og;
+ var pct=clampNum(o.paddingPct==null?8:o.paddingPct,0,25);
+ var frame=(o.frame==='phone'||o.frame==='none')?o.frame:'browser';
+ var outW,outH,pad,shot,frameRect,barH=0,bezel=0;
+ if(preset.w===0){ /* free: no crop, no upscale */
+  pad=Math.round(Math.max(srcW,srcH)*pct/100);
+  if(frame==='browser')barH=Math.round(clampNum(srcW*0.045,28,90));
+  if(frame==='phone')bezel=Math.round(clampNum(Math.min(srcW,srcH)*0.03,10,40));
+  outW=srcW+2*pad+2*bezel; outH=srcH+2*pad+barH+2*bezel;
+  shot={x:pad+bezel,y:pad+barH+bezel,w:srcW,h:srcH};
+  frameRect={x:pad,y:pad,w:srcW+2*bezel,h:srcH+barH+2*bezel};
+ }else{
+  outW=preset.w; outH=preset.h;
+  pad=Math.round(Math.min(outW,outH)*pct/100);
+  var innerW=outW-2*pad, innerH=outH-2*pad;
+  if(frame==='browser')barH=Math.round(clampNum(innerW*0.04,24,72));
+  if(frame==='phone')bezel=Math.round(clampNum(Math.min(innerW,innerH)*0.025,10,36));
+  var fit=fitRect(srcW,srcH,innerW-2*bezel,innerH-barH-2*bezel);
+  var fw=fit.w+2*bezel, fh=fit.h+barH+2*bezel;
+  var fx=Math.round((outW-fw)/2), fy=Math.round((outH-fh)/2);
+  frameRect={x:fx,y:fy,w:fw,h:fh};
+  shot={x:fx+bezel,y:fy+barH+bezel,w:fit.w,h:fit.h};
+ }
+ return {outW:outW,outH:outH,pad:pad,barH:barH,bezel:bezel,frame:frame,shot:shot,frameRect:frameRect,
+  upscaled:shot.w>srcW*1.01||shot.h>srcH*1.01};
+}
+function outputName(presetKey,format){
+ var ext=format==='image/jpeg'?'jpg':(format==='image/webp'?'webp':'png');
+ var p=SIZE_PRESETS[presetKey]||SIZE_PRESETS.og;
+ var tag=p.w?p.w+'x'+p.h:'free';
+ return 'zyno-screenshot-'+tag+'.'+ext;
+}
+function fmtBytes(n){
+ if(n==null||!isFinite(n))return '—';
+ if(n<1024)return n+' B';
+ if(n<1024*1024)return (n/1024).toFixed(1)+' KB';
+ return (n/1048576).toFixed(2)+' MB';
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={SIZE_PRESETS:SIZE_PRESETS,GRADIENTS:GRADIENTS,clampNum:clampNum,fitRect:fitRect,planLayout:planLayout,outputName:outputName,fmtBytes:fmtBytes};}
+
+/* ===== UI ===== */
+(function(){
+ if(typeof document==='undefined')return;
+ var $=function(id){return document.getElementById(id);};
+ var state={img:null,srcW:0,srcH:0,srcBytes:null,srcName:'',gradient:0,lastBlobSize:null};
+ var DEFAULTS={preset:'og',bgType:'gradient',gradient:0,solidColor:'#2563eb',padding:8,frame:'browser',radius:18,format:'image/png',quality:92,shadow:true};
+
+ function settings(){
+  return {preset:$('preset').value,bgType:$('bgType').value,gradient:state.gradient,
+   solidColor:$('solidColor').value,padding:+$('padding').value,frame:$('frame').value,
+   radius:+$('radius').value,format:$('format').value,quality:+$('quality').value,shadow:$('shadow').checked};
+ }
+ function applySettings(s){
+  if(!s)return;
+  if(SIZE_PRESETS[s.preset])$('preset').value=s.preset;
+  if(['gradient','solid','blur'].indexOf(s.bgType)>=0)$('bgType').value=s.bgType;
+  state.gradient=clampNum(s.gradient||0,0,GRADIENTS.length-1);
+  if(/^#[0-9a-f]{6}$/i.test(s.solidColor||''))$('solidColor').value=s.solidColor;
+  $('padding').value=clampNum(s.padding==null?8:s.padding,0,25);
+  if(['browser','phone','none'].indexOf(s.frame)>=0)$('frame').value=s.frame;
+  $('radius').value=clampNum(s.radius==null?18:s.radius,0,48);
+  if(['image/png','image/jpeg','image/webp'].indexOf(s.format)>=0)$('format').value=s.format;
+  $('quality').value=clampNum(s.quality==null?92:s.quality,50,100);
+  $('shadow').checked=s.shadow!==false;
+  paintSwatches(); syncLabels(); render();
+ }
+ function syncLabels(){
+  $('paddingVal').textContent=$('padding').value+'%';
+  $('radiusVal').textContent=$('radius').value+'px';
+  $('qualityVal').textContent=$('quality').value;
+ }
+ function persist(){ try{localStorage.setItem('zyno-beautifier-settings',JSON.stringify(settings()));}catch(e){} }
+
+ /* gradient swatches */
+ GRADIENTS.forEach(function(g,i){
+  var b=document.createElement('button'); b.type='button';
+  b.style.background='linear-gradient(135deg,'+g[0]+','+g[1]+')';
+  b.setAttribute('aria-label','Gradient '+(i+1));
+  b.addEventListener('click',function(){state.gradient=i;$('bgType').value='gradient';paintSwatches();render();persist();});
+  $('swatches').appendChild(b);
+ });
+ function paintSwatches(){
+  Array.prototype.forEach.call($('swatches').children,function(b,i){b.setAttribute('aria-pressed',String(i===state.gradient));});
+ }
+
+ function rr(ctx,x,y,w,h,r){
+  r=Math.max(0,Math.min(r,w/2,h/2));
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+ }
+ function drawBackground(ctx,plan,s){
+  var W=plan.outW,H=plan.outH;
+  if(s.bgType==='solid'){ctx.fillStyle=s.solidColor;ctx.fillRect(0,0,W,H);return;}
+  if(s.bgType==='blur'&&state.img){
+   var tiny=document.createElement('canvas');tiny.width=24;tiny.height=Math.max(2,Math.round(24*state.srcH/state.srcW));
+   tiny.getContext('2d').drawImage(state.img,0,0,tiny.width,tiny.height);
+   var sc=Math.max(W/tiny.width,H/tiny.height)*1.15;
+   var dw=tiny.width*sc,dh=tiny.height*sc;
+   ctx.imageSmoothingEnabled=true;
+   ctx.drawImage(tiny,(W-dw)/2,(H-dh)/2,dw,dh);
+   ctx.fillStyle='rgba(15,23,42,0.18)';ctx.fillRect(0,0,W,H);
+   return;
+  }
+  var g=GRADIENTS[state.gradient]||GRADIENTS[0];
+  var grad=ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,g[0]);grad.addColorStop(1,g[1]);
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ }
+ function draw(ctx,plan,s){
+  drawBackground(ctx,plan,s);
+  var f=plan.frameRect,shot=plan.shot,radius=s.radius;
+  ctx.save();
+  if(s.shadow){ctx.shadowColor='rgba(2,6,23,0.38)';ctx.shadowBlur=Math.round(Math.min(plan.outW,plan.outH)*0.045);ctx.shadowOffsetY=Math.round(Math.min(plan.outW,plan.outH)*0.018);}
+  if(plan.frame==='phone'){
+   ctx.fillStyle='#111827';rr(ctx,f.x,f.y,f.w,f.h,radius+plan.bezel);ctx.fill();
+  }else if(plan.frame==='browser'){
+   ctx.fillStyle='#ffffff';rr(ctx,f.x,f.y,f.w,f.h,radius);ctx.fill();
+  }else if(state.img){
+   ctx.fillStyle='#ffffff';rr(ctx,shot.x,shot.y,shot.w,shot.h,radius);ctx.fill();
+  }
+  ctx.restore();
+  if(plan.frame==='browser'){
+   ctx.save();rr(ctx,f.x,f.y,f.w,f.h,radius);ctx.clip();
+   ctx.fillStyle='#eef2f7';ctx.fillRect(f.x,f.y,f.w,plan.barH);
+   var cy=f.y+plan.barH/2,dr=Math.max(4,plan.barH*0.14);
+   ['#ef4444','#f59e0b','#22c55e'].forEach(function(c,i){
+    ctx.fillStyle=c;ctx.beginPath();ctx.arc(f.x+plan.barH*0.55+i*dr*2.7,cy,dr,0,7);ctx.fill();
+   });
+   var pillX=f.x+plan.barH*0.55+dr*2.7*3+10,pillW=Math.max(60,f.w-(pillX-f.x)-14);
+   ctx.fillStyle='#ffffff';rr(ctx,pillX,cy-plan.barH*0.26,pillW,plan.barH*0.52,plan.barH*0.26);ctx.fill();
+   ctx.restore();
+  }
+  if(state.img){
+   ctx.save();
+   if(plan.frame==='browser'){rr(ctx,shot.x,shot.y,shot.w,shot.h,Math.max(0,radius-2));}
+   else if(plan.frame==='phone'){rr(ctx,shot.x,shot.y,shot.w,shot.h,Math.max(0,radius));}
+   else{rr(ctx,shot.x,shot.y,shot.w,shot.h,radius);}
+   ctx.clip();
+   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+   ctx.drawImage(state.img,shot.x,shot.y,shot.w,shot.h);
+   ctx.restore();
+  }
+  if(plan.frame==='phone'){
+   var nw=Math.min(120,f.w*0.32),nh=Math.max(8,plan.bezel*0.55);
+   ctx.fillStyle='#111827';rr(ctx,f.x+(f.w-nw)/2,f.y+Math.max(3,(plan.bezel-nh)/2),nw,nh,nh/2);ctx.fill();
+  }
+ }
+ function currentPlan(){
+  var s=settings();
+  var srcW=state.srcW||1280,srcH=state.srcH||800;
+  return {s:s,plan:planLayout(srcW,srcH,{preset:s.preset,paddingPct:s.padding,frame:s.frame})};
+ }
+ function render(){
+  var cp=currentPlan(),plan=cp.plan;
+  var stage=$('stage');
+  var scale=Math.min(1,960/plan.outW);
+  stage.width=Math.round(plan.outW*scale);stage.height=Math.round(plan.outH*scale);
+  var ctx=stage.getContext('2d');
+  ctx.save();ctx.scale(scale,scale);draw(ctx,plan,cp.s);ctx.restore();
+  var before=state.img?('Original '+state.srcW+' × '+state.srcH+(state.srcBytes?' · '+fmtBytes(state.srcBytes):'')):'Sample frame (no screenshot loaded)';
+  var after='Output '+plan.outW+' × '+plan.outH+' px'+(state.lastBlobSize?' · last export '+fmtBytes(state.lastBlobSize):'');
+  $('sizeLine').textContent=before+'  →  '+after+(plan.upscaled&&state.img?'  ·  ⚠ screenshot is smaller than the frame, it will look soft — try Free size or a smaller preset':'');
+ }
+ function setSource(img,w,h,bytes,name){
+  state.img=img;state.srcW=w;state.srcH=h;state.srcBytes=bytes;state.srcName=name||'';state.lastBlobSize=null;
+  $('msg').className='msg ok';
+  $('msg').textContent='Loaded '+(name?name+' · ':'')+w+' × '+h+(bytes?' · '+fmtBytes(bytes):'')+' — never uploaded.';
+  render();
+ }
+ function loadFile(file){
+  if(!file)return;
+  if(!/^image\//.test(file.type)){$('msg').className='msg err';$('msg').textContent='That file is not an image. Drop a PNG, JPG or WebP screenshot.';return;}
+  if(file.size>25*1024*1024){$('msg').className='msg err';$('msg').textContent='Image is over 25 MB — compress it first, then beautify.';return;}
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){setSource(img,img.naturalWidth,img.naturalHeight,file.size,file.name);};
+  img.onerror=function(){URL.revokeObjectURL(url);$('msg').className='msg err';$('msg').textContent='Could not read that image in this browser.';};
+  img.src=url;
+ }
+ function makeSample(){
+  var c=document.createElement('canvas');c.width=1280;c.height=800;
+  var x=c.getContext('2d');
+  x.fillStyle='#f8fafc';x.fillRect(0,0,1280,800);
+  x.fillStyle='#0f172a';x.fillRect(0,0,250,800);
+  x.fillStyle='#fff';x.font='800 30px system-ui';x.fillText('My App',32,60);
+  x.font='600 20px system-ui';x.fillStyle='#94a3b8';
+  ['Dashboard','Orders','Customers','Reports','Settings'].forEach(function(t,i){x.fillText(t,32,130+i*52);});
+  x.fillStyle='#0f172a';x.font='800 40px system-ui';x.fillText('Good morning 👋',300,80);
+  x.font='500 22px system-ui';x.fillStyle='#64748b';x.fillText('Here is what happened today.',300,118);
+  var cards=[['Revenue','$12,480','#2563eb'],['Orders','1,284','#16a34a'],['Visitors','48.2k','#7c3aed']];
+  cards.forEach(function(k,i){
+   var cx=300+i*310;x.fillStyle='#fff';rr(x,cx,160,280,150,18);x.fill();
+   x.strokeStyle='#e2e8f0';x.stroke();
+   x.fillStyle='#64748b';x.font='700 19px system-ui';x.fillText(k[0],cx+24,205);
+   x.fillStyle='#0f172a';x.font='850 42px system-ui';x.fillText(k[1],cx+24,262);
+   x.fillStyle=k[2];rr(x,cx+24,278,64,8,4);x.fill();
+  });
+  x.fillStyle='#fff';rr(x,300,350,900,380,18);x.fill();x.strokeStyle='#e2e8f0';x.stroke();
+  x.fillStyle='#0f172a';x.font='800 24px system-ui';x.fillText('Weekly activity',330,400);
+  var bars=[90,140,110,180,150,220,190];
+  bars.forEach(function(h,i){x.fillStyle=i===5?'#2563eb':'#bfdbfe';rr(x,350+i*118,690-h,72,h,10);x.fill();});
+  setSource(c,1280,800,null,'sample screenshot');
+ }
+ function exportBlob(cb){
+  if(!state.img){$('dlMsg').className='msg err';$('dlMsg').textContent='Add a screenshot first (or tap “Try a sample screenshot”).';return;}
+  var cp=currentPlan(),plan=cp.plan;
+  var c=document.createElement('canvas');c.width=plan.outW;c.height=plan.outH;
+  draw(c.getContext('2d'),plan,cp.s);
+  c.toBlob(function(blob){
+   if(!blob){$('dlMsg').className='msg err';$('dlMsg').textContent='Export failed in this browser — try PNG.';return;}
+   state.lastBlobSize=blob.size;render();cb(blob,plan,cp.s);
+  },cp.s.format,cp.s.quality/100);
+ }
+ $('download').addEventListener('click',function(){
+  exportBlob(function(blob,plan,s){
+   var a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);a.download=outputName(s.preset,s.format);
+   document.body.appendChild(a);a.click();a.remove();
+   setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+   $('dlMsg').className='msg ok';
+   $('dlMsg').textContent='Downloaded '+a.download+' — exactly '+plan.outW+' × '+plan.outH+' px · '+fmtBytes(blob.size)+'.';
+  });
+ });
+ $('copyImg').addEventListener('click',function(){
+  if(!navigator.clipboard||typeof ClipboardItem==='undefined'){$('dlMsg').className='msg err';$('dlMsg').textContent='Copy is not supported in this browser — use Download.';return;}
+  if(!state.img){$('dlMsg').className='msg err';$('dlMsg').textContent='Add a screenshot first.';return;}
+  var prev=$('format').value;$('format').value='image/png';
+  exportBlob(function(blob,plan){
+   $('format').value=prev;
+   navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){
+    $('dlMsg').className='msg ok';$('dlMsg').textContent='Copied '+plan.outW+' × '+plan.outH+' PNG — paste it anywhere.';
+   },function(){$('dlMsg').className='msg err';$('dlMsg').textContent='Copy was blocked — use Download.';});
+  });
+ });
+
+ /* presets: settings only */
+ function loadPresets(){try{return JSON.parse(localStorage.getItem('zyno-beautifier-presets')||'{}');}catch(e){return{};}}
+ function refreshPresetList(){
+  var all=loadPresets(),sel=$('presetList');sel.innerHTML='';
+  var names=Object.keys(all);
+  if(!names.length){sel.innerHTML='<option value="">— none saved —</option>';return;}
+  sel.innerHTML='<option value="">— choose a preset —</option>';
+  names.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o);});
+ }
+ $('savePreset').addEventListener('click',function(){
+  var name=$('presetName').value.trim();
+  if(!name){$('dlMsg').className='msg err';$('dlMsg').textContent='Type a preset name first.';return;}
+  var all=loadPresets();all[name]=settings();
+  try{localStorage.setItem('zyno-beautifier-presets',JSON.stringify(all));}catch(e){}
+  refreshPresetList();$('presetList').value=name;
+  $('dlMsg').className='msg ok';$('dlMsg').textContent='Preset “'+name+'” saved (settings only, no screenshot).';
+ });
+ $('presetList').addEventListener('change',function(){
+  var all=loadPresets();
+  if(all[this.value]){applySettings(all[this.value]);persist();}
+ });
+ $('deletePreset').addEventListener('click',function(){
+  var name=$('presetList').value;if(!name)return;
+  var all=loadPresets();delete all[name];
+  try{localStorage.setItem('zyno-beautifier-presets',JSON.stringify(all));}catch(e){}
+  refreshPresetList();
+ });
+ $('reset').addEventListener('click',function(){applySettings(DEFAULTS);persist();});
+
+ /* inputs */
+ ['preset','bgType','solidColor','padding','frame','radius','format','quality','shadow'].forEach(function(id){
+  $(id).addEventListener('input',function(){state.lastBlobSize=null;syncLabels();render();persist();});
+  $(id).addEventListener('change',function(){syncLabels();render();persist();});
+ });
+ var drop=$('drop');
+ drop.addEventListener('click',function(){$('file').click();});
+ drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click();}});
+ ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+ ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+ drop.addEventListener('drop',function(e){loadFile(e.dataTransfer.files&&e.dataTransfer.files[0]);});
+ $('file').addEventListener('change',function(){loadFile(this.files[0]);this.value='';});
+ document.addEventListener('paste',function(e){
+  var items=(e.clipboardData||{}).items||[];
+  for(var i=0;i<items.length;i++){if(/^image\//.test(items[i].type)){loadFile(items[i].getAsFile());break;}}
+ });
+ $('sample').addEventListener('click',makeSample);
+
+ /* init */
+ paintSwatches();refreshPresetList();
+ var saved=null;
+ try{saved=JSON.parse(localStorage.getItem('zyno-beautifier-settings')||'null');}catch(e){}
+ if(saved)applySettings(saved);else{syncLabels();render();}
+ makeSample();
+})();
+</script>
+<script>(function(){document.querySelectorAll('.submenu-btn').forEach(function(t){var s=document.getElementById(t.getAttribute('aria-controls'));if(!s)return;t.addEventListener('click',function(){var open=s.hidden;s.hidden=!open;t.setAttribute('aria-expanded',String(open));});});var p=location.pathname;document.querySelectorAll('.site-menu a').forEach(function(a){if(a.getAttribute('href')===p)a.setAttribute('aria-current','page');});})();</script>
+<script src="/favourites.js" defer></script><script src="/search.js" defer></script><script src="/pwa.js?v=6" defer></script><script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

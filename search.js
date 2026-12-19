@@ -73,6 +73,8 @@
       aka: 'image accessibility alt text checker alt checker accessibility checker wcag contrast checker colour blindness simulator color blindness alt tag decorative image screen reader' },
     { name: 'Diff Checker', url: '/diff-checker/', cats: ['office', 'student', 'developer', 'business'], icon: '🔀', desc: 'Compare documents, PDFs or text: line/word diff plus changed money, dates and numbers.',
       aka: 'diff checker compare documents text difference document diff compare pdf compare text files what changed contract comparison redline' },
+    { name: 'Screenshot Beautifier', url: '/screenshot-beautifier/', cats: ['social', 'image', 'marketing'], icon: '🖼️', desc: 'Beautify screenshots at exact X, LinkedIn, Instagram and OG sizes with frame and shadow.',
+      aka: 'screenshot beautifier mockup screenshot mockup browser frame phone frame gradient background screenshot for twitter linkedin instagram og image share card product screenshot launch image' },
     { name: 'Notebook', url: '/notebook/', cats: ['office', 'student', 'everyday'], icon: '📓', desc: 'Temp notes with autosave and history.',
       aka: 'note notebook temp temporary text write save memo draft scratchpad' }
   ];
