@@ -241,7 +241,7 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.4)}
 <option value="blur">Fit + blurred background</option>
 <option value="solid">Fit + solid background</option>
 </select></div>
-<div><label for="bg">Background colour</label><input type="color" id="bg" value="#0b1b33" style="width:100%;height:46px;padding:4px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff"></div>
+<div id="bgWrap"><label for="bg">Background colour</label><input type="color" id="bg" value="#0b1b33" style="width:100%;height:46px;padding:4px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff"></div>
 </div>
 <div class="row">
 <div><label for="fmt">Format</label>
@@ -372,6 +372,7 @@ function syncUI(){
   $("sliceRow").hidden=!(preset.layout==="carousel"||preset.layout==="panorama");
   $("customRow").hidden=preset.layout!=="custom";
   $("aspectWrap").hidden=!(preset.layout==="carousel"||preset.layout==="custom");
+  $("bgWrap").hidden=preset.fit!=="solid";
 }
 function drawComposite(ctx,W,H){
   var iw=img.naturalWidth,ih=img.naturalHeight;
@@ -416,7 +417,7 @@ function preview(){
     msg("Heads up: source "+img.naturalWidth+"×"+img.naturalHeight+" is smaller than the "+p.compW+"×"+p.compH+" layout — tiles will be scaled up and may look soft.","err");
   else msg("");
 }
-["layout","fit","fmt","naming"].forEach(function(id){$(id).addEventListener("change",function(){preset[id]=$(id).value;savePreset();preview();});});
+["layout","fit","fmt","naming"].forEach(function(id){$(id).addEventListener("change",function(){preset[id]=$(id).value;savePreset();syncUI();preview();});});
 ["slices","rows","cols"].forEach(function(id){$(id).addEventListener("input",function(){preset[id]=clamp(parseInt($(id).value,10)||1,1,10);savePreset();preview();});});
 $("aspect").addEventListener("change",function(){preset.aspect=parseFloat($("aspect").value);savePreset();preview();});
 $("tileW").addEventListener("change",function(){preset.tileW=parseInt($("tileW").value,10);savePreset();preview();});
